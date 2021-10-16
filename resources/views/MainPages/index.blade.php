@@ -20,7 +20,7 @@
               </p>
               <div class="btn-bar">
                 <a class="m-btn m-btn-theme" href="#">Learn More</a>
-                <a class="m-btn m-btn-t-theme" href="#">Free Try</a>
+                <a class="m-btn m-btn-t-theme" href="#">Free Consultation</a>
               </div>
             </div>
           </div>
@@ -34,6 +34,31 @@
 </main>
 
 
+
+
+
+<section class="section" id="about">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="video-box box-shadow">
+              <img src="static/img/video-bg.png" title="" alt="">
+              <a href="https://www.youtube.com/watch?v=RPVS8uH6UOU" class="icon popup-youtube"><i class="fas fa-play"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="side-feature md-p-45px-t lg-p-0px-l p-50px-l">
+              <h2 class="dark-color font-alt"><u>About Us</u></p>
+              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+              <div class="read-more">
+                <a href="#" class="m-btn m-btn-theme">More Events</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
 
 
