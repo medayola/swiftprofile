@@ -10,7 +10,7 @@
   <meta name="keywords" content="SwiftProfile">
   <meta name="apple-mobile-web-app-capable" content="yes">
 
-  <title>{{ config('app.name', 'SwiftProfile') }} | {{$title}}</title>
+  <title>{{ config('app.name', 'SwiftProfile') }} | Ultimate platform to build strong profile for #Tech jobs in the UK, Ireland and Germany.</title>
   <!-- Favicon -->
   <link rel="shortcut icon" href="{{asset('images/favicon.png') }}">
 <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -60,7 +60,6 @@
   <script src="{{asset('static/plugin/bootstrap/js/popper.min.js') }}"></script><!--popper-->
    <script src="{{asset('static/plugin/bootstrap/js/bootstrap.js') }}"></script> <!--bootstrap
    End -->
-
   <!-- Custom -->
   <script src="{{asset('static/js/jquery.parallax-scroll.js') }}"></script>
   <script src="{{asset('static/js/custom.js') }}"></script>

@@ -31,11 +31,11 @@
               </ul> -->
             </li>
             <li><a class="nav-link" href="#about">About Us</a></li>
-            <li><a class="nav-link" href="#feature">Features</a></li>
-            <li><a class="nav-link" href="#price">Price</a></li>
-            <li><a class="nav-link" href="#blog">Blog</a></li>
-            <li><a class="nav-link" href="#contactus">Contact</a></li>
-            <li class="m-dropdown m-dropdown-multilevel">
+            <li><a class="nav-link" href="#feature">Services</a></li>
+            <li><a class="nav-link" href="#facts">Fact</a></li>
+<!--             <li><a class="nav-link" href="#blog">Blog</a></li> -->
+            <li><a class="nav-link" href="#contact">Contact</a></li>
+           <!--  <li class="m-dropdown m-dropdown-multilevel">
               <a class="nav-link" href="#">Pages</a>
               <i class="fa fa-angle-down m-dropdown-toggle"></i>
               <ul class="m-dropdown-menu">
@@ -49,8 +49,8 @@
                   <li><a href="blog.html">Blog</a></li>
                   <li><a href="blog-details.html">Blog Details</a></li>
               </ul>
-            </li>
-            <li><a class="nav-link-btn" href="#">Sign In</a></li>
+            </li> -->
+            <li><a class="nav-link-btn" href="/under">Sign In</a></li>
           </ul>
         </div>
         <!-- / -->
@@ -69,6 +69,114 @@
       //   window.location.href = '/';
 
       // });
+
+
+var _tokens = $('input[name=_token]').val();
+
+
+function validateEmail(email) 
+    {
+        var re = /\S+@\S+\.\S+/;
+        return re.test(email);
+    }
+
+
+$('#sendBtn').click(function(event){
+
+  event.preventDefault();
+
+
+  var name = $('#name').val();
+  var email = $('#email').val();
+  var phone_no = $('#phone_no').val();
+  var msg = $('#msg').val();
+
+
+
+  if (name == '') {
+    $('#alert_danger').show();
+$('#alert_danger').html('Please, Kindly Enter Your Name.');
+//alert('oka');
+  }else if (email == '') {
+
+$('#alert_danger').show();
+$('#alert_danger').html('Please, Kindly Enter Your Email Address.');
+
+  }else if (validateEmail(email) == false) {
+
+$('#alert_danger').show();
+$('#alert_danger').html('Please, Kindly Enter Valid Email Address.');
+
+
+        }else if (phone_no == '') {
+
+       $('#alert_danger').show();
+$('#alert_danger').html('Please, Kindly Enter Your Phone Number.');
+
+  }else if (msg == '') {
+
+   $('#alert_danger').show();
+$('#alert_danger').html('Please, Kindly Leave Your Comment.');
+  }else{
+$('#alert_danger').hide();
+$('#alert_success').show();
+$('#alert_success').html('<i>Processing......</i>');
+
+
+
+    $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('main.contactuspost')}}",
+        method:"POST",
+        data:{name:name,phone_no:phone_no,email:email,msg:msg,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+  if (data == 'success') {
+
+    $('#alert_success').show();
+$('#alert_success').html('<i>Sent, You will get a relpy from us ASAP.</i>');
+  $('#name').val('');
+  $('#phone_no').val('');
+$('#email').val('');
+  $('#msg').val('');
+  
+
+    }else{
+
+  $('#alert_danger').show();
+$('#alert_danger').html(data);
+
+    }
+
+
+          }
+        
+         })
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+});
+
+
+
+
+
+
+
+
 
 
     });

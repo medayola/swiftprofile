@@ -1,8 +1,8 @@
 /* MaterialDesignIcons.com */
 @font-face {
   font-family: "Material Design Icons";
-  src: url("http://edulearn-lms-admin-template.multipurposethemes.com/assets/icons/material-design-iconic-font/fonts/materialdesignicons-webfont.eot?v=2.0.46");
-  src: url("http://edulearn-lms-admin-template.multipurposethemes.com/assets/icons/material-design-iconic-font/fonts/materialdesignicons-webfont.eot?#iefix&v=2.0.46") format("embedded-opentype"), url("http://edulearn-lms-admin-template.multipurposethemes.com/assets/icons/material-design-iconic-font/fonts/materialdesignicons-webfont.woff2?v=2.0.46") format("woff2"), url("http://edulearn-lms-admin-template.multipurposethemes.com/assets/icons/material-design-iconic-font/fonts/materialdesignicons-webfont.woff?v=2.0.46") format("woff"), url("http://edulearn-lms-admin-template.multipurposethemes.com/assets/icons/material-design-iconic-font/fonts/materialdesignicons-webfont.ttf?v=2.0.46") format("truetype"), url("http://edulearn-lms-admin-template.multipurposethemes.com/assets/icons/material-design-iconic-font/fonts/materialdesignicons-webfont.svg?v=2.0.46#materialdesigniconsregular") format("svg");
+  src: url("https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/fonts/materialdesignicons-webfont.eot");
+  src: url("https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/fonts/materialdesignicons-webfont.eot") format("embedded-opentype"), url("https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/fonts/materialdesignicons-webfont.woff2") format("woff2"), url("https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/fonts/materialdesignicons-webfont.woff") format("woff"), url("https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/fonts/materialdesignicons-webfont.ttf") format("truetype"), url("https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/3.6.95/fonts/materialdesignicons-webfont.svg") format("svg");
   font-weight: normal;
   font-style: normal;
 }

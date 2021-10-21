@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="">
     <meta name="author" content="">
-    <link rel="icon" href="images/favicon.ico">
+    <link rel="icon" href="images/favicon.png">
 
     <title>SwiftProfile - Under maintenance </title>
   
@@ -31,7 +31,7 @@
 			  <div class="col-lg-7 col-md-10 col-12">
 				  <div class="rounded30 p-50">
 					  <h1 class="fs-180 fw-bold text-primary"> <i class="fa fa-gear fa-spin"></i></h1>
-					  <h1 class="fw-600">UNDER CONTRUCTION!</h1>
+					  <h1 class="fw-600">UNDER CONSTRUCTION!</h1>
 					  <h3 class="text-fade">We're sorry for the inconvenience.</h3>
 					  <h4 class="text-fade">Please check back later. <i class="fa fa-pen"></i></h4>	
 				  </div>
