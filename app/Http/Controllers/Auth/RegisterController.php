@@ -28,7 +28,7 @@ class RegisterController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/home';
+    protected $redirectTo = '/user/dashboard';
 
     /**
      * Create a new controller instance.
@@ -51,6 +51,8 @@ class RegisterController extends Controller
         return Validator::make($data, [
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
+            'phone_no' => 'required|unique:users',
+            'country_name' => 'required',
             'password' => 'required|string|min:6|confirmed',
         ]);
     }
@@ -63,10 +65,45 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        return User::create([
-            'name' => $data['name'],
+
+    
+
+            if ($data['referred_by'] == '') {
+
+
+                return User::create([
+             'name' => $data['name'],
             'email' => $data['email'],
-            'password' => Hash::make($data['password']),
+            'phone_no' => $data['phone_no'],
+            'country_name' => $data['country_name'],
+            'password' => bcrypt($data['password']),
+            'account_status'=> 'inactive',
+            'wallet'=> '',
+            'referral_link'=> '',
+            'referred_by'=> '',
+            'verification_code' => md5($data['email']),
+            'sent_number' => 0,
         ]);
+            }else{
+
+
+
+                 return User::create([
+             'name' => $data['name'],
+            'email' => $data['email'],
+            'phone_no' => $data['phone_no'],
+            'country_name' => $data['country_name'],
+            'password' => bcrypt($data['password']),
+            'account_status'=> 'inactive',
+            'wallet'=> '',
+            'referral_link'=> '',
+            'referred_by'=> $data['referred_by'],
+            'verification_code' => md5($data['email']),
+            'sent_number' => 0,
+        ]);
+
+
+            }
+       
     }
 }

@@ -32,9 +32,13 @@
             </li>
             <li><a class="nav-link" href="#about">About Us</a></li>
             <li><a class="nav-link" href="#feature">Services</a></li>
-            <li><a class="nav-link" href="#facts">Fact</a></li>
-<!--             <li><a class="nav-link" href="#blog">Blog</a></li> -->
+            <li><a class="nav-link" href="#packages">Packages</a></li>
+            <!-- <li><a class="nav-link" href="#facts">Fact</a></li> -->
+      <!--   <li><a class="nav-link" href="#blog">Blog</a></li> -->
             <li><a class="nav-link" href="#contact">Contact</a></li>
+
+
+            
            <!--  <li class="m-dropdown m-dropdown-multilevel">
               <a class="nav-link" href="#">Pages</a>
               <i class="fa fa-angle-down m-dropdown-toggle"></i>
@@ -50,7 +54,20 @@
                   <li><a href="blog-details.html">Blog Details</a></li>
               </ul>
             </li> -->
-            <li><a class="nav-link-btn" href="/under">Sign In</a></li>
+
+            @guest
+                        <li><a class="nav-link-btn" href="/login">Sign In</a></li>
+            @else
+           <li><a class="nav-link" id="userDashboard" href="#">My Account</a></li>
+            <li><a class="nav-link-btn" href="{{ route('logout') }}" onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();" ><i class="ti-sign-out"></i> Sign Out
+                                                {{csrf_field()}}
+                                                        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                                          {{csrf_field()}}
+                                        </form>
+                                            </a></li>
+            @endguest
+<li><a class="nav-link-btn" href="{{route('user.cart')}}" style="color: #fff; background: blue;"><span id="total_in_cart">0</span> <i class="fa fa-shopping-cart"></i> £<span id="total_amount_in_cart">0.00</span></a></li>
           </ul>
         </div>
         <!-- / -->
@@ -64,11 +81,11 @@
     
     $(document).ready(function(){
 
-      // $('#homePage').click(function(){
+      $('#userDashboard').click(function(){
 
-      //   window.location.href = '/';
+        window.location.href = '/user/dashboard';
 
-      // });
+      });
 
 
 var _tokens = $('input[name=_token]').val();

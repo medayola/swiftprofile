@@ -7,8 +7,11 @@
     "require": {
         "php": "^7.1.3",
         "fideloper/proxy": "^4.0",
+        "guzzlehttp/guzzle": "^7.4",
         "laravel/framework": "5.6.*",
         "laravel/tinker": "^1.0",
+        "simplesoftwareio/simple-qrcode": "^4.2",
+        "stripe/stripe-php": "^7.100",
         "unisharp/laravel-ckeditor": "^4.7"
     },
     "require-dev": {

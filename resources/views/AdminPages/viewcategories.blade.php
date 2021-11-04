@@ -145,7 +145,7 @@ swal({
     if (data == 'success') {
     swal({
     title: "Success!",
-    text: "deleted successfully",
+    text: "Deactivate successfully",
     icon: "success",
     timer: 3000,
     showConfirmButton: false
@@ -231,7 +231,7 @@ swal({
     if (data == 'success') {
     swal({
     title: "Success!",
-    text: "deleted successfully",
+    text: "Activated successfully",
     icon: "success",
     timer: 3000,
     showConfirmButton: false

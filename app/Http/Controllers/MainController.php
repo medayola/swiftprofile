@@ -3,9 +3,17 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 use Mail;
 use DB;
 use App\Mail\ContactUsMail;
+use App\Testimony;
+use App\Packages;
+use App\Category;
+use App\Cart;
+use App\User;
 
 class MainController extends Controller
 {
@@ -13,7 +21,12 @@ class MainController extends Controller
 
    	$title = "Ultimate platform to build strong profile for #Tech jobs in the UK, Ireland and Germany.";
 
-   	return view('MainPages.index')->with('title');
+      //Mail::to('lasisisaheed5@gmail.com', 'Lasisisaheed')->send(new ContactUsMail('sdfas', 'adsfas',5234234, 'adsfa', 'user'));
+
+      $testimonys = Testimony::take(6)->inRandomOrder()->get();
+      $category = Category::where('status', 'active')->get();
+
+   	return view('MainPages.index')->with('title')->with('testimonys',$testimonys)->with('category', $category);
 
    }
 
@@ -35,11 +48,341 @@ class MainController extends Controller
 		
  Mail::to($request->email, $request->name)->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'user'));
 
-         Mail::to('hello@swiftprofile.com', 'SwiftProfile')->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'admin'));
+         Mail::to('lasisisaheed5@gmail.com', 'SwiftProfile')->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'admin'));
 
          return response('success');
 
 	}
+
+}
+
+
+
+
+
+public function fetchPackages(Request $request){
+
+   if ($request->ajax()) {
+
+
+      if ($request->p_name == '' AND $request->p_cat_id != '') {
+
+
+ if (auth()->check()) {
+
+   $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status','active')->with(['usercart'=> function ($query) {
+
+   $query->where('cart_user_id', auth()->user()->id);
+
+}])->get();
+
+ }else{
+
+     $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status','active')->with(['usercart'=> function ($query) {
+
+   $query->where('cart_user_id', 0);
+
+}])->get();       
+         
+
+}
+
+
+
+
+      }else if ($request->p_name != '' AND $request->p_cat_id == '') {
+
+      
+
+ if (auth()->check()) {
+
+    $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->with(['usercart'=> function ($query) {
+
+   $query->where('cart_user_id', auth()->user()->id);
+
+}])->get();
+
+ }else{
+
+       $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->with(['usercart'=> function ($query) {
+
+   $query->where('cart_user_id', 0);
+
+}])->get();      
+
+}
+
+
+        
+      }else if ($request->p_name != '' AND $request->p_cat_id != '') {
+         
+
+
+ if (auth()->check()) {
+
+   $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart'=> function ($query) {
+
+   $query->where('cart_user_id', auth()->user()->id);
+
+}])->get();
+
+
+ }else{
+
+       $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart'=> function ($query) {
+
+   $query->where('cart_user_id', 0);
+
+}])->get();
+     
+
+}
+
+
+
+      }else{
+
+
+         if (auth()->check()) {
+
+   $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->with(['usercart'=> function ($query) {
+
+   $query->where('cart_user_id', auth()->user()->id);
+
+}])->get();
+
+         }else{
+
+                $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->with(['usercart'=> function ($query) {
+
+   $query->where('cart_user_id', 0);
+
+}])->get();
+
+         }
+
+     
+
+      }
+     
+
+     
+
+      return response($packages);
+
+   }
+
+}
+
+
+
+
+
+
+
+
+
+public function addTocart(Request $request){
+
+   if ($request->ajax()) {
+
+
+
+       if (auth()->check()) {
+
+         $check = count(Cart::where('cart_p_id', $request->id)->where('cart_user_id', auth()->user()->id)->get());
+
+         if ($check > 0) {
+           return response('success');
+         }else{
+
+            $new = new Cart;
+            $new->cart_p_id = $request->id;
+            $new->cart_user_id = auth()->user()->id;
+            $save = $new->save();
+
+            if ($save) {
+
+              return response('success');
+
+            }else{
+         
+         return response('Error, Try again later');
+
+            }
+
+
+         }
+
+
+       }else{
+
+         return response('login');
+            
+         }
+      
+      
+
+   }
+
+}
+
+
+
+
+
+
+
+
+
+      public function logMeIn(Request $request){
+
+   if ($request->ajax()) {
+
+     
+      if (Auth::attempt(['email' => $request->login_email, 'password' => $request->login_password])) {
+            // Authentication passed...
+            //return redirect()->intended('dashboard');
+
+         return response('success');
+        }else{
+
+         return response('You have provided combinations of wrong email or password!');
+        }
+
+
+   }
+
+}
+
+
+
+
+
+
+
+
+public function RegisterMe(Request $request){
+
+   if ($request->ajax()) {
+      
+      $check_email = count(User::where('email', $request->register_email)->get());
+      $check_phone = count(User::where('phone_no', $request->register_phone_no)->get());
+
+      if ($check_email > 0) {
+        
+         return response('Email Address: has been taken.');
+
+      }else if ($check_phone > 0) {
+
+       return response('Phone Number: has been taken.');
+
+      }else{
+
+            $new = new User;
+            $new->name = $request->register_name;
+            $new->email = $request->register_email;
+            $new->phone_no = $request->register_phone_no;
+            $new->country_name = $request->register_country_name;
+            $new->password = bcrypt($request->register_password);
+            $new->account_status = 'inactive';
+            $new->wallet = '';
+            $new->referral_link = '';
+            if ($request->referred_by == '') {
+                $new->referred_by = '';
+            }else{
+
+              $new->referred_by = $request->referred_by;
+
+            }
+          
+            $new->verification_code = md5($request->register_email);
+            $new->sent_number = 0;
+            $save = $new->save();
+
+            if ($save) {
+
+    if (Auth::attempt(['email' => $request->register_email, 'password' => $request->register_password])) {
+            // Authentication passed...
+            //return redirect()->intended('dashboard');
+
+         return response('success');
+        }else{
+
+         return response('Error, Try again later');
+        }
+             
+      }else{
+
+
+         return response('Error, Try again later');
+
+            }
+
+      }
+
+
+   }
+
+}
+
+
+
+
+
+
+public function removeFromcart(Request $request){
+
+   if ($request->ajax()) {
+    
+
+         $delete = Cart::where('cart_p_id', $request->id)->where('cart_user_id', auth()->user()->id)->delete();
+
+         if ($delete) {
+           return response('success');
+         }else{
+            return response('Error, Try again Later');
+
+         }
+
+
+   }
+
+}
+
+
+
+
+
+public function Calculate(Request $request){
+
+   if ($request->ajax()) {
+      
+
+          if (auth()->check()) {
+
+            $sum = 0;
+            $get = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->get();
+
+            $total_num = count($get);
+
+            foreach ($get as $key) {
+               $sum+= $key->p_price;
+            }
+
+
+
+         $total_amount = $sum;
+          }else{
+
+            $total_num = 0;
+            $total_amount = '0.00';
+         }
+
+         return response(['total_num' => $total_num, 'total_amount' => $total_amount]);
+
+
+   }
 
 }
 

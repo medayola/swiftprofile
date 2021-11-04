@@ -32,6 +32,6 @@ class ContactUsMail extends Mailable
      */
     public function build()
     {
-        return $this->from('support@getitdone.com','GETITDONE')->subject('Contact Us')->markdown('contactusmail')->with(['email'=>$this->email,'name' => $this->name, 'type' => $this->type, 'phone_no' => $this->phone_no, 'msg' => $this->msg]);
+        return $this->from('hello@swiftprofile.com','SwiftProfile')->subject('Contact Us')->markdown('contactusmail')->with(['email'=>$this->email,'name' => $this->name, 'type' => $this->type, 'phone_no' => $this->phone_no, 'msg' => $this->msg]);
     }
 }

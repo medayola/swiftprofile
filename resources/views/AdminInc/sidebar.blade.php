@@ -60,6 +60,72 @@
 
 
 
+				<li class="treeview">
+				 	<a href="#">
+					<i data-feather="edit"></i>
+					<span>Packages</span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right"></i>
+					</span>
+				  </a>
+
+
+
+			<ul class="treeview-menu">											
+					<li class="treeview">
+						<a href="#">
+							<i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>Packages
+							<span class="pull-right-container">
+								<i class="fa fa-angle-right pull-right"></i>
+							</span>
+						</a>
+						<ul class="treeview-menu">
+							<li><a href="{{route('admin.package.create')}}"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>Create</a></li>
+							<li><a href="{{route('admin.package.view')}}"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>View</a></li>
+							
+						</ul>
+					</li>
+
+
+				</ul>
+ 
+				</li>
+
+
+
+
+								<li class="treeview">
+				 	<a href="#">
+					<i data-feather="edit"></i>
+					<span>Coupon/Referral</span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right"></i>
+					</span>
+				  </a>
+
+
+
+			<ul class="treeview-menu">											
+					<li class="treeview">
+						<a href="#">
+							<i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>Coupon
+							<span class="pull-right-container">
+								<i class="fa fa-angle-right pull-right"></i>
+							</span>
+						</a>
+						<ul class="treeview-menu">
+							<li><a href="{{route('admin.coupon.create')}}"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>Create</a></li>
+							<li><a href="{{route('admin.coupon.view')}}"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i>View</a></li>
+							
+						</ul>
+					</li>
+
+
+				</ul>
+ 
+				</li>
+
+
 
 				 <li class="treeview">
 				 	<a href="#">

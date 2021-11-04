@@ -14,4 +14,12 @@ class Category extends Model
 
     //TImestamps
     public $timestamps = true;
+
+
+    public function cat_details()
+    {
+        return $this->hasMany('App\OrderDetails', 'detail_cat_id' ,'category_id');
+    }
+
+
 }

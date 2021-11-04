@@ -66,10 +66,13 @@
           </div>
           <div class="col-lg-6 text-center text-lg-right">
             <ul class="social-icons">
-              <li><a class="facebook" href="#"><i class="fab fa-facebook-square"></i></a></li>
-              <li><a class="twitter" href="#"><i class="fab fa-twitter"></i></a></li>
-              <li><a class="google" href="#"><i class="fab fa-linkedin"></i></a></li>
-              <li><a class="linkedin" href="#"><i class="fab fa-instagram"></i></a></li>
+              <li><a class="facebook" href="https://www.facebook.com/SwiftProfile-113200657815347" target="_blank"><i class="fab fa-facebook-square"></i></a></li>
+
+              <li><a class="whatsapp" href="https://wa.me/message/PZ7RJR7SN3USO1" target="_blank"><i class="fab fa-whatsapp"></i></a></li>
+
+              <li><a class="linkedin" href="#" target="_blank"><i class="fab fa-linkedin"></i></a></li>
+
+              <li><a class="instagram" href="https://www.instagram.com/swift_profile/" target="_blank"><i class="fab fa-instagram"></i></a></li>
             </ul>
           </div>
         </div> <!-- row -->

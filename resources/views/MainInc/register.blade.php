@@ -1,0 +1,93 @@
+<div id="RegisterModal" class="modal modal-dialog-scrollable scrs" id="exampleModalScrollable" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+<div class="modal-dialog modal-dialog-scrollable">
+<div class="modal-content">
+    <div class="modal-header" style="background: #0096FF;">
+<h5 class="modal-title mt-0" id="exampleModalScrollableTitle"><h4 id="" style="color: #fff; font-weight: 700;"> Please Register to continue...</h4></h5>
+<button type="button" class="close" data-dismiss="modal" aria-label="Close" id="close_up_register">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+ <div class="modal-body">
+     
+
+
+<form>
+       <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #000;">Name</label>
+            <input type="text" name="register_name" id="register_name" class="form-control" placeholder="Enter Full Name" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+
+        <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #000;">Email Address</label>
+            <input type="email" name="register_email" id="register_email" class="form-control" placeholder="Enter Email Address" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+
+  <div class="form-group">
+  <label for="control-label" style="font-weight: 500; color: #000;">Phone Number</label>
+  <input type="text" name="register_phone_no" id="register_phone_no" class="form-control" placeholder="Enter Phone Number" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+
+
+     <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #000;">Country</label>
+     <select class="form-control" id="register_country_name" name="register_country_name">
+
+              <option value="">Select Your Country</option>
+                <option value="UK">UK</option>
+                <option value="IRELAND">IRELAND</option>
+                  <option value="US">US</option>
+                  <option value="CANADA">CANADA</option>
+                                                
+                </select>
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+
+     <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #000;">Referral Code</label>
+            <input type="text" name="referred_by" id="referred_by" class="form-control" placeholder="Enter Referral Code" >
+<small style="color: red; font-weight: 500;">Optional: enter who referred you referral code</small>
+</div>
+
+        <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #000;">Password</label>
+            <input type="password" name="register_password" id="register_password" class="form-control" placeholder="Enter Password" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+
+
+       <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #000;">Password Again</label>
+            <input type="password" name="register_password_again" id="register_password_again" class="form-control" placeholder="Enter Password Confirmation" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+
+                    {{ csrf_field() }}
+
+                                <div>
+    <div class="loader"></div>
+      <button class="btn btn-success" type="submit" id="register_cart">
+              <i class="fa fa-lock fa-lg"></i> Sign Up
+              </button>
+              
+
+</div> 
+
+    </form> 
+
+    <div class="text-center">
+                                    <p class="mt-15 mb-0 text-fade">Already have an account? <a href="javascript:void(0);" id="open_login_cart" class="text-primary ms-5">Sign In</a></p>
+                                </div>
+
+
+</div>
+<!-- <div class="modal-footer" style="background: lightgray;">
+<button type="button" class="btn btn-secondary" id="close_down_index" data-dismiss="modal">Close</button>
+ 
+                </div> -->
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+                                            

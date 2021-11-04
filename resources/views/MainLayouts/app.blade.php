@@ -25,6 +25,32 @@
   
   <!-- Theme css -->
   <link href="{{asset('static/style/master.css') }}" rel="stylesheet">
+
+  <style type="text/css">
+  
+       .scrs{
+    height: 400px;
+    overflow-y: auto;
+}
+
+@media (min-height: 500px) {
+    .scrs { height: 600px; }
+}
+
+@media (min-height: 600px) {
+    .scrs { height: 600px; }
+}
+
+
+.button{
+position: fixed;
+top: 300px;
+width: 100px;
+margin-left: 80%;
+}
+
+
+</style>
   <!-- End -->
 
 </head>
@@ -54,7 +80,7 @@
   <script src="{{asset('static/js/jquery-3.2.1.min.js') }}"></script>
   <script src="{{asset('static/js/jquery-migrate-3.0.0.min.js') }}"></script>
   <!-- End -->
-
+  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
   <!-- Plugin JS -->
   <script src="{{asset('static/plugin/appear/jquery.appear.js') }}"></script><!--appear-->
   <script src="{{asset('static/plugin/bootstrap/js/popper.min.js') }}"></script><!--popper-->

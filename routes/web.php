@@ -20,7 +20,54 @@ Route::get('/home', 'MainController@index')->name('main.home');
 Route::post('/contactuspost', 'MainController@contactuspost')->name('main.contactuspost');
 
 Route::get('/under', 'MainController@under')->name('main.under');
+Route::post('/fetchPackages', 'MainController@fetchPackages')->name('main.fetchPackages');
+Route::post('/addTocart', 'MainController@addTocart')->name('main.addTocart');
+Route::post('/removeFromcart', 'MainController@removeFromcart')->name('main.removeFromcart');
+Route::post('/logMeIn', 'MainController@logMeIn')->name('main.logMeIn');
+Route::post('/RegisterMe', 'MainController@RegisterMe')->name('main.RegisterMe');
+Route::post('/Calculate', 'MainController@Calculate')->name('main.Calculate');
 
+
+
+//User
+//Dashboard
+
+Auth::routes();
+
+Route::get('/home', 'DashboardController@index')->name('home');
+Route::get('/user/dashboard', ['as' => 'user.dashboard', 'uses' => 'DashboardController@index']);
+
+//Verify
+
+Route::get('user/verification/{code}/{id}', ['as' => 'user.verify', 'uses' => 'DashboardController@verify']);
+
+//Password Reset
+Route::get('/user/passwordreset', ['as' => 'user.passwordreset', 'uses' => 'DashboardController@passwordreset']);
+Route::post('/user/resetpassword', ['as' => 'user.resetpassword', 'uses' => 'DashboardController@resetpassword']);
+
+Route::get('/user/profilesettings', ['as' => 'user.profilesettings', 'uses' => 'DashboardController@profilesettings']);
+Route::post('/user/updateprofile', ['as' => 'user.updateprofile', 'uses' => 'DashboardController@updateprofile']);
+Route::get('/user/profile', ['as' => 'user.profile', 'uses' => 'DashboardController@profile']);
+
+//Packages
+Route::get('/user/packages', ['as' => 'user.packages', 'uses' => 'UserPackagesController@index']);
+Route::post('/user/fetchpackages', ['as' => 'user.fetchpackages', 'uses' => 'UserPackagesController@fetch']);
+Route::post('/user/addTocart', ['as' => 'user.addTocart', 'uses' => 'UserPackagesController@addTocart']);
+Route::post('/user/removeFromcart', ['as' => 'user.removeFromcart', 'uses' => 'UserPackagesController@removeFromcart']);
+Route::post('/user/Calculate', ['as' => 'user.Calculate', 'uses' => 'UserPackagesController@Calculate']);
+Route::get('/user/cart', ['as' => 'user.cart', 'uses' => 'UserPackagesController@cart']);
+Route::get('/user/checkout', ['as' => 'user.checkout', 'uses' => 'UserPackagesController@checkout']);
+Route::post('/user/pay', ['as' => 'user.pay', 'uses' => 'UserPackagesController@pay']);
+Route::get('/user/record', ['as' => 'user.record', 'uses' => 'UserPackagesController@record']);
+Route::get('/user/transactions', ['as' => 'user.transactions', 'uses' => 'UserPackagesController@transactions']);
+Route::get('/user/transactions', ['as' => 'user.transactions', 'uses' => 'UserPackagesController@transactions']);
+Route::get('/user/invoice/{order_id}', ['as' => 'user.invoice', 'uses' => 'UserPackagesController@invoice']);
+Route::get('/user/start/{order_id}', ['as' => 'user.start', 'uses' => 'UserPackagesController@start']);
+Route::get('/user/balance/{order_id}', ['as' => 'user.balance', 'uses' => 'UserPackagesController@balance']);
+Route::post('/user/balanceup', ['as' => 'user.balanceup', 'uses' => 'UserPackagesController@balanceup']);
+Route::get('/user/cv/{category_id}/{order_id}', ['as' => 'user.cv', 'uses' => 'UserPackagesController@cv']);
+Route::post('/user/uploadcvfile', ['as' => 'user.uploadcvfile', 'uses' => 'UserPackagesController@uploadcvfile']);
+Route::post('/user/deleteuploadcvfile', ['as' => 'user.deleteuploadcvfile', 'uses' => 'UserPackagesController@deleteuploadcvfile']);
 
 
 
@@ -93,5 +140,29 @@ Route::post('category/deactivate', ['as' => 'admin.category.deactivate', 'uses' 
 Route::post('category/activate', ['as' => 'admin.category.activate', 'uses' => 'CategoryController@activate']);
 
 
+//Packages
+Route::get('package/view', ['as' => 'admin.package.view', 'uses' => 'PackagesController@index']);
+Route::get('package/create', ['as' => 'admin.package.create', 'uses' => 'PackagesController@create']);
+Route::post('package/upload', ['as' => 'admin.package.upload', 'uses' => 'PackagesController@upload']);
+Route::get('package/edit/{id}', ['as' => 'admin.package.edit', 'uses' => 'PackagesController@edit']);
+Route::post('package/update', ['as' => 'admin.package.update', 'uses' => 'PackagesController@update']);
+Route::post('package/deactivate', ['as' => 'admin.package.deactivate', 'uses' => 'PackagesController@deactivate']);
+Route::post('package/activate', ['as' => 'admin.package.activate', 'uses' => 'PackagesController@activate']);
+
+
+//Coupon
+Route::get('coupon/view', ['as' => 'admin.coupon.view', 'uses' => 'CouponController@index']);
+Route::get('coupon/create', ['as' => 'admin.coupon.create', 'uses' => 'CouponController@create']);
+Route::post('coupon/upload', ['as' => 'admin.coupon.upload', 'uses' => 'CouponController@upload']);
+
+
+
+
+
+
+
+
 
 });
+
+
