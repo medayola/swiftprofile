@@ -39,9 +39,9 @@
 			</li>
 		</ul> 
 	  </div>
-<ul style="list-style-type: none; margin-top: 12px; margin-right: 100px;">
+<ul style="list-style-type: none; margin-top: 12px;">
 	  <li style="text-decoration: none;">
-	  	<a href="{{route('user.cart')}}" class="btn-primary-light svg-bt-icon" style="font-size: 14px;"><span id="total_in_cart">0</span> <i class="fa fa-shopping-cart"></i> £<span id="total_amount_in_cart" style="font-size: 14px;">0.00</span></a>
+	  	<a href="{{route('user.cart')}}" class="btn-primary-light svg-bt-icon" style="font-size: 14px;"><span id="total_in_cart">0</span> <i class="fa fa-shopping-cart"></i> <span id="total_amount_in_cart" style="font-size: 14px;">0.00</span></a>
 	  </li>
 
 	</ul>
@@ -59,7 +59,7 @@
       <div class="navbar-custom-menu r-side">
         <ul class="nav navbar-nav">
 
-			<li class="btn-group d-md-inline-flex d-none">
+		<!-- 	<li class="btn-group d-md-inline-flex d-none">
               <a href="javascript:void(0)" title="skin Change" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon">
 			  	<label class="switch">
 					<input type="checkbox" data-mainsidebarskin="toggle" id="toggle_left_sidebar_skin">
@@ -67,8 +67,8 @@
 					<span class="switch-off"><i data-feather="moon"></i></span>
 				</label>
 			  </a>				
-            </li>
-			<li class="dropdown notifications-menu btn-group">
+            </li> -->
+			<!-- <li class="dropdown notifications-menu btn-group">
 				<a href="#" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" data-bs-toggle="dropdown" title="Notifications">
 					<i data-feather="bell"></i>
 					<div class="pulse-wave"></div>
@@ -86,9 +86,9 @@
 						</div>
 					</div>
 				  </li>
-				  <li>
+				  <li> -->
 					<!-- inner menu: contains the actual data -->
-					<ul class="menu sm-scrol">
+					<!-- <ul class="menu sm-scrol">
 					  <li>
 						<a href="#">
 						  <i class="fa fa-users text-info"></i> Curabitur id eros quis nunc suscipit blandit.
@@ -130,12 +130,12 @@
 					  <a href="#">View all</a>
 				  </li>
 				</ul>
-			</li>
-			<li class="btn-group nav-item d-xl-inline-flex d-none">
+			</li> -->
+			<!-- <li class="btn-group nav-item d-xl-inline-flex d-none">
 				<a href="#" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" title="" id="live-chat">
 					<i data-feather="message-circle"></i>
 			    </a>
-			</li>
+			</li> -->
 			
 	<!-- 		<li class="btn-group d-xl-inline-flex d-none">
 			    <a href="#" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon dropdown-toggle" data-bs-toggle="dropdown">
@@ -164,16 +164,22 @@
 							<p class="pt-5 fs-14 mb-0 fw-700" style="color: #fff;">{{auth()->user()->name}}</p>
 							<small class="fs-10 mb-0 text-uppercase text-mute" style="color: #fff !important;">User</small>
 						</div>
-						<img src="../../../images/avatar/avatar-13.png" class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
+
+						@if(auth()->user()->icon == '')
+						 	<img src="../../../images/avatar/noimage.jpg" class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
+					  	@else
+					  	<img src="../../../images/avatar/{{auth()->user()->icon}}" class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
+					  	@endif
+						
 					</div>
 				</a>
 			</li>		  
           <!-- Control Sidebar Toggle Button -->
-          <li class="btn-group nav-item d-xl-inline-flex d-none">
+        <!--   <li class="btn-group nav-item d-xl-inline-flex d-none">
               <a href="#" data-toggle="control-sidebar" title="Setting" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon me-0">
 			  	<i data-feather="sliders"></i>
 			  </a>
-          </li>
+          </li> -->
 			
         </ul>
       </div>
@@ -210,7 +216,7 @@ function Calculate(){
     $('#total_amount_in_cart').empty();
     $('#total_in_cart').empty();
 
-    $('#total_amount_in_cart').html(data.total_amount);
+    $('#total_amount_in_cart').html(data.symbol+''+data.total_amount);
     $('#total_in_cart').html(data.total_num);
 
           }

@@ -3,7 +3,7 @@
 @if($type == 'user')
 #Hello {{$name}},
 
-Your £{{number_format($amount)}} balance payment on Order {{$order_id}} was successful.
+Your {{$symbol}}{{number_format($amount)}} balance payment on Order {{$order_id}} was successful.
 
 
 
@@ -11,7 +11,7 @@ Your £{{number_format($amount)}} balance payment on Order {{$order_id}} was suc
 
 #Hello Admin,
 
-Balance payment of £{{number_format($amount)}} was made by {{$name}} on Order {{$order_id}}
+Balance payment of {{$symbol}}{{number_format($amount)}} was made by {{$name}} on Order {{$order_id}}
 
 
 

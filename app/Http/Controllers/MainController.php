@@ -1,176 +1,264 @@
 <?php
 
-namespace App\Http\Controllers;
+  namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Validator;
-use Mail;
-use DB;
-use App\Mail\ContactUsMail;
-use App\Testimony;
-use App\Packages;
-use App\Category;
-use App\Cart;
-use App\User;
+  use Illuminate\Http\Request;
+  use Illuminate\Support\Facades\Auth;
+  use Illuminate\Support\Facades\Hash;
+  use Illuminate\Support\Facades\Validator;
+  use Mail;
+  use DB;
+  use App\Mail\ContactUsMail;
+  use App\Testimony;
+  use App\Packages;
+  use App\Category;
+  use App\Cart;
+  use App\User;
+  use App\PaymentSystem;
 
-class MainController extends Controller
-{
+  class MainController extends Controller
+  {
+
+
+
+
+
    public function index(){
 
-   	$title = "Ultimate platform to build strong profile for #Tech jobs in the UK, Ireland and Germany.";
+    $title = "Ultimate platform to build strong profile for #Tech jobs in the UK, Ireland and Germany.";
 
-      //Mail::to('lasisisaheed5@gmail.com', 'Lasisisaheed')->send(new ContactUsMail('sdfas', 'adsfas',5234234, 'adsfa', 'user'));
+        //Mail::to('lasisisaheed5@gmail.com', 'Lasisisaheed')->send(new ContactUsMail('sdfas', 'adsfas',5234234, 'adsfa', 'user'));
 
-      $testimonys = Testimony::take(6)->inRandomOrder()->get();
-      $category = Category::where('status', 'active')->get();
+  //      $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
+  //      echo $xml->geoplugin_countryName;
+  //      echo "<pre>";
+  // foreach ($xml as $key => $value)
+  // {
+  //     echo $key , "= " , $value ,  " \n" ;
+  // }
+  // echo "</pre>";
 
-   	return view('MainPages.index')->with('title')->with('testimonys',$testimonys)->with('category', $category);
+    $testimonys = Testimony::take(6)->inRandomOrder()->get();
+    $category = Category::where('status', 'active')->get();
+
+    if (auth()->check()) {
+
+      $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+      foreach ($systems as $sys) {
+
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+      }
+
+    }else{
+
+      $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
+      $systems = PaymentSystem::where('abbr',$xml->geoplugin_countryCode)->get();  
+
+      if (count($systems) > 0) {
+
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+
+        }
+
+      }else if($xml->geoplugin_continentName == 'Africa'){
+
+        $systems = PaymentSystem::where('abbr','US')->get();
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+
+        }
+
+      }else{
+
+        $systems = PaymentSystem::where('abbr','GB')->get();
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+
+        }
+
+      }
+
+
+    }
+
+
+
+    function getRealIpAddr()
+    {
+      if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
+      {
+        $ip=$_SERVER['HTTP_CLIENT_IP'];
+      }
+      elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
+      {
+        $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
+      }
+      else
+      {
+        $ip=$_SERVER['REMOTE_ADDR'];
+      }
+      return $ip;
+    }
+
+    return view('MainPages.index')->with('title')->with('testimonys',$testimonys)->with('category', $category)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
+
+  }
+
+
+
+
+  public function under(){
+
+    $title = "Coming Soon ...";
+
+    return view('MainPages.under');
+
+  }
+
+
+  public function contactuspost(Request $request){
+
+  	if ($request->ajax()) {
+  		
+     Mail::to($request->email, $request->name)->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'user'));
+
+     Mail::to('lasisisaheed5@gmail.com', 'SwiftProfile')->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'admin'));
+
+     return response('success');
 
    }
 
-
-
-
-   public function under(){
-
-   	$title = "Coming Soon ...";
-
-   	return view('Mainpages.under');
-
-   }
-
-
-   public function contactuspost(Request $request){
-
-	if ($request->ajax()) {
-		
- Mail::to($request->email, $request->name)->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'user'));
-
-         Mail::to('lasisisaheed5@gmail.com', 'SwiftProfile')->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'admin'));
-
-         return response('success');
-
-	}
-
-}
+ }
 
 
 
 
 
-public function fetchPackages(Request $request){
+ public function fetchPackages(Request $request){
 
    if ($request->ajax()) {
 
 
-      if ($request->p_name == '' AND $request->p_cat_id != '') {
+    if ($request->p_name == '' AND $request->p_cat_id != '') {
 
 
- if (auth()->check()) {
+     if (auth()->check()) {
 
-   $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status','active')->with(['usercart'=> function ($query) {
+       $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status','active')->with(['usercart'=> function ($query) {
 
-   $query->where('cart_user_id', auth()->user()->id);
+         $query->where('cart_user_id', auth()->user()->id);
 
-}])->get();
+       }])->take(8)->get();
 
- }else{
+     }else{
 
-     $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status','active')->with(['usercart'=> function ($query) {
+       $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status','active')->with(['usercart'=> function ($query) {
 
-   $query->where('cart_user_id', 0);
+         $query->where('cart_user_id', 0);
 
-}])->get();       
-         
-
-}
+       }])->take(8)->get();       
 
 
-
-
-      }else if ($request->p_name != '' AND $request->p_cat_id == '') {
-
-      
-
- if (auth()->check()) {
-
-    $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->with(['usercart'=> function ($query) {
-
-   $query->where('cart_user_id', auth()->user()->id);
-
-}])->get();
-
- }else{
-
-       $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->with(['usercart'=> function ($query) {
-
-   $query->where('cart_user_id', 0);
-
-}])->get();      
-
-}
-
-
-        
-      }else if ($request->p_name != '' AND $request->p_cat_id != '') {
-         
-
-
- if (auth()->check()) {
-
-   $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart'=> function ($query) {
-
-   $query->where('cart_user_id', auth()->user()->id);
-
-}])->get();
-
-
- }else{
-
-       $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart'=> function ($query) {
-
-   $query->where('cart_user_id', 0);
-
-}])->get();
-     
-
-}
+     }
 
 
 
-      }else{
+
+   }else if ($request->p_name != '' AND $request->p_cat_id == '') {
 
 
-         if (auth()->check()) {
 
-   $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->with(['usercart'=> function ($query) {
+     if (auth()->check()) {
 
-   $query->where('cart_user_id', auth()->user()->id);
+      $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->with(['usercart'=> function ($query) {
 
-}])->get();
+       $query->where('cart_user_id', auth()->user()->id);
 
-         }else{
+     }])->take(8)->get();
 
-                $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->with(['usercart'=> function ($query) {
+    }else{
 
-   $query->where('cart_user_id', 0);
+     $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->with(['usercart'=> function ($query) {
 
-}])->get();
+       $query->where('cart_user_id', 0);
 
-         }
-
-     
-
-      }
-     
-
-     
-
-      return response($packages);
+     }])->take(8)->get();      
 
    }
+
+
+
+ }else if ($request->p_name != '' AND $request->p_cat_id != '') {
+
+
+
+   if (auth()->check()) {
+
+     $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart'=> function ($query) {
+
+       $query->where('cart_user_id', auth()->user()->id);
+
+     }])->take(8)->get();
+
+
+   }else{
+
+     $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart'=> function ($query) {
+
+       $query->where('cart_user_id', 0);
+
+     }])->take(8)->get();
+
+
+   }
+
+
+
+ }else{
+
+
+   if (auth()->check()) {
+
+     $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->with(['usercart'=> function ($query) {
+
+       $query->where('cart_user_id', auth()->user()->id);
+
+     }])->take(8)->get();
+
+   }else{
+
+    $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->with(['usercart'=> function ($query) {
+
+     $query->where('cart_user_id', 0);
+
+   }])->take(8)->get();
+
+  }
+
+
+
+}
+
+
+
+
+return response($packages);
+
+}
 
 }
 
@@ -184,46 +272,46 @@ public function fetchPackages(Request $request){
 
 public function addTocart(Request $request){
 
-   if ($request->ajax()) {
+ if ($request->ajax()) {
 
 
 
-       if (auth()->check()) {
+   if (auth()->check()) {
 
-         $check = count(Cart::where('cart_p_id', $request->id)->where('cart_user_id', auth()->user()->id)->get());
+     $check = count(Cart::where('cart_p_id', $request->id)->where('cart_user_id', auth()->user()->id)->get());
 
-         if ($check > 0) {
-           return response('success');
-         }else{
+     if ($check > 0) {
+       return response('success');
+     }else{
 
-            $new = new Cart;
-            $new->cart_p_id = $request->id;
-            $new->cart_user_id = auth()->user()->id;
-            $save = $new->save();
+      $new = new Cart;
+      $new->cart_p_id = $request->id;
+      $new->cart_user_id = auth()->user()->id;
+      $save = $new->save();
 
-            if ($save) {
+      if ($save) {
 
-              return response('success');
+        return response('success');
 
-            }else{
-         
-         return response('Error, Try again later');
+      }else{
 
-            }
+       return response('Error, Try again later');
 
+     }
 
-         }
-
-
-       }else{
-
-         return response('login');
-            
-         }
-      
-      
 
    }
+
+
+ }else{
+
+   return response('login');
+
+ }
+
+
+
+}
 
 }
 
@@ -235,23 +323,23 @@ public function addTocart(Request $request){
 
 
 
-      public function logMeIn(Request $request){
+public function logMeIn(Request $request){
 
-   if ($request->ajax()) {
-
-     
-      if (Auth::attempt(['email' => $request->login_email, 'password' => $request->login_password])) {
-            // Authentication passed...
-            //return redirect()->intended('dashboard');
-
-         return response('success');
-        }else{
-
-         return response('You have provided combinations of wrong email or password!');
-        }
+ if ($request->ajax()) {
 
 
-   }
+  if (Auth::attempt(['email' => $request->login_email, 'password' => $request->login_password])) {
+              // Authentication passed...
+              //return redirect()->intended('dashboard');
+
+   return response('success');
+ }else{
+
+   return response('You have provided combinations of wrong email or password!');
+ }
+
+
+}
 
 }
 
@@ -264,65 +352,66 @@ public function addTocart(Request $request){
 
 public function RegisterMe(Request $request){
 
-   if ($request->ajax()) {
-      
-      $check_email = count(User::where('email', $request->register_email)->get());
-      $check_phone = count(User::where('phone_no', $request->register_phone_no)->get());
+ if ($request->ajax()) {
 
-      if ($check_email > 0) {
-        
-         return response('Email Address: has been taken.');
+  $check_email = count(User::where('email', $request->register_email)->get());
+  $check_phone = count(User::where('phone_no', $request->register_phone_no)->get());
 
-      }else if ($check_phone > 0) {
+  if ($check_email > 0) {
 
-       return response('Phone Number: has been taken.');
+   return response('Email Address: has been taken.');
 
-      }else{
+ }else if ($check_phone > 0) {
 
-            $new = new User;
-            $new->name = $request->register_name;
-            $new->email = $request->register_email;
-            $new->phone_no = $request->register_phone_no;
-            $new->country_name = $request->register_country_name;
-            $new->password = bcrypt($request->register_password);
-            $new->account_status = 'inactive';
-            $new->wallet = '';
-            $new->referral_link = '';
-            if ($request->referred_by == '') {
-                $new->referred_by = '';
-            }else{
+   return response('Phone Number: has been taken.');
 
-              $new->referred_by = $request->referred_by;
+ }else{
 
-            }
-          
-            $new->verification_code = md5($request->register_email);
-            $new->sent_number = 0;
-            $save = $new->save();
+  $new = new User;
+  $new->name = $request->register_name;
+  $new->email = $request->register_email;
+  $new->icon = 'noimage.jpg';
+  $new->phone_no = $request->register_phone_no;
+  $new->country_name = $request->register_country_name;
+  $new->password = bcrypt($request->register_password);
+  $new->account_status = 'inactive';
+  $new->wallet = 0;
+  $new->referral_link = '';
+  if ($request->referred_by == '') {
+    $new->referred_by = '';
+  }else{
 
-            if ($save) {
+    $new->referred_by = $request->referred_by;
+
+  }
+
+  $new->verification_code = md5($request->register_email);
+  $new->sent_number = 0;
+  $save = $new->save();
+
+  if ($save) {
 
     if (Auth::attempt(['email' => $request->register_email, 'password' => $request->register_password])) {
-            // Authentication passed...
-            //return redirect()->intended('dashboard');
+              // Authentication passed...
+              //return redirect()->intended('dashboard');
 
-         return response('success');
-        }else{
+     return response('success');
+   }else{
 
-         return response('Error, Try again later');
-        }
-             
-      }else{
-
-
-         return response('Error, Try again later');
-
-            }
-
-      }
-
-
+     return response('Error, Try again later');
    }
+
+ }else{
+
+
+   return response('Error, Try again later');
+
+ }
+
+}
+
+
+}
 
 }
 
@@ -333,20 +422,20 @@ public function RegisterMe(Request $request){
 
 public function removeFromcart(Request $request){
 
-   if ($request->ajax()) {
-    
-
-         $delete = Cart::where('cart_p_id', $request->id)->where('cart_user_id', auth()->user()->id)->delete();
-
-         if ($delete) {
-           return response('success');
-         }else{
-            return response('Error, Try again Later');
-
-         }
+ if ($request->ajax()) {
 
 
-   }
+   $delete = Cart::where('cart_p_id', $request->id)->where('cart_user_id', auth()->user()->id)->delete();
+
+   if ($delete) {
+     return response('success');
+   }else{
+    return response('Error, Try again Later');
+
+  }
+
+
+}
 
 }
 
@@ -356,36 +445,306 @@ public function removeFromcart(Request $request){
 
 public function Calculate(Request $request){
 
+ if ($request->ajax()) {
+
+
+  if (auth()->check()) {
+
+    $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+
+      $symbol = $sys->payment_symbol;
+      $code = $sys->payment_code;
+      $rate = $sys->rate;
+
+    }
+
+    $sum = 0;
+    $get = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->get();
+
+    $total_num = count($get);
+
+    foreach ($get as $key) {
+     $sum+= $key->p_price;
+   }
+
+
+
+   $total_amount = ceil($sum * $rate);
+ }else{
+
+
+  $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
+  $systems = PaymentSystem::where('abbr',$xml->geoplugin_countryCode)->get();  
+
+  if (count($systems) > 0) {
+
+    foreach ($systems as $sys) {
+
+      $symbol = $sys->payment_symbol;
+      $code = $sys->payment_code;
+      $rate = $sys->rate;
+
+    }
+
+  }else if($xml->geoplugin_continentName == 'Africa'){
+
+    $systems = PaymentSystem::where('abbr','US')->get();
+    foreach ($systems as $sys) {
+
+      $symbol = $sys->payment_symbol;
+      $code = $sys->payment_code;
+      $rate = $sys->rate;
+
+    }
+
+  }else{
+
+    $systems = PaymentSystem::where('abbr','GB')->get();
+    foreach ($systems as $sys) {
+
+      $symbol = $sys->payment_symbol;
+      $code = $sys->payment_code;
+      $rate = $sys->rate;
+
+    }
+
+  }
+
+  $total_num = 0;
+  $total_amount = '0.00';
+             // $symbol = '$';
+}
+
+return response(['total_num' => $total_num, 'total_amount' => $total_amount,'symbol'=>$symbol]);
+
+
+}
+
+}
+
+
+
+
+public function fetchcountries(Request $request){
+
+  if ($request->ajax()) {
+
+
+    $countries = PaymentSystem::orderBy('country_name', 'ASC')->get();
+
+    return response($countries);
+
+  }
+
+}
+
+
+
+
+
+public function packages(){
+
+  $title = "Packages";
+
+
+    if (auth()->check()) {
+
+      $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+      foreach ($systems as $sys) {
+
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+      }
+
+    }else{
+
+      $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
+      $systems = PaymentSystem::where('abbr',$xml->geoplugin_countryCode)->get();  
+
+      if (count($systems) > 0) {
+
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+
+        }
+
+      }else if($xml->geoplugin_continentName == 'Africa'){
+
+        $systems = PaymentSystem::where('abbr','US')->get();
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+
+        }
+
+      }else{
+
+        $systems = PaymentSystem::where('abbr','GB')->get();
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+
+        }
+
+      }
+
+
+    }
+
+
+
+    function getRealIpAddr()
+    {
+      if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
+      {
+        $ip=$_SERVER['HTTP_CLIENT_IP'];
+      }
+      elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
+      {
+        $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
+      }
+      else
+      {
+        $ip=$_SERVER['REMOTE_ADDR'];
+      }
+      return $ip;
+    }
+
+$category = Category::where('status', 'active')->get();
+  return view('MainPages.packages')->with(['title'=>$title,'category'=>$category,'code'=>$code,'rate'=>$rate,'symbol'=>$symbol]);
+
+}
+
+
+
+
+
+
+public function fetchPackages_page(Request $request){
+
    if ($request->ajax()) {
-      
-
-          if (auth()->check()) {
-
-            $sum = 0;
-            $get = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->get();
-
-            $total_num = count($get);
-
-            foreach ($get as $key) {
-               $sum+= $key->p_price;
-            }
 
 
+    if ($request->p_name == '' AND $request->p_cat_id != '') {
 
-         $total_amount = $sum;
-          }else{
 
-            $total_num = 0;
-            $total_amount = '0.00';
-         }
+     if (auth()->check()) {
 
-         return response(['total_num' => $total_num, 'total_amount' => $total_amount]);
+       $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status','active')->with(['usercart'=> function ($query) {
+
+         $query->where('cart_user_id', auth()->user()->id);
+
+       }])->get();
+
+     }else{
+
+       $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status','active')->with(['usercart'=> function ($query) {
+
+         $query->where('cart_user_id', 0);
+
+       }])->get();       
+
+
+     }
+
+
+
+
+   }else if ($request->p_name != '' AND $request->p_cat_id == '') {
+
+
+
+     if (auth()->check()) {
+
+      $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->with(['usercart'=> function ($query) {
+
+       $query->where('cart_user_id', auth()->user()->id);
+
+     }])->get();
+
+    }else{
+
+     $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->with(['usercart'=> function ($query) {
+
+       $query->where('cart_user_id', 0);
+
+     }])->get();      
+
+   }
+
+
+
+ }else if ($request->p_name != '' AND $request->p_cat_id != '') {
+
+
+
+   if (auth()->check()) {
+
+     $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart'=> function ($query) {
+
+       $query->where('cart_user_id', auth()->user()->id);
+
+     }])->get();
+
+
+   }else{
+
+     $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->where('p_name','LIKE',"%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart'=> function ($query) {
+
+       $query->where('cart_user_id', 0);
+
+     }])->get();
 
 
    }
 
+
+
+ }else{
+
+
+   if (auth()->check()) {
+
+     $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->with(['usercart'=> function ($query) {
+
+       $query->where('cart_user_id', auth()->user()->id);
+
+     }])->get();
+
+   }else{
+
+    $packages = Packages::join('category','category.category_id','=', 'p_cat_id')->where('p_status','active')->with(['usercart'=> function ($query) {
+
+     $query->where('cart_user_id', 0);
+
+   }])->get();
+
+  }
+
+
+
 }
 
+
+
+
+return response($packages);
+
+}
+
+}
 
 
 

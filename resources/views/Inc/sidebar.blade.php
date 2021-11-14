@@ -36,7 +36,7 @@
 
 
 
-
+<!-- 
 				<li class="treeview">
 				  <a href="#">
 					<i data-feather="grid" style="color: #fff;"></i>
@@ -49,7 +49,7 @@
 					<li class="bg-twitter"><a href="tables_simple.html" style="color: #fff;" class="hovers bg-twitter"><i class="icon-Commit" style="color: #fff;"><span class="path1 bg-twitter"></span><span class="path2 bg-twitter"></span></i><span class="hovers">Simple tables</span></a></li>
 									
 				  </ul>
-				</li>
+				</li> -->
 
 
 
@@ -78,13 +78,13 @@
 				  </a>
 				  <ul class="treeview-menu">
 					<li>
-						<a href="{{route('user.profilesettings')}}" target="_blank" class="d-light bg-twitter"><i class="icon-Commit" style="color: #fff;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Account Settings</span></a>
-						<a href="{{route('user.profilesettings')}}" target="_blank" class="d-dark"><i class="icon-Commit" style="color: #fff;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Account Settings</span></a>
+						<a href="{{route('user.profilesettings')}}" class="d-light bg-twitter"><i class="icon-Commit" style="color: #fff;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Account Settings</span></a>
+						<a href="{{route('user.profilesettings')}}" class="d-dark"><i class="icon-Commit" style="color: #fff;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Account Settings</span></a>
 					</li>
 
 					<li>
-						<a href="{{route('user.passwordreset')}}" target="_blank" class="d-light bg-twitter"><i class="icon-Commit" style="color: #fff;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Password Reset</span></a>
-						<a href="auth_{{route('user.passwordreset')}}" target="_blank" class="d-dark"><i class="icon-Commit" style="color: #fff;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Password Reset</span></a>
+						<a href="{{route('user.passwordreset')}}" class="d-light bg-twitter"><i class="icon-Commit" style="color: #fff;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Password Reset</span></a>
+						<a href="{{route('user.passwordreset')}}" class="d-dark"><i class="icon-Commit" style="color: #fff;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Password Reset</span></a>
 					</li>
 				
 				  </ul>

@@ -3,8 +3,251 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Category;
+use App\Packages;
+use App\Cart;
+use Session;
+use Stripe;
+use App\Coupon;
+use App\Orders;
+use App\OrderDetails;
+use App\Transactions;
+use Mail;
+use App\Admin;
+use App\User;
+use App\ReferralBonus;
+use App\Mail\OrderMail;
+use App\Mail\BalanceMail;
+use DB;
+use App\FileUpload;
+use File;
+use App\AdminUploadFile;
+use App\Mail\AdminUploadFileMail;
+use App\PaymentSystem;
 
 class AdminUserPackagesController extends Controller
 {
-    //
+    public function __construct()
+    {
+        $this->middleware('admin');
+    }
+
+
+
+    public function index(){
+
+    	$title = "Record";
+
+    	$orders = Orders::join('users', 'users.id','=','orders.order_user_id')->join('payment_system','payment_system.abbr', '=','users.country_name')->orderBy('order_id', 'DESC')->get();
+
+    	return view('AdminPages.record')->with('title', $title)->with('orders', $orders);
+    }
+
+
+    public function invoice($order_id){
+
+  $title = "Invoice";
+
+  $orders = Orders::where('order_unique_id', $order_id)->get();
+
+  foreach ($orders as $key) {
+    $id = $key->order_id;
+    $user_id = $key->order_user_id;
+    
+  }
+
+     
+
+// \QrCode::size(500)
+//             ->format('png')
+//             ->generate('Content of qr code will go here', public_path('images/qrcode.png'));
+            
+  $order = Orders::find($id);
+  $user = User::find($user_id);
+
+   $systems = PaymentSystem::where('abbr',$user->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+  $order_details = OrderDetails::join('packages', 'packages.package_id','=','order_details.detail_p_id')->join('category','category.category_id','=', 'packages.p_cat_id')->where('detail_order_id', $order_id)->get();
+
+  return view('AdminPages.invoice')->with('title', $title)->with('order_id',$order_id)->with('order',$order)->with('order_details',$order_details)->with('user',$user)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
+
+}
+
+
+
+
+public function start($order_id){
+
+  $title = "Start";
+
+  
+
+//return $categories = Orders::join('order_details', 'orders.order_unique_id','=','order_details.detail_order_id')->join('packages', 'packages.package_id', '=', 'order_details.detail_p_id')->join('category', 'packages.p_cat_id', '=', 'category.category_id')->groupBy('category.category_id')->where('detail_order_id',$order_id)->select('category_id', 'category_name', 'order_unique_id')->with(['details'=> function ($query) {
+
+
+ //   $query->join('packages', 'packages.package_id', '=', 'order_details.detail_p_id')->join('category', 'packages.p_cat_id', '=', 'category.category_id')->groupBy('detail_p_id'); 
+
+ // }])->get();
+
+ $categories = Category::join('order_details', 'order_details.detail_cat_id','=','category.category_id')->join('packages', 'packages.package_id', '=', 'order_details.detail_p_id')->join('users', 'users.id','=','order_details.detail_user_id')->join('payment_system','payment_system.abbr', '=','users.country_name')->groupBy('category.category_id')->where('detail_order_id',$order_id)->select('category_id', 'category_name', 'detail_order_id', DB::raw('SUM(detail_price) As amount'), DB::raw('count(detail_p_id) As selected'),'payment_symbol')->with(['cat_details'=> function ($query) use ($order_id) { 
+
+  $query->join('packages', 'packages.package_id', '=', 'order_details.detail_p_id')->where('detail_order_id',$order_id); 
+
+ }])->get();
+
+
+return view('AdminPages.start')->with('title',$title)->with('categories', $categories);
+
+
+}
+
+
+
+
+
+
+public function cv($category_id,$order_id){
+
+  $title = "Cv";
+
+    $orders = Orders::where('order_unique_id', $order_id)->get();
+
+  foreach ($orders as $key) {
+    $id = $key->order_id;
+    $user_id = $key->order_user_id;
+}
+
+
+  $details = OrderDetails::join('packages','packages.package_id', '=', 'order_details.detail_p_id')->where('detail_cat_id',$category_id)->where('detail_order_id',$order_id)->get();
+            
+  $order = Orders::find($id);
+
+  $uploaded_files = FileUpload::orderBy('file_upload_id', 'DESC')->where('cat_id', $category_id)->where('order_id',$order_id)->get();
+  $admin_uploaded_files = AdminUploadFile::orderBy('admin_upload_file_id', 'DESC')->where('cat_id', $category_id)->where('order_id',$order_id)->get();
+  $user = User::find($user_id);
+  $category = Category::find($category_id);
+  return view('AdminPages.cv')->with('title', $title)->with('category',$category)->with('order',$order)->with('details',$details)->with('uploaded_files',$uploaded_files)->with('admin_uploaded_files',$admin_uploaded_files)->with('user',$user);
+
+}
+
+
+
+
+
+public function adminuploadfile(Request $request){
+
+   if ($request->ajax()) {
+    
+    $doc = $request->file('file_name');
+  $ext = $doc->getClientOriginalExtension();
+  $new_name = date('YmD').'Admin_User_SP_PK_OPEN'.date('YmD').'Doc'.rand().'.'.$ext;
+
+
+    $new = new AdminUploadFile;
+    $new->user_id = $request->user_id;
+    $new->cat_id = $request->cat_id;
+    $new->order_id = $request->order_id;
+    $new->file_name = $new_name;
+    $new->desc = $request->desc;
+    $new->status = 1;
+    $save = $new->save();
+
+     if ($save) {
+      $user = User::find($request->user_id);
+      $cat = Category::find($request->cat_id);
+        $doc->move('assets/fileupload', $new_name);
+Mail::to($user->email, $user->name)->send(new AdminUploadFileMail($user->name,$request->order_id,$cat->category_name));
+      return response()->json('success');
+      }else{
+
+        return response()->json('Error, Please Try Again.');
+      } 
+    
+
+
+
+  }
+
+
+}
+
+
+
+public function deleteadminuploadfile(Request $request){
+
+
+        if ($request->ajax()) {
+
+
+            $new = AdminUploadFile::find($request->id);
+
+
+            if ($request->status == 'delete') {
+            	File::delete('assets/fileupload'.$new->file_name);
+            	$delete = $new->delete();
+
+            if ($delete) {
+
+            return response()->json('success');
+
+            }else{
+
+                return response()->json('Error, Try Later');
+
+            }
+            	
+            }else if ($request->status == 'activate') {
+            	$new->status = 1;
+            	$save = $new->save();
+
+            if ($save) {
+
+            return response()->json('success');
+
+            }else{
+
+                return response()->json('Error, Try Later');
+
+            }
+            	
+            }else{
+
+            	$new->status = 0;
+            	$save = $new->save();
+
+            if ($save) {
+
+            return response()->json('success');
+
+            }else{
+
+                return response()->json('Error, Try Later');
+
+            }
+
+            }
+            
+            
+            
+        
+            
+
+        }
+    }
+
+
+
+
+
+
+
+
 }

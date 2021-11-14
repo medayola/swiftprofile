@@ -101,11 +101,17 @@
                                             <span class="input-group-text bg-transparent"><i class="text-fade ti-world"></i></span>
                                             <select class="form-control" id="country_name" name="country_name">
 
-                                                <option value="">Select Your Country</option>
-                                                 <option value="UK">UK</option>
-                                                  <option value="IRELAND">IRELAND</option>
+                                                <!-- <option value="">Select Your Country</option>
+                                                 <option value="GB">UK</option>
+                                                  <option value="IE">IRELAND</option>
                                                    <option value="US">US</option>
-                                                    <option value="CANADA">CANADA</option>
+                                                    <option value="CA">CANADA</option>
+
+                                                    <option value="DE">Germany</option>
+                                                    <option value="BE">Belgium</option>
+                                                    <option value="NL">Netherlands</option>
+                                                    <option value="EMEA Region">Other EMEA Region</option> -->
+
                                                 
                                             </select>
                                                
@@ -171,9 +177,56 @@
 
 
     <!-- Vendor JS -->
+    <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
     <script src="{{asset('src/js/vendors.min.js') }}"></script>
     <script src="{{asset('src/js/pages/chat-popup.js') }}"></script>
-    <script src="{{asset('assets/icons/feather-icons/feather.min.js') }}"></script>  
+    <script src="{{asset('assets/icons/feather-icons/feather.min.js') }}"></script> 
+    <script type="text/javascript">
+        $(document).ready(function(){
+
+            //alert('okay');
+var _tokens = $('input[name=_token]').val();
+
+getCountries();
+
+        function getCountries(){
+
+
+             $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('main.fetchcountries')}}",
+        method:"POST",
+        data:{_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    $('#country_name').empty();
+
+    var e_option = '<option value="">Select Country</option>';
+     $('#country_name').append(e_option);
+     $.each(data, function(i, value){
+        
+        var country_name = '<option value="'+value.abbr+'">'+value.country_name+'</option>';
+            $('#country_name').append(country_name);
+
+ 
+});
+
+
+
+                }
+        
+         })
+
+        }    
+
+
+
+
+
+        });
+    </script> 
 
 </body>
 

@@ -67,8 +67,8 @@
            <div class="box-body">
 
             <h5 class="text-center" style="color: #fff;">{{$order->order_unique_id}}</h5>
-            <div class="table->responsive">
-            <table class="table table-hover">
+            <div class="table-responsive">
+            <table class="table table-hover" id="info_datatable">
               <thead>
                 <tr style="background: #fff;">
                   <th>#</th>
@@ -85,7 +85,7 @@
                    <tr style="background: #fff;">
                     <td>{{$no}}</td>
 
-                    <td class="row">{!! $detail->p_instruction !!}</td>                            
+                    <td>{!! $detail->p_instruction !!}</td>                            
                                               
                   </tr>
                                                  
@@ -147,8 +147,8 @@
            <div class="box-body">
 
                    <h5 class="text-center">Uploaded Files</h5>
-            <div class="table->responsive">
-            <table class="table table-hover">
+            <div class="table-responsive">
+            <table class="table table-hover" id="user_file_datatable">
               <thead>
                 <tr style="background: #0096FF; color: #fff;">
                   <th>#</th>
@@ -205,10 +205,52 @@
 
   </div>
   <div class="tab-pane" id="profile1">
-    <p>...</p>
+    
+       <div class="box">
+      <div class="box-body bg-twitter">
+          
+        <h5 class="text-center" style="color: #fff;">Files</h5>
+          <div class="table-responsive">
+            <table class="table table-hover" id="admin_uploaded_file_datatable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Description</th>
+                  <th>Action</th>
+                  <th>Created At</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <?php $no = 1;?>
+                    @foreach($admin_uploaded_files as $file)
+
+                   <tr>
+                    <td>{{$no}}</td>
+                    <td>{{$file->desc}}</td>
+                    <td><a href="/assets/fileupload/{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a>
+
+                     
+
+
+                    </td>  
+                    <td>{{$file->created_at}}</td>                            
+                                              
+                  </tr>
+                                                 
+
+              <?php $no++;?>
+              @endforeach
+              </tbody>
+            </table>
+            </div>
+
+      </div>
+    </div>
+
   </div>
   <div class="tab-pane" id="settings1">
-    <p>...</p>
+    <p>coming soon ..... <i class="fa fa-eye"></i><i class="fa fa-eye"></i></p>
   </div>
 </div>
 
@@ -243,7 +285,9 @@
 
 var _tokens = $('input[name=_token]').val();
 
-$('#orders_datatable').DataTable();
+$('#admin_uploaded_file_datatable').DataTable();
+$('#user_file_datatable').DataTable();
+$('#info_datatable').DataTable();
 
 
 

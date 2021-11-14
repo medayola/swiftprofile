@@ -24,13 +24,15 @@
 		</div>
 
 
+
+
 <?php
 
   
 
   if (count($carts) > 0) {
     $char = (2.90/100) * $total_amount + 0.50;
-  $charge = ceil($char);
+  $charge = ceil($char) * $rate;
   }else{
 
     $charge = 0;
@@ -77,7 +79,7 @@
                               
                             </p>
                           </td>
-                          <td>£{{number_format($cart->p_price)}}</td>
+                          <td>{{$symbol}}{{number_format($cart->p_price * $rate)}}</td>
                           <td><a href="javascript:void(0);" class="action-icon" id="remove_from_cart" data-id="{{$cart->package_id}}"> <i class="fa fa-trash" style="color: red;"></i></a></td>
                         </tr>
                         @endforeach
@@ -102,7 +104,7 @@
                   <div class="row mt-4">
                     <div class="col-sm-6">
                       <a href="{{route('user.packages')}}" class="btn btn-primary-light">
-                        <i class="mdi mdi-arrow-left"></i> Continue Shopping </a>
+                        <!-- <i class="mdi mdi-arrow-left"></i> --> Continue Shopping </a>
                     </div> <!-- end col -->
                     <div class="col-sm-6">
 
@@ -128,19 +130,19 @@
                         <tbody>
                           <tr>
                             <td>Grand Total :</td>
-                            <td class="text-fade fw-500">£{{number_format($total_amount)}}</td>
+                            <td class="text-fade fw-500">{{$symbol}}{{number_format($total_amount * $rate)}}</td>
                           </tr>
                          <!--  <tr>
                             <td>Discount : </td>
                             <td class="text-fade fw-500">-$157.11</td>
                           </tr> -->
-                          <tr>
+                         <!--  <tr>
                             <td>Charges :</td>
-                            <td class="text-fade fw-500">£{{$charge}}</td>
-                          </tr>
+                            <td class="text-fade fw-500"></td>
+                          </tr> -->
                           <tr>
                             <th>Total :</th>
-                            <th>£{{number_format($total_amount + $charge)}}</th>
+                            <th>{{$symbol}}{{number_format($total_amount * $rate)}}</th>
                           </tr>
                         </tbody>
                       </table>
@@ -162,7 +164,7 @@
                     </div>
 
                     <div class="box-body">
-                    <h4 class="fw-500"><i class="ti-mobile"></i> +44 73 7723 2501<span class="text-primary">(Toll Free)</span></h4>
+                    <h4 class="fw-500"><i class="ti-mobile"></i> +44 73 7723 2501<!-- <span class="text-primary">(Toll Free)</span> --></h4>
                     <p class="text-fade">Contact us for any queries. We are avalible 24x7x365.</p>
                     </div>
                   </div>

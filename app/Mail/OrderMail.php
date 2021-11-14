@@ -8,6 +8,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use App\OrderDetails;
 use DB;
+use App\PaymentSystem;
 
 class OrderMail extends Mailable
 {
@@ -35,7 +36,16 @@ class OrderMail extends Mailable
     public function build()
     {
         $order_details = OrderDetails::join('packages', 'packages.package_id','=','order_details.detail_p_id')->join('category','category.category_id','=', 'packages.p_cat_id')->where('detail_order_id', $this->order_id)->get();
+           $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
 
-        return $this->from('hello@swiftprofile.com','SwiftProfile')->subject('Order Mail')->markdown('ordermail')->with(['total_amount'=>$this->total_amount,'name' => $this->name, 'type' => $this->type, 'order_id' => $this->order_id, 'amount' => $this->amount, 'order_details'=>$order_details]);
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+        return $this->from('hello@swiftprofile.com','SwiftProfile')->subject('Order Mail')->markdown('ordermail')->with(['total_amount'=>$this->total_amount,'name' => $this->name, 'type' => $this->type, 'order_id' => $this->order_id, 'amount' => $this->amount, 'order_details'=>$order_details,'symbol'=> $symbol,'code'=>$code,'rate'=>$rate]);
     }
 }

@@ -84,7 +84,7 @@
        <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #000;">Coupon Code</label>
             <input type="text" name="coupon_code" id="coupon_code" class="form-control" placeholder="Enter Coupon Code" >
-<small style="color: red; font-weight: 500;">Optional: only if you have.</small>
+<small style="color: red; font-weight: 500;">Optional.</small>
 </div>
   </div>
   <div class="col-md-6">
@@ -108,7 +108,7 @@
           <label style="color: #000;">Payment Chioce</label>
     <select class="form-control" id="payment_status" name="payment_status">
         <option value="full">Full Payment</option>
-        <option value="half">Part Payment</option>
+        <option value="half">Part Payment(50%)</option>
     </select>
         </div>
   </div>
@@ -148,7 +148,7 @@
 
          <div class='form-row row'>
               <div class='col-md-12 error form-group hide'>
-                  <div class='alert-danger alert'>charges of £{{number_format($charge)}} is involve on this payment.</div>
+                  <div class='alert-danger alert'></div>
               </div>
               </div>
 
@@ -159,6 +159,9 @@
 
 
       </form>
+      <br />
+
+      <p class="" align="left" style="color: red;"><span><b>Note:</b></span> For security reasons, we do not store or save card holders details. All payments is processed directly by Stripe.</p>
 
                     </div>
                     <div class="col-lg-4">
@@ -181,7 +184,7 @@
                                   </p>
                                 </td>
                                 <td class="text-end">
-                                  £{{number_format($cart->p_price)}}
+                                  {{$symbol}}{{number_format($cart->p_price * $rate)}}
                                 </td>
                               </tr>
 
@@ -193,23 +196,23 @@
                                   <h6 class="m-0">Sub Total:</h6>
                                 </td>
                                 <td class="text-end">
-                                  £{{number_format($total_amount)}}
+                                  {{$symbol}}{{number_format($total_amount * $rate)}}
                                 </td>
                               </tr>
-                              <tr class="text-end">
+                           <!--    <tr class="text-end">
                                 <td>
                                   <h6 class="m-0">Charge:</h6>
                                 </td>
                                 <td class="text-end">
-                                  £{{number_format($charge)}}
+                                 
                                 </td>
-                              </tr>
+                              </tr> -->
                               <tr class="text-end">
                                 <td>
                                   <h5 class="m-0">Total:</h5>
                                 </td>
                                 <td class="text-end fw-500">
-                                  £{{number_format($total_amount + $charge)}}
+                                  {{$symbol}}{{number_format($total_amount * $rate)}}
                                 </td>
                               </tr>
                             </tbody>

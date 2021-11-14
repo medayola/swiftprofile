@@ -12,11 +12,156 @@
 */
 
 Route::get('/test', function () {
-    return view('welcome');
+    //return view('welcome');
+
+    //return letterCount("i want apple");
+   // return PHP_INT_MIN + -19;
+
+// $arr = array(3, -1, -1, 4, 3, -1);
+// $count = count($arr);
+// $max_sum = maxSubArraySum($arr, $count);
+
+// echo "Maximum contiguous sum is ".$max_sum;
+
+
+
+// $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
+// echo $xml->geoplugin_countryName;
+
+
+// echo "<pre>";
+// foreach ($xml as $key => $value)
+// {
+//     echo $key , "= " , $value ,  " \n" ;
+// }
+// echo "</pre>";
+
+echo Bigtest('HELLO GUYS');
+
+
+    
 });
+
+
+
+function Bigtest($str){
+
+   
+$map = new \Ds\Map();
+
+$map->put("a", 1);
+$map->put("b", 2);
+$map->put("c", 3);
+
+print_r($map);
+
+
+
+
+   
+
+     
+}
+
+
+
+function maxSubArraySum($arr, $count)
+{
+    $max_so_far = PHP_INT_MIN;
+    $max_ending_here = 0;
+ 
+    for ($i = 0; $i < $count; $i++)
+    {
+        $max_ending_here = $max_ending_here + $arr[$i];
+        if ($max_so_far < $max_ending_here){
+            $max_so_far = $max_ending_here;
+        }
+ 
+        if ($max_ending_here < 0){
+            $max_ending_here = 0;
+        }
+    }
+
+    return $max_so_far;
+}
+
+
+
+
+
+function getRealIpAddr()
+{
+    if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
+    {
+      $ip=$_SERVER['HTTP_CLIENT_IP'];
+    }
+    elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
+    {
+      $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
+    }
+    else
+    {
+      $ip=$_SERVER['REMOTE_ADDR'];
+    }
+    return $ip;
+}
+
+
+
+
+function letterCount($str){
+
+	//$arr = [];
+	$str = strtolower($str);
+    $arr = explode(" ", $str);
+    //return count($arr);
+    $count = 0;
+    $word = "-1";
+
+    for ($i=0; $i < sizeof($arr); $i++) { 
+    	//echo strlen($arr[$i]);
+		for ($j=0; $j < strlen($arr[$i]); $j++) { 
+
+					$new_count = 0;
+
+				for ($k= $j + 1; $k < strlen($arr[$i]); $k++) { 
+
+						 if ($arr[$i][$j] === $arr[$i][$k]){
+
+							$new_count += 1;
+
+
+                 		}  
+
+            		}
+
+             		if ($new_count > $count) {
+                			$count = $new_count;
+                			$word = $arr[$i];
+            }
+			
+	}		
+
+
+}
+
+    	
+
+return $word;
+    
+
+	}
+
+
+
+
+
+
 
 Route::get('/', 'MainController@index')->name('main.home');
 Route::get('/home', 'MainController@index')->name('main.home');
+Route::get('/packages', 'MainController@packages')->name('main.packages');
+Route::post('/fetchPackages_page', 'MainController@fetchPackages_page')->name('main.fetchPackages_page');
 Route::post('/contactuspost', 'MainController@contactuspost')->name('main.contactuspost');
 
 Route::get('/under', 'MainController@under')->name('main.under');
@@ -26,6 +171,7 @@ Route::post('/removeFromcart', 'MainController@removeFromcart')->name('main.remo
 Route::post('/logMeIn', 'MainController@logMeIn')->name('main.logMeIn');
 Route::post('/RegisterMe', 'MainController@RegisterMe')->name('main.RegisterMe');
 Route::post('/Calculate', 'MainController@Calculate')->name('main.Calculate');
+Route::post('/fetchcountries', 'MainController@fetchcountries')->name('main.fetchcountries');
 
 
 
@@ -48,6 +194,7 @@ Route::post('/user/resetpassword', ['as' => 'user.resetpassword', 'uses' => 'Das
 Route::get('/user/profilesettings', ['as' => 'user.profilesettings', 'uses' => 'DashboardController@profilesettings']);
 Route::post('/user/updateprofile', ['as' => 'user.updateprofile', 'uses' => 'DashboardController@updateprofile']);
 Route::get('/user/profile', ['as' => 'user.profile', 'uses' => 'DashboardController@profile']);
+Route::post('/user/changeavatar', ['as' => 'user.changeavatar', 'uses' => 'DashboardController@changeavatar']);
 
 //Packages
 Route::get('/user/packages', ['as' => 'user.packages', 'uses' => 'UserPackagesController@index']);
@@ -155,9 +302,30 @@ Route::get('coupon/view', ['as' => 'admin.coupon.view', 'uses' => 'CouponControl
 Route::get('coupon/create', ['as' => 'admin.coupon.create', 'uses' => 'CouponController@create']);
 Route::post('coupon/upload', ['as' => 'admin.coupon.upload', 'uses' => 'CouponController@upload']);
 
+//AdminUserPackagesController
+Route::get('packages/record', ['as' => 'admin.user.packages.record', 'uses' => 'AdminUserPackagesController@index']);
+Route::get('packages/invoice/{order_id}', ['as' => 'admin.user.packages.invoice', 'uses' => 'AdminUserPackagesController@invoice']);
+Route::get('packages/start/{order_id}', ['as' => 'admin.user.packages.start', 'uses' => 'AdminUserPackagesController@start']);
+Route::get('packages/start/cv/{category_id}/{order_id}', ['as' => 'admin.user.packages.cv', 'uses' => 'AdminUserPackagesController@cv']);
+Route::post('adminuploadfile', ['as' => 'admin.user.packages.adminuploadfile', 'uses' => 'AdminUserPackagesController@adminuploadfile']);
+Route::post('deleteadminuploadfile', ['as' => 'admin.user.packages.deleteadminuploadfile', 'uses' => 'AdminUserPackagesController@deleteadminuploadfile']);
 
 
 
+//UserAdminRecord
+
+Route::get('user', ['as' => 'admin.user.list', 'uses' => 'AdminUserController@index']);
+Route::post('deleteuser', ['as' => 'admin.user.delete', 'uses' => 'AdminUserController@delete']);
+Route::get('account/{id}', ['as' => 'admin.user.account', 'uses' => 'AdminUserController@account']);
+Route::post('updateaccount', ['as' => 'admin.user.updateaccount', 'uses' => 'AdminUserController@updateaccount']);
+
+
+//Admin Payment System
+Route::get('paymentsystem/view', ['as' => 'admin.paymentsystem.view', 'uses' => 'PaymentSystemController@index']);
+Route::get('paymentsystem/create', ['as' => 'admin.paymentsystem.create', 'uses' => 'PaymentSystemController@create']);
+Route::post('paymentsystem/upload', ['as' => 'admin.paymentsystem.upload', 'uses' => 'PaymentSystemController@upload']);
+Route::get('paymentsystem/edit/{id}', ['as' => 'admin.paymentsystem.edit', 'uses' => 'PaymentSystemController@edit']);
+Route::post('paymentsystem/update', ['as' => 'admin.paymentsystem.update', 'uses' => 'PaymentSystemController@update']);
 
 
 

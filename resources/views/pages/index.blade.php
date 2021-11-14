@@ -55,26 +55,31 @@
 				  <div class="flexbox align-items-center px-20" data-overlay="4">
 					<div class="flexbox align-items-center me-auto">
 					  <a href="#">
-						<img class="avatar avatar-xl avatar-bordered" src="../../../images/avatar/avatar-13.png" alt="">
+					  	@if(auth()->user()->icon == '')
+					  	<img class="avatar avatar-xl avatar-bordered" src="../../../images/avatar/noimage.jpg" alt="">
+					  	@else
+					  	<img class="avatar avatar-xl avatar-bordered" src="../../../images/avatar/{{auth()->user()->icon}}" alt="">
+					  	@endif
+						
 					  </a>
 					  <div class="ps-10 d-none d-md-block">
 						<h5 class="mb-0"><a class="hover-primary text-white" href="#">{{auth()->user()->name}}</a></h5>
-						<span>£{{number_format(auth()->user()->wallet,2)}} {{auth()->user()->country_name}}</span>
+						<span>@if(auth()->user()->wallet == '') {{$symbol}}0.00 @else {{$symbol}}{{number_format(auth()->user()->wallet,2)}} @endif {{auth()->user()->country_name}}</span>
 					  </div>
 					</div>
 
 					<ul class="flexbox flex-justified text-center py-20">
 					  <li class="px-10">
-						<span class="opacity-60">Followers</span><br>
-						<span class="fs-20">9.6K</span>
+						<span class="opacity-60">Referred</span><br>
+						<span class="fs-20">{{$referred}}</span>
 					  </li>
 					  <li class="px-10">
-						<span class="opacity-60">Following</span><br>
-						<span class="fs-20">9845</span>
+						<span class="opacity-60">Orders</span><br>
+						<span class="fs-20">{{$orders}}</span>
 					  </li>
 					  <li class="ps-10">
-						<span class="opacity-60">Tweets</span><br>
-						<span class="fs-20">8456</span>
+						<span class="opacity-60">Coupon</span><br>
+						<span class="fs-20">{{$coupon}}</span>
 					  </li>
 					</ul>
 				  </div>

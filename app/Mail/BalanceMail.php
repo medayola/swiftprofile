@@ -6,6 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use App\PaymentSystem;
 
 class BalanceMail extends Mailable
 {
@@ -31,6 +32,17 @@ class BalanceMail extends Mailable
      */
     public function build()
     {
-        return $this->from('hello@swiftprofile.com','SwiftProfile')->subject('Balance Payment Mail')->markdown('balancemail')->with(['name' => $this->name, 'type' => $this->type, 'order_id' => $this->order_id, 'amount' => $this->amount]);
+
+              $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+        return $this->from('hello@swiftprofile.com','SwiftProfile')->subject('Balance Payment Mail')->markdown('balancemail')->with(['name' => $this->name, 'type' => $this->type, 'order_id' => $this->order_id, 'amount' => $this->amount,'symbol'=> $symbol,'code'=>$code,'rate'=>$rate]);
     }
 }

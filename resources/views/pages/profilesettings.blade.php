@@ -73,11 +73,11 @@
      <label for="control-label" style="font-weight: 700; color: #fff;">Country</label>
      <select class="form-control" id="country_name" name="country_name">
 
-                                                <option value="">Select Your Country</option>
+                                                <!-- <option value="">Select Your Country</option>
                                                  <option value="UK">UK</option>
                                                   <option value="IRELAND">IRELAND</option>
                                                    <option value="US">US</option>
-                                                    <option value="CANADA">CANADA</option>
+                                                    <option value="CANADA">CANADA</option> -->
                                                 
                                             </select>
    <small style="color: #fff; font-weight: 700;"></small>
@@ -151,7 +151,7 @@ var _tokens = $('input[name=_token]').val();
 var my_country = $('#my_country').val();
 
 $('#country_name').val(my_country);
-
+getCountries();
 
 
 
@@ -269,7 +269,39 @@ $.ajax({
 });
 
 
+getCountries();
 
+        function getCountries(){
+
+
+             $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('main.fetchcountries')}}",
+        method:"POST",
+        data:{_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    $('#country_name').empty();
+
+    var e_option = '<option value="">Select Country</option>';
+     $('#country_name').append(e_option);
+     $.each(data, function(i, value){
+        
+        var country_name = '<option value="'+value.abbr+'">'+value.country_name+'</option>';
+            $('#country_name').append(country_name);
+            
+ 
+});
+
+$('#country_name').val(my_country);
+
+                }
+        
+         })
+
+        }  
 
 
 

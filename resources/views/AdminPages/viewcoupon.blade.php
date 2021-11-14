@@ -71,8 +71,16 @@
                                                    
                                                     <td>{{$coup->percentage}}</td>
                                                     <td>{{$coup->usage}}</td>
-                                                    <td></td>
-                                                    <td></td>
+                                                    <td>
+                                                      @foreach($coup->coupon_user as $user)
+                                                      <p>{{$user->name}}</p>
+                                                      @endforeach
+                                                    </td>
+                                                    <td>
+                                                      @foreach($coup->coupon_order as $order)
+                                                      <p>{{$order->order_unique_id}}</p>
+                                                      @endforeach
+                                                    </td>
                                                     <td>{{$coup->created_at}}</td>
                                                     
 

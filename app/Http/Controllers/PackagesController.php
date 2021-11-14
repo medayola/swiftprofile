@@ -67,7 +67,14 @@ class PackagesController extends Controller
 					$new->p_cat_id = $request->category_id;
 					$new->p_icon = $new_name;
 					$new->p_price = $request->price;
-					$new->p_old_price = $request->price;
+					if ($request->old_price == '') {
+
+						$new->p_old_price = '';
+					}else{
+
+						$new->p_old_price = $request->old_price;
+					}
+					
 					$new->p_desc = $request->description;
 					$new->p_instruction= $request->instruction;
 					$new->p_status = 'active';
@@ -145,7 +152,14 @@ class PackagesController extends Controller
 					}
 					
 					$update->p_price = $request->price;
-					$update->p_old_price = $request->price;
+
+					if ($request->old_price == '') {
+					$update->p_old_price = '';
+					}else{
+					$update->p_old_price = $request->old_price;
+
+					}
+					
 					$update->p_desc = $request->description;
 					$update->p_instruction = $request->instruction;
 					$save = $update->save();

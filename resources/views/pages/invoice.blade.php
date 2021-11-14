@@ -59,6 +59,18 @@
         <div class="col-sm-4 offset-sm-2">
           <div class="mt-3 float-sm-end">
             <p class="text-fade"><sapn class="text-dark">Order ID: </sapn> &nbsp;&nbsp;&nbsp;&nbsp; <span class="float-end">{{$order->order_unique_id}}</span></p>
+            @if($order->order_status == 'processing')
+            <p class="text-fade"><sapn class="text-dark">Order Status: </sapn> <span class="badge bg-info float-end">Processing</span></p>
+          
+
+            @elseif($order->order_status == 'in progress')
+
+             <p class="text-fade"><sapn class="text-dark">Order Status: </sapn> <span class="badge bg-primary float-end">In Progress</span></p>
+            @else
+
+            <p class="text-fade"><sapn class="text-dark">Order Status: </sapn> <span class="badge bg-success float-end">Paid</span></p>
+            @endif
+            
             @if($order->payment_status == 'half')
             <p class="text-fade"><sapn class="text-dark">Payment Status: </sapn>  <a href="/user/balance/{{$order->order_unique_id}}" class="btn btn-success btn-sm float-end">Balance up</a></p>
           
@@ -73,7 +85,7 @@
             @if($order->coupon != '')
             <p class="text-fade"><sapn class="text-dark">Coupon: </sapn> &nbsp;&nbsp;&nbsp;<span class="float-end">{{$order->coupon}}</span></p>
             <p class="text-fade"><sapn class="text-dark">Coupon %: </sapn> &nbsp;&nbsp;&nbsp;<span class="float-end">{{$order->coupon_percentage}}%</span></p>
-            <p class="text-fade"><sapn class="text-dark">Coupon Discount: </sapn> &nbsp;&nbsp;&nbsp;<span class="float-end">£{{number_format($order->coupon_amount)}}</span></p>
+            <p class="text-fade"><sapn class="text-dark">Coupon Discount: </sapn> &nbsp;&nbsp;&nbsp;<span class="float-end">{{$symbol}}{{number_format($order->coupon_amount)}}</span></p>
             
             @endif
           </div>
@@ -131,7 +143,7 @@
                   {{$select->category_name}}
                 </td>
                 
-                <td class="text-end">£{{number_format($select->detail_price) }}</td>
+                <td class="text-end">{{$symbol}}{{number_format($select->detail_price) }}</td>
               </tr>
 <?php $no++; ?>
 
@@ -160,12 +172,12 @@
         </div> <!-- end col -->
         <div class="col-sm-6">
           <div class="float-end text-fade mt-3 mt-sm-0">
-            <p><span class="text-dark">Sub-total:</span> <span class="float-end">£{{number_format($order->total_amount)}}</span></p>
-            <p><span class="text-dark">Charges:</span> <span class="float-end">£{{number_format($order->charges)}}</span></p>
+            <p><span class="text-dark">Sub-total: </span> <span class="float-end">{{$symbol}}{{number_format($order->total_amount)}}</span></p>
+           
             @if($order->coupon != '')
-            <p><span class="text-dark">Discount:</span> <span class="float-end">£{{number_format($order->coupon_amount)}}</span></p>
+            <p><span class="text-dark">Discount: </span> <span class="float-end">{{$symbol}}{{number_format($order->coupon_amount)}}</span></p>
             @endif
-            <h3>£{{number_format($order->amount_paid)}} GBP</h3>
+            <h3>{{$symbol}}{{number_format($order->amount_paid)}} {{$code}}</h3>
           </div>
           <div class="clearfix"></div>
         </div> <!-- end col -->

@@ -21,6 +21,9 @@ use App\Mail\BalanceMail;
 use DB;
 use App\FileUpload;
 use File;
+use App\AdminUploadFile;
+use App\Mail\FileUploadMail;
+use App\PaymentSystem;
 
 class UserPackagesController extends Controller
 {
@@ -45,7 +48,18 @@ public function index(){
 
 		$title = "Packages";
     $category = Category::where('status', 'active')->get();
-		return view('pages.packages')->with('title', $title)->with('category', $category);
+
+    $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+		return view('pages.packages')->with(['title'=>$title,'category'=>$category, 'symbol'=> $symbol,'code'=>$code,'rate'=>$rate]);
 
 }
 
@@ -253,6 +267,16 @@ public function Calculate(Request $request){
 
           if (auth()->check()) {
 
+            $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
             $sum = 0;
             $get = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->get();
 
@@ -264,14 +288,15 @@ public function Calculate(Request $request){
 
 
 
-         $total_amount = $sum;
+         $total_amount = ceil($sum * $rate);
           }else{
 
             $total_num = 0;
             $total_amount = '0.00';
+            $symbol = '$';
          }
 
-         return response(['total_num' => $total_num, 'total_amount' => $total_amount]);
+         return response(['total_num' => $total_num, 'total_amount' => $total_amount,'symbol'=>$symbol]);
 
 
    }
@@ -287,10 +312,20 @@ public function cart(){
   // Mail::to(auth()->user()->email, auth()->user()->name)->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
   // Mail::to(auth()->user()->email, auth()->user()->name)->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'admin'));
 
+    $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
  $total_amount = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->sum('p_price');
  $carts = Cart::join('packages', 'package_id','=','cart.cart_p_id')->join('category','category.category_id','=', 'p_cat_id')->where('cart_user_id', auth()->user()->id)->get();
 
-  return view('pages.cart')->with('title', $title)->with('total_amount', $total_amount)->with('carts', $carts);
+  return view('pages.cart')->with('title', $title)->with('total_amount', $total_amount)->with('carts', $carts)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
 
 }
 
@@ -303,12 +338,20 @@ public function checkout(){
 
   $title = "Checkout";
 
+  $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
 
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
 
   $total_amount = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->sum('p_price');
  $carts = Cart::join('packages', 'package_id','=','cart.cart_p_id')->join('category','category.category_id','=', 'p_cat_id')->where('cart_user_id', auth()->user()->id)->get();
 
-  return view('pages.checkout')->with('title', $title)->with('total_amount', $total_amount)->with('carts', $carts);
+  return view('pages.checkout')->with('title', $title)->with('total_amount', $total_amount)->with('carts', $carts)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
 
 
 }
@@ -316,11 +359,23 @@ public function checkout(){
 
 public function pay(Request $request){
 
+
+  $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $payment_code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
   $carts = Cart::join('packages', 'package_id','=','cart.cart_p_id')->join('category','category.category_id','=', 'p_cat_id')->where('cart_user_id', auth()->user()->id)->get();
 
 $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->count();
 
   $total_amount = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->sum('p_price');
+
   $half = $total_amount / 2;
 
   if ($request->payment_status == 'full') {
@@ -330,7 +385,7 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
     $char = (2.90/100) * $half + 0.50;
   }
     
-    $charge = ceil($char);
+    $charge = ceil($char) * $rate;
 
 
 
@@ -356,9 +411,9 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
 
               if ($request->payment_status == 'full') {
     
-  $amount = $total_amount + $charge - $code_cal_new;
+  $amount = ceil($total_amount - $code_cal_new * $rate);
   }else{
-     $amount = $half + $charge - $code_cal_new;
+     $amount = ceil($half - $code_cal_new * $rate);
   }
     
 
@@ -367,9 +422,9 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
         }else{
            if ($request->payment_status == 'full') {
     
-  $amount = $total_amount + $charge;
+  $amount = ceil($total_amount * $rate);
   }else{
-     $amount = $half + $charge;
+     $amount = ceil($half * $rate);
   }
      
        }
@@ -388,7 +443,7 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
        Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
         $pay = Stripe\Charge::create ([
                 "amount" => $amount * 100,
-                "currency" => 'GBP',
+                "currency" => $payment_code,
                 "source" => $request->stripeToken,
                 "description" => $order_id
                 
@@ -403,7 +458,7 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
           $order = new Orders;
           $order->order_user_id = auth()->user()->id;
           $order->order_unique_id = $order_id;
-          $order->total_amount = $total_amount;
+          $order->total_amount = ceil($total_amount * $rate);
           $order->charges = $charge;
           $order->amount_paid = $amount;
           $order->selected = $total_count;
@@ -437,7 +492,7 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
             $orderDetail->detail_order_id = $order_id;
             $orderDetail->detail_user_id = auth()->user()->id;
             $orderDetail->detail_p_id = $cart->package_id;
-            $orderDetail->detail_price = $cart->p_price;
+            $orderDetail->detail_price = $cart->p_price * $rate;
             $orderDetail->detail_cat_id = $cart->p_cat_id;
             $orderDetail->save();
             
@@ -498,11 +553,11 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
           }
 
 ////////////////////////////////////////////////////////
-  Mail::to(auth()->user()->email, auth()->user()->name)->send(new OrderMail(auth()->user()->name,$total_amount + $charge, $amount,$order_id, 'user'));
+  Mail::to(auth()->user()->email, auth()->user()->name)->send(new OrderMail(auth()->user()->name,ceil($total_amount * $rate), $amount,$order_id, 'user'));
 
   // Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
   
-    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,$total_amount + $charge, $amount,$order_id, 'admin'));
+    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,ceil($total_amount * $rate), $amount,$order_id, 'admin'));
 ////////////////////////////////////////////////////////
 Session::flash('success', 'Your transaction was successful, Order ID '.$order_id);
           
@@ -541,9 +596,19 @@ public function record(){
 
       $title = "Record";
 
+    $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
      $orders = Orders::orderBy('order_id', 'DESC')->where('order_user_id', auth()->user()->id)->get();
 
-      return view('pages.record')->with('title', $title)->with('orders', $orders);
+      return view('pages.record')->with('title', $title)->with('orders', $orders)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
 }
 
 
@@ -553,9 +618,19 @@ public function transactions(){
 
     $title = "Transaction";
 
+        $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
     $transactions = Transactions::orderBy('transaction_id','DESC')->where('tran_user_id', auth()->user()->id)->get();
 
-    return view('pages.transactions')->with('title', $title)->with('transactions',$transactions);
+    return view('pages.transactions')->with('title', $title)->with('transactions',$transactions)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
 
 }
 
@@ -565,6 +640,17 @@ public function transactions(){
 public function invoice($order_id){
 
   $title = "Invoice";
+
+
+     $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
 
   $orders = Orders::where('order_unique_id', $order_id)->where('order_user_id', auth()->user()->id)->get();
 
@@ -580,7 +666,7 @@ public function invoice($order_id){
 
   $order_details = OrderDetails::join('packages', 'packages.package_id','=','order_details.detail_p_id')->join('category','category.category_id','=', 'packages.p_cat_id')->where('detail_order_id', $order_id)->get();
 
-  return view('pages.invoice')->with('title', $title)->with('order_id',$order_id)->with('order',$order)->with('order_details',$order_details);
+  return view('pages.invoice')->with('title', $title)->with('order_id',$order_id)->with('order',$order)->with('order_details',$order_details)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
 
 }
 
@@ -600,6 +686,17 @@ public function start($order_id){
 
  // }])->get();
 
+
+   $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
  $categories = Category::join('order_details', 'order_details.detail_cat_id','=','category.category_id')->join('packages', 'packages.package_id', '=', 'order_details.detail_p_id')->groupBy('category.category_id')->where('detail_order_id',$order_id)->select('category_id', 'category_name', 'detail_order_id', DB::raw('SUM(detail_price) As amount'), DB::raw('count(detail_p_id) As selected'))->with(['cat_details'=> function ($query) use ($order_id) { 
 
   $query->join('packages', 'packages.package_id', '=', 'order_details.detail_p_id')->where('detail_order_id',$order_id); 
@@ -607,7 +704,7 @@ public function start($order_id){
  }])->get();
 
 
-return view('pages.start')->with('title',$title)->with('categories', $categories);
+return view('pages.start')->with('title',$title)->with('categories', $categories)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
 
 
 }
@@ -628,11 +725,19 @@ public function balance($order_id){
     $id = $key->order_id;
   }
 
+ $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
 
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
             
   $order = Orders::find($id);
 
-  return view('pages.balance')->with('title', $title)->with('order',$order);
+  return view('pages.balance')->with('title', $title)->with('order',$order)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
 
 
 }
@@ -641,6 +746,15 @@ public function balance($order_id){
 
   public function balanceup(Request $request){
 
+     $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
 
     $order = Orders::find($request->order_id);
     $half = $order->total_amount / 2;
@@ -649,7 +763,7 @@ public function balance($order_id){
     $char = (2.90/100) * $half + 0.50;
     $charge = ceil($char);
 
-    $amount = $half + $charge;
+    $amount = $half;
     $new_amount_paid = $amount + $old_amount_paid;
     $new_charges = $old_charges + $charge;
 
@@ -658,7 +772,7 @@ public function balance($order_id){
        Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
         $pay = Stripe\Charge::create ([
                 "amount" => $amount * 100,
-                "currency" => 'GBP',
+                "currency" => $code,
                 "source" => $request->stripeToken,
                 "description" => $order->order_unique_id
                 
@@ -726,6 +840,7 @@ public function cv($category_id,$order_id){
 
   $title = "Cv";
 
+
     $orders = Orders::where('order_unique_id', $order_id)->where('order_user_id', auth()->user()->id)->get();
 
   foreach ($orders as $key) {
@@ -738,9 +853,10 @@ public function cv($category_id,$order_id){
   $order = Orders::find($id);
 
   $uploaded_files = FileUpload::orderBy('file_upload_id', 'DESC')->where('cat_id', $category_id)->where('order_id',$order_id)->where('user_id',auth()->user()->id)->get();
+  $admin_uploaded_files = AdminUploadFile::orderBy('admin_upload_file_id', 'DESC')->where('cat_id', $category_id)->where('order_id',$order_id)->where('status',1)->get();
 
   $category = Category::find($category_id);
-  return view('pages.cv')->with('title', $title)->with('category',$category)->with('order',$order)->with('details',$details)->with('uploaded_files',$uploaded_files);
+  return view('pages.cv')->with('title', $title)->with('category',$category)->with('order',$order)->with('details',$details)->with('uploaded_files',$uploaded_files)->with('admin_uploaded_files',$admin_uploaded_files);
 
 }
 
@@ -765,8 +881,9 @@ public function uploadcvfile(Request $request){
     $save = $new->save();
 
      if ($save) {
+      $cat = Category::find($request->cat_id);
         $doc->move('assets/fileupload', $new_name);
-
+Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new FileUploadMail(auth()->user()->name,$request->order_id,$cat->category_name));
       return response()->json('success');
       }else{
 
@@ -794,7 +911,7 @@ public function deleteuploadcvfile(Request $request){
 
             $new = FileUpload::find($request->id);
             
-            
+            File::delete('assets/fileupload'.$new->file_name);
             $delete = $new->delete();
 
             if ($delete) {

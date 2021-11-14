@@ -96,7 +96,7 @@
 
   <div class="col-md-3">
       <div class="form-group">
-     <label for="control-label" style="font-weight: 500; color: #fff;">Price</label>
+     <label for="control-label" style="font-weight: 500; color: #fff;">Old Price</label>
             <input type="number" name="old_price" id="old_price" class="form-control" placeholder="Enter Price" value="{{$package->p_old_price}}">
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
@@ -233,13 +233,6 @@ $('#message').addClass('alert-danger');
 
 $('#message').css('display', 'block');
 $('#message').html('Price Field Must not be empty');
-$('#message').addClass('alert-danger');
-
-
-  }else if (old_price == '') {
-
-$('#message').css('display', 'block');
-$('#message').html('Old Price Field Must not be empty');
 $('#message').addClass('alert-danger');
 
 

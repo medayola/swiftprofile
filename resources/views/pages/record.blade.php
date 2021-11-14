@@ -80,8 +80,8 @@
                                                   <tr>
                                                     <td>{{$no}}</td>
                                                     <td>{{$order->order_unique_id}}</td>
-                                                    <td>£{{number_format($order->total_amount + $order->charges)}}</td>
-                                                    <td>£{{number_format($order->amount_paid)}}</td>
+                                                    <td>{{$symbol}}{{number_format($order->total_amount)}}</td>
+                                                    <td>{{$symbol}}{{number_format($order->amount_paid)}}</td>
                                                     <td>{{$order->selected}}</td>
                                                     <td>
                                                       @if($order->order_status == 'processing')

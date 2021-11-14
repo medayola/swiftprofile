@@ -266,7 +266,7 @@ img { max-width: 100%; }
 *	Page Title
 ---------------------------*/
 .page-title { padding: 160px 0 0; position: relative; }
-.page-title:after { content: ""; position: absolute; top: 0; left: 0; bottom: 0; right: 0; background: #3d59e8; opacity: 0.6; }
+.page-title:after { content: ""; position: absolute; top: 0; left: 0; bottom: 0; right: 0; background: #3d59e8; opacity: 0.4; }
 @media (max-width: 991px) { .page-title { padding: 120px 0 0; } }
 @media (max-width: 767px) { .page-title { padding: 90px 0 0; } }
 .page-title .pt-title { text-align: center; position: relative; z-index: 1; }

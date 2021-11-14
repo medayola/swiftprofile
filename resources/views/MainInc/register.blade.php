@@ -35,13 +35,19 @@
      <label for="control-label" style="font-weight: 500; color: #000;">Country</label>
      <select class="form-control" id="register_country_name" name="register_country_name">
 
-              <option value="">Select Your Country</option>
-                <option value="UK">UK</option>
-                <option value="IRELAND">IRELAND</option>
-                  <option value="US">US</option>
-                  <option value="CANADA">CANADA</option>
-                                                
-                </select>
+       
+   <!--      <option value="">Select Your Country</option>
+          <option value="GB">UK</option>
+          <option value="IE">IRELAND</option>
+            <option value="US">US</option>
+            <option value="CA">CANADA</option>
+
+             <option value="DE">Germany</option>
+            <option value="BE">Belgium</option>
+            <option value="NL ">Netherlands</option>
+            <option value="EMEA Region">Other EMEA Region</option> -->
+                                                                            
+          </select>
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
 
@@ -90,4 +96,54 @@
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
+
+
+
+<script type="text/javascript" src="{{asset('js/app.js')}}"></script>
+    <script type="text/javascript">
+        $(document).ready(function(){
+
+            //alert('okay');
+var _tokens = $('input[name=_token]').val();
+
+getCountries();
+
+        function getCountries(){
+
+
+             $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('main.fetchcountries')}}",
+        method:"POST",
+        data:{_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    $('#register_country_name').empty();
+
+    var e_option = '<option value="">Select Country</option>';
+     $('#register_country_name').append(e_option);
+     $.each(data, function(i, value){
+        
+        var register_country_name = '<option value="'+value.abbr+'">'+value.country_name+'</option>';
+            $('#register_country_name').append(register_country_name);
+
+ 
+});
+
+
+
+                }
+        
+         })
+
+        }    
+
+
+
+
+
+        });
+    </script> 
                                             

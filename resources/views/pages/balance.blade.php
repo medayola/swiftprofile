@@ -185,23 +185,23 @@
                                   <h6 class="m-0">Sub Total:</h6>
                                 </td>
                                 <td class="text-end">
-                                  £{{number_format($half)}}
+                                  {{$symbol}}{{number_format($half)}}
                                 </td>
                               </tr>
-                              <tr class="text-end">
+                           <!--    <tr class="text-end">
                                 <td>
                                   <h6 class="m-0">Charge:</h6>
                                 </td>
                                 <td class="text-end">
-                                  £{{number_format($charge)}}
+                                  
                                 </td>
-                              </tr>
+                              </tr> -->
                               <tr class="text-end">
                                 <td>
                                   <h5 class="m-0">Total:</h5>
                                 </td>
                                 <td class="text-end fw-500">
-                                  £{{number_format($half + $charge)}}
+                                  {{$symbol}}{{number_format($half)}}
                                 </td>
                               </tr>
                             </tbody>

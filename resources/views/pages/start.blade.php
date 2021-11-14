@@ -74,7 +74,7 @@
                                                     <td>{{$no}}</td>
                                                     <td>{{$cat->category_name}}</td>
                                                   
-                                                    <td>£{{number_format($cat->amount)}}</td>
+                                                    <td>{{$symbol}}{{number_format($cat->amount)}}</td>
                                                     <td>{{$cat->selected}}</td>
                                                     <td>
                                                        @if($cat->category_id == 2) 

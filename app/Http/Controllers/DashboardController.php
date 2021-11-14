@@ -23,6 +23,8 @@ use App\Admin;
 use App\User;
 use App\ReferralBonus;
 use App\Mail\OrderMail;
+use App\Icons;
+use App\PaymentSystem;
 
 
 class DashboardController extends Controller
@@ -47,12 +49,13 @@ class DashboardController extends Controller
 
         $title = "Dashboard";
 
-    $referral = 'SP_RF_'.date('m').''.date('Y').''.rand().''.auth()->user()->id;
+    $referral = 'SP_RF_'.''.rand().''.auth()->user()->id;
 
         if (auth()->user()->referral_link == '') {
               $user = User::find(auth()->user()->id);
             $user->referral_link = $referral;
             $user->wallet = 0;
+            $user->icon = 'noimage.jpg';
             $user->save();
         }else{
 
@@ -78,7 +81,22 @@ Mail::to(auth()->user()->email, auth()->user()->email)->send(new UserWelcomeMail
 
         }
 
-        return view('pages.index')->with('title',$title);
+          $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+
+        $referred = User::where('referred_by', auth()->user()->id)->count();
+        $orders = Orders::where('order_user_id', auth()->user()->id)->count();
+        $coupon = Coupon::where('user_id', auth()->user()->id)->count();
+
+        return view('pages.index')->with(['title' => $title, 'referred' => $referred, 'coupon' => $coupon, 'orders' => $orders,'symbol'=> $symbol,'code'=>$code,'rate'=>$rate]);
     }
 
 
@@ -212,16 +230,58 @@ public function profile(){
 
   $title = "Profile";
 
+
+      $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+
  $coupon = Coupon::join('orders', 'coupon.code', '=', 'orders.coupon')->where('user_id',auth()->user()->id)->select('*', 'orders.created_at As time_created')->get();
 
   $referral = ReferralBonus::join('users', 'users.id', '=', 'referral_bonus.referral')->where('referral_bonus.referred_by',auth()->user()->id)->select('*', 'referral_bonus.created_at As time_created')->get();
 
-  return view('pages.profile')->with('title', $title)->with('coupon',$coupon)->with('referral',$referral);
+  $icons = Icons::where('icon_name','!=',auth()->user()->icon)->get();
+
+  return view('pages.profile')->with('title', $title)->with('coupon',$coupon)->with('referral',$referral)->with('icons',$icons)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
 
 }
 
 
 
+
+
+
+public function changeavatar(Request $request){
+
+
+        if ($request->ajax()) {
+
+
+            $update = User::find(auth()->user()->id);
+            
+              $update->icon = $request->icon;
+            $save = $update->save();
+
+            if ($save) {
+
+            return response()->json('success');
+
+            }else{
+
+                return response()->json('Error, Try Later');
+
+            }
+        
+            
+
+        }
+    }
 
 
 

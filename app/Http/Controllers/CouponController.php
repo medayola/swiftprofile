@@ -17,7 +17,7 @@ class CouponController extends Controller
 public function index(){
 
 	$title = 'view';
-	$coupon = Coupon::all();
+ $coupon = Coupon::with('coupon_user')->with('coupon_order')->get();
 	return view('AdminPages.viewcoupon')->with('title', $title)->with('coupon',$coupon);
 }
 

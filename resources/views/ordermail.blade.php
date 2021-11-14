@@ -3,7 +3,7 @@
 @if($type == 'user')
 #Hello {{$name}},
 
-Your transaction of £{{number_format($amount)}} was successful, below are your order ({{$order_id}}) details;
+Your transaction of {{$symbol}}{{number_format($amount)}} was successful, below are your order ({{$order_id}}) details;
 
 <table style="width: 100%;border-collapse: collapse;border: 1px solid black; text-align: center;">
 	<thead style="text-align: center;">
@@ -23,7 +23,7 @@ Your transaction of £{{number_format($amount)}} was successful, below are your 
 <td>{{$no}}</td>
 <td>{{$select->p_name}}</td>
 <td>{{$select->category_name}}</td>
-<td>£{{number_format($select->detail_price,2) }}</td>
+<td>{{$symbol}}{{number_format($select->detail_price,2) }}</td>
 </tr>
 <?php $no++; ?>
 
@@ -47,14 +47,14 @@ Your transaction of £{{number_format($amount)}} was successful, below are your 
 <td></td>
 <td></td>
 <td>Amount Paid</td>
-<td>£{{number_format($amount,2)}}</td>
+<td>{{$symbol}}{{number_format($amount,2)}}</td>
 </tr>
 
 <tr>
 <td></td>
 <td></td>
 <td>Total Amount</td>
-<td>£{{number_format($total_amount,2)}}</td>
+<td>{{$symbol}}{{number_format($total_amount,2)}}</td>
 </tr>
 
 	</tbody>
@@ -66,7 +66,7 @@ Your transaction of £{{number_format($amount)}} was successful, below are your 
 
 #Hello Admin,
 
-Order of £{{number_format($amount)}} was made by {{$name}}, ORDER ID {{$order_id}}
+Order of {{$symbol}}{{number_format($amount)}} was made by {{$name}}, ORDER ID {{$order_id}}
 
 
 <table style="width: 100%;border-collapse: collapse;border: 1px solid black; text-align: center;">
@@ -87,7 +87,7 @@ Order of £{{number_format($amount)}} was made by {{$name}}, ORDER ID {{$order_i
 <td>{{$no}}</td>
 <td>{{$select->p_name}}</td>
 <td>{{$select->category_name}}</td>
-<td>£{{number_format($select->detail_price,2) }}</td>
+<td>{{$symbol}}{{number_format($select->detail_price,2) }}</td>
 </tr>
 <?php $no++; ?>
 
@@ -111,14 +111,14 @@ Order of £{{number_format($amount)}} was made by {{$name}}, ORDER ID {{$order_i
 <td></td>
 <td></td>
 <td>Amount Paid</td>
-<td>£{{number_format($amount,2)}}</td>
+<td>{{$symbol}}{{number_format($amount,2)}}</td>
 </tr>
 
 <tr>
 <td></td>
 <td></td>
 <td>Total Amount</td>
-<td>£{{number_format($total_amount,2)}}</td>
+<td>{{$symbol}}{{number_format($total_amount,2)}}</td>
 </tr>
 
 	</tbody>

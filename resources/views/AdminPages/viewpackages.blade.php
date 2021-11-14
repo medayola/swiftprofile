@@ -45,7 +45,7 @@
             <blockquote class="blockquote my-20 fs-16 text-white"> {!! $pac->p_instruction !!} </blockquote>
             
             </div>
-            <div class="text-center">old price: <s>${{number_format($pac->p_old_price, 2) }}</s>, status: {{$pac->p_status}}</div>
+            <div class="text-center">@if($pac->p_old_price == '') @else old price: <s>${{number_format($pac->p_old_price, 2) }}</s>, @endif status: {{$pac->p_status}}</div>
           </div>
           </div>
         </div>

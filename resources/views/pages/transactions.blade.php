@@ -75,7 +75,7 @@
                                                     <td>{{$no}}</td>
                                                     <td>{{$tran->tran_order_id}}</td>
                                                    
-                                                    <td>£{{number_format($tran->amount)}}</td>
+                                                    <td>{{$symbol}}{{number_format($tran->amount)}}</td>
                                                     <td>{{$tran->ref_id}}</td>
                                                    
                                                     <td>{{$tran->created_at}}</td>

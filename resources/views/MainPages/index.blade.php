@@ -16,7 +16,7 @@
               <h6 class="theme-color">We are here for you</h6>
               <h1 class="dark-color font-alt">Ultimate platform to build strong profile for #Tech jobs in the UK, Ireland and Germany.</h1>
               <p>
-                At SwiftProfile, we will help you simulated learning, mentoring and a strong profile with or without previous background in Tech.
+                At SwiftProfile, we will help you with simulated learning, mentoring and a strong profile with or without previous background in Tech.
               </p>
               <div class="btn-bar">
                 <a class="m-btn m-btn-theme" href="#feature">Learn More</a>
@@ -34,6 +34,9 @@
 </main>
 
 
+<input type="hidden" name="code" id="code" value="{{$code}}">
+<input type="hidden" name="rate" id="rate" value="{{$rate}}">
+<input type="hidden" name="symbol" id="symbol" value="{{$symbol}}">
 
 
 
@@ -45,7 +48,7 @@
        <!--        <img src="static/img/video-bg.png" title="" alt=""> -->
               <!-- <a href="https://www.youtube.com/watch?v=RPVS8uH6UOU" class="icon popup-youtube"><i class="fas fa-play"></i></a> -->
   <!-- <iframe class="embed-responsive-item" src="static/video/v-1.mp4" allowfullscreen></iframe> -->
-              <video width="320" height="240" class="" poster="static/img/pic-1.png" controls>
+              <video width="320" height="240" class="" poster="static/img/pic-3.png" controls>
   <source src="static/video/v-1.mp4" type="video/mp4">
   <source src="static/video/v-1.mp4" type="video/ogg">
 Your browser does not support the video tag.
@@ -57,7 +60,7 @@ Your browser does not support the video tag.
               <h2 class="dark-color font-alt">About Us</p>
               <p style="font-weight: 400; color: #000;">There are over 2 million Tech jobs in the UK, Ireland and Germany that are yet to be filled. Getting into these jobs requires a strong skillset, resume, mentoring and profile that matches the job responsibilities.</p>
 
-            <p style="font-weight: 400; color: #000;">At Swift Profile, we will enhance you as a person to be qualified enough to apply to these role.</p>
+            <p style="font-weight: 400; color: #000;">At Swift Profile, we enhance individual/ people to be qualified for various Tech and non-Tech jobs.</p>
             <p style="font-weight: 400; color: #000;">Do not mistake us for Certification or Structured Learning Institute, We do it differently!! Our approach is to collaborate with you and get you into the Job.</p>
             <p style="font-weight: 400; color: #000;">We focus on the experience that gets you the job, not the experience that leaves you with just the theoretical knowledge.</p>
 
@@ -118,7 +121,7 @@ Your browser does not support the video tag.
                    <li class="nav-item">
                 <a class="nav-link theme-after" id="pills-ikerin-tab" data-toggle="pill" href="#pills-ikerin" role="tab" aria-controls="pills-ikerin" aria-selected="false">
                   <div class="icon"><i class="ti-folder"></i></div>
-                  <span>Referencing</span>
+                  <span>Consulting</span>
                 </a>
               </li>
 
@@ -132,14 +135,14 @@ Your browser does not support the video tag.
                     <div class="side-feature md-m-45px-t p-50px-r md-p-0px-r">
                       <div class="feature-content">
                         <h3 class="black-color font-alt">Our digital CV/ Resume that presents you just the right way<!-- <span class="number">01</span> --> </h3>
-                        <p>It is often said that your resume says a lot about you. It has the ability to project your personality and skillset ahead of being considered for an opportunity or interview. With our SP Digital Resume service, it will:</p>
+                        <p>It is often said that your resume says a lot about you. It has the ability to project your personality and skillset ahead of being considered for an opportunity or interview. Our SP Digital Resume service will:</p>
                         <ul class="check-list">
-                          <li><i class="fas fa-check"></i> Sets you up with the right opportunities</li>
-                          <li><i class="fas fa-check"></i> Project your technical and soft skill appropriate</li>
+                          <li><i class="fas fa-check"></i> Set you up with the right opportunities</li>
+                          <li><i class="fas fa-check"></i> Project your technical and soft skills appropriately </li>
                           <li><i class="fas fa-check"></i>Be structured to present your personality in the right way</li>
                         </ul>
                         <div class="read-more">
-                          <a class="m-btn m-btn-theme" href="#">Find Out more</a>
+                          <a class="m-btn m-btn-theme" href="javascript:void(0);" id="move_resume">Find Out more</a>
                         </div>
                       </div>
                     </div>
@@ -161,7 +164,7 @@ Your browser does not support the video tag.
                     <div class="side-feature md-m-45px-t p-50px-l md-p-0px-l">
                       <div class="feature-content">
                         <h3 class="black-color font-alt">Break into the Tech space with or without prior knowledge in Tech.<!-- <span class="number">02</span> --> </h3>
-                        <p>Not all Tech jobs requires coding!!! Our break into tech (BrinT) service is tailored to empower you with simulated experience that would help you get the right job that pays well than any other sector in UK, Ireland, Canada, US and Germany. 
+                        <p>Not all Tech jobs require coding!!! Our break into tech (BrinT) service is tailored to empower you with simulated experience that would help you get the right job that pays well than any other sector in UK, Ireland, Canada, US and Germany. 
 </p>
                         <ul class="check-list">
                           <li><i class="fas fa-check"></i> Project Management and Business Analysis</li>
@@ -171,7 +174,7 @@ Your browser does not support the video tag.
                           <li><i class="fas fa-check"></i> Technology Risk and IT Audit</li>
                         </ul>
                         <div class="read-more">
-                          <a class="m-btn m-btn-theme" href="#">Find Out more</a>
+                          <a class="m-btn m-btn-theme" href="javascript:void(0);" id="move_brint">Find Out more</a>
                         </div>
                       </div>
                     </div>
@@ -192,7 +195,7 @@ Your browser does not support the video tag.
                           <li><i class="fas fa-check"></i> Relatable experience for answering behavioural Interview questions (STAR)</li>
                         </ul>
                         <div class="read-more">
-                          <a class="m-btn m-btn-theme" href="#">Find Out more</a>
+                          <a class="m-btn m-btn-theme" href="javascript:void(0);" id="move_prep">Find Out more</a>
                         </div>
                       </div>
                     </div>
@@ -216,16 +219,17 @@ Your browser does not support the video tag.
                   <div class="col-lg-6">
                     <div class="side-feature md-m-45px-t p-50px-l md-p-0px-l">
                       <div class="feature-content">
-                        <h3 class="black-color font-alt">We will attest to your knowledge and prior experience.<!-- <span class="number">02</span> --> </h3>
-                        <p>For our clients without prior experience in Tech, it may be challenging to prove that you have worked in a particular role of choice before, limiting your chances of getting hired.</p>
-                        <p>Do not worry, we have a service that helps you bridge that gap.</p>
+                        <h3 class="black-color font-alt">We provide training and consulting services for corporate entities, and not for profit organisation.</h3>
+                        <p>Bridging skills gap through learning and development is important as new methodologies and tools evolves. For our corporate clients, we provide structured trainings sessions on different domains of information technology ranging from Cyber security to Technology Risk, IT Audit, Security Compliance and Cloud.</p>
+                        <p>Do not worry, we have a service that helps you bridge the gap.</p>
                         <ul class="check-list">
-                          <li><i class="fas fa-check"></i> Experience attestation </li>
-                          <li><i class="fas fa-check"></i> Role related prior experience and knowledge</li>
-                      <!--     <li><i class="fas fa-check"></i> Work faster with your tools in one place</li> -->
+                          <li><i class="fas fa-check"></i> Corporate Learning and Development</li>
+                          <li><i class="fas fa-check"></i> Technology Consulting</li>
+                          <li><i class="fas fa-check"></i> Project Management as a Service (PM-aaS)</li>
+                           <li><i class="fas fa-check"></i> IT Managed Services</li>
                         </ul>
                         <div class="read-more">
-                          <a class="m-btn m-btn-theme" href="#">Find Out more</a>
+                          <a class="m-btn m-btn-theme" href="javascript:void(0);" id="move_consulting">Find Out more</a>
                         </div>
                       </div>
                     </div>
@@ -276,7 +280,7 @@ Your browser does not support the video tag.
 
 
 
- <section id="packages" class="section gray-bg" style="background: #fff;">
+ <section id="packages" class="section gray-bg packaging" style="background: #fff;">
       <div class="container">
         <div class="row m-45px-b sm-m-25px-b justify-content-center">
           <div class="col-md-10 col-lg-8">
@@ -346,34 +350,16 @@ Your browser does not support the video tag.
 
         <div class="row" id="packages_body">
 
-          <!-- <div class="col-lg-3 col-md-6 m-15px-tb">
-            <div class="price-table">
-              <div class="icon">
-                <img src="static/img/bike.svg" title="" alt="">
-              </div>
-              <div class="pt-head">
-                <h6 class="dark-color">Starter</h6>
-                <div class="pt-price theme-color">
-                  $49<span>/Month</span>
-                </div>
-              </div>
-              <div class="pt-body">
-                <ul>
-                  <li> limited Submissions </li>
-                 
-                </ul>
-              </div>
-              <div class="pt-btn">
-                  <a href="#" class="m-btn m-btn-t-theme">Add</a><a href="#" class="m-btn m-btn-t-theme">View</a>
-                </div>
-            </div>
-          </div> --> <!-- col -->
+          
 
           
 
     
         </div> <!-- row -->
       </div>
+      <br />
+
+     <center> <a href="/packages" class="m-btn m-btn-theme">View More..</a> </center>
     </section>
 
 
@@ -406,7 +392,7 @@ Your browser does not support the video tag.
           <div class="col-6 col-md-6 col-lg-3 m-15px-tb">
             <div class="counter-col">
               <div class="counter-data">
-                <div class="count theme-color" data-to="210" data-speed="210">210+</div>
+                <div class="count theme-color" data-to="250" data-speed="250">250+</div>
                 <h6>Projects Completed</h6>
               </div>
             </div> <!-- count col -->
@@ -415,7 +401,7 @@ Your browser does not support the video tag.
           <div class="col-6 col-md-6 col-lg-3 m-15px-tb">
             <div class="counter-col">
               <div class="counter-data">
-                <div class="count theme-color" data-to="25" data-speed="25">25+</div>
+                <div class="count theme-color" data-to="15" data-speed="15">15+</div>
                 <h6>Experts</h6>
               </div>
             </div> <!-- count col -->
@@ -424,7 +410,7 @@ Your browser does not support the video tag.
           <div class="col-6 col-md-6 col-lg-3 m-15px-tb">
             <div class="counter-col">
               <div class="counter-data">
-                <div class="count theme-color" data-to="120" data-speed="120">270+</div>
+                <div class="count theme-color" data-to="100" data-speed="100">100+</div>
                 <h6>Career Switch</h6>
               </div>
             </div> <!-- count col -->
@@ -598,7 +584,18 @@ Your browser does not support the video tag.
 <script type="text/javascript">
     $(document).ready(function(){
 
+  function addCommas(nStr){
 
+    nStr +='';
+    x = nStr.split('.');
+    x1 = x[0];
+    x2 = x.length > 1 ? '.' + x[1] : '';
+    var rgx = /(\d+)(\d{3})/;
+    while(rgx.test(x1)){
+      x1 = x1.replace(rgx, '$1' + ',' + '$2');
+    }
+    return x1 + x2;
+  }
 
 
 $('body').delegate('#testimony', 'click', function(){
@@ -652,7 +649,7 @@ function Calculate(){
     $('#total_amount_in_cart').empty();
     $('#total_in_cart').empty();
 
-    $('#total_amount_in_cart').html(data.total_amount);
+    $('#total_amount_in_cart').html(data.symbol+''+data.total_amount);
     $('#total_in_cart').html(data.total_num);
 
           }
@@ -661,6 +658,9 @@ function Calculate(){
 
 }
 
+ var code = $('#code').val();
+    var rate = $('#rate').val();
+    var symbol = $('#symbol').val();
 
 
 fetchPackages();
@@ -698,8 +698,20 @@ var cart = '<a href="javascript:void(0);" class="btn btn-danger" id="remove_from
   var cart_status = 1;        
         }
 
+            var price_1 = rate * value.p_price;
+        var price = Math.ceil(price_1);
 
-              var packages_body = '<div class="col-lg-3 col-md-6 m-15px-tb"><div class="price-table"><div class="icon"><img src="images/product_images/'+value.p_icon+'" title="" alt=""></div><div class="pt-head"><h6 class="dark-color">'+value.p_name+'</h6><div class="pt-price theme-color">£'+value.p_price+'<span>/<s>£'+value.p_old_price+'</s></span></div></div><div class="pt-body"><ul><li> '+value.category_name+' </li></ul></div><div class="pt-btn">'+cart+'<a href="javascript:void(0);" class="btn btn-primary" id="view_package" data-text="'+value.p_desc+'" data-title="'+value.p_name+'">View</a></div></div></div>';
+        if (value.p_old_price == '') {
+          older = '';
+        }else{
+          var old_price_1 = rate * value.p_old_price;
+        var old_price = Math.ceil(old_price_1);
+          older = '<span>/<s>'+symbol+''+addCommas(old_price)+'</s></span>';
+          
+        }
+
+
+              var packages_body = '<div class="col-lg-3 col-md-6 m-15px-tb"><div class="price-table"><div class="icon" style="background: #fff;"><img src="images/product_images/'+value.p_icon+'" title="" alt=""></div><div class="pt-head"><h6 class="dark-color">'+value.p_name+'</h6><div class="pt-price theme-color">'+symbol+''+addCommas(price)+''+older+'</div></div><div class="pt-body"><ul><li> '+value.category_name+' </li></ul></div><div class="pt-btn">'+cart+'<a href="javascript:void(0);" class="btn btn-primary" id="view_package" data-text="'+value.p_desc+'" data-title="'+value.p_name+'">View</a></div></div></div>';
 
               $('#packages_body').append(packages_body);
  
@@ -1076,6 +1088,63 @@ swal("Opps!",data, "error");
 
 
 });
+
+
+
+
+
+
+
+
+
+
+
+    $("#move_resume").click(function() {
+    $('html,body').animate({
+        scrollTop: $(".packaging").offset().top},
+        'slow');
+
+    $('#p_cat_id').val(2);
+    fetchPackages("",2);
+});
+
+
+
+    $("#move_brint").click(function() {
+    $('html,body').animate({
+        scrollTop: $(".packaging").offset().top},
+        'slow');
+
+    $('#p_cat_id').val(1);
+    fetchPackages("",1);
+});
+
+
+
+
+
+    $("#move_prep").click(function() {
+    $('html,body').animate({
+        scrollTop: $(".packaging").offset().top},
+        'slow');
+
+    $('#p_cat_id').val(3);
+    fetchPackages("",3);
+});
+
+
+
+
+
+   $("#move_consulting").click(function() {
+    $('html,body').animate({
+        scrollTop: $(".packaging").offset().top},
+        'slow');
+
+    $('#p_cat_id').val(4);
+    fetchPackages("",4);
+});
+
 
 
 

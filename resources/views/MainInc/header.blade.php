@@ -67,7 +67,7 @@
                                         </form>
                                             </a></li>
             @endguest
-<li><a class="nav-link-btn" href="{{route('user.cart')}}" style="color: #fff; background: blue;"><span id="total_in_cart">0</span> <i class="fa fa-shopping-cart"></i> £<span id="total_amount_in_cart">0.00</span></a></li>
+<li><a class="nav-link-btn" href="{{route('user.cart')}}" style="color: #fff; background: blue;"><span id="total_in_cart">0</span> <i class="fa fa-shopping-cart"></i> <span id="total_amount_in_cart">0.00</span></a></li>
           </ul>
         </div>
         <!-- / -->

@@ -40,13 +40,13 @@
         <div class="col-xl-4 col-lg-5">
           <div class="card text-center">
             <div class="card-body">
-              <img src="../../../images/avatar/avatar-13.png" class="bg-light w-100 h-100 rounded-circle avatar-lg img-thumbnail" alt="profile-image">
+              <img src="../../../images/avatar/{{auth()->user()->icon}}" class="bg-light w-100 h-100 rounded-circle avatar-lg img-thumbnail" alt="profile-image">
 
               <h4 class="mb-0 mt-2">{{auth()->user()->name}}</h4>
               <p class="text-muted fs-14">{{auth()->user()->email}}</p>
 
 
-              <p class="">wallet: £{{number_format(auth()->user()->wallet,2)}}</p>
+              <p class="">wallet: {{$symbol}}{{number_format(auth()->user()->wallet,2)}}</p>
               
               <div class="text-start mt-3">
                <!--  <p class="header-title mb-2"><strong>About Me :</strong></p> -->
@@ -83,8 +83,8 @@
           </div> <!-- end card -->
 
           <!-- Messages-->
-         <!--  <div class="card">
-            <div class="card-body"> -->
+          <div class="card">
+            <div class="card-body">
         <!--       <div class="dropdown float-end">
                 <a href="#" class="dropdown-toggle no-caret" data-bs-toggle="dropdown" aria-expanded="false">
                   <i class="mdi mdi-dots-vertical"></i>
@@ -98,74 +98,29 @@
               </div> -->
 
 
-             <!--  <h4 class="header-title mb-3">Contact</h4> -->
+              <h4 class="header-title mb-3 text-center"><button class="btn btn-danger btn-sm" id="hide_avatar">hide</button> <button class="btn btn-success btn-sm" id="show_avatar" style="display: none;">show</button> Avatars</h4>
 
-  <!--             <div>
-                <div class="d-flex align-items-center mb-30">
-                  <div class="me-15">
-                    <img src="../../../images/avatar/avatar-1.png" class="bg-primary-light avatar avatar-lg rounded-circle" alt="">
-                  </div>
-                  <div class="d-flex flex-column flex-grow-1">
-                    <a href="#" class="text-dark hover-primary mb-1 fs-16">Sophia</a>
-                    <span class="text-mute fs-12">Project Manager</span>
-                  </div>
-                  <div>
-                    <a href="#" class="btn btn-sm btn-primary-light">Reply</a>
-                  </div>
-                </div>
-                <div class="d-flex align-items-center mb-30">
-                  <div class="me-15">
-                    <img src="../../../images/avatar/avatar-2.png" class="bg-primary-light avatar avatar-lg rounded-circle" alt="">
-                  </div>
-                  <div class="d-flex flex-column flex-grow-1">
-                    <a href="#" class="text-dark hover-danger mb-1 fs-16">Mason</a>
-                    <span class="text-mute fs-12">Art Director</span>
-                  </div>
-                  <div>
-                    <a href="#" class="btn btn-sm btn-primary-light">Reply</a>
-                  </div>
-                </div>
-                <div class="d-flex align-items-center mb-30">
-                  <div class="me-15">
-                    <img src="../../../images/avatar/avatar-3.png" class="bg-primary-light avatar avatar-lg rounded-circle" alt="">
-                  </div>
-                  <div class="d-flex flex-column flex-grow-1">
-                    <a href="#" class="text-dark hover-success mb-1 fs-16">Emily</a>
-                    <span class="text-mute fs-12">Sales Manager</span>
-                  </div>
-                  <div>
-                    <a href="#" class="btn btn-sm btn-primary-light">Reply</a>
-                  </div>
-                </div>
-                <div class="d-flex align-items-center mb-30">
-                  <div class="me-15">
-                    <img src="../../../images/avatar/avatar-4.png" class="bg-primary-light avatar avatar-lg rounded-circle" alt="">
-                  </div>
-                  <div class="d-flex flex-column flex-grow-1">
-                    <a href="#" class="text-dark hover-info mb-1 fs-16">Daniel</a>
-                    <span class="text-mute fs-12">Creative Head</span>
-                  </div>
-                  <div>
-                    <a href="#" class="btn btn-sm btn-primary-light">Reply</a>
-                  </div>
-                </div>
-                <div class="d-flex align-items-center">
-                  <div class="me-15">
-                    <img src="../../../images/avatar/avatar-5.png" class="bg-primary-light avatar avatar-lg rounded-circle" alt="">
-                  </div>
-                  <div class="d-flex flex-column flex-grow-1">
-                    <a href="#" class="text-dark hover-warning mb-1 fs-16">Natalie</a>
-                    <span class="text-mute fs-12">QA Managers</span>
-                  </div>
-                  <div>
-                    <a href="#" class="btn btn-sm btn-primary-light">Reply</a>
-                  </div>
-                </div>
-              </div> -->
-          <!--   </div> --> <!-- end card-body-->
-          <!-- </div>  --><!-- end card-->
+              <div id="avatars">
+                <div class="row">
+                  @foreach($icons as $icon)
+         <div class="col-md-3 col-sm-3"><img src="{{asset('images/avatar/'.$icon->icon_name) }}" alt="{{$icon->icon_name}}" class="rounded bg-danger-light w-150" width="100">
+          <button class="btn btn-primary btn-sm" id="use_this" data-icon="{{$icon->icon_name}}">use</button>
+         </div> 
 
-        </div> <!-- end col-->
+        
+         @endforeach
+
+
+         </div>
+
+
+
+
+              </div> 
+            </div> 
+          </div>  
+
+        </div> 
 
         <div class="col-xl-8 col-lg-7">
           <div class="card bg-twitter">
@@ -239,8 +194,8 @@
                                                    
                                                     <td>{{$coup->percentage}}</td>
                                                     <td>{{$coup->order_unique_id}}</td>
-                                                    <td>£{{number_format($coup->total_amount + $coup->charges)}}</td>
-                                                    <td>£{{number_format($coup->amount_paid)}}</td>
+                                                    <td>{{$symbol}}{{number_format($coup->total_amount)}}</td>
+                                                    <td>{{$symbol}}{{number_format($coup->amount_paid)}}</td>
                                                     <td>{{date('Y-M-d', strtotime($coup->time_created))}}</td>
                                                     
 
@@ -303,7 +258,7 @@
                                                    
                                                     <td>{{$ref->percentage}}</td>
                                                     
-                                                    <td>£{{number_format($ref->amount)}}</td>
+                                                    <td>{{$symbol}}{{number_format($ref->amount)}}</td>
                                                     <td>{{date('Y-M-d', strtotime($ref->time_created))}}</td>
                                                     
 
@@ -381,6 +336,98 @@ var _tokens = $('input[name=_token]').val();
 $('#coupons_datatable').DataTable();
 $('#referral_datatable').DataTable();
 
+
+$('#hide_avatar').click(function(){
+
+  $('#avatars').hide();
+  $('#show_avatar').show();
+$('#hide_avatar').hide();
+
+});
+
+$('#show_avatar').click(function(){
+
+  $('#avatars').show();
+  $('#hide_avatar').show();
+$('#show_avatar').hide();
+});
+
+
+
+
+$('body').delegate('#use_this', 'click', function(e){
+
+    e.preventDefault();
+    var icon = $(this).data('icon');
+
+  
+
+
+swal({
+      title: "Are you sure?",
+      text:"",
+      icon: "warning",
+      buttons: [
+        'No, cancel it!',
+        'Yes, I am sure!'
+      ],
+      dangerMode: true,
+    }).then(function(isConfirm) {
+      if (isConfirm) {
+
+       
+        $.ajax({
+
+    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},    
+    url:"{{route('user.changeavatar')}}",
+    method:"POST",
+    data:{icon:icon,_tokens:_tokens},
+    success:function(data){
+
+    //console.log(data)
+    
+
+    if (data == 'success') {
+    swal({
+    title: "Success!",
+    text: "Activated Successfully",
+    icon: "success",
+    timer: 3000,
+    showConfirmButton: false
+
+  })
+     $('.overlays').hide();
+     window.location.reload();
+    }else{
+          swal({
+    title: "Opps!",
+    text: data,
+    icon: "error",
+    timer: 3000,
+    showConfirmButton: false
+
+  })
+ $('.overlays').hide();
+    }
+    
+    
+       
+    }
+
+})       
+
+
+
+      
+      } else {
+        swal("Cancelled", "No data was sent to database" ,"info");
+      }
+    })
+
+
+    //}
+
+});
 
 
 
