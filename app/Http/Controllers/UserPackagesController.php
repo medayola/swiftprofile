@@ -376,11 +376,23 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
 
   $total_amount = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->sum('p_price');
 
-  $half = $total_amount / 2;
+  $new_total_amount = $total_amount * $rate;
+
+  if ($request->payment_status == 'first payment' AND $new_total_amount < 400) {
+
+    Session::flash('error', 'Sorry 3-times payment apply only to payment of '.$symbol.'400 and above Thanks!');
+          
+            return redirect('/user/checkout');
+  }
+
+  $half = $new_total_amount / 2;
+  $first_payment = $new_total_amount / 3;
 
   if ($request->payment_status == 'full') {
 
- $char = (2.90/100) * $total_amount + 0.50;
+ $char = (2.90/100) * $new_total_amount + 0.50;
+  }else if($request->payment_status == 'first payment'){
+    $char = (2.90/100) * $first_payment + 0.50;
   }else{
     $char = (2.90/100) * $half + 0.50;
   }
@@ -404,27 +416,32 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
           $code = $c->percentage;
         }
 
-          $code_cal = ($code/100) * $total_amount;
+          $code_cal = ($code/100) * $new_total_amount;
           $code_cal_new = ceil($code_cal);
 
        }
 
-              if ($request->payment_status == 'full') {
+    if ($request->payment_status == 'full') {
     
-  $amount = ceil($total_amount - $code_cal_new * $rate);
+  $amount = ceil($new_total_amount - $code_cal_new);
+  }else if($request->payment_status == 'first payment'){
+    $amount = ceil($first_payment - $code_cal_new);
   }else{
-     $amount = ceil($half - $code_cal_new * $rate);
+     $amount = ceil($half - $code_cal_new);
   }
     
 
 
       
         }else{
+
            if ($request->payment_status == 'full') {
     
-  $amount = ceil($total_amount * $rate);
+  $amount = ceil($new_total_amount);
+  }else if($request->payment_status == 'first payment'){
+$amount = ceil($first_payment);
   }else{
-     $amount = ceil($half * $rate);
+     $amount = ceil($half);
   }
      
        }
@@ -458,11 +475,16 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
           $order = new Orders;
           $order->order_user_id = auth()->user()->id;
           $order->order_unique_id = $order_id;
-          $order->total_amount = ceil($total_amount * $rate);
+          $order->total_amount = $new_total_amount;
           $order->charges = $charge;
           $order->amount_paid = $amount;
           $order->selected = $total_count;
-          $order->payment_status = $request->payment_status;
+          if ($request->payment_status == 'first payment') {
+           $order->payment_status = 'first payment';
+          }else{
+            $order->payment_status = $request->payment_status;
+          }
+          
           $order->order_status = 'processing';
 
           if ($request->coupon_code == '') {
@@ -928,6 +950,284 @@ public function deleteuploadcvfile(Request $request){
 
         }
     }
+
+
+
+
+
+
+public function secondpayment($order_id){
+  $title = "Second Payment";
+
+ //Mail::to(auth()->user()->email, auth()->user()->name)->send(new BalanceMail(auth()->user()->name,2000,'FKJLKFJK', 'user'));
+
+    $orders = Orders::where('order_unique_id', $order_id)->where('order_user_id', auth()->user()->id)->get();
+
+  foreach ($orders as $key) {
+    $id = $key->order_id;
+  }
+
+ $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+            
+  $order = Orders::find($id);
+
+  return view('pages.secondpayment')->with('title', $title)->with('order',$order)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
+
+
+}
+
+
+
+
+public function secondpaymentpay(Request $request){
+
+     $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+    $order = Orders::find($request->order_id);
+    if ($order->coupon == '') {
+     $three = $order->total_amount - $order->amount_paid;
+  }else{
+    
+    $code_cal = ($order->coupon_percentage/100) * $order->total_amount;
+    $code_cal_new = ceil($code_cal);
+    $amount_use = $order->total_amount - $code_cal_new;
+     $three = $amount_use - $order->amount_paid;
+  }
+    $half = $three / 2;
+    $old_amount_paid = $order->amount_paid;
+    $old_charges = $order->charges;
+    $char = (2.90/100) * $half + 0.50;
+    $charge = ceil($char);
+
+    $amount = $half;
+    $new_amount_paid = $amount + $old_amount_paid;
+    $new_charges = $old_charges + $charge;
+
+      //////////////////////////////////////////////////////////////////////////////////////////////
+
+       Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
+        $pay = Stripe\Charge::create ([
+                "amount" => $amount * 100,
+                "currency" => $code,
+                "source" => $request->stripeToken,
+                "description" => $order->order_unique_id
+                
+        ]);
+
+        if ($pay->status == 'succeeded'){
+
+          $order->amount_paid = $new_amount_paid;
+          $order->charges = $new_charges;
+          $order->payment_status = 'second payment';
+          $order->user_notify = 0;
+          $order->admin_notify = 1;
+          $save = $order->save();
+
+          if ($save) {
+          
+
+            //////////////////////////////////////////////////////////////////////////////
+
+
+          $trans = new Transactions;
+          $trans->tran_order_id = $order->order_unique_id;
+          $trans->tran_user_id = auth()->user()->id;
+          $trans->amount = $amount;
+          $trans->ref_id = $pay->balance_transaction;
+          $trans->save();
+
+
+ //////////////////////////////////////
+
+ ////////////////////////////////////////////////////////
+  Mail::to(auth()->user()->email, auth()->user()->name)->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'user'));
+
+  // Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
+  
+    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
+////////////////////////////////////////////////////////
+Session::flash('success', 'Your transaction was successful'); 
+  return redirect('/user/invoice/'.$order->order_unique_id);
+
+          }else{
+            Session::flash('error', 'Transaction Failed, Please Try Again Later!');
+          
+        return redirect('/user/balance/'.$order->order_unique_id);
+          }
+
+        }else{
+
+           Session::flash('error', 'Transaction Failed, Please Try Again Later!');
+          
+        return redirect('/user/balance/'.$order->order_unique_id);
+
+        }
+
+
+
+  }
+
+
+
+
+
+
+
+
+  public function thirdpayment($order_id){
+  $title = "Last Payment";
+
+ //Mail::to(auth()->user()->email, auth()->user()->name)->send(new BalanceMail(auth()->user()->name,2000,'FKJLKFJK', 'user'));
+
+    $orders = Orders::where('order_unique_id', $order_id)->where('order_user_id', auth()->user()->id)->get();
+
+  foreach ($orders as $key) {
+    $id = $key->order_id;
+  }
+
+ $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+            
+  $order = Orders::find($id);
+
+  return view('pages.thirdpayment')->with('title', $title)->with('order',$order)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
+
+
+}
+
+
+
+
+
+public function thirdpaymentpay(Request $request){
+
+     $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+    $order = Orders::find($request->order_id);
+  //   if ($order->coupon == '') {
+  //    $three = $order->total_amount - $order->amount_paid;
+  // }else{
+    
+  //   $code_cal = ($order->coupon_percentage/100) * $order->total_amount;
+  //   $code_cal_new = ceil($code_cal);
+  //   $amount_use = $order->total_amount - $code_cal_new;
+  //    $three = $amount_use - $order->amount_paid;
+  // }
+    $half = $order->total_amount / 3;
+    $old_amount_paid = $order->amount_paid;
+    $old_charges = $order->charges;
+    $char = (2.90/100) * $half + 0.50;
+    $charge = ceil($char);
+
+    $amount = $half;
+    $new_amount_paid = $amount + $old_amount_paid;
+    $new_charges = $old_charges + $charge;
+
+      //////////////////////////////////////////////////////////////////////////////////////////////
+
+       Stripe\Stripe::setApiKey(env('STRIPE_SECRET'));
+        $pay = Stripe\Charge::create ([
+                "amount" => $amount * 100,
+                "currency" => $code,
+                "source" => $request->stripeToken,
+                "description" => $order->order_unique_id
+                
+        ]);
+
+        if ($pay->status == 'succeeded'){
+
+          $order->amount_paid = $new_amount_paid;
+          $order->charges = $new_charges;
+          $order->payment_status = 'full';
+          $order->user_notify = 0;
+          $order->admin_notify = 1;
+          $save = $order->save();
+
+          if ($save) {
+          
+
+            //////////////////////////////////////////////////////////////////////////////
+
+
+          $trans = new Transactions;
+          $trans->tran_order_id = $order->order_unique_id;
+          $trans->tran_user_id = auth()->user()->id;
+          $trans->amount = $amount;
+          $trans->ref_id = $pay->balance_transaction;
+          $trans->save();
+
+
+ //////////////////////////////////////
+
+ ////////////////////////////////////////////////////////
+  Mail::to(auth()->user()->email, auth()->user()->name)->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'user'));
+
+  // Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
+  
+    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
+////////////////////////////////////////////////////////
+Session::flash('success', 'Your transaction was successful'); 
+  return redirect('/user/invoice/'.$order->order_unique_id);
+
+          }else{
+            Session::flash('error', 'Transaction Failed, Please Try Again Later!');
+          
+        return redirect('/user/balance/'.$order->order_unique_id);
+          }
+
+        }else{
+
+           Session::flash('error', 'Transaction Failed, Please Try Again Later!');
+          
+        return redirect('/user/balance/'.$order->order_unique_id);
+
+        }
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
 
 
 

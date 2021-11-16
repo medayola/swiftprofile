@@ -1,222 +1,163 @@
-<?php
+    <?php
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+    /*
+    |--------------------------------------------------------------------------
+    | Web Routes
+    |--------------------------------------------------------------------------
+    |
+    | Here is where you can register web routes for your application. These
+    | routes are loaded by the RouteServiceProvider within a group which
+    | contains the "web" middleware group. Now create something great!
+    |
+    */
 
-Route::get('/test', function () {
-    //return view('welcome');
+    Route::get('/test', function () {
+        //return view('welcome');
 
-    //return letterCount("i want apple");
-   // return PHP_INT_MIN + -19;
+        //return letterCount("i want apple");
+       // return PHP_INT_MIN + -19;
 
-// $arr = array(3, -1, -1, 4, 3, -1);
-// $count = count($arr);
-// $max_sum = maxSubArraySum($arr, $count);
+    // $arr = array(3, -1, -1, 4, 3, -1);
+    // $count = count($arr);
+    // $max_sum = maxSubArraySum($arr, $count);
 
-// echo "Maximum contiguous sum is ".$max_sum;
-
-
-
-// $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
-// echo $xml->geoplugin_countryName;
+    // echo "Maximum contiguous sum is ".$max_sum;
 
 
-// echo "<pre>";
-// foreach ($xml as $key => $value)
-// {
-//     echo $key , "= " , $value ,  " \n" ;
-// }
-// echo "</pre>";
 
-echo Bigtest('HELLO GUYS');
+    // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
+    // echo $xml->geoplugin_countryName;
 
+
+    // echo "<pre>";
+    // foreach ($xml as $key => $value)
+    // {
+    //     echo $key , "= " , $value ,  " \n" ;
+    // }
+    // echo "</pre>";
+
+        $amount = 2760;
+         echo $three = $amount / 3;
+
+     echo $per = (10/100) * $amount;
+     $new = $three - $per;
 
     
-});
 
 
 
-function Bigtest($str){
-
-   
-$map = new \Ds\Map();
-
-$map->put("a", 1);
-$map->put("b", 2);
-$map->put("c", 3);
-
-print_r($map);
+        
+    });
 
 
 
+    function Bigtest($str){
 
-   
+       
+    $map = new \Ds\Map();
 
+    $map->put("a", 1);
+    $map->put("b", 2);
+    $map->put("c", 3);
+
+    print_r($map);
+
+
+
+
+       
+
+         
+    }
+
+
+
+    function maxSubArraySum($arr, $count)
+    {
+        $max_so_far = PHP_INT_MIN;
+        $max_ending_here = 0;
      
-}
-
-
-
-function maxSubArraySum($arr, $count)
-{
-    $max_so_far = PHP_INT_MIN;
-    $max_ending_here = 0;
- 
-    for ($i = 0; $i < $count; $i++)
-    {
-        $max_ending_here = $max_ending_here + $arr[$i];
-        if ($max_so_far < $max_ending_here){
-            $max_so_far = $max_ending_here;
-        }
- 
-        if ($max_ending_here < 0){
-            $max_ending_here = 0;
-        }
-    }
-
-    return $max_so_far;
-}
-
-
-
-
-
-function getRealIpAddr()
-{
-    if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
-    {
-      $ip=$_SERVER['HTTP_CLIENT_IP'];
-    }
-    elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
-    {
-      $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
-    }
-    else
-    {
-      $ip=$_SERVER['REMOTE_ADDR'];
-    }
-    return $ip;
-}
-
-
-
-
-function letterCount($str){
-
-	//$arr = [];
-	$str = strtolower($str);
-    $arr = explode(" ", $str);
-    //return count($arr);
-    $count = 0;
-    $word = "-1";
-
-    for ($i=0; $i < sizeof($arr); $i++) { 
-    	//echo strlen($arr[$i]);
-		for ($j=0; $j < strlen($arr[$i]); $j++) { 
-
-					$new_count = 0;
-
-				for ($k= $j + 1; $k < strlen($arr[$i]); $k++) { 
-
-						 if ($arr[$i][$j] === $arr[$i][$k]){
-
-							$new_count += 1;
-
-
-                 		}  
-
-            		}
-
-             		if ($new_count > $count) {
-                			$count = $new_count;
-                			$word = $arr[$i];
+        for ($i = 0; $i < $count; $i++)
+        {
+            $max_ending_here = $max_ending_here + $arr[$i];
+            if ($max_so_far < $max_ending_here){
+                $max_so_far = $max_ending_here;
             }
-			
-	}		
+     
+            if ($max_ending_here < 0){
+                $max_ending_here = 0;
+            }
+        }
 
+        return $max_so_far;
+    }
 
-}
 
-    	
 
-return $word;
-    
 
-	}
 
+    function getRealIpAddr()
+    {
+        if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
+        {
+          $ip=$_SERVER['HTTP_CLIENT_IP'];
+        }
+        elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
+        {
+          $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
+        }
+        else
+        {
+          $ip=$_SERVER['REMOTE_ADDR'];
+        }
+        return $ip;
+    }
 
 
 
 
+    function letterCount($str){
 
+    	//$arr = [];
+    	$str = strtolower($str);
+        $arr = explode(" ", $str);
+        //return count($arr);
+        $count = 0;
+        $word = "-1";
 
-Route::get('/', 'MainController@index')->name('main.home');
-Route::get('/home', 'MainController@index')->name('main.home');
-Route::get('/packages', 'MainController@packages')->name('main.packages');
-Route::post('/fetchPackages_page', 'MainController@fetchPackages_page')->name('main.fetchPackages_page');
-Route::post('/contactuspost', 'MainController@contactuspost')->name('main.contactuspost');
+        for ($i=0; $i < sizeof($arr); $i++) { 
+        	//echo strlen($arr[$i]);
+    		for ($j=0; $j < strlen($arr[$i]); $j++) { 
 
-Route::get('/under', 'MainController@under')->name('main.under');
-Route::post('/fetchPackages', 'MainController@fetchPackages')->name('main.fetchPackages');
-Route::post('/addTocart', 'MainController@addTocart')->name('main.addTocart');
-Route::post('/removeFromcart', 'MainController@removeFromcart')->name('main.removeFromcart');
-Route::post('/logMeIn', 'MainController@logMeIn')->name('main.logMeIn');
-Route::post('/RegisterMe', 'MainController@RegisterMe')->name('main.RegisterMe');
-Route::post('/Calculate', 'MainController@Calculate')->name('main.Calculate');
-Route::post('/fetchcountries', 'MainController@fetchcountries')->name('main.fetchcountries');
+    					$new_count = 0;
 
+    				for ($k= $j + 1; $k < strlen($arr[$i]); $k++) { 
 
+    						 if ($arr[$i][$j] === $arr[$i][$k]){
 
-//User
-//Dashboard
+    							$new_count += 1;
 
-Auth::routes();
 
-Route::get('/home', 'DashboardController@index')->name('home');
-Route::get('/user/dashboard', ['as' => 'user.dashboard', 'uses' => 'DashboardController@index']);
+                     		}  
 
-//Verify
+                		}
 
-Route::get('user/verification/{code}/{id}', ['as' => 'user.verify', 'uses' => 'DashboardController@verify']);
+                 		if ($new_count > $count) {
+                    			$count = $new_count;
+                    			$word = $arr[$i];
+                }
+    			
+    	}		
 
-//Password Reset
-Route::get('/user/passwordreset', ['as' => 'user.passwordreset', 'uses' => 'DashboardController@passwordreset']);
-Route::post('/user/resetpassword', ['as' => 'user.resetpassword', 'uses' => 'DashboardController@resetpassword']);
 
-Route::get('/user/profilesettings', ['as' => 'user.profilesettings', 'uses' => 'DashboardController@profilesettings']);
-Route::post('/user/updateprofile', ['as' => 'user.updateprofile', 'uses' => 'DashboardController@updateprofile']);
-Route::get('/user/profile', ['as' => 'user.profile', 'uses' => 'DashboardController@profile']);
-Route::post('/user/changeavatar', ['as' => 'user.changeavatar', 'uses' => 'DashboardController@changeavatar']);
+    }
 
-//Packages
-Route::get('/user/packages', ['as' => 'user.packages', 'uses' => 'UserPackagesController@index']);
-Route::post('/user/fetchpackages', ['as' => 'user.fetchpackages', 'uses' => 'UserPackagesController@fetch']);
-Route::post('/user/addTocart', ['as' => 'user.addTocart', 'uses' => 'UserPackagesController@addTocart']);
-Route::post('/user/removeFromcart', ['as' => 'user.removeFromcart', 'uses' => 'UserPackagesController@removeFromcart']);
-Route::post('/user/Calculate', ['as' => 'user.Calculate', 'uses' => 'UserPackagesController@Calculate']);
-Route::get('/user/cart', ['as' => 'user.cart', 'uses' => 'UserPackagesController@cart']);
-Route::get('/user/checkout', ['as' => 'user.checkout', 'uses' => 'UserPackagesController@checkout']);
-Route::post('/user/pay', ['as' => 'user.pay', 'uses' => 'UserPackagesController@pay']);
-Route::get('/user/record', ['as' => 'user.record', 'uses' => 'UserPackagesController@record']);
-Route::get('/user/transactions', ['as' => 'user.transactions', 'uses' => 'UserPackagesController@transactions']);
-Route::get('/user/transactions', ['as' => 'user.transactions', 'uses' => 'UserPackagesController@transactions']);
-Route::get('/user/invoice/{order_id}', ['as' => 'user.invoice', 'uses' => 'UserPackagesController@invoice']);
-Route::get('/user/start/{order_id}', ['as' => 'user.start', 'uses' => 'UserPackagesController@start']);
-Route::get('/user/balance/{order_id}', ['as' => 'user.balance', 'uses' => 'UserPackagesController@balance']);
-Route::post('/user/balanceup', ['as' => 'user.balanceup', 'uses' => 'UserPackagesController@balanceup']);
-Route::get('/user/cv/{category_id}/{order_id}', ['as' => 'user.cv', 'uses' => 'UserPackagesController@cv']);
-Route::post('/user/uploadcvfile', ['as' => 'user.uploadcvfile', 'uses' => 'UserPackagesController@uploadcvfile']);
-Route::post('/user/deleteuploadcvfile', ['as' => 'user.deleteuploadcvfile', 'uses' => 'UserPackagesController@deleteuploadcvfile']);
+        	
 
+    return $word;
+        
 
+    	}
 
 
 
@@ -224,113 +165,194 @@ Route::post('/user/deleteuploadcvfile', ['as' => 'user.deleteuploadcvfile', 'use
 
 
 
+    Route::get('/', 'MainController@index')->name('main.home');
+    Route::get('/home', 'MainController@index')->name('main.home');
+    Route::get('/packages', 'MainController@packages')->name('main.packages');
+    Route::post('/fetchPackages_page', 'MainController@fetchPackages_page')->name('main.fetchPackages_page');
+    Route::post('/contactuspost', 'MainController@contactuspost')->name('main.contactuspost');
 
+    Route::get('/under', 'MainController@under')->name('main.under');
+    Route::post('/fetchPackages', 'MainController@fetchPackages')->name('main.fetchPackages');
+    Route::post('/addTocart', 'MainController@addTocart')->name('main.addTocart');
+    Route::post('/removeFromcart', 'MainController@removeFromcart')->name('main.removeFromcart');
+    Route::post('/logMeIn', 'MainController@logMeIn')->name('main.logMeIn');
+    Route::post('/RegisterMe', 'MainController@RegisterMe')->name('main.RegisterMe');
+    Route::post('/Calculate', 'MainController@Calculate')->name('main.Calculate');
+    Route::post('/fetchcountries', 'MainController@fetchcountries')->name('main.fetchcountries');
 
 
 
+    //User
+    //Dashboard
 
+    Auth::routes();
 
+    Route::get('/home', 'DashboardController@index')->name('home');
+    Route::get('/user/dashboard', ['as' => 'user.dashboard', 'uses' => 'DashboardController@index']);
 
+    //Verify
 
+    Route::get('user/verification/{code}/{id}', ['as' => 'user.verify', 'uses' => 'DashboardController@verify']);
 
+    //Password Reset
+    Route::get('/user/passwordreset', ['as' => 'user.passwordreset', 'uses' => 'DashboardController@passwordreset']);
+    Route::post('/user/resetpassword', ['as' => 'user.resetpassword', 'uses' => 'DashboardController@resetpassword']);
 
+    Route::get('/user/profilesettings', ['as' => 'user.profilesettings', 'uses' => 'DashboardController@profilesettings']);
+    Route::post('/user/updateprofile', ['as' => 'user.updateprofile', 'uses' => 'DashboardController@updateprofile']);
+    Route::get('/user/profile', ['as' => 'user.profile', 'uses' => 'DashboardController@profile']);
+    Route::post('/user/changeavatar', ['as' => 'user.changeavatar', 'uses' => 'DashboardController@changeavatar']);
 
+    //Packages
+    Route::get('/user/packages', ['as' => 'user.packages', 'uses' => 'UserPackagesController@index']);
+    Route::post('/user/fetchpackages', ['as' => 'user.fetchpackages', 'uses' => 'UserPackagesController@fetch']);
+    Route::post('/user/addTocart', ['as' => 'user.addTocart', 'uses' => 'UserPackagesController@addTocart']);
+    Route::post('/user/removeFromcart', ['as' => 'user.removeFromcart', 'uses' => 'UserPackagesController@removeFromcart']);
+    Route::post('/user/Calculate', ['as' => 'user.Calculate', 'uses' => 'UserPackagesController@Calculate']);
+    Route::get('/user/cart', ['as' => 'user.cart', 'uses' => 'UserPackagesController@cart']);
+    Route::get('/user/checkout', ['as' => 'user.checkout', 'uses' => 'UserPackagesController@checkout']);
+    Route::post('/user/pay', ['as' => 'user.pay', 'uses' => 'UserPackagesController@pay']);
+    Route::get('/user/record', ['as' => 'user.record', 'uses' => 'UserPackagesController@record']);
+    Route::get('/user/transactions', ['as' => 'user.transactions', 'uses' => 'UserPackagesController@transactions']);
+    Route::get('/user/transactions', ['as' => 'user.transactions', 'uses' => 'UserPackagesController@transactions']);
+    Route::get('/user/invoice/{order_id}', ['as' => 'user.invoice', 'uses' => 'UserPackagesController@invoice']);
+    Route::get('/user/start/{order_id}', ['as' => 'user.start', 'uses' => 'UserPackagesController@start']);
+    Route::get('/user/balance/{order_id}', ['as' => 'user.balance', 'uses' => 'UserPackagesController@balance']);
 
+     Route::get('/user/secondpayment/{order_id}', ['as' => 'user.secondpayment', 'uses' => 'UserPackagesController@secondpayment']);
+Route::post('/user/secondpaymentpay', ['as' => 'user.secondpaymentpay', 'uses' => 'UserPackagesController@secondpaymentpay']);
 
+Route::get('/user/thirdpayment/{order_id}', ['as' => 'user.thirdpayment', 'uses' => 'UserPackagesController@thirdpayment']);
 
-//Admin Area
+Route::post('/user/thirdpaymentpay', ['as' => 'user.thirdpaymentpay', 'uses' => 'UserPackagesController@thirdpaymentpay']);
 
-Route::group(['prefix'=>'admin'], function() {
 
-// Login Routes...
-Route::get('login', ['as' => 'admin.login', 'uses' => 'AdminAuth\LoginController@showLoginForm']);
 
- Route::post('login', ['uses' => 'AdminAuth\LoginController@login']);
+    Route::post('/user/balanceup', ['as' => 'user.balanceup', 'uses' => 'UserPackagesController@balanceup']);
+    Route::get('/user/cv/{category_id}/{order_id}', ['as' => 'user.cv', 'uses' => 'UserPackagesController@cv']);
+    Route::post('/user/uploadcvfile', ['as' => 'user.uploadcvfile', 'uses' => 'UserPackagesController@uploadcvfile']);
+    Route::post('/user/deleteuploadcvfile', ['as' => 'user.deleteuploadcvfile', 'uses' => 'UserPackagesController@deleteuploadcvfile']);
 
- Route::post('logout', ['as' => 'admin.logout', 'uses' => 'AdminAuth\LoginController@logout']);
 
 
-// Password Reset Routes...
-Route::get('password/reset', ['as' => 'admin.password.request', 'uses' => 'AdminAuth\ForgotPasswordController@showLinkRequestForm']);
 
 
-Route::post('password/email', ['as' => 'admin.password.email', 'uses' => 'AdminAuth\ForgotPasswordController@sendResetLinkEmail']);
 
 
-Route::get('password/reset/{token}', ['as' => 'admin.password.reset', 'uses' => 'AdminAuth\ResetPasswordController@showResetForm']);
 
 
-Route::post('password/reset', ['uses' => 'AdminAuth\ResetPasswordController@reset']);
 
 
-//Dashboard
-Route::get('dashboard', ['as' => 'admin.dashboard', 'uses' => 'AdminDashboardController@index']);
 
 
-//Testimony
-Route::get('testimony/view', ['as' => 'admin.testimony.view', 'uses' => 'TestimonyController@index']);
-Route::get('testimony/create', ['as' => 'admin.testimony.create', 'uses' => 'TestimonyController@create']);
-Route::post('testimony/upload', ['as' => 'admin.testimony.upload', 'uses' => 'TestimonyController@upload']);
-Route::post('testimony/delete', ['as' => 'admin.testimony.delete', 'uses' => 'TestimonyController@delete']);
-Route::get('testimony/edit/{id}', ['as' => 'admin.testimony.edit', 'uses' => 'TestimonyController@edit']);
-Route::post('testimony/update', ['as' => 'admin.testimony.update', 'uses' => 'TestimonyController@update']);
 
 
 
-	//Category
-Route::get('category/view', ['as' => 'admin.category.view', 'uses' => 'CategoryController@index']);
-Route::get('category/create', ['as' => 'admin.category.create', 'uses' => 'CategoryController@create']);
-Route::post('category/upload', ['as' => 'admin.category.upload', 'uses' => 'CategoryController@upload']);
-Route::get('category/edit/{id}', ['as' => 'admin.category.edit', 'uses' => 'CategoryController@edit']);
-Route::post('category/update', ['as' => 'admin.category.update', 'uses' => 'CategoryController@update']);
-Route::post('category/deactivate', ['as' => 'admin.category.deactivate', 'uses' => 'CategoryController@deactivate']);
-Route::post('category/activate', ['as' => 'admin.category.activate', 'uses' => 'CategoryController@activate']);
 
 
-//Packages
-Route::get('package/view', ['as' => 'admin.package.view', 'uses' => 'PackagesController@index']);
-Route::get('package/create', ['as' => 'admin.package.create', 'uses' => 'PackagesController@create']);
-Route::post('package/upload', ['as' => 'admin.package.upload', 'uses' => 'PackagesController@upload']);
-Route::get('package/edit/{id}', ['as' => 'admin.package.edit', 'uses' => 'PackagesController@edit']);
-Route::post('package/update', ['as' => 'admin.package.update', 'uses' => 'PackagesController@update']);
-Route::post('package/deactivate', ['as' => 'admin.package.deactivate', 'uses' => 'PackagesController@deactivate']);
-Route::post('package/activate', ['as' => 'admin.package.activate', 'uses' => 'PackagesController@activate']);
 
 
-//Coupon
-Route::get('coupon/view', ['as' => 'admin.coupon.view', 'uses' => 'CouponController@index']);
-Route::get('coupon/create', ['as' => 'admin.coupon.create', 'uses' => 'CouponController@create']);
-Route::post('coupon/upload', ['as' => 'admin.coupon.upload', 'uses' => 'CouponController@upload']);
 
-//AdminUserPackagesController
-Route::get('packages/record', ['as' => 'admin.user.packages.record', 'uses' => 'AdminUserPackagesController@index']);
-Route::get('packages/invoice/{order_id}', ['as' => 'admin.user.packages.invoice', 'uses' => 'AdminUserPackagesController@invoice']);
-Route::get('packages/start/{order_id}', ['as' => 'admin.user.packages.start', 'uses' => 'AdminUserPackagesController@start']);
-Route::get('packages/start/cv/{category_id}/{order_id}', ['as' => 'admin.user.packages.cv', 'uses' => 'AdminUserPackagesController@cv']);
-Route::post('adminuploadfile', ['as' => 'admin.user.packages.adminuploadfile', 'uses' => 'AdminUserPackagesController@adminuploadfile']);
-Route::post('deleteadminuploadfile', ['as' => 'admin.user.packages.deleteadminuploadfile', 'uses' => 'AdminUserPackagesController@deleteadminuploadfile']);
 
 
+    //Admin Area
 
-//UserAdminRecord
+    Route::group(['prefix'=>'admin'], function() {
 
-Route::get('user', ['as' => 'admin.user.list', 'uses' => 'AdminUserController@index']);
-Route::post('deleteuser', ['as' => 'admin.user.delete', 'uses' => 'AdminUserController@delete']);
-Route::get('account/{id}', ['as' => 'admin.user.account', 'uses' => 'AdminUserController@account']);
-Route::post('updateaccount', ['as' => 'admin.user.updateaccount', 'uses' => 'AdminUserController@updateaccount']);
+    // Login Routes...
+    Route::get('login', ['as' => 'admin.login', 'uses' => 'AdminAuth\LoginController@showLoginForm']);
 
+     Route::post('login', ['uses' => 'AdminAuth\LoginController@login']);
 
-//Admin Payment System
-Route::get('paymentsystem/view', ['as' => 'admin.paymentsystem.view', 'uses' => 'PaymentSystemController@index']);
-Route::get('paymentsystem/create', ['as' => 'admin.paymentsystem.create', 'uses' => 'PaymentSystemController@create']);
-Route::post('paymentsystem/upload', ['as' => 'admin.paymentsystem.upload', 'uses' => 'PaymentSystemController@upload']);
-Route::get('paymentsystem/edit/{id}', ['as' => 'admin.paymentsystem.edit', 'uses' => 'PaymentSystemController@edit']);
-Route::post('paymentsystem/update', ['as' => 'admin.paymentsystem.update', 'uses' => 'PaymentSystemController@update']);
+     Route::post('logout', ['as' => 'admin.logout', 'uses' => 'AdminAuth\LoginController@logout']);
 
 
+    // Password Reset Routes...
+    Route::get('password/reset', ['as' => 'admin.password.request', 'uses' => 'AdminAuth\ForgotPasswordController@showLinkRequestForm']);
 
 
+    Route::post('password/email', ['as' => 'admin.password.email', 'uses' => 'AdminAuth\ForgotPasswordController@sendResetLinkEmail']);
 
-});
+
+    Route::get('password/reset/{token}', ['as' => 'admin.password.reset', 'uses' => 'AdminAuth\ResetPasswordController@showResetForm']);
+
+
+    Route::post('password/reset', ['uses' => 'AdminAuth\ResetPasswordController@reset']);
+
+
+    //Dashboard
+    Route::get('dashboard', ['as' => 'admin.dashboard', 'uses' => 'AdminDashboardController@index']);
+
+
+    //Testimony
+    Route::get('testimony/view', ['as' => 'admin.testimony.view', 'uses' => 'TestimonyController@index']);
+    Route::get('testimony/create', ['as' => 'admin.testimony.create', 'uses' => 'TestimonyController@create']);
+    Route::post('testimony/upload', ['as' => 'admin.testimony.upload', 'uses' => 'TestimonyController@upload']);
+    Route::post('testimony/delete', ['as' => 'admin.testimony.delete', 'uses' => 'TestimonyController@delete']);
+    Route::get('testimony/edit/{id}', ['as' => 'admin.testimony.edit', 'uses' => 'TestimonyController@edit']);
+    Route::post('testimony/update', ['as' => 'admin.testimony.update', 'uses' => 'TestimonyController@update']);
+
+
+
+    	//Category
+    Route::get('category/view', ['as' => 'admin.category.view', 'uses' => 'CategoryController@index']);
+    Route::get('category/create', ['as' => 'admin.category.create', 'uses' => 'CategoryController@create']);
+    Route::post('category/upload', ['as' => 'admin.category.upload', 'uses' => 'CategoryController@upload']);
+    Route::get('category/edit/{id}', ['as' => 'admin.category.edit', 'uses' => 'CategoryController@edit']);
+    Route::post('category/update', ['as' => 'admin.category.update', 'uses' => 'CategoryController@update']);
+    Route::post('category/deactivate', ['as' => 'admin.category.deactivate', 'uses' => 'CategoryController@deactivate']);
+    Route::post('category/activate', ['as' => 'admin.category.activate', 'uses' => 'CategoryController@activate']);
+
+
+    //Packages
+    Route::get('package/view', ['as' => 'admin.package.view', 'uses' => 'PackagesController@index']);
+    Route::get('package/create', ['as' => 'admin.package.create', 'uses' => 'PackagesController@create']);
+    Route::post('package/upload', ['as' => 'admin.package.upload', 'uses' => 'PackagesController@upload']);
+    Route::get('package/edit/{id}', ['as' => 'admin.package.edit', 'uses' => 'PackagesController@edit']);
+    Route::post('package/update', ['as' => 'admin.package.update', 'uses' => 'PackagesController@update']);
+    Route::post('package/deactivate', ['as' => 'admin.package.deactivate', 'uses' => 'PackagesController@deactivate']);
+    Route::post('package/activate', ['as' => 'admin.package.activate', 'uses' => 'PackagesController@activate']);
+
+
+    //Coupon
+    Route::get('coupon/view', ['as' => 'admin.coupon.view', 'uses' => 'CouponController@index']);
+    Route::get('coupon/create', ['as' => 'admin.coupon.create', 'uses' => 'CouponController@create']);
+    Route::post('coupon/upload', ['as' => 'admin.coupon.upload', 'uses' => 'CouponController@upload']);
+
+    //AdminUserPackagesController
+    Route::get('packages/record', ['as' => 'admin.user.packages.record', 'uses' => 'AdminUserPackagesController@index']);
+    Route::get('packages/invoice/{order_id}', ['as' => 'admin.user.packages.invoice', 'uses' => 'AdminUserPackagesController@invoice']);
+    Route::get('packages/start/{order_id}', ['as' => 'admin.user.packages.start', 'uses' => 'AdminUserPackagesController@start']);
+    Route::get('packages/start/cv/{category_id}/{order_id}', ['as' => 'admin.user.packages.cv', 'uses' => 'AdminUserPackagesController@cv']);
+    Route::post('adminuploadfile', ['as' => 'admin.user.packages.adminuploadfile', 'uses' => 'AdminUserPackagesController@adminuploadfile']);
+    Route::post('deleteadminuploadfile', ['as' => 'admin.user.packages.deleteadminuploadfile', 'uses' => 'AdminUserPackagesController@deleteadminuploadfile']);
+
+
+
+    //UserAdminRecord
+
+    Route::get('user', ['as' => 'admin.user.list', 'uses' => 'AdminUserController@index']);
+    Route::post('deleteuser', ['as' => 'admin.user.delete', 'uses' => 'AdminUserController@delete']);
+    Route::get('account/{id}', ['as' => 'admin.user.account', 'uses' => 'AdminUserController@account']);
+    Route::post('updateaccount', ['as' => 'admin.user.updateaccount', 'uses' => 'AdminUserController@updateaccount']);
+
+
+    //Admin Payment System
+    Route::get('paymentsystem/view', ['as' => 'admin.paymentsystem.view', 'uses' => 'PaymentSystemController@index']);
+    Route::get('paymentsystem/create', ['as' => 'admin.paymentsystem.create', 'uses' => 'PaymentSystemController@create']);
+    Route::post('paymentsystem/upload', ['as' => 'admin.paymentsystem.upload', 'uses' => 'PaymentSystemController@upload']);
+    Route::get('paymentsystem/edit/{id}', ['as' => 'admin.paymentsystem.edit', 'uses' => 'PaymentSystemController@edit']);
+    Route::post('paymentsystem/update', ['as' => 'admin.paymentsystem.update', 'uses' => 'PaymentSystemController@update']);
+
+
+    //Content Overiew
+Route::get('contentoverview/create', ['as' => 'admin.contentoverview.create', 'uses' => 'ContentController@create']);
+
+
+
+
+
+
+    });
 
 

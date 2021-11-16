@@ -5,7 +5,7 @@
 <section class="page-title bg-cover bg-no-repeat" style="background-image: url(static/img/bg-img.jpg);">
       <div class="container">
         <div class="pt-title">
-          <h1 class="font-alt">Packages</h1>
+          <h1 class="font-alt dark-color" style="color: grey;">Packages</h1>
           <ol class="cs-breadcrumb">
               <li><a href="/">Home</a></li>
               <li class="active">Packages</li>
@@ -98,7 +98,7 @@
       </div>
       <br />
 
-     <center> <a href="/packages" class="m-btn m-btn-theme">View More..</a> </center>
+   
     </section>
 
 
@@ -674,6 +674,11 @@ swal("Opps!",data, "error");
     $('#p_cat_id').val(4);
     fetchPackages("",4);
 });
+
+
+
+
+
 
 
 

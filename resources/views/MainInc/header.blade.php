@@ -18,42 +18,14 @@
         <div class="collapse navbar-collapse justify-content-end" id="navbar">
           <ul class="navbar-nav ml-auto align-items-lg-center">
             <li class="m-dropdown m-dropdown-multilevel">
-              <a class="nav-link" href="#home" id="homePage">Home</a>
-      <!--         <i class="fa fa-angle-down m-dropdown-toggle"></i> -->
-        <!--       <ul class="m-dropdown-menu">
-                  <li><a href="index.html">Home Option 1</a></li>
-                  <li><a href="index01.html">Home option 2</a></li>
-                  <li><a href="index02.html">Home option 3</a></li>
-                  <li><a href="index03.html">Home option 4</a></li>
-                  <li><a href="index04.html">Home option 5</a></li>
-                  <li><a href="index05.html">Home option 6</a></li>
-                  <li><a href="index06.html">Home option 7</a></li>
-              </ul> -->
-            </li>
-            <li><a class="nav-link" href="#about">About Us</a></li>
-            <li><a class="nav-link" href="#feature">Services</a></li>
-            <li><a class="nav-link" href="#packages">Packages</a></li>
-            <!-- <li><a class="nav-link" href="#facts">Fact</a></li> -->
-      <!--   <li><a class="nav-link" href="#blog">Blog</a></li> -->
-            <li><a class="nav-link" href="#contact">Contact</a></li>
+              <a class="nav-link" href="#home" id="homePage">Home</a></li>
+            <li><a class="nav-link" href="#about" id="aboutPage">About Us</a></li>
+            <li><a class="nav-link" href="#feature" id="featurePage">Services</a></li>
+            <li><a class="nav-link" href="#packages" id="packagePage">Packages</a></li>
+            <li><a class="nav-link" href="#contact" id="contactPage">Contact</a></li>
 
 
-            
-           <!--  <li class="m-dropdown m-dropdown-multilevel">
-              <a class="nav-link" href="#">Pages</a>
-              <i class="fa fa-angle-down m-dropdown-toggle"></i>
-              <ul class="m-dropdown-menu">
-                  <li><a href="about-us.html">About Us</a></li>
-                  <li><a href="services.html">Services</a></li>
-                  <li><a href="portfolio.html">Portfolio</a></li>
-                  <li><a href="features.html">Features</a></li>
-                  <li><a href="team.html">Our Team</a></li>
-                  <li><a href="faq.html">FAQ's</a></li>
-                  <li><a href="contact-us.html">Contact Us</a></li>
-                  <li><a href="blog.html">Blog</a></li>
-                  <li><a href="blog-details.html">Blog Details</a></li>
-              </ul>
-            </li> -->
+    
 
             @guest
                         <li><a class="nav-link-btn" href="/login">Sign In</a></li>
@@ -87,6 +59,35 @@
 
       });
 
+      $('#homePage').click(function(){
+
+        window.location.href = '/#home';
+
+      });
+
+      $('#aboutPage').click(function(){
+
+        window.location.href = '/#about';
+
+      });
+
+      $('#featurePage').click(function(){
+
+        window.location.href = '/#feature';
+
+      });
+
+      $('#packagePage').click(function(){
+
+        window.location.href = '/#packages';
+
+      });
+
+      $('#contactPage').click(function(){
+
+        window.location.href = '/#contact';
+
+      });
 
 var _tokens = $('input[name=_token]').val();
 

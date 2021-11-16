@@ -98,6 +98,10 @@
                                                       @if($order->payment_status == 'half')
                                                       <span class="badge badge-info">Part</span>
 
+                                                      @elseif($order->payment_status == 'first payment')
+                                                      <span class="badge badge-info">First Payment</span>
+                                                      @elseif($order->payment_status == 'first payment')
+                                                      <span class="badge badge-info">Second Payment</span>
                                                       @else
 
                                                       <span class="badge badge-primary">Full Payment</span>

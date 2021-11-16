@@ -359,7 +359,7 @@ Your browser does not support the video tag.
       </div>
       <br />
 
-     <center> <a href="/packages" class="m-btn m-btn-theme">View More..</a> </center>
+     <center> <a href="/packages" class="m-btn m-btn-theme">View More</a> </center>
     </section>
 
 
