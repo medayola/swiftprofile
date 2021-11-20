@@ -10,6 +10,7 @@
         "guzzlehttp/guzzle": "^7.4",
         "laravel/framework": "5.6.*",
         "laravel/tinker": "^1.0",
+        "paypal/rest-api-sdk-php": "^1.14",
         "simplesoftwareio/simple-qrcode": "^4.2",
         "stripe/stripe-php": "^7.100",
         "unisharp/laravel-ckeditor": "^4.7"

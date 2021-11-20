@@ -15,6 +15,7 @@
   use App\Cart;
   use App\User;
   use App\PaymentSystem;
+  use App\CourseOverview;
 
   class MainController extends Controller
   {
@@ -745,6 +746,117 @@ return response($packages);
 }
 
 }
+
+
+
+
+
+
+
+public function package($name){
+
+  $title = $name;
+
+  if (auth()->check()) {
+
+      $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+      foreach ($systems as $sys) {
+
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+      }
+
+    }else{
+
+      $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
+      $systems = PaymentSystem::where('abbr',$xml->geoplugin_countryCode)->get();  
+
+      if (count($systems) > 0) {
+
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+
+        }
+
+      }else if($xml->geoplugin_continentName == 'Africa'){
+
+        $systems = PaymentSystem::where('abbr','US')->get();
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+
+        }
+
+      }else{
+
+        $systems = PaymentSystem::where('abbr','GB')->get();
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+
+        }
+
+      }
+
+
+    }
+
+
+
+    function getRealIpAddr()
+    {
+      if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
+      {
+        $ip=$_SERVER['HTTP_CLIENT_IP'];
+      }
+      elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
+      {
+        $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
+      }
+      else
+      {
+        $ip=$_SERVER['REMOTE_ADDR'];
+      }
+      return $ip;
+    }
+
+  $contents = CourseOverview::join('packages','packages.package_id','=','course_overview.package_id')->orderBy('course_overview_id','DESC')->where('p_name',$name)->where('p_cat_id',1)->get();
+
+    foreach ($contents as $con) {
+      $package_id = $con->package_id;
+      $course_id = $con->course_overview_id;
+    }
+
+    $overview = CourseOverview::find($course_id);
+    $package = Packages::find($package_id);
+
+    return view('MainPages.package')->with(['title'=>$title, 'overview'=>$overview, 'package'=>$package,'code'=>$code,'rate'=>$rate,'symbol'=>$symbol]);
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

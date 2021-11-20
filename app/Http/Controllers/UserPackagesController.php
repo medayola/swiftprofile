@@ -24,6 +24,7 @@ use File;
 use App\AdminUploadFile;
 use App\Mail\FileUploadMail;
 use App\PaymentSystem;
+use App\CourseOverview;
 
 class UserPackagesController extends Controller
 {
@@ -1223,7 +1224,34 @@ Session::flash('success', 'Your transaction was successful');
 
 
 
+public function package($name){
 
+  $title = $name;
+
+    $contents = CourseOverview::join('packages','packages.package_id','=','course_overview.package_id')->orderBy('course_overview_id','DESC')->where('p_name',$name)->where('p_cat_id',1)->get();
+
+    foreach ($contents as $con) {
+      $package_id = $con->package_id;
+      $course_id = $con->course_overview_id;
+    }
+
+    $overview = CourseOverview::find($course_id);
+    $package = Packages::find($package_id);
+
+ $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+    return view('pages.package')->with(['title'=>$title, 'overview'=>$overview, 'package'=>$package,'code'=>$code,'rate'=>$rate,'symbol'=>$symbol]);
+
+
+}
 
 
 

@@ -1,8 +1,8 @@
 <div id="RegisterModal" class="modal modal-dialog-scrollable scrs" id="exampleModalScrollable" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
 <div class="modal-dialog modal-dialog-scrollable">
 <div class="modal-content">
-    <div class="modal-header" style="background: #0096FF;">
-<h5 class="modal-title mt-0" id="exampleModalScrollableTitle"><h4 id="" style="color: #fff; font-weight: 700;"> Please Register to continue...</h4></h5>
+    <div class="modal-header" style="background: #3d59e8;">
+<h5 class="modal-title mt-0" id="exampleModalScrollableTitle"><h6 id="" style="color: #fff; font-weight: 700;"> Please Register to continue...</h6></h5>
 <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="close_up_register">
         <span aria-hidden="true">&times;</span>
     </button>

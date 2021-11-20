@@ -1,8 +1,8 @@
 <div id="IndexModal" class="modal" id="exampleModalScrollable" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
 <div class="modal-dialog modal-dialog-scrollable">
 <div class="modal-content">
-    <div class="modal-header" style="background: #0000CD;">
-<h5 class="modal-title mt-0" id="exampleModalScrollableTitle"><h4 id="title_name" style="color: #fff; font-weight: 700;"> </h4></h5>
+    <div class="modal-header" style="background: #3d59e8;">
+<h5 class="modal-title mt-0" id="exampleModalScrollableTitle"><h6 id="title_name" style="color: #fff; font-weight: 700;"> </h6></h5>
 <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="close_up_index">
         <span aria-hidden="true">&times;</span>
     </button>
@@ -11,7 +11,7 @@
      
 
 
-  <h5 id="text_name"></h5>
+  <p id="text_name"></p>
 
 
 

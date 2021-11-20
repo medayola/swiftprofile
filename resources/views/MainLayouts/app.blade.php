@@ -22,7 +22,9 @@
   <link href="{{asset('static/plugin/owl-carousel/css/owl.carousel.min.css') }}" rel="stylesheet">
   <link href="{{asset('static/plugin/magnific/magnific-popup.css') }}" rel="stylesheet">
   <!-- End -->
-  
+  <!-- JavaScript Bundle with Popper -->
+<!-- CSS only -->
+
   <!-- Theme css -->
   <link href="{{asset('static/style/master.css') }}" rel="stylesheet">
 

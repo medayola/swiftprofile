@@ -227,9 +227,15 @@ var cart = '<a href="javascript:void(0);" class="btn btn-sm btn-danger-light" id
           
         }
 
+        if (value.p_cat_id == 1) {
+var view = '<a href="package/'+value.p_name+'" class="btn btn-sm btn-primary me-2" >View details</a>';
+        }else{
+          var view = '<a href="javascript:void(0);" class="btn btn-sm btn-primary me-2" id="view_package" data-text="'+value.p_desc+'" data-title="'+value.p_name+'">View details</a>';
+        }
 
 
-var package_body = '<div class="col-xl-3 col-md-6 col-12"><div class="box"><div class="box-body"><div class="overlay position-relative"><center><img src="../../../images/product_images/'+value.p_icon+'" alt="" class="" style="width: 70px;"></center></div><div class="mt-30 pro-dec text-center"><h5 class="fw-500"><a href="#">'+value.p_name+'</a></h5><p>'+value.category_name+'</p><div class="price-dle d-flex justify-content-center align-items-center">'+older+'<p class="fs-16 mb-0 fw-600">'+symbol+''+addCommas(price)+'</p></div> <div class="pt-btn">'+cart+'<a href="javascript:void(0);" class="btn btn-sm btn-primary me-2" id="view_package" data-text="'+value.p_desc+'" data-title="'+value.p_name+'">View details</a></div> </div></div></div></div>';
+
+var package_body = '<div class="col-xl-3 col-md-6 col-12"><div class="box"><div class="box-body"><div class="overlay position-relative"><center><img src="../../../images/product_images/'+value.p_icon+'" alt="" class="" style="width: 70px;"></center></div><div class="mt-30 pro-dec text-center"><h5 class="fw-500"><a href="#">'+value.p_name+'</a></h5><p>'+value.category_name+'</p><div class="price-dle d-flex justify-content-center align-items-center">'+older+'<p class="fs-16 mb-0 fw-600">'+symbol+''+addCommas(price)+'</p></div> <div class="pt-btn">'+cart+''+view+'</div> </div></div></div></div>';
       $('#package_body').append(package_body);
 
  

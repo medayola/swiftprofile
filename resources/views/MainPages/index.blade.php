@@ -531,7 +531,7 @@ Your browser does not support the video tag.
               <p>Get a professional help today</p>
               <p><strong class="dark-color">Address</strong><br/>UK, Ireland, Germany, Canada, and US</p>
               <p><strong class="dark-color">Email</strong><br/>hello@swiftprofile.com</p>
-              <p><strong class="dark-color">Phone</strong><br/>+44 73 7723 2501 , +353 85 145 8174</p>
+              <p><strong class="dark-color">Phone</strong><br/>+44 73 7723 2501 , +353 851 457 958</p>
             </div>
           </div>
           <div class="col-lg-8">
@@ -710,8 +710,14 @@ var cart = '<a href="javascript:void(0);" class="btn btn-danger" id="remove_from
           
         }
 
+        if (value.p_cat_id == 1) {
+  var view = '<a href="/package/'+value.p_name+'" class="btn btn-primary">View</a>';
+        }else{
+            var view = '<a href="javascript:void(0);" class="btn btn-primary" id="view_package" data-text="'+value.p_desc+'" data-title="'+value.p_name+'">View</a>'; 
+        }
 
-              var packages_body = '<div class="col-lg-3 col-md-6 m-15px-tb"><div class="price-table"><div class="icon" style="background: #fff;"><img src="images/product_images/'+value.p_icon+'" title="" alt=""></div><div class="pt-head"><h6 class="dark-color">'+value.p_name+'</h6><div class="pt-price theme-color">'+symbol+''+addCommas(price)+''+older+'</div></div><div class="pt-body"><ul><li> '+value.category_name+' </li></ul></div><div class="pt-btn">'+cart+'<a href="javascript:void(0);" class="btn btn-primary" id="view_package" data-text="'+value.p_desc+'" data-title="'+value.p_name+'">View</a></div></div></div>';
+
+    var packages_body = '<div class="col-lg-3 col-md-6 m-15px-tb"><div class="price-table"><div class="icon" style="background: #fff;"><img src="images/product_images/'+value.p_icon+'" title="" alt=""></div><div class="pt-head"><h6 class="dark-color">'+value.p_name+'</h6><div class="pt-price theme-color">'+symbol+''+addCommas(price)+''+older+'</div></div><div class="pt-body"><ul><li> '+value.category_name+' </li></ul></div><div class="pt-btn">'+cart+''+view+'</div></div></div>';
 
               $('#packages_body').append(packages_body);
  

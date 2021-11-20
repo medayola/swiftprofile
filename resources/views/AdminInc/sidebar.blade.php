@@ -92,8 +92,8 @@
 					</li>
 
 					<li>
-						<a href="{{route('admin.package.view')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
-						<a href="{{route('admin.package.view')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
+						<a href="{{route('admin.contentoverview.view')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
+						<a href="{{route('admin.contentoverview.view')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
 					</li>
 				
 				  </ul>

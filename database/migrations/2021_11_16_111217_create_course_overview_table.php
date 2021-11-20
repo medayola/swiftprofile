@@ -19,11 +19,11 @@ class CreateCourseOverviewTable extends Migration
             $table->text('file_name');
             $table->string('duration');
             $table->text('course_overview');
-            $table->text('training_prere');
-            $table->text('training_format');
-            $table->text('course_content');
+            $table->text('file_type');
+            $table->text('format');
+            $table->text('course_outline');
             $table->text('learning_outcome');
-            $table->text('potential_job');
+            $table->text('fee_and_payment');
             $table->timestamps();
         });
     }

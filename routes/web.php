@@ -36,12 +36,13 @@
     // }
     // echo "</pre>";
 
-        $amount = 2760;
-         echo $three = $amount / 3;
+     //    $amount = 2760;
+     //     echo $three = $amount / 3;
 
-     echo $per = (10/100) * $amount;
-     $new = $three - $per;
+     // echo $per = (10/100) * $amount;
+     // $new = $three - $per;
 
+        
     
 
 
@@ -168,6 +169,7 @@
     Route::get('/', 'MainController@index')->name('main.home');
     Route::get('/home', 'MainController@index')->name('main.home');
     Route::get('/packages', 'MainController@packages')->name('main.packages');
+    Route::get('/package/{name}', 'MainController@package')->name('main.package');
     Route::post('/fetchPackages_page', 'MainController@fetchPackages_page')->name('main.fetchPackages_page');
     Route::post('/contactuspost', 'MainController@contactuspost')->name('main.contactuspost');
 
@@ -205,6 +207,7 @@
 
     //Packages
     Route::get('/user/packages', ['as' => 'user.packages', 'uses' => 'UserPackagesController@index']);
+      Route::get('/user/package/{name}', ['as' => 'user.package', 'uses' => 'UserPackagesController@package']);
     Route::post('/user/fetchpackages', ['as' => 'user.fetchpackages', 'uses' => 'UserPackagesController@fetch']);
     Route::post('/user/addTocart', ['as' => 'user.addTocart', 'uses' => 'UserPackagesController@addTocart']);
     Route::post('/user/removeFromcart', ['as' => 'user.removeFromcart', 'uses' => 'UserPackagesController@removeFromcart']);
@@ -346,8 +349,11 @@ Route::post('/user/thirdpaymentpay', ['as' => 'user.thirdpaymentpay', 'uses' => 
 
 
     //Content Overiew
+Route::get('contentoverview/view', ['as' => 'admin.contentoverview.view', 'uses' => 'ContentController@index']);
 Route::get('contentoverview/create', ['as' => 'admin.contentoverview.create', 'uses' => 'ContentController@create']);
-
+Route::post('contentoverview/upload', ['as' => 'admin.contentoverview.upload', 'uses' => 'ContentController@upload']);
+Route::get('contentoverview/edit/{id}', ['as' => 'admin.contentoverview.edit', 'uses' => 'ContentController@edit']);
+Route::post('contentoverview/update', ['as' => 'admin.contentoverview.update', 'uses' => 'ContentController@update']);
 
 
 
