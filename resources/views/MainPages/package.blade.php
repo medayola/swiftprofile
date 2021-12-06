@@ -5,10 +5,10 @@
 @section('content')
 
 
-<section class="page-title bg-cover bg-no-repeat" style="background-image: url(/static/img/bg-img.jpg);">
+<section class="page-title bg-cover bg-no-repeat" style="background-image: url(/static/img/pg3.jpeg);">
       <div class="container">
         <div class="pt-title">
-          <h1 class="font-alt dark-color" style="color: grey;">Packages</h1>
+          <!-- <h1 class="font-alt dark-color" style="color: grey;">Packages</h1> -->
           <ol class="cs-breadcrumb">
               <li><a href="/">Home</a></li>
               <li class="active">{{$package->p_name}}</li>
@@ -74,8 +74,64 @@
             </div>
             <div>
               <h5>Duration</h5>
-              <p>(12 weeks online classes), 100 hours of external knowledge sharing, uncapped collaborative hours with program manager during the course.</p>
+              <p>{{$overview->duration}}</p>
             </div>
+
+
+
+
+
+@if(count($calenders) > 0)
+<div style="margin: 0px!important;">
+<h6>UPCOMING TRAININGS</h6>
+<hr style="border-top: 2px solid red;" />
+<h5><b>UPCOMING EVENTS</b></h5>
+</div>
+  <ul class="list-unstyled">
+
+    @foreach($calenders as $cal)
+  <li class="media my-4">
+     <div class="card border-primary text-center date" style="margin-right: 20px !important;">
+      <div class="card-heading month">
+          <span class="card-title strong">
+               {{strtoupper(date('M',strtotime($cal->starting_date)))}}
+           </span>
+            </div>
+            <div class="card-body day text-danger">
+              {{strtoupper(date('d',strtotime($cal->starting_date)))}}
+            </div>
+        </div>
+    <div class="media-body">
+      <h6 class="mt-0 mb-1">{{$cal->p_name}}</h6>
+      <i class="fa fa-hourglass-start"></i> Start Date: {{date('M d, Y',strtotime($cal->starting_date))}} <br/>
+        <p><b>Classes:</b></p>
+            @foreach($cal->times as $time)
+  
+       <tr>
+         <td><i class="fa fa-clock"></i> {{$time->day_name}}, {{date('h:i A',strtotime($time->starting_time))}} - {{date('h:i A',strtotime($time->ending_time))}}<br/></td>
+       </tr>
+        @endforeach
+     
+
+     
+    </div>
+  </li>
+  @endforeach
+ 
+</ul>
+@else
+
+@endif
+
+
+
+
+
+
+
+
+
+
           </div>
         </div>
         

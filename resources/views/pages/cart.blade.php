@@ -225,7 +225,7 @@ var p_cat_id = $('#p_cat_id').val();
 
     //console.log(data);
 
-    if (data == 'success') {
+    if (data == 1) {
 swal("Success!","Removed Successfully", "success");
 
 window.location.reload();

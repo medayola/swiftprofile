@@ -354,13 +354,14 @@ var p_cat_id = $('#p_cat_id').val();
 
     //console.log(data);
 
-    if(data == 'success'){
+    if(data == 1){
 swal("Success!","Added Successfully", "success");
 
 fetchPackages(p_name,p_cat_id);
 Calculate();
     }else{
-
+Calculate();
+fetchPackages(p_name,p_cat_id);
 swal("Error!",data, "error");
 
     }
@@ -394,13 +395,14 @@ var p_cat_id = $('#p_cat_id').val();
 
     //console.log(data);
 
-    if (data == 'success') {
+    if (data == 1) {
 swal("Success!","Removed Successfully", "success");
 
 fetchPackages(p_name,p_cat_id);
 Calculate();
     }else{
-
+Calculate();
+fetchPackages(p_name,p_cat_id);
 swal("Opps!",data, "error");
 
     }

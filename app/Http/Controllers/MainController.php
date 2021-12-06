@@ -16,6 +16,9 @@
   use App\User;
   use App\PaymentSystem;
   use App\CourseOverview;
+  use App\Calender;
+  use App\CalenderTime;
+
 
   class MainController extends Controller
   {
@@ -163,7 +166,7 @@
 
          $query->where('cart_user_id', auth()->user()->id);
 
-       }])->take(8)->get();
+       }])->orderBy('special','ASC')->take(8)->get();
 
      }else{
 
@@ -171,7 +174,7 @@
 
          $query->where('cart_user_id', 0);
 
-       }])->take(8)->get();       
+       }])->orderBy('special','ASC')->take(8)->get();       
 
 
      }
@@ -189,7 +192,7 @@
 
        $query->where('cart_user_id', auth()->user()->id);
 
-     }])->take(8)->get();
+     }])->orderBy('special','ASC')->take(8)->get();
 
     }else{
 
@@ -197,7 +200,7 @@
 
        $query->where('cart_user_id', 0);
 
-     }])->take(8)->get();      
+     }])->orderBy('special','ASC')->take(8)->get();      
 
    }
 
@@ -213,7 +216,7 @@
 
        $query->where('cart_user_id', auth()->user()->id);
 
-     }])->take(8)->get();
+     }])->orderBy('special','ASC')->take(8)->get();
 
 
    }else{
@@ -222,7 +225,7 @@
 
        $query->where('cart_user_id', 0);
 
-     }])->take(8)->get();
+     }])->orderBy('special','ASC')->take(8)->get();
 
 
    }
@@ -238,7 +241,7 @@
 
        $query->where('cart_user_id', auth()->user()->id);
 
-     }])->take(8)->get();
+     }])->orderBy('special','ASC')->take(8)->get();
 
    }else{
 
@@ -246,7 +249,7 @@
 
      $query->where('cart_user_id', 0);
 
-   }])->take(8)->get();
+   }])->orderBy('special','ASC')->take(8)->get();
 
   }
 
@@ -282,7 +285,7 @@ public function addTocart(Request $request){
      $check = count(Cart::where('cart_p_id', $request->id)->where('cart_user_id', auth()->user()->id)->get());
 
      if ($check > 0) {
-       return response('success');
+       return response()->json(1);
      }else{
 
       $new = new Cart;
@@ -292,7 +295,7 @@ public function addTocart(Request $request){
 
       if ($save) {
 
-        return response('success');
+        return response(1);
 
       }else{
 
@@ -306,7 +309,7 @@ public function addTocart(Request $request){
 
  }else{
 
-   return response('login');
+   return response(2);
 
  }
 
@@ -333,7 +336,7 @@ public function logMeIn(Request $request){
               // Authentication passed...
               //return redirect()->intended('dashboard');
 
-   return response('success');
+   return response(1);
  }else{
 
    return response('You have provided combinations of wrong email or password!');
@@ -396,7 +399,7 @@ public function RegisterMe(Request $request){
               // Authentication passed...
               //return redirect()->intended('dashboard');
 
-     return response('success');
+     return response(1);
    }else{
 
      return response('Error, Try again later');
@@ -429,7 +432,7 @@ public function removeFromcart(Request $request){
    $delete = Cart::where('cart_p_id', $request->id)->where('cart_user_id', auth()->user()->id)->delete();
 
    if ($delete) {
-     return response('success');
+     return response(1);
    }else{
     return response('Error, Try again Later');
 
@@ -647,7 +650,7 @@ public function fetchPackages_page(Request $request){
 
          $query->where('cart_user_id', auth()->user()->id);
 
-       }])->get();
+       }])->orderBy('special','ASC')->get();
 
      }else{
 
@@ -655,7 +658,7 @@ public function fetchPackages_page(Request $request){
 
          $query->where('cart_user_id', 0);
 
-       }])->get();       
+       }])->orderBy('special','ASC')->get();       
 
 
      }
@@ -673,7 +676,7 @@ public function fetchPackages_page(Request $request){
 
        $query->where('cart_user_id', auth()->user()->id);
 
-     }])->get();
+     }])->orderBy('special','ASC')->get();
 
     }else{
 
@@ -681,7 +684,7 @@ public function fetchPackages_page(Request $request){
 
        $query->where('cart_user_id', 0);
 
-     }])->get();      
+     }])->orderBy('special','ASC')->get();      
 
    }
 
@@ -697,7 +700,7 @@ public function fetchPackages_page(Request $request){
 
        $query->where('cart_user_id', auth()->user()->id);
 
-     }])->get();
+     }])->orderBy('special','ASC')->get();
 
 
    }else{
@@ -706,7 +709,7 @@ public function fetchPackages_page(Request $request){
 
        $query->where('cart_user_id', 0);
 
-     }])->get();
+     }])->orderBy('special','ASC')->get();
 
 
    }
@@ -722,7 +725,7 @@ public function fetchPackages_page(Request $request){
 
        $query->where('cart_user_id', auth()->user()->id);
 
-     }])->get();
+     }])->orderBy('special','ASC')->get();
 
    }else{
 
@@ -730,7 +733,7 @@ public function fetchPackages_page(Request $request){
 
      $query->where('cart_user_id', 0);
 
-   }])->get();
+   }])->orderBy('special','ASC')->get();
 
   }
 
@@ -839,8 +842,15 @@ public function package($name){
 
     $overview = CourseOverview::find($course_id);
     $package = Packages::find($package_id);
+    $date = date('Y-m-d');
 
-    return view('MainPages.package')->with(['title'=>$title, 'overview'=>$overview, 'package'=>$package,'code'=>$code,'rate'=>$rate,'symbol'=>$symbol]);
+    $calenders = Calender::join('packages','package_id','=','c_p_id')->where('status','active')->where('c_p_id',$package->package_id)->where('starting_date','>',$date)->with(['times'=> function ($query){ 
+
+  $query->where('time_status','active'); 
+
+ }])->get();
+
+    return view('MainPages.package')->with(['title'=>$title, 'overview'=>$overview, 'package'=>$package,'code'=>$code,'rate'=>$rate,'symbol'=>$symbol,'calenders'=>$calenders]);
 
 }
 

@@ -1,4 +1,4 @@
- <header class="main-header bg-twitter">
+ <header class="main-header" style="background: #3d59e8;">
 	<div class="d-flex align-items-center logo-box justify-content-start">	
 		<!-- Logo -->
 		<a href="{{route('user.dashboard')}}" class="logo hold-transition light-skin sidebar-mini theme-primary fixed">
@@ -20,7 +20,7 @@
 		<ul class="header-megamenu nav">
 			<li class="btn-group nav-item">
 				<a href="#" class="waves-effect waves-light nav-link push-btn btn-primary-light ms-0" data-toggle="push-menu" role="button">
-					<i data-feather="menu"></i>
+					<i data-feather="menu" style="color: #3d59e8;"></i>
 			    </a>
 			</li>
 			<li class="btn-group d-lg-inline-flex d-none">
@@ -41,7 +41,7 @@
 	  </div>
 <ul style="list-style-type: none; margin-top: 12px;">
 	  <li style="text-decoration: none;">
-	  	<a href="{{route('user.cart')}}" class="btn-primary-light svg-bt-icon" style="font-size: 14px;"><span id="total_in_cart">0</span> <i class="fa fa-shopping-cart"></i> <span id="total_amount_in_cart" style="font-size: 14px;">0.00</span></a>
+	  	<a href="{{route('user.cart')}}" class="btn-primary-light svg-bt-icon" style="font-size: 14px; color: #3d59e8;"><span id="total_in_cart" style="color: #3d59e8;">0</span> <i class="fa fa-shopping-cart" style="color: #3d59e8;"></i> <span id="total_amount_in_cart" style="font-size: 14px; color: #3d59e8;">0.00</span></a>
 	  </li>
 
 	</ul>
@@ -152,7 +152,7 @@
 			
 			<li class="btn-group nav-item d-xl-inline-flex d-none">
 				<a href="#" data-provide="fullscreen" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" title="Full Screen">
-					<i data-feather="maximize"></i>
+					<i data-feather="maximize" style="color: #3d59e8;"></i>
 			    </a>
 			</li>
 			
@@ -166,9 +166,9 @@
 						</div>
 
 						@if(auth()->user()->icon == '')
-						 	<img src="../../../images/avatar/noimage.jpg" class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
+						 	<img src="/../../../images/avatar/noimage.jpg" class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
 					  	@else
-					  	<img src="../../../images/avatar/{{auth()->user()->icon}}" class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
+					  	<img src="/../../../images/avatar/{{auth()->user()->icon}}" class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
 					  	@endif
 						
 					</div>

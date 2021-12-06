@@ -25,6 +25,10 @@ use App\AdminUploadFile;
 use App\Mail\FileUploadMail;
 use App\PaymentSystem;
 use App\CourseOverview;
+use App\BrintReg;
+use App\Calender;
+use App\CalenderTime;
+use App\Mail\BrintRegMail;
 
 class UserPackagesController extends Controller
 {
@@ -80,7 +84,7 @@ public function fetch(Request $request){
 
    $query->where('cart_user_id', auth()->user()->id);
 
-}])->get();
+}])->orderBy('special','ASC')->get();
 
  }else{
 
@@ -88,7 +92,7 @@ public function fetch(Request $request){
 
    $query->where('cart_user_id', 0);
 
-}])->get();       
+}])->orderBy('special','ASC')->get();       
          
 
 }
@@ -106,7 +110,7 @@ public function fetch(Request $request){
 
    $query->where('cart_user_id', auth()->user()->id);
 
-}])->get();
+}])->orderBy('special','ASC')->get();
 
  }else{
 
@@ -114,7 +118,7 @@ public function fetch(Request $request){
 
    $query->where('cart_user_id', 0);
 
-}])->get();      
+}])->orderBy('special','ASC')->get();      
 
 }
 
@@ -130,7 +134,7 @@ public function fetch(Request $request){
 
    $query->where('cart_user_id', auth()->user()->id);
 
-}])->get();
+}])->orderBy('special','ASC')->get();
 
 
  }else{
@@ -139,7 +143,7 @@ public function fetch(Request $request){
 
    $query->where('cart_user_id', 0);
 
-}])->get();
+}])->orderBy('special','ASC')->get();
      
 
 }
@@ -155,7 +159,7 @@ public function fetch(Request $request){
 
    $query->where('cart_user_id', auth()->user()->id);
 
-}])->get();
+}])->orderBy('special','ASC')->get();
 
          }else{
 
@@ -163,7 +167,7 @@ public function fetch(Request $request){
 
    $query->where('cart_user_id', 0);
 
-}])->get();
+}])->orderBy('special','ASC')->get();
 
          }
 
@@ -202,7 +206,7 @@ public function addTocart(Request $request){
          $check = count(Cart::where('cart_p_id', $request->id)->where('cart_user_id', auth()->user()->id)->get());
 
          if ($check > 0) {
-           return response('success');
+           return response(1);
          }else{
 
             $new = new Cart;
@@ -212,7 +216,7 @@ public function addTocart(Request $request){
 
             if ($save) {
 
-              return response('success');
+              return response(1);
 
             }else{
          
@@ -244,7 +248,7 @@ public function removeFromcart(Request $request){
          $delete = Cart::where('cart_p_id', $request->id)->where('cart_user_id', auth()->user()->id)->delete();
 
          if ($delete) {
-           return response('success');
+           return response(1);
          }else{
             return response('Error, Try again Later');
 
@@ -1248,22 +1252,127 @@ public function package($name){
 
     }
 
-    return view('pages.package')->with(['title'=>$title, 'overview'=>$overview, 'package'=>$package,'code'=>$code,'rate'=>$rate,'symbol'=>$symbol]);
+        $date = date('Y-m-d');
+
+    $calenders = Calender::join('packages','package_id','=','c_p_id')->where('status','active')->where('c_p_id',$package->package_id)->where('starting_date','>',$date)->with(['times'=> function ($query){ 
+
+  $query->where('time_status','active'); 
+
+ }])->get();
+
+
+    return view('pages.package')->with(['title'=>$title, 'overview'=>$overview, 'package'=>$package,'code'=>$code,'rate'=>$rate,'symbol'=>$symbol,'calenders'=>$calenders]);
 
 
 }
 
 
 
+///////////////////////////////////////////////////////////
+
+
+public function brint_v1($cat_id,$order_id){
+
+  $title = "Brint v1";
+
+   $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+      $orders = Orders::where('order_unique_id', $order_id)->where('order_user_id', auth()->user()->id)->get();
+
+  foreach ($orders as $key) {
+    $id = $key->order_id;
+  }
+
+
+  $order = Orders::find($id);
+
+    $order_details = OrderDetails::join('packages', 'packages.package_id','=','order_details.detail_p_id')->join('category','category.category_id','=', 'packages.p_cat_id')->where('p_cat_id',$cat_id)->where('detail_order_id', $order_id)->with(['brintRegs'=> function ($query){ 
+
+  $query->join('packages', 'packages.package_id','=', 'brint_reg.b_p_id')->join('orders', 'orders.order_unique_id','=', 'brint_reg.b_order_id')->where('order_user_id',auth()->user()->id); 
+
+ }])->get();
+
+   
+//Mail::to(auth()->user()->email, auth()->user()->name)->send(new BrintRegMail(1,1,1,'FJKLDJKLJDF',1,1,'user'));
+
+  return view('pages.brint_v1')->with(['title'=>$title,'order'=>$order,'order_details'=>$order_details,'symbol'=>$symbol,'code'=>$code,'rate'=>$rate]);
+
+}
 
 
 
 
+public function fetchcalender(Request $request){
+
+  if ($request->ajax()) {
+    
+    $date = date('Y-m-d');
+    $calender = Calender::where('c_p_id',$request->package_id)->where('status','active')->where('starting_date','>',$date)->get();
+
+    return response($calender);
+
+
+  }
+
+}
 
 
 
 
+public function fetchtime(Request $request){
+  if ($request->ajax()) {
 
+    $time = CalenderTime::where('time_c_id',$request->calender_id)->where('time_status','active')->get();
+
+    return response($time);
+
+  }
+
+}
+    
+
+
+public function brintsetup(Request $request){
+
+  if ($request->ajax()) {
+    
+
+      $check = BrintReg::where('b_order_id', $request->order_id)->count();
+
+      if ($check > 0) {
+        return response(1);
+      }else{
+
+        $new = new BrintReg;
+        $new->b_p_id = $request->package_id;
+        $new->b_c_id = $request->category_id;
+        $new->b_order_id = $request->order_id;
+        $new->b_calender_id = $request->calender_id;
+        $new->b_time_id = $request->time_id;
+        $save = $new->save();
+
+        if ($save) {
+        Mail::to(auth()->user()->email, auth()->user()->name)->send(new BrintRegMail(auth()->user()->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'user'));
+        Mail::to(auth()->user()->email, auth()->user()->name)->send(new BrintRegMail(auth()->user()->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'admin'));
+          return response(1);
+        }else{
+          return response('Error, Try Again');
+        }
+
+
+      }
+
+  }
+
+}
+     
 
 
 

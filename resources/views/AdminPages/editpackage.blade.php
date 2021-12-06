@@ -41,7 +41,7 @@
 
  <div class="row">
   
-      <div class="col-md-6">
+      <div class="col-md-5">
           <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #fff;">Name</label>
             <input type="text" name="name" id="name" class="form-control" placeholder="Enter Name" value="{{$package->p_name}}">
@@ -49,7 +49,7 @@
 </div>
       </div>
 
-  <div class="col-md-6">
+  <div class="col-md-4">
     
   <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #fff;">Category</label>
@@ -63,6 +63,14 @@
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
   </div>
+
+    <div class="col-md-3">
+          <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #fff;">Special</label>
+            <input type="text" name="special" id="special" class="form-control" placeholder="Enter Special ID" value="{{$package->special}}">
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+      </div>
 
 
   </div>

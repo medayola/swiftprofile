@@ -19,4 +19,24 @@ class AdminDashboardController extends Controller
 
     	return view('AdminPages.index')->with('title', $title);
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

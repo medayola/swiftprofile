@@ -2,10 +2,10 @@
 @section('content')
 
 
-<section class="page-title bg-cover bg-no-repeat" style="background-image: url(static/img/bg-img.jpg);">
+<section class="page-title bg-cover bg-no-repeat" style="background-image: url(static/img/pg3.jpeg);">
       <div class="container">
         <div class="pt-title">
-          <h1 class="font-alt dark-color" style="color: grey;">Packages</h1>
+          <!-- <h1 class="font-alt dark-color" style="color: grey;">Packages</h1> -->
           <ol class="cs-breadcrumb">
               <li><a href="/">Home</a></li>
               <li class="active">Packages</li>
@@ -21,14 +21,14 @@
 
  <section id="packages" class="section gray-bg packaging" style="background: #fff;">
       <div class="container">
-        <div class="row m-45px-b sm-m-25px-b justify-content-center">
+       <!--  <div class="row m-45px-b sm-m-25px-b justify-content-center">
           <div class="col-md-10 col-lg-8">
             <div class="section-title text-center">
               <h3 class="dark-color font-alt">Packages</h3>
               <p class="large-text">Our flexible packages designed just for you.</p>
             </div>
-          </div> <!-- col -->
-        </div>
+          </div> 
+        </div> -->
 
         <form class="form-in-line">
  <div class="alert" id="message" style="display: none;"></div>
@@ -353,12 +353,12 @@ var p_cat_id = $('#p_cat_id').val();
 
     //console.log(data);
 
-    if(data == 'success'){
+    if(data == 1){
 swal("Success!","Added Successfully", "success");
 
 fetchPackages(p_name,p_cat_id);
 Calculate();
-    }else if (data == 'login') {
+    }else if (data == 2) {
 
       $('#LoginModal').show();
 
@@ -430,7 +430,7 @@ swal("Error!","Enter Valid Email Address", "error");
 
     //console.log(data);
 
-    if (data == 'success') {
+    if (data == 1) {
 
       swal("Success!","Logged in successfully, you can now add to your cart.", "success");
   $('#login_email').val('');
@@ -549,7 +549,7 @@ swal("Error!","Enter Valid Email Address", "error");
 
     //console.log(data);
 
-    if (data == 'success') {
+    if (data == 1) {
 
       swal("Success!","Registered in successfully, you can now add to your cart.", "success");
 
@@ -608,7 +608,7 @@ var p_cat_id = $('#p_cat_id').val();
 
     //console.log(data);
 
-    if (data == 'success') {
+    if (data == 1) {
 swal("Success!","Removed Successfully", "success");
 
 fetchPackages(p_name,p_cat_id);

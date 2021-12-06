@@ -79,6 +79,8 @@
                                                     <td>
                                                        @if($cat->category_id == 2) 
                 <a href="/user/cv/{{$cat->category_id}}/{{$cat->detail_order_id}}" class="btn btn-primary btn-sm">Open Cv</a>
+                @elseif($cat->category_id == 1)
+                 <a href="/user/brint/v1/{{$cat->category_id}}/{{$cat->detail_order_id}}" class="btn btn-primary btn-sm">Open Brint</a>
                 @else
                 <a href="javascript:void(0);" class="btn btn-primary btn-sm">Open</a>
                 @endif

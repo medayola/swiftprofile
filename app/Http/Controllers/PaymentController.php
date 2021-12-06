@@ -1,0 +1,414 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Input;
+use PayPal\Api\Amount;
+use PayPal\Api\Details;
+use PayPal\Api\Item;
+/** All Paypal Details class **/
+use PayPal\Api\ItemList;
+use PayPal\Api\Payer;
+use PayPal\Api\Payment;
+use PayPal\Api\PaymentExecution;
+use PayPal\Api\RedirectUrls;
+use PayPal\Api\Transaction;
+use PayPal\Auth\OAuthTokenCredential;
+use PayPal\Rest\ApiContext;
+use Redirect;
+use App\Category;
+use App\Packages;
+use App\Cart;
+use Session;
+//use Stripe;
+use App\Coupon;
+use App\Orders;
+use App\OrderDetails;
+use App\Transactions;
+use Mail;
+use App\Admin;
+use App\User;
+use App\ReferralBonus;
+use App\Mail\OrderMail;
+use App\Mail\BalanceMail;
+use DB;
+use App\FileUpload;
+use File;
+use App\AdminUploadFile;
+use App\Mail\FileUploadMail;
+use App\PaymentSystem;
+use App\CourseOverview;
+use URL;
+
+
+
+
+class PaymentController extends Controller
+{
+    private $_api_context;
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        /** PayPal api context **/
+        $paypal_conf = \Config::get('paypal');
+        $this->_api_context = new ApiContext(new OAuthTokenCredential(
+            $paypal_conf['client_id'],
+            $paypal_conf['secret'])
+        );
+        $this->_api_context->setConfig($paypal_conf['settings']);
+    }
+    // public function index()
+    // {
+    //     return view('paywithpaypal');
+    // }
+
+
+
+    public function paypal(Request $request)
+    {
+
+    	$systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $payment_code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+  $carts = Cart::join('packages', 'package_id','=','cart.cart_p_id')->join('category','category.category_id','=', 'p_cat_id')->where('cart_user_id', auth()->user()->id)->get();
+
+$total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->count();
+
+  $total_amount = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->sum('p_price');
+
+  $new_total_amount = $total_amount * $rate;
+
+  if ($request->payment_status == 'first payment' AND $new_total_amount < 400) {
+
+    Session::flash('error', 'Sorry 3-times payment apply only to payment of '.$symbol.'400 and above Thanks!');
+          
+            return redirect('/user/checkout');
+  }
+
+  $half = $new_total_amount / 2;
+  $first_payment = (50/100) * $new_total_amount;
+
+  if ($request->payment_status == 'full') {
+
+ $char = (2.90/100) * $new_total_amount + 0.50;
+  }else if($request->payment_status == 'first payment'){
+    $char = (2.90/100) * $first_payment + 0.50;
+  }else{
+    $char = (2.90/100) * $half + 0.50;
+  }
+    
+    $charge = ceil($char) * $rate;
+
+
+
+    if ($request->coupon_code != '') {
+
+       $coupon_code = Coupon::where('code', $request->coupon_code)->where('usage','active')->get();
+
+       if (count($coupon_code) != 1) {
+
+         Session::flash('error', 'Invalid Coupon code / Used!');
+          
+            return redirect('/user/checkout');
+       }else{
+
+        foreach ($coupon_code as $c) {
+          $code = $c->percentage;
+        }
+
+          $code_cal = ($code/100) * $new_total_amount;
+          $code_cal_new = ceil($code_cal);
+
+       }
+
+    if ($request->payment_status == 'full') {
+    
+  $amount = ceil($new_total_amount - $code_cal_new);
+  }else if($request->payment_status == 'first payment'){
+    $amount = ceil($first_payment - $code_cal_new);
+  }else{
+     $amount = ceil($half - $code_cal_new);
+  }
+    
+
+
+      
+        }else{
+
+           if ($request->payment_status == 'full') {
+    
+  $amount = ceil($new_total_amount);
+  }else if($request->payment_status == 'first payment'){
+$amount = ceil($first_payment);
+  }else{
+     $amount = ceil($half);
+  }
+     
+       }
+
+
+        $text = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.strtoupper('ABCDEFGHIJKLMNOPQRSTUVWXYZ').rand();
+    $text_shuff = str_shuffle($text);
+  $half = substr($text_shuff, 7, 4);
+
+   $order_id = 'SP_PK_'.date('hs').''.auth()->user()->id.''.rand(1011,5).'_'.$half;
+
+
+
+      //////////////////////////////////////////////////////////////////////////////////////////////
+
+        $payer = new Payer();
+        $payer->setPaymentMethod('paypal');
+        $item_1 = new Item();
+        $item_1->setName($order_id) /** item name **/
+            ->setCurrency($payment_code)
+            ->setQuantity(1)
+            ->setPrice($amount); /** unit price **/
+        $item_list = new ItemList();
+        $item_list->setItems(array($item_1));
+        $paypal_amount = new Amount();
+        $paypal_amount->setCurrency($payment_code)
+            ->setTotal($amount);
+        $transaction = new Transaction();
+        if ($request->payment_status == 'full') {
+$transaction->setAmount($paypal_amount)
+            ->setItemList($item_list)
+            ->setDescription('Full Payment');
+  }else if($request->payment_status == 'first payment'){
+$transaction->setAmount($paypal_amount)
+            ->setItemList($item_list)
+            ->setDescription('First payment of 3-times payment');
+  }else{
+$transaction->setAmount($paypal_amount)
+            ->setItemList($item_list)
+            ->setDescription('Half Payment');
+  }
+        
+        $redirect_urls = new RedirectUrls();
+        $redirect_urls->setReturnUrl(URL::to('user/status')) /** Specify return URL **/
+            ->setCancelUrl(URL::to('user/status'));
+            
+        $payment = new Payment();
+        $payment->setIntent('Sale')
+            ->setPayer($payer)
+            ->setRedirectUrls($redirect_urls)
+            ->setTransactions(array($transaction));
+        /** dd($payment->create($this->_api_context));exit; **/
+        try {
+            $payment->create($this->_api_context);
+        } catch (\PayPal\Exception\PPConnectionException $ex) {
+            if (\Config::get('app.debug')) {
+                \Session::put('error', 'Connection timeout');
+                return Redirect::to('/user/checkout');
+            } else {
+                \Session::put('error', 'Some error occur, sorry for inconvenient');
+                return Redirect::to('/user/checkout');
+            }
+        }
+        foreach ($payment->getLinks() as $link) {
+            if ($link->getRel() == 'approval_url') {
+                $redirect_url = $link->getHref();
+                break;
+            }
+        }
+
+        if ($request->coupon_code == '') {
+          $codes = '';
+          $code_cal_news = '';
+        }else{
+          $codes = $code;
+          $code_cal_new = $code_cal_new;
+        }
+        /** add payment ID to session **/
+        Session::put(['paypal_payment_id'=>$payment->getId(), 'amount'=>$amount,'order_id'=>$order_id,'new_total_amount'=>$new_total_amount,'charge'=>$charge,'total_count'=>$total_count,'payment_status'=>$request->payment_status,'coupon_code'=>$request->coupon_code,'code'=>$codes,'code_cal_new'=>$code_cal_news,'rate'=>$rate,'total_amount'=>$total_amount]);
+        if (isset($redirect_url)) {
+            /** redirect to paypal **/
+            return Redirect::away($redirect_url);
+        }
+        \Session::put('error', 'Unknown error occurred');
+        return Redirect::to('/user/checkout');
+    }
+
+
+
+    public function getPaymentStatus()
+    {
+
+      $carts = Cart::join('packages', 'package_id','=','cart.cart_p_id')->join('category','category.category_id','=', 'p_cat_id')->where('cart_user_id', auth()->user()->id)->get();
+        /** Get the payment ID before session clear **/
+        $payment_id = Session::get('paypal_payment_id');
+        $order_id = Session::get('order_id');
+        $new_total_amount = Session::get('new_total_amount');
+        $charge = Session::get('charge');
+        $amount = Session::get('amount');
+        $total_count = Session::get('total_count');
+        $total_amount = Session::get('total_amount');
+        $payment_status = Session::get('payment_status');
+        $coupon_code = Session::get('coupon_code');
+        $code = Session::get('code');
+        $code_cal_new = Session::get('code_cal_new');
+        $rate = Session::get('rate');
+        // $payment_id = Session::get('paypal_payment_id');
+        // $payment_id = Session::get('paypal_payment_id');
+        // $payment_id = Session::get('paypal_payment_id');
+        // $payment_id = Session::get('paypal_payment_id');
+        // $payment_id = Session::get('paypal_payment_id');
+        
+        /** clear the session payment ID **/
+        Session::forget('paypal_payment_id');
+        if (empty(Input::get('PayerID')) || empty(Input::get('token'))) {
+            \Session::put('error', 'Payment failed');
+            return Redirect::to('/user/checkout');
+        }
+        $payment = Payment::get($payment_id, $this->_api_context);
+        $execution = new PaymentExecution();
+        $execution->setPayerId(Input::get('PayerID'));
+        /**Execute the payment **/
+        $result = $payment->execute($execution, $this->_api_context);
+        if ($result->getState() == 'approved') {
+
+
+          /////////////////////////////////////////////////////////////////////////
+          $order = new Orders;
+          $order->order_user_id = auth()->user()->id;
+          $order->order_unique_id = $order_id;
+          $order->total_amount = $new_total_amount;
+          $order->charges = $charge;
+          $order->amount_paid = $amount;
+          $order->selected = $total_count;
+          if ($payment_status == 'first payment') {
+           $order->payment_status = 'first payment';
+          }else{
+            $order->payment_status = $payment_status;
+          }
+          
+          $order->order_status = 'processing';
+
+          if ($coupon_code == '') {
+            $order->coupon = '';
+            $order->coupon_percentage = '';
+            $order->coupon_amount = '';
+          }else{
+            
+            $order->coupon = $coupon_code;
+            $order->coupon_percentage = $code;
+            $order->coupon_amount = $code_cal_new;
+            Coupon::where('code',$coupon_code)->update(['usage'=>'used', 'user_id'=>auth()->user()->id, 'order_id' => $order_id]);
+          }
+
+
+          $order->user_notify = 0;
+          $order->admin_notify = 1;
+         $save = $order->save();
+
+
+         if ($save) {
+
+///////////////////////////////////////////////////////////////
+          foreach ($carts as $cart) {
+            
+            $orderDetail = new OrderDetails;
+            $orderDetail->detail_order_id = $order_id;
+            $orderDetail->detail_user_id = auth()->user()->id;
+            $orderDetail->detail_p_id = $cart->package_id;
+            $orderDetail->detail_price = $cart->p_price * $rate;
+            $orderDetail->detail_cat_id = $cart->p_cat_id;
+            $orderDetail->save();
+            
+            Cart::where('cart_id', $cart->cart_id)->delete();
+
+          }
+//////////////////////////////////////////////////////////////////////////////
+
+
+          $trans = new Transactions;
+          $trans->tran_order_id = $order_id;
+          $trans->tran_user_id = auth()->user()->id;
+          $trans->amount = $amount;
+          $trans->ref_id = $payment_id;
+          $trans->save();
+
+
+ //////////////////////////////////////         
+
+          if (auth()->user()->referred_by != '') {
+
+            $admin = Admin::find(1);
+            $referral_percentage = $admin->percentage;
+            $get_user = User::where('referral_link', auth()->user()->referred_by)->get();
+
+            foreach ($get_user as $user) {
+              $user_id = $user->id;
+              $balance = $user->wallet;
+            }
+
+
+
+            $get_user_order = Orders::where('order_user_id', auth()->user()->id)->get();
+
+            if (count($get_user_order) == 1) {
+              
+      $r_cal = ($referral_percentage/100) * $amount;
+      $r_money = ceil($r_cal);
+       $wallet = $r_money + $balance;
+
+      $refer = new ReferralBonus;
+      $refer->percentage = $referral_percentage;
+      $refer->amount = $r_money;
+      $refer->order_id = $order_id;
+      $refer->referral = auth()->user()->id;
+      $refer->referred_by = $user_id;
+      $refer->user_notify = 1;
+          $refer->admin_notify = 1;
+      $refer->save();
+
+        User::where('id',$user_id)->update(['wallet'=>$wallet]);
+
+            }else{
+              //
+            }
+
+
+          }
+
+////////////////////////////////////////////////////////
+  Mail::to(auth()->user()->email, auth()->user()->name)->send(new OrderMail(auth()->user()->name,ceil($total_amount * $rate), $amount,$order_id, 'user'));
+
+  // Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
+  
+    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,ceil($total_amount * $rate), $amount,$order_id, 'admin'));
+////////////////////////////////////////////////////////
+Session::flash('success', 'Your transaction was successful, Order ID '.$order_id);
+          
+          return redirect('/user/cart');
+
+
+           
+         }else{
+
+           Session::flash('error', 'Transaction Failed, Please Try Again Later!');
+          
+          return redirect('/user/checkout');
+
+         }
+
+            /* Save order in database */
+            \Session::put('success', 'Payment success');
+            return Redirect::to('/user/cart');
+        }
+        \Session::put('error', 'Payment failed');
+        return Redirect::to('/user/checkout');
+    }
+}

@@ -17,6 +17,6 @@ Balance payment of {{$symbol}}{{number_format($amount)}} was made by {{$name}} o
 
 @endif
 <br/>
-Thanks && Regards,<br>
-SwiftProfile Team. 
+Best Regards,<br>
+Olly from SwiftProfile. 
 @endcomponent

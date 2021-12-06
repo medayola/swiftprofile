@@ -25,12 +25,31 @@
   <style type="text/css">
         
 .hovers {
-    color: #fff;
+    color: #3d59e8;
 }
 
 .hovers:hover {
     color: #000 !important;
 }
+
+.card.date {
+    margin: 0px;
+    width: 60px;
+    text-align: center;
+}
+
+.card.date .month {
+    padding: 2px 0px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.card.date .day {
+    padding: 3px 0px;
+    font-weight: 700;
+    font-size: 1.5em;
+}
+
 
   </style>
 

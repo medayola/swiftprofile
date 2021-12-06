@@ -27,6 +27,16 @@
 
   <!-- Theme css -->
   <link href="{{asset('static/style/master.css') }}" rel="stylesheet">
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-214461273-1">
+</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-214461273-1');
+</script>
 
   <style type="text/css">
   
@@ -51,6 +61,25 @@ width: 100px;
 margin-left: 80%;
 }
 
+
+
+.card.date {
+    margin: 0px;
+    width: 60px;
+    text-align: center;
+}
+
+.card.date .month {
+    padding: 2px 0px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.card.date .day {
+    padding: 3px 0px;
+    font-weight: 700;
+    font-size: 1.5em;
+}
 
 </style>
   <!-- End -->

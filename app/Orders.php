@@ -25,6 +25,11 @@ public function details()
 
 
 
+    public function access()
+    {
+        return $this->hasMany('App\BrintAccess', 'b_a_order_id' ,'order_unique_id');
+    }
+
 
 
 

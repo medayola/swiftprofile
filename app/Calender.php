@@ -1,0 +1,27 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Calender extends Model
+{
+                 //Table Name
+    protected $table = 'calender';
+
+    //primary key
+    public $primaryKey = 'calender_id';
+
+    //TImestamps
+    public $timestamps = true;
+
+
+      public function times()
+    {
+        return $this->hasMany('App\CalenderTime', 'time_c_id' ,'calender_id');
+    }
+
+
+
+
+}

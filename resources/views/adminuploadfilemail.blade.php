@@ -4,6 +4,6 @@
 A new file was just uploaded on your : {{$category_name}} - {{$order_id}}.
 
 <br/>
-Thanks && Regards,<br>
-SwiftProfile Team. 
+Best Regards,<br>
+Olly from SwiftProfile. 
 @endcomponent

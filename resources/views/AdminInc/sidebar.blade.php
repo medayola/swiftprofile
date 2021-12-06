@@ -103,6 +103,37 @@
 
 
 
+			<li class="treeview">
+				  <a href="#">
+					<i data-feather="grid"></i>
+					<span class="">Brint Controller</span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right"></i>
+					</span>
+				  </a>
+				  <ul class="treeview-menu">
+					<li>
+						<a href="{{route('admin.brint.videoupload')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Upload Video</span></a>
+						<a href="{{route('admin.brint.videoupload')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Upload Video</span></a>
+					</li>
+
+					<li>
+						<a href="{{route('admin.brint.uploadedvideos')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View Uploaded Videos</span></a>
+						<a href="{{route('admin.brint.uploadedvideos')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View Uploaded Videos</span></a>
+					</li>
+				
+				  </ul>
+				</li>
+
+
+
+
+
+
+
+
+
+
 				<li class="treeview">
 				  <a href="#">
 					<i data-feather="grid"></i>
@@ -124,6 +155,45 @@
 				
 				  </ul>
 				</li>
+
+
+
+
+
+
+
+
+
+
+				<li class="treeview">
+				  <a href="#">
+					<i data-feather="grid"></i>
+					<span class="">Calender</span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right"></i>
+					</span>
+				  </a>
+				  <ul class="treeview-menu">
+					<li>
+						<a href="{{route('admin.calender.create')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
+						<a href="{{route('admin.calender.create')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
+					</li>
+
+					<li>
+						<a href="{{route('admin.calender.view')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
+						<a href="{{route('admin.calender.view')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
+					</li>
+				
+				  </ul>
+				</li>
+
+
+
+
+
+
+
+
 
 
 

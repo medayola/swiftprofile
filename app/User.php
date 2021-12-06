@@ -26,4 +26,27 @@ class User extends Authenticatable
     protected $hidden = [
         'password', 'remember_token',
     ];
+
+
+
+
+public function alt_access()
+    {
+        return $this->hasMany('App\AltVideoAccess', 'b_a_a_user_id' ,'id');
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

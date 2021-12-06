@@ -41,7 +41,7 @@
 
  <div class="row">
   
-      <div class="col-md-6">
+      <div class="col-md-5">
           <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #fff;">Name</label>
             <input type="text" name="name" id="name" class="form-control" placeholder="Enter Name" >
@@ -49,7 +49,7 @@
 </div>
       </div>
 
-  <div class="col-md-6">
+  <div class="col-md-4">
     
   <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #fff;">Category</label>
@@ -63,6 +63,15 @@
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
   </div>
+
+
+     <div class="col-md-3">
+          <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #fff;">Special</label>
+            <input type="text" name="special" id="special" class="form-control" placeholder="Enter Special ID" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+      </div>
 
 
   </div>
@@ -204,6 +213,7 @@ $('#upload_package').on('submit', function(event){
   var category_id = $('#category_id').val();
   var old_price = $('#old_price').val();
   var instruction = $('#instruction').val();
+    var special = $('#special').val();
   
 
 
@@ -286,6 +296,7 @@ $.ajax({
   $('#old_price').val('');
   $('#icon').val('');
   $('#category_id').val('');
+  $('#special').val('');
 
    }else{
 

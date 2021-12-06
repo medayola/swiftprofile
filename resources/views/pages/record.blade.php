@@ -8,7 +8,7 @@
     <div class="content-header">
      <div class="d-flex align-items-center">
       <div class="me-auto">
-       <h4 class="page-title">Package</h4>
+       <h4 class="page-title">Order</h4>
        <div class="d-inline-block align-items-center">
         <nav>
          <ol class="breadcrumb">
@@ -35,10 +35,10 @@
   <div class="row">
     <div class="col-12">
       <div class="box">
-        <div class="box-header with-border bg-twitter">
+      <!--   <div class="box-header with-border bg-twitter">
           <h4 class="box-title" style="color: #fff;">Record</h4>
-        </div>
-        <div class="box-body bg-twitter">
+        </div> -->
+        <div class="box-body">
 
 
 
@@ -48,29 +48,29 @@
             <table class="table table-centered table-nowrap table-hover table-stripped" id="orders_datatable">
               <thead>
                 <tr>
-                  <th>#</th>
-                  <th>Order ID</th>
+                  <th style="font-size: 10px;">#</th>
+                  <th style="font-size: 10px;">Order ID</th>
 
-                  <th>Total Amount</th>
-                  <th>Amount Paid</th>
-                  <th>Selected</th>
-                  <th>Status</th>
-                  <th>Payment</th>
-                  <th>Action</th>
-                  <th>Created At</th>
+                  <th style="font-size: 10px;">Total Amount</th>
+                  <th style="font-size: 10px;">Amount Paid</th>
+                <!--   <th>Selected</th> -->
+                  <th style="font-size: 10px;">Status</th>
+                  <th style="font-size: 10px;">Payment</th>
+                  <th style="font-size: 10px;">Action</th>
+                  <th style="font-size: 10px;">Created At</th>
                 </tr>
               </thead>
               <tfoot>
-               <th>#</th>
-               <th>Order ID</th>
+               <th style="font-size: 10px;">#</th>
+               <th style="font-size: 10px;">Order ID</th>
 
-               <th>Total Amount</th>
-               <th>Amount Paid</th>
-               <th>Selected</th>
-               <th>Status</th>
-               <th>Payment</th>
-               <th>Action</th>
-               <th>Created At</th>
+               <th style="font-size: 10px;">Total Amount</th>
+               <th style="font-size: 10px;">Amount Paid</th>
+            <!--    <th>Selected</th> -->
+               <th style="font-size: 10px;">Status</th>
+               <th style="font-size: 10px;">Payment</th>
+               <th style="font-size: 10px;">Action</th>
+               <th style="font-size: 10px;">Created At</th>
              </tfoot>
 
              <tbody>
@@ -82,7 +82,7 @@
                 <td>{{$order->order_unique_id}}</td>
                 <td>{{$symbol}}{{number_format($order->total_amount)}}</td>
                 <td>{{$symbol}}{{number_format($order->amount_paid)}}</td>
-                <td>{{$order->selected}}</td>
+               <!--  <td>{{$order->selected}}</td> -->
                 <td>
                   @if($order->order_status == 'processing')
                   <span class="badge badge-info">Processing</span>
@@ -109,7 +109,7 @@
 
                 </td>
                 <td><a href="/user/invoice/{{$order->order_unique_id}}" class="btn btn-info btn-sm">Invoice</a> &nbsp;&nbsp;&nbsp; <a href="/user/start/{{$order->order_unique_id}}" class="btn btn-primary btn-sm">Start</a></td>
-                <td>{{$order->created_at}}</td>
+                <td>{{date('Y-m-d', strtotime($order->created_at))}}</td>
 
               </tr>
 

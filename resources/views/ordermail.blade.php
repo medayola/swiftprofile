@@ -127,6 +127,6 @@ Order of {{$symbol}}{{number_format($amount)}} was made by {{$name}}, ORDER ID {
 
 @endif
 <br/>
-Thanks && Regards,<br>
-SwiftProfile Team. 
+Best Regards,<br>
+Olly from SwiftProfile.  
 @endcomponent

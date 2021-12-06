@@ -13,4 +13,14 @@ class OrderDetails extends Model
 
     //TImestamps
     public $timestamps = true;
+
+ public function brintRegs()
+    {
+        return $this->hasMany('App\brintReg', 'b_p_id','detail_p_id');
+    }
+
+
+
+
+
 }

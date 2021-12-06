@@ -52,6 +52,7 @@ $charge = ceil($char);
           <div class="row">
             <div class="col-lg-8">
 
+
               @if (Session::has('success'))
               <div class="alert alert-success text-center">
                 <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
@@ -73,9 +74,7 @@ $charge = ceil($char);
               
               
 
-              <form  role="form" action="{{ route('user.pay') }}" method="post" class="require-validation" data-cc-on-file="false"
-              data-stripe-publishable-key="{{ env('STRIPE_KEY') }}"
-              id="payment-form">
+              <form  role="form" id="payment-form" method="POST" action="{!! URL::to('user/paypal') !!}">
               
               {{ csrf_field() }}
 
@@ -88,23 +87,7 @@ $charge = ceil($char);
                  </div>
                </div>
                <div class="col-md-6">
-                <div class="form-group">
-                  <label style="color: #000;">Name on Card</label>
-                  <input class='form-control' size='4' type='text' placeholder="Enter Card Name">
-                  <small style="color: #000; font-weight: 700;"></small>
-                </div>
-              </div>
-            </div>
-
-            <div class="row">
-              <div class="col-md-7">
-                <div class="form-group">
-                  <label style="color: #000;">Card Number</label>
-                  <input autocomplete='off' class='form-control card-number' size='20' type='text' placeholder="Enter Card Number">
-                </div>
-              </div>
-              <div class="col-md-5">
-                <div class="form-group">
+                   <div class="form-group">
                   <label style="color: #000;">Payment Chioce</label>
                   <select class="form-control" id="payment_status" name="payment_status">
                     <option value="full">Full Payment</option>
@@ -116,32 +99,6 @@ $charge = ceil($char);
             </div>
 
             
-
-            <div class="row">
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label style="color: #000;">Expiration Year</label>
-                  <input class='form-control card-expiry-year' placeholder='YYYY' size='4' type='text'>
-                </div>
-              </div>
-
-              <div class="col-md-3">
-               <div class="form-group">
-                <label style="color: #000;">Expiration Month</label>
-                <input class='form-control card-expiry-month' placeholder='MM' size='2' type='text'>
-                
-              </div>
-            </div>
-            <div class="col-md-3">
-              <div class="form-group">
-                <label style="color: #000;">CSV</label>
-                <input autocomplete='off' class='form-control card-cvc' placeholder='ex. 311' size='4' type='text'>
-                
-              </div>
-            </div>
-
-          </div>
-
 
 
           
@@ -264,66 +221,6 @@ $charge = ceil($char);
     <!-- /.content-wrapper -->
     <script src="{{asset('js/app.js')}}"></script>
 
-    
-    <script type="text/javascript" src="https://js.stripe.com/v2/"></script>
-    
-    <script type="text/javascript">
-
-      $(function() {
-        var $form         = $(".require-validation");
-        $('form.require-validation').bind('submit', function(e) {
-          var $form         = $(".require-validation"),
-          inputSelector = ['input[type=email]', 'input[type=password]',
-          'input[type=text]', 'input[type=file]',
-          'textarea'].join(', '),
-          $inputs       = $form.find('.required').find(inputSelector),
-          $errorMessage = $form.find('div.error'),
-          valid         = true;
-          $errorMessage.addClass('hide');
-          
-          $('.has-error').removeClass('has-error');
-          $inputs.each(function(i, el) {
-            var $input = $(el);
-            if ($input.val() === '') {
-              $input.parent().addClass('has-error');
-              $errorMessage.removeClass('hide');
-              e.preventDefault();
-            }
-          });
-          
-          if (!$form.data('cc-on-file')) {
-            e.preventDefault();
-            Stripe.setPublishableKey($form.data('stripe-publishable-key'));
-            Stripe.createToken({
-              number: $('.card-number').val(),
-              cvc: $('.card-cvc').val(),
-              exp_month: $('.card-expiry-month').val(),
-              exp_year: $('.card-expiry-year').val()
-            }, stripeResponseHandler);
-          }
-          
-        });
-        
-        function stripeResponseHandler(status, response) {
-          if (response.error) {
-            $('.error')
-            .removeClass('hide')
-            .find('.alert')
-            .text(response.error.message);
-          } else {
-
-            $('#loader').show();
-            // token contains id, last4, and card type
-            var token = response['id'];
-            // insert the token into the form so it gets submitted to the server
-            $form.find('input[type=text]').empty();
-            $form.append("<input type='hidden' name='stripeToken' value='" + token + "'/>");
-            $form.get(0).submit();
-          }
-        }
-        
-      });
-    </script>           
 
 
 

@@ -530,7 +530,7 @@ Your browser does not support the video tag.
               <h4 class="dark-color font-alt m-20px-b">Consultation is #FREE</h4>
               <p>Get a professional help today</p>
               <p><strong class="dark-color">Address</strong><br/>UK, Ireland, Germany, Canada, and US</p>
-              <p><strong class="dark-color">Email</strong><br/>hello@swiftprofile.com</p>
+              <p><strong class="dark-color">Email</strong><br/>support@swiftprofile.com</p>
               <p><strong class="dark-color">Phone</strong><br/>+44 73 7723 2501 , +353 851 457 958</p>
             </div>
           </div>
@@ -822,12 +822,12 @@ var p_cat_id = $('#p_cat_id').val();
 
     //console.log(data);
 
-    if(data == 'success'){
+    if(data == 1){
 swal("Success!","Added Successfully", "success");
 
 fetchPackages(p_name,p_cat_id);
 Calculate();
-    }else if (data == 'login') {
+    }else if (data == 2) {
 
       $('#LoginModal').show();
 
@@ -899,7 +899,7 @@ swal("Error!","Enter Valid Email Address", "error");
 
     //console.log(data);
 
-    if (data == 'success') {
+    if (data == 1) {
 
       swal("Success!","Logged in successfully, you can now add to your cart.", "success");
   $('#login_email').val('');
@@ -1018,7 +1018,7 @@ swal("Error!","Enter Valid Email Address", "error");
 
     //console.log(data);
 
-    if (data == 'success') {
+    if (data == 1) {
 
       swal("Success!","Registered in successfully, you can now add to your cart.", "success");
 
@@ -1077,7 +1077,7 @@ var p_cat_id = $('#p_cat_id').val();
 
     //console.log(data);
 
-    if (data == 'success') {
+    if (data == 1) {
 swal("Success!","Removed Successfully", "success");
 
 fetchPackages(p_name,p_cat_id);

@@ -109,7 +109,7 @@
 
                                                         </td>
                                                     <td><a href="invoice/{{$order->order_unique_id}}" class="btn btn-info btn-sm">Invoice</a> &nbsp;&nbsp;&nbsp; <a href="start/{{$order->order_unique_id}}" class="btn btn-primary btn-sm">Start</a></td>
-                                                    <td>{{$order->created_at}}</td>
+                                                    <td>{{$order->time_created}}</td>
                                                   
                                                   </tr>
                                                  

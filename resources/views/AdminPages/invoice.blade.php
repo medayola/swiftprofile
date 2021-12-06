@@ -68,7 +68,7 @@
              <p class="text-fade"><sapn class="text-dark">Order Status: </sapn> <span class="badge bg-primary float-end">In Progress</span></p>
             @else
 
-            <p class="text-fade"><sapn class="text-dark">Order Status: </sapn> <span class="badge bg-success float-end">Paid</span></p>
+            <p class="text-fade"><sapn class="text-dark">Order Status: </sapn> <span class="badge bg-success float-end">Completed</span></p>
             @endif
             @if($order->payment_status == 'half')
             <p class="text-fade"><sapn class="text-dark">Payment Status: </sapn> <span class="badge bg-info float-end">Half</span></p>

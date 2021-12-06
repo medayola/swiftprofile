@@ -24,6 +24,7 @@ use File;
 use App\AdminUploadFile;
 use App\Mail\AdminUploadFileMail;
 use App\PaymentSystem;
+use App\Mail\OrderStatusMail;
 
 class AdminUserPackagesController extends Controller
 {
@@ -38,7 +39,7 @@ class AdminUserPackagesController extends Controller
 
     	$title = "Record";
 
-    	$orders = Orders::join('users', 'users.id','=','orders.order_user_id')->join('payment_system','payment_system.abbr', '=','users.country_name')->orderBy('order_id', 'DESC')->get();
+    	$orders = Orders::join('users', 'users.id','=','orders.order_user_id')->join('payment_system','payment_system.abbr', '=','users.country_name')->orderBy('order_id', 'DESC')->select('*','orders.created_at As time_created')->get();
 
     	return view('AdminPages.record')->with('title', $title)->with('orders', $orders);
     }
@@ -89,13 +90,26 @@ public function start($order_id){
   $title = "Start";
 
   
+//Mail::to('lasisisaheed5@gmail.com','saheed')->send(new OrderStatusMail('sajjeed','RFJEIJROI','in progress'));
+$orders = Orders::where('order_unique_id',$order_id)->get();
 
-//return $categories = Orders::join('order_details', 'orders.order_unique_id','=','order_details.detail_order_id')->join('packages', 'packages.package_id', '=', 'order_details.detail_p_id')->join('category', 'packages.p_cat_id', '=', 'category.category_id')->groupBy('category.category_id')->where('detail_order_id',$order_id)->select('category_id', 'category_name', 'order_unique_id')->with(['details'=> function ($query) {
+foreach ($orders as $value) {
+  $id = $value->order_id;
+  $user_id = $value->order_user_id;
+}
 
+$order = Orders::find($id);
+$user = User::find($user_id);
 
- //   $query->join('packages', 'packages.package_id', '=', 'order_details.detail_p_id')->join('category', 'packages.p_cat_id', '=', 'category.category_id')->groupBy('detail_p_id'); 
+   $systems = PaymentSystem::where('abbr',$user->country_name)->get();
 
- // }])->get();
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
 
  $categories = Category::join('order_details', 'order_details.detail_cat_id','=','category.category_id')->join('packages', 'packages.package_id', '=', 'order_details.detail_p_id')->join('users', 'users.id','=','order_details.detail_user_id')->join('payment_system','payment_system.abbr', '=','users.country_name')->groupBy('category.category_id')->where('detail_order_id',$order_id)->select('category_id', 'category_name', 'detail_order_id', DB::raw('SUM(detail_price) As amount'), DB::raw('count(detail_p_id) As selected'),'payment_symbol')->with(['cat_details'=> function ($query) use ($order_id) { 
 
@@ -104,7 +118,7 @@ public function start($order_id){
  }])->get();
 
 
-return view('AdminPages.start')->with('title',$title)->with('categories', $categories);
+return view('AdminPages.start')->with('title',$title)->with('categories', $categories)->with('order',$order)->with('user',$user)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
 
 
 }
@@ -242,6 +256,40 @@ public function deleteadminuploadfile(Request $request){
 
         }
     }
+
+
+
+public function orderstatusupdate(Request $request){
+  if ($request->ajax()) {
+    
+    $update = Orders::find($request->id);
+    $update->order_status = $request->status;
+    $save = $update->save();
+
+
+    if ($save) {
+      $user = User::find($request->user_id);
+      Mail::to($user->email, $user->name)->send(new OrderStatusMail($user->name,$update->order_unique_id,$request->status));
+        return response()->json('success');
+    }else{
+       return response()->json('Error, Try Again !!.');
+    }
+
+
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

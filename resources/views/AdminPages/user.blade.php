@@ -77,7 +77,7 @@
                                                       <a href="account/{{$user->id}}" class="btn btn-primary btn-sm">Account Details</a> <a href="javascript:void(0);" class="btn btn-danger btn-icon btn-sm" data-id="{{$user->id}}" id="delete_file"><i class="fa fa-trash"></i></a>
                                                     </td>
                                                    
-                                                    <td>{{$user->created_at}}</td>
+                                                    <td>{{$user->time_created}}</td>
                                                     
 
                                                   </tr>

@@ -74,8 +74,18 @@ class PackagesController extends Controller
 
 						$new->p_old_price = $request->old_price;
 					}
+
+
+				
 					
 					$new->p_desc = $request->description;
+						if ($request->special == '') {
+
+						$new->special = '';
+					}else{
+
+						$new->special = $request->special;
+					}
 					$new->p_instruction= $request->instruction;
 					$new->p_status = 'active';
 					$save = $new->save();
@@ -141,7 +151,7 @@ class PackagesController extends Controller
 						
 					}else{
 
-						File::delete('images/product_images/'.$update->p_icon);
+						\File::delete('images/product_images/'.$update->p_icon);
 						
 						$image = $request->file('icon');
 						$ext = $image->getClientOriginalExtension();
@@ -161,6 +171,14 @@ class PackagesController extends Controller
 					}
 					
 					$update->p_desc = $request->description;
+
+					if ($request->special == '') {
+
+						$update->special = '';
+					}else{
+
+						$update->special = $request->special;
+					}
 					$update->p_instruction = $request->instruction;
 					$save = $update->save();
 

@@ -34,7 +34,27 @@
         <div class="col-12">
           <div class="box">
             <div class="box-header with-border bg-twitter">
-              <h4 class="box-title" style="color: #fff;">Breakdown</h4>
+              <h4 class="box-title" style="color: #fff;">Breakdown</h4> [ <small style="color: #fff;">Amount Paid: {{$symbol}}{{number_format($order->amount_paid)}}</small> <small style="color: #fff;">of {{$symbol}}{{number_format($order->total_amount)}}.</small> <small style="color: #fff;">Payment Status: @if($order->payment_status == 'half')
+                                                      <span class="badge badge-info">Part</span>
+
+                                                      @elseif($order->payment_status == 'first payment')
+                                                      <span class="badge badge-info">First Payment</span>
+                                                      @elseif($order->payment_status == 'first payment')
+                                                      <span class="badge badge-info">Second Payment</span>
+                                                      @else
+
+                                                      <span class="badge badge-primary">Full Payment</span>
+                                                      @endif</small> ]
+              <button class="btn btn-warning btn-sm float-right" id="open_update_order_status" style="color: #000;">Update Order Status</button> <small style="color: #fff;">Order Status: @if($order->order_status == 'processing')
+                                                      <span class="badge badge-info">Processing</span>
+
+                                                      @elseif($order->order_status == 'in progress')
+
+                                                      <span class="badge badge-primary">In Progress</span>
+                                                      @else
+                                                      <span class="badge badge-success">Completed</span>
+                                                      @endif</small>
+
             </div>
             <div class="box-body bg-twitter">
               
@@ -134,12 +154,91 @@ var _tokens = $('input[name=_token]').val();
 
 $('#orders_datatable').DataTable();
 
+$('#close_up_status').click(function(){
+
+$('#StatusModal').hide();
+
+});
+
+$('#open_update_order_status').click(function(){
+
+  $('#StatusModal').show();
+});
+
+
+var old_status = $('#old_status').val();
+$('#status').val(old_status);
+
+
+$('#upload_testimony').on('submit', function(event){
+
+
+
+  event.preventDefault();
+
+
+
+ 
+    if (confirm("Are you sure?")) {
+
+      $('#message').css('display', 'block');
+$('#message').html('processing.........');
+$('#message').addClass('alert-success');
+
+      $('#loader').show();
+$.ajax({
+    url:"{{ route('admin.user.packages.orderstatusupdate') }}",
+    method:"POST",
+    data:new FormData(this),
+    dataType:'JSON',
+    contentType:false,
+    cache:false,
+    processData:false,
+    success:function(data){
+
+   console.log(data);   
+
+
+   if (data == 'success') {
+
+    $('#loader').hide();
+    $('#message').hide();
+
+    swal("Success!", "Updated Successfully", "success");
+    window.location.reload();
+
+  //$('#name').val('');
+  
+
+   }else{
+
+      $('#loader').hide();
+    $('#message').hide();
+
+    swal("Error!", data, "error");
+
+   }
 
 
 
 
 
 
+
+    }
+
+
+  });
+
+    }
+
+
+
+
+  //}
+
+
+});
 
 
 
@@ -149,6 +248,6 @@ $('#orders_datatable').DataTable();
 </script>
 
 
-
+@include('AdminInc.update_status')
 
 @endsection

@@ -25,6 +25,7 @@ use App\ReferralBonus;
 use App\Mail\OrderMail;
 use App\Icons;
 use App\PaymentSystem;
+use App\BrintVideo;
 
 
 class DashboardController extends Controller
@@ -284,6 +285,27 @@ public function changeavatar(Request $request){
     }
 
 
+
+
+
+public function mybrintvideos(){
+
+  $title = "My Brint Video";
+
+   $videos = BrintVideo::join('alt_video_access', 'b_v_p_id','=','b_a_a_p_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->get();
+
+   return view('pages.mybrintvideos')->with(['videos'=>$videos,'title'=>$title]);
+}
+
+
+public function watch($name, $video_id){
+
+  $title = $name;
+
+     $videos = BrintVideo::join('alt_video_access', 'b_v_p_id','=','b_a_a_p_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->where('brint_video_id',$video_id)->get();
+
+     return view('pages.watch')->with(['videos'=>$videos,'title'=>$title,'name'=>$name]);
+}
 
 
 

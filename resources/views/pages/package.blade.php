@@ -84,6 +84,50 @@
               <h5>Duration</h5>
               <p>(12 weeks online classes), 100 hours of external knowledge sharing, uncapped collaborative hours with program manager during the course.</p>
             </div>
+
+
+@if(count($calenders) > 0)
+<div style="margin: 0px!important;">
+<h6>UPCOMING TRAININGS</h6>
+<hr style="border-top: 2px solid red;" />
+<h5><b>UPCOMING EVENTS</b></h5>
+</div>
+  <ul class="list-unstyled">
+
+    @foreach($calenders as $cal)
+  <li class="media">
+     <div class="card border-primary text-center date">
+      <div class="card-heading month">
+          <span class="card-title strong">
+               {{strtoupper(date('M',strtotime($cal->starting_date)))}}
+           </span>
+            </div>
+            <div class="card-body day text-danger">
+              {{strtoupper(date('d',strtotime($cal->starting_date)))}}
+            </div>
+        </div>
+    <div class="media-body">
+      <h5 class="mt-0 mb-1">{{$cal->p_name}}</h5>
+      <i class="fa fa-hourglass-start"></i> Start Date: {{date('d M, Y',strtotime($cal->starting_date))}} <br/>
+        <p><b>Classes:</b></p>
+            @foreach($cal->times as $time)
+  
+       <tr>
+         <td><i class="fa fa-clock"></i> {{$time->day_name}}, {{date('h:i A',strtotime($time->starting_time))}} - {{date('h:i A',strtotime($time->ending_time))}}<br/></td>
+       </tr>
+        @endforeach
+    </div>
+  </li>
+  @endforeach
+ 
+</ul>
+@else
+
+@endif
+
+
+
+
           </div>
 
       </div>

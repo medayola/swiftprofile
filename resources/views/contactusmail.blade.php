@@ -19,6 +19,7 @@ Message: {{$msg}}
 
 @endif
 
-Thanks && Regards,<br>
-SwiftProfile Team. 
+<br/>
+Best Regards,<br>
+Olly from SwiftProfile. 
 @endcomponent

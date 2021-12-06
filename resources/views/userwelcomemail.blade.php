@@ -35,6 +35,7 @@ Click here: http://swiftprofile.test/user/verification/{{$verification_code}}/{{
 
 @endif
 
-Thanks && Regards,<br>
-SwiftProfile Team. 
+<br/>
+Best Regards,<br>
+Olly from SwiftProfile. 
 @endcomponent

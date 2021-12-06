@@ -34,10 +34,10 @@
       <div class="row">
         <div class="col-12">
           <div class="box">
-            <div class="box-header with-border bg-twitter">
+            <!-- <div class="box-header with-border bg-twitter">
               <h4 class="box-title" style="color: #fff;">Record</h4>
-            </div>
-            <div class="box-body bg-twitter">
+            </div> -->
+            <div class="box-body">
               
 
 

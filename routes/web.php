@@ -43,11 +43,7 @@
      // $new = $three - $per;
 
         
-    
-
-
-
-        
+        echo (50/100) * 1200;        
     });
 
 
@@ -70,6 +66,7 @@
 
          
     }
+
 
 
 
@@ -191,6 +188,8 @@
 
     Route::get('/home', 'DashboardController@index')->name('home');
     Route::get('/user/dashboard', ['as' => 'user.dashboard', 'uses' => 'DashboardController@index']);
+      Route::get('/user/mybrintvideos', ['as' => 'user.mybrintvideos', 'uses' => 'DashboardController@mybrintvideos']);
+            Route::get('/user/watch/{name}/{video_id}', ['as' => 'user.watch', 'uses' => 'DashboardController@watch']);
 
     //Verify
 
@@ -229,6 +228,19 @@ Route::get('/user/thirdpayment/{order_id}', ['as' => 'user.thirdpayment', 'uses'
 
 Route::post('/user/thirdpaymentpay', ['as' => 'user.thirdpaymentpay', 'uses' => 'UserPackagesController@thirdpaymentpay']);
 
+////////////////////////////////////////////////////
+
+Route::get('/user/brint/v1/{category_id}/{order_id}', ['as' => 'user.brint.v1', 'uses' => 'UserPackagesController@brint_v1']);
+Route::post('/user/fetchcalender', ['as' => 'user.fetchcalender', 'uses' => 'UserPackagesController@fetchcalender']);
+
+Route::post('/user/fetchtime', ['as' => 'user.fetchtime', 'uses' => 'UserPackagesController@fetchtime']);
+Route::post('/user/brintsetup', ['as' => 'user.brintsetup', 'uses' => 'UserPackagesController@brintsetup']);
+
+
+Route::get('/user/brint/v2/{package_id}/{category_id}/{order_id}', ['as' => 'user.brint.v2', 'uses' => 'UserBrintController@brint_v2']);
+
+////////////////////////////////////////////////////////
+
 
 
     Route::post('/user/balanceup', ['as' => 'user.balanceup', 'uses' => 'UserPackagesController@balanceup']);
@@ -236,6 +248,24 @@ Route::post('/user/thirdpaymentpay', ['as' => 'user.thirdpaymentpay', 'uses' => 
     Route::post('/user/uploadcvfile', ['as' => 'user.uploadcvfile', 'uses' => 'UserPackagesController@uploadcvfile']);
     Route::post('/user/deleteuploadcvfile', ['as' => 'user.deleteuploadcvfile', 'uses' => 'UserPackagesController@deleteuploadcvfile']);
 
+
+
+
+
+
+//Payment
+    Route::post('/user/paypal', ['as' => 'user.paypal', 'uses' => 'PaymentController@paypal']);
+    Route::get('/user/status', ['as' => 'user.status', 'uses' => 'PaymentController@getPaymentStatus']);
+
+
+Route::post('/user/halfpaypal', ['as' => 'user.halfpaypal', 'uses' => 'HalfPaymentController@halfpaypal']);
+Route::get('/user/halfstatus', ['as' => 'user.halfstatus', 'uses' => 'HalfPaymentController@getPaymentStatus']);
+
+Route::post('/user/secondpaypal', ['as' => 'user.secondpaypal', 'uses' => 'SecondPaymentController@secondpaypal']);
+Route::get('/user/secondstatus', ['as' => 'user.secondstatus', 'uses' => 'SecondPaymentController@getPaymentStatus']);
+
+Route::post('/user/thirdpaypal', ['as' => 'user.thirdpaypal', 'uses' => 'ThirdPaymentController@thirdpaypal']);
+Route::get('/user/thirdstatus', ['as' => 'user.thirdstatus', 'uses' => 'ThirdPaymentController@getPaymentStatus']);
 
 
 
@@ -329,6 +359,7 @@ Route::post('/user/thirdpaymentpay', ['as' => 'user.thirdpaymentpay', 'uses' => 
     Route::get('packages/start/cv/{category_id}/{order_id}', ['as' => 'admin.user.packages.cv', 'uses' => 'AdminUserPackagesController@cv']);
     Route::post('adminuploadfile', ['as' => 'admin.user.packages.adminuploadfile', 'uses' => 'AdminUserPackagesController@adminuploadfile']);
     Route::post('deleteadminuploadfile', ['as' => 'admin.user.packages.deleteadminuploadfile', 'uses' => 'AdminUserPackagesController@deleteadminuploadfile']);
+     Route::post('orderstatusupdate', ['as' => 'admin.user.packages.orderstatusupdate', 'uses' => 'AdminUserPackagesController@orderstatusupdate']);
 
 
 
@@ -357,6 +388,35 @@ Route::post('contentoverview/update', ['as' => 'admin.contentoverview.update', '
 
 
 
+
+
+
+///CalenderController
+Route::get('calender/view', ['as' => 'admin.calender.view', 'uses' => 'CalenderController@index']);
+Route::get('calender/create', ['as' => 'admin.calender.create', 'uses' => 'CalenderController@create']);
+Route::post('calender/upload', ['as' => 'admin.calender.upload', 'uses' => 'CalenderController@upload']);
+Route::get('calender/edit/{id}', ['as' => 'admin.calender.edit', 'uses' => 'CalenderController@edit']);
+Route::post('calender/update', ['as' => 'admin.calender.update', 'uses' => 'CalenderController@update']);
+///AddTime
+Route::post('calender/addtime', ['as' => 'admin.calender.addtime', 'uses' => 'CalenderController@addtime']);
+Route::get('calender/viewaddedtimes/{id}', ['as' => 'admin.calender.viewaddedtimes', 'uses' => 'CalenderController@viewaddedtimes']);
+Route::get('calender/editaddedtime/{id}', ['as' => 'admin.calender.editaddedtime', 'uses' => 'CalenderController@editaddedtime']);
+Route::post('calender/updateaddedtime', ['as' => 'admin.calender.updateaddedtime', 'uses' => 'CalenderController@updateaddedtime']);
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Route::get('brint/videoupload', ['as' => 'admin.brint.videoupload', 'uses' => 'AdminBrintController@videoupload']);
+Route::post('brint/videouploads', ['as' => 'admin.brint.videouploads', 'uses' => 'AdminBrintController@videouploads']);
+Route::get('brint/uploadedvideos', ['as' => 'admin.brint.uploadedvideos', 'uses' => 'AdminBrintController@uploadedvideos']);
+Route::get('brint/video/access/{video_id}', ['as' => 'admin.brint.video.access', 'uses' => 'AdminBrintController@videoAccess']);
+Route::post('brint/access', ['as' => 'admin.brint.access', 'uses' => 'AdminBrintController@access']);
+Route::get('brint/video/alt/access/{video_id}', ['as' => 'admin.brint.video.alt.access', 'uses' => 'AdminBrintController@altVideoAccess']);
+Route::post('brint/altaccess', ['as' => 'admin.brint.altaccess', 'uses' => 'AdminBrintController@altaccess']);
+
+Route::get('brint/videoupload/edit/{video_id}', ['as' => 'admin.brint.videoupload.edit', 'uses' => 'AdminBrintController@edit']);
+Route::post('brint/videoupdate', ['as' => 'admin.brint.videoupdate', 'uses' => 'AdminBrintController@videoupdate']);
 
 
     });
