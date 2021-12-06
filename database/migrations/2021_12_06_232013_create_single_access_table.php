@@ -14,7 +14,10 @@ class CreateSingleAccessTable extends Migration
     public function up()
     {
         Schema::create('single_access', function (Blueprint $table) {
-            $table->increments('id');
+            $table->increments('single_access_id');
+            $table->integer('s_a_user_id');
+            $table->integer('s_a_p_id');
+            $table->text('s_a_order_id');
             $table->timestamps();
         });
     }
