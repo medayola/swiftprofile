@@ -1,4 +1,4 @@
-    <?php
+<?php
 
     /*
     |--------------------------------------------------------------------------
@@ -178,6 +178,8 @@
     Route::post('/RegisterMe', 'MainController@RegisterMe')->name('main.RegisterMe');
     Route::post('/Calculate', 'MainController@Calculate')->name('main.Calculate');
     Route::post('/fetchcountries', 'MainController@fetchcountries')->name('main.fetchcountries');
+    Route::post('/isOnline', 'MainController@isOnline')->name('main.isOnline');
+//Route::post('/user/isOnline', ['as' => 'user.isOnline', 'uses' => 'UserPackagesController@isOnline']);
 
 
 
@@ -205,6 +207,11 @@
     Route::post('/user/changeavatar', ['as' => 'user.changeavatar', 'uses' => 'DashboardController@changeavatar']);
 
     //Packages
+
+Route::post('/user/registerbrint', ['as' => 'user.registerbrint', 'uses' => 'BrintPaymentController@registerbrint']);
+Route::get('/user/registerbrintstatus', ['as' => 'user.registerbrintstatus', 'uses' => 'BrintPaymentController@registerbrintstatus']);
+
+
     Route::get('/user/packages', ['as' => 'user.packages', 'uses' => 'UserPackagesController@index']);
       Route::get('/user/package/{name}', ['as' => 'user.package', 'uses' => 'UserPackagesController@package']);
     Route::post('/user/fetchpackages', ['as' => 'user.fetchpackages', 'uses' => 'UserPackagesController@fetch']);
@@ -266,6 +273,14 @@ Route::get('/user/secondstatus', ['as' => 'user.secondstatus', 'uses' => 'Second
 
 Route::post('/user/thirdpaypal', ['as' => 'user.thirdpaypal', 'uses' => 'ThirdPaymentController@thirdpaypal']);
 Route::get('/user/thirdstatus', ['as' => 'user.thirdstatus', 'uses' => 'ThirdPaymentController@getPaymentStatus']);
+
+
+//////////////////////////////////
+
+Route::post('/user/brintuploadfiles', ['as' => 'user.brintuploadfiles', 'uses' => 'UserBrintController@brintuploadfiles']);
+Route::post('/user/deletebrintuploadfiles', ['as' => 'user.deletebrintuploadfiles', 'uses' => 'UserBrintController@deletebrintuploadfiles']);
+Route::post('/user/resetsetup', ['as' => 'user.resetsetup', 'uses' => 'UserBrintController@resetsetup']);
+Route::get('/user/brint/watch/{name}/{video_id}/{order_id}', ['as' => 'user.brint.watch', 'uses' => 'UserBrintController@watch']);
 
 
 
@@ -403,7 +418,8 @@ Route::get('calender/viewaddedtimes/{id}', ['as' => 'admin.calender.viewaddedtim
 Route::get('calender/editaddedtime/{id}', ['as' => 'admin.calender.editaddedtime', 'uses' => 'CalenderController@editaddedtime']);
 Route::post('calender/updateaddedtime', ['as' => 'admin.calender.updateaddedtime', 'uses' => 'CalenderController@updateaddedtime']);
 
-
+Route::post('calender/access', ['as' => 'admin.calender.access', 'uses' => 'CalenderController@access']);
+Route::get('calender/reg/{id}', ['as' => 'admin.calender.reg', 'uses' => 'CalenderController@Regs']);
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -417,6 +433,17 @@ Route::post('brint/altaccess', ['as' => 'admin.brint.altaccess', 'uses' => 'Admi
 
 Route::get('brint/videoupload/edit/{video_id}', ['as' => 'admin.brint.videoupload.edit', 'uses' => 'AdminBrintController@edit']);
 Route::post('brint/videoupdate', ['as' => 'admin.brint.videoupdate', 'uses' => 'AdminBrintController@videoupdate']);
+
+Route::get('brint/video/views/{video_id}', ['as' => 'admin.brint.video.views', 'uses' => 'AdminBrintController@viewers']);
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+Route::get('brint/v1/{category_id}/{order_id}', ['as' => 'admin.brint.v1', 'uses' => 'AdminBrintController@brint_v1']);
+Route::get('brint/v2/{package_id}/{category_id}/{order_id}', ['as' => 'admin.brint.v2', 'uses' => 'AdminBrintController@brint_v2']);
+Route::post('brint/generateaccess', ['as' => 'admin.brint.generateaccess', 'uses' => 'AdminBrintController@generateaccess']);
+
+//////////////////////////////////////////
+Route::post('brint/uploadfiles', ['as' => 'admin.brint.uploadfiles', 'uses' => 'AdminBrintController@uploadfiles']);
+Route::post('brint/deleteuploadfiles', ['as' => 'admin.brint.deleteuploadfiles', 'uses' => 'AdminBrintController@deleteuploadfiles']);
 
 
     });

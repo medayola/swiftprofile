@@ -16,6 +16,12 @@ class BrintVideo extends Model
     public $timestamps = true;
 
 
+
+     public function views()
+    {
+        return $this->hasMany('App\VideoView', 'video_id' ,'brint_video_id');
+    }
+
      public function all_orders()
     {
         return $this->hasMany('App\OrderDetails', 'detail_p_id' ,'b_v_p_id');

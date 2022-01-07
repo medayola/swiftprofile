@@ -39,7 +39,7 @@ class UserPackagesController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth', ['except' => ['fetchcalender', 'fetchtime'] ]);
     }
 
     /**
@@ -938,7 +938,7 @@ public function deleteuploadcvfile(Request $request){
 
             $new = FileUpload::find($request->id);
             
-            File::delete('assets/fileupload'.$new->file_name);
+            \File::delete('assets/fileupload'.$new->file_name);
             $delete = $new->delete();
 
             if ($delete) {
@@ -1360,7 +1360,7 @@ public function brintsetup(Request $request){
 
         if ($save) {
         Mail::to(auth()->user()->email, auth()->user()->name)->send(new BrintRegMail(auth()->user()->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'user'));
-        Mail::to(auth()->user()->email, auth()->user()->name)->send(new BrintRegMail(auth()->user()->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'admin'));
+        Mail::to('lasisisaheed5@gmail.com', 'SwiftProfile')->send(new BrintRegMail(auth()->user()->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'admin'));
           return response(1);
         }else{
           return response('Error, Try Again');
@@ -1372,6 +1372,43 @@ public function brintsetup(Request $request){
   }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
      
 
 

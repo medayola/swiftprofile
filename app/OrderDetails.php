@@ -16,7 +16,12 @@ class OrderDetails extends Model
 
  public function brintRegs()
     {
-        return $this->hasMany('App\brintReg', 'b_p_id','detail_p_id');
+        return $this->hasMany('App\BrintReg', 'b_p_id','detail_p_id');
+    }
+
+    public function s_access()
+    {
+        return $this->hasMany('App\SingleAccess', 's_a_p_id','detail_p_id');
     }
 
 

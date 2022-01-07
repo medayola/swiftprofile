@@ -100,6 +100,8 @@
 
                                                        @if($cat->category_id == 2) 
                 <a href="{{ URL::to('admin/packages/start/cv/' . $cat->category_id).'/'. $cat->detail_order_id }}" class="btn btn-primary btn-sm">Open Cv</a>
+                @elseif($cat->category_id == 1)
+                <a href="/admin/brint/v1/{{$cat->category_id}}/{{$cat->detail_order_id}}" class="btn btn-primary btn-sm">Open</a>
                 @else
                 <a href="javascript:void(0);" class="btn btn-primary btn-sm">Open</a>
                 @endif
@@ -249,5 +251,4 @@ $.ajax({
 
 
 @include('AdminInc.update_status')
-
 @endsection

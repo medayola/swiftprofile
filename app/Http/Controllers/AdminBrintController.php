@@ -14,6 +14,14 @@ use App\User;
 use App\Orders;
 use App\Category;
 use App\AltVideoAccess;
+use App\PaymentSystem;
+use App\OrderDetails;
+use App\SingleAccess;
+use App\BrintReg;
+use App\BrintUpload;
+use Mail;
+use App\Mail\AdminUploadFileMail;
+use App\VideoView;
 
 class AdminBrintController extends Controller
 {
@@ -83,7 +91,7 @@ public function uploadedvideos(){
 
 	$title = "Uploaded Videos";
 
-	 $videos = BrintVideo::join('packages','packages.package_id','=','brint_videos.b_v_p_id')->with(['all_orders','all_access'])->get();
+	 $videos = BrintVideo::join('packages','packages.package_id','=','brint_videos.b_v_p_id')->with(['all_orders','all_access','views'])->get();
 
 	 return view('AdminPages.uploadedvideos')->with(['title'=>$title,'videos'=>$videos]);
 
@@ -279,6 +287,293 @@ public function videoupdate(Request $request){
 	}
 
 }
+
+
+
+public function brint_v1($cat_id,$order_id){
+
+	$title = "Brint v1";
+
+
+
+   $orders = Orders::where('order_unique_id', $order_id)->get();
+
+  foreach ($orders as $key) {
+    $id = $key->order_id;
+    $user_id = $key->order_user_id;
+  }
+
+  $user = User::find($user_id);
+
+     $systems = PaymentSystem::where('abbr',$user->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+
+  $order = Orders::find($id);
+
+    $order_details = OrderDetails::join('packages', 'packages.package_id','=','order_details.detail_p_id')->join('category','category.category_id','=', 'packages.p_cat_id')->where('p_cat_id',$cat_id)->where('detail_order_id', $order_id)->with(['brintRegs'=> function ($query) use ($user_id){ 
+
+  $query->join('packages', 'packages.package_id','=', 'brint_reg.b_p_id')->join('orders', 'orders.order_unique_id','=', 'brint_reg.b_order_id')->where('order_user_id',$user_id); 
+
+ }])->with(['s_access'=> function ($query) use ($order_id,$user_id){ 
+
+  $query->where('s_a_user_id',$user_id)->where('s_a_order_id', $order_id); 
+
+ }])->get();
+
+	return view('AdminPages.brint_v1')->with(['title'=>$title,'order'=>$order,'order_details'=>$order_details,'symbol'=>$symbol,'code'=>$code,'rate'=>$rate]);
+}
+
+
+
+
+
+
+public function generateaccess(Request $request){
+
+	if ($request->ajax()) {
+		
+		if ($request->type == 'grant') {
+
+
+
+			$new = new SingleAccess;
+			$new->s_a_user_id = $request->user;
+			$new->s_a_p_id = $request->package;
+			// $new->b_a_c_id = $request->category;
+			$new->s_a_order_id = $request->order;
+			
+			$save = $new->save();
+
+			if ($save) {
+				return response()->json('success');
+			}else{
+				return response()->json('Error, Try Again.');
+			}
+
+
+
+			
+			
+		}else{
+
+
+			$delete = SingleAccess::where('s_a_user_id',$request->user)->where('s_a_p_id',$request->package)->where('s_a_order_id',$request->order)->delete();
+
+
+
+			if ($delete) {
+				return response()->json('success');
+			}else{
+				return response()->json('Error, Try Again.');
+			}
+
+		}
+
+	}
+}
+
+
+
+
+
+
+
+public function brint_v2($package_id,$category_id,$order_id){
+
+	$title = "Brint v2";
+
+	$orders = Orders::where('order_unique_id', $order_id)->get();
+
+
+  foreach ($orders as $key) {
+    $id = $key->order_id;
+    $user_id = $key->order_user_id;
+  }
+
+  $details = OrderDetails::join('packages','packages.package_id', '=', 'order_details.detail_p_id')->where('detail_p_id',$package_id)->where('detail_order_id',$order_id)->get();
+            
+  $order = Orders::find($id);
+
+  $uploaded_files = BrintUpload::orderBy('brint_upload_id', 'DESC')->where('p_id', $package_id)->where('order_id',$order_id)->where('user_id',$user_id)->where('uploader','user')->get();
+
+  $admin_uploaded_files = BrintUpload::orderBy('brint_upload_id', 'DESC')->where('p_id', $package_id)->where('order_id',$order_id)->where('uploader','admin')->get();
+
+  $brint_reg = BrintReg::join('packages','package_id','=','b_p_id')->join('category','category_id','=','b_c_id')->join('calender_time','calender_time.calender_time_id','=' ,'b_time_id')->join('calender','calender.calender_id','=', 'b_calender_id')->where('b_p_id',$package_id)->where('b_order_id',$order_id)->get();
+
+   // $videos = BrintVideo::join('packages', 'package_id','=','b_v_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_v_p_id',$package_id)->get();
+
+   $access = SingleAccess::where('s_a_user_id',$user_id)->where('s_a_p_id',$package_id)->where('s_a_order_id',$order_id)->count();
+
+    $date = date('Y-m-d');
+     $calender = Calender::where('c_p_id',$package_id)->where('status','active')->where('starting_date','>',$date)->count();
+
+     $user = User::find($user_id);
+     $package = Packages::find($package_id);
+
+	// return view('AdminPages.brint_v2')->with(['title'=>$title,'details'=>$details, 'order'=>$order, 'uploaded_files'=>$uploaded_files,'admin_uploaded_files'=>$admin_uploaded_files,'brint_reg'=>$brint_reg,'videos'=>$videos,'access'=>$access,'calender'=>$calender,'order_id'=>$order_id,'user'=>$user,'package'=>$package]);
+
+
+     return view('AdminPages.brint_v2')->with(['title'=>$title,'details'=>$details, 'order'=>$order, 'uploaded_files'=>$uploaded_files,'admin_uploaded_files'=>$admin_uploaded_files,'brint_reg'=>$brint_reg,'calender'=>$calender,'order_id'=>$order_id,'user'=>$user,'package'=>$package,'access'=>$access]);
+
+	
+}
+
+
+
+
+public function uploadfiles(Request $request){
+
+   if ($request->ajax()) {
+    
+    $doc = $request->file('file_name');
+  $ext = $doc->getClientOriginalExtension();
+  $new_name = date('YmD').'SP_PK_OPEN_Brint_admin'.date('YmD').'Doc'.rand().'.'.$ext;
+
+
+    $new = new BrintUpload;
+    $new->user_id = $request->user_id;
+    $new->p_id = $request->p_id;
+    $new->order_id = $request->order_id;
+    $new->file_name = $new_name;
+    $new->desc = $request->desc;
+    $new->status = 1;
+    $new->uploader = 'admin';
+    $save = $new->save();
+
+     if ($save) {
+     	$user = User::find($request->user_id);
+      $pk = Packages::find($request->p_id);
+        $doc->move('assets/fileupload', $new_name);
+Mail::to($user->email, $user->name)->send(new AdminUploadFileMail($user->name,$request->order_id,$pk->p_name));
+      return response()->json('success');
+      }else{
+
+        return response()->json('Error, Please Try Again.');
+      } 
+    
+
+
+
+  }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+public function deleteuploadfiles(Request $request){
+
+
+        if ($request->ajax()) {
+
+
+            $new = BrintUpload::find($request->id);
+
+
+            if ($request->status == 'delete') {
+            	\File::delete('assets/fileupload'.$new->file_name);
+            	$delete = $new->delete();
+
+            if ($delete) {
+
+            return response()->json('success');
+
+            }else{
+
+                return response()->json('Error, Try Later');
+
+            }
+            	
+            }else if ($request->status == 'activate') {
+            	$new->status = 1;
+            	$save = $new->save();
+
+            if ($save) {
+
+            return response()->json('success');
+
+            }else{
+
+                return response()->json('Error, Try Later');
+
+            }
+            	
+            }else{
+
+            	$new->status = 0;
+            	$save = $new->save();
+
+            if ($save) {
+
+            return response()->json('success');
+
+            }else{
+
+                return response()->json('Error, Try Later');
+
+            }
+
+            }
+            
+              
+
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+public function viewers($video_id){
+
+	$title = "Viewers";
+
+	$video = BrintVideo::find($video_id);
+	$views = VideoView::join('users','user_id','id')->where('video_id',$video_id)->select('*','video_view.created_at As time_created')->get();
+
+	return view('AdminPages.views')->with(['video'=>$video, 'views'=>$views,'title'=>$title]);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -7,6 +7,7 @@ use App\Packages;
 use DB;
 use App\Calender;
 use App\CalenderTime;
+use App\BrintReg;
 
 class CalenderController extends Controller
 {
@@ -21,8 +22,8 @@ public function index(){
 
 	$title = "View";
 
-	$calenders = Calender::join('packages', 'package_id','=','c_p_id')->orderBy('calender_id','DESC')->get();
-
+	$calenders = Calender::join('packages', 'package_id','=','c_p_id')->orderBy('calender_id','DESC')->with('group')->get();
+	
 	return view('AdminPages.viewcalender')->with(['title'=>$title,'calenders'=>$calenders]);
 
 }
@@ -43,17 +44,21 @@ public function upload(Request $request){
 
 		$check = Calender::where('c_p_id', $request->package_id)->where('starting_date', $request->starting_date)->where('ending_date', $request->ending_date)->count();
 
-		
+		$check_two = Calender::where('batch_name',$request->batch_name)->where('c_p_id',$request->package_id)->count();
 
 		if ($check > 0) {
 			return response()->json('Start And End Date......Existing');
+		}else if($check_two > 0){
+			return response()->json('Batch Name......Existing');
 		}else{
 
 			$new = new Calender;
+			$new->batch_name = $request->batch_name;
 			$new->c_p_id = $request->package_id;
 			$new->starting_date = $request->starting_date;
 			$new->ending_date = $request->ending_date;
 			$new->status = $request->status;
+			$new->access = 0;
 			$save = $new->save();
 
 			if ($save) {
@@ -92,6 +97,7 @@ public function update(Request $request){
 		
 
 			$new = Calender::find($request->id);
+			$new->batch_name = $request->batch_name;
 			$new->c_p_id = $request->package_id;
 			if ($request->starting_date != '') {
 			$new->starting_date = $request->starting_date;
@@ -257,6 +263,63 @@ public function updateaddedtime(Request $request){
 	}
 
 }
+
+
+
+
+
+
+
+
+public function access(Request $request){
+
+	if ($request->ajax()) {
+		
+
+		$update = Calender::find($request->id);
+
+		if ($request->type == 'grant') {
+			$update->access = 1;
+		}else{
+			$update->access = 0;
+		}
+
+		if ($update->save()) {
+			return response('success');
+		}else{
+
+			return response('Error, Try Again.');
+
+		}
+
+	}
+}
+
+
+
+
+public function Regs($id){
+
+	$calender = Calender::find($id);
+	 $package = Packages::find($calender->c_p_id);
+
+	$title = $calender->batch_name;
+
+ $users = BrintReg::join('orders','b_order_id','orders.order_unique_id')->join('users','id','orders.order_user_id')->where('b_calender_id',$id)->select('*', 'brint_reg.created_at As time_created')->get();
+
+ return view('AdminPages.brintRegs')->with(['title'=>$title,'calender'=>$calender,'package'=>$package,'users'=>$users]);
+
+}
+
+
+
+
+
+
+
+
+
+
 
 
 

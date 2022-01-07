@@ -26,6 +26,7 @@ use App\Mail\OrderMail;
 use App\Icons;
 use App\PaymentSystem;
 use App\BrintVideo;
+use App\VideoView;
 
 
 class DashboardController extends Controller
@@ -50,7 +51,19 @@ class DashboardController extends Controller
 
         $title = "Dashboard";
 
-    $referral = 'SP_RF_'.''.rand().''.auth()->user()->id;
+        $total_count = User::all();
+
+        if (strlen($total_count) == 1) {
+    $total_count_new =  '000'.$total_count;
+  }elseif (strlen($total_count) == 2) {
+    $total_count_new =  '00'.$total_count;
+  }elseif (strlen($total_count) == 3) {
+    $total_count_new =  '0'.$total_count;
+  }else{
+    $total_count_new =  $total_count;
+  }
+
+    $referral = 'SR'.''.auth()->user()->id.''.$total_count_new;
 
         if (auth()->user()->referral_link == '') {
               $user = User::find(auth()->user()->id);
@@ -292,7 +305,7 @@ public function mybrintvideos(){
 
   $title = "My Brint Video";
 
-   $videos = BrintVideo::join('alt_video_access', 'b_v_p_id','=','b_a_a_p_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->get();
+   $videos = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->orderBy('brint_videos.video_name','ASC')->get();
 
    return view('pages.mybrintvideos')->with(['videos'=>$videos,'title'=>$title]);
 }
@@ -301,6 +314,11 @@ public function mybrintvideos(){
 public function watch($name, $video_id){
 
   $title = $name;
+
+  $view = new VideoView;
+  $view->user_id = auth()->user()->id;
+  $view->video_id = $video_id;
+  $view->save();
 
      $videos = BrintVideo::join('alt_video_access', 'b_v_p_id','=','b_a_a_p_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->where('brint_video_id',$video_id)->get();
 

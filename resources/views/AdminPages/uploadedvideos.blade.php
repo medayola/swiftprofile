@@ -40,11 +40,12 @@
 <div class="table-responsive">
   <table class="table table-centered table-nowrap table-hover table-stripped" id="coupons_datatable">
     <thead>
-                                                    <tr>
+                                                    <tr style="font-size: 10px;">
                                                       <th>#</th>
                                                         <th>Package Name</th>
                                                       <th>Video Name</th>
                                                       <th>Server Name</th>
+                                                      <th>Viewers</th>
                                                       <th>Ordered By</th>
                                                       <th>Access To</th>
                                                       
@@ -54,28 +55,32 @@
                                                     </tr>
                                                 </thead>
                                                 <tfoot>
+                                                  <tr style="font-size: 11px;">
                                                     <th>#</th>
                                                           <th>Package Name</th>
                                                       <th>Video Name</th>
                                                       <th>Server Name</th>
+                                                      <th>Viewers</th>
                                                       <th>Ordered By</th>
                                                       <th>Access To</th>
                                                    
                                                       <th>Action</th>
                                                       <th></th>
+                                                    </tr>
                                                 </tfoot>
                                                 
                                                 <tbody>
                                                   <?php $no = 1;?>
                                                   @foreach($videos as $video)
 
-                                                  <tr>
+                                                  <tr style="font-size: 11px;">
 
                                                     <td>{{$no}}</td>
                                                     <td>{{$video->p_name}}</td>
                                                    
                                                     <td>{{$video->video_name}}</td>
                                                     <td>{{$video->video_server_name}}</td>
+                                                    <td> <a href="/admin/brint/video/views/{{$video->brint_video_id}}" class="btn btn-success btn-sm">{{count($video->views)}} User(s)</a></td>
                                                     <td>{{count($video->all_orders)}} User(s)</td>
                                                     <td>{{count($video->all_access)}} User(s)</td>
                                             

@@ -28,10 +28,11 @@
     
 
             @guest
-                        <li><a class="nav-link-btn" href="/login">Sign In</a></li>
+                        <li><a class="nav-link-btn btn-primary" style="color: #fff; border: 1px solid #3d59e8; background: #3d59e8;" href="/login">Log in</a></li>
+                        <li><a class="nav-link-btn btn-primary" style="color: #fff; border: 1px solid #3d59e8; background: #3d59e8;" href="/register">Sign up</a></li>
             @else
-           <li><a class="nav-link" id="userDashboard" href="#">My Account</a></li>
-            <li><a class="nav-link-btn" href="{{ route('logout') }}" onclick="event.preventDefault();
+           <li><a class="nav-link" id="userDashboard" href="#">My Dashboard</a></li>
+            <li><a class="nav-link-btn btn-primary" style="color: #fff; border: 1px solid #3d59e8; background: #3d59e8;" href="{{ route('logout') }}" onclick="event.preventDefault();
                                                      document.getElementById('logout-form').submit();" ><i class="ti-sign-out"></i> Sign Out
                                                 {{csrf_field()}}
                                                         <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
@@ -39,7 +40,7 @@
                                         </form>
                                             </a></li>
             @endguest
-<li><a class="nav-link-btn" href="{{route('user.cart')}}" style="color: #fff; background: blue;"><span id="total_in_cart">0</span> <i class="fa fa-shopping-cart"></i> <span id="total_amount_in_cart">0.00</span></a></li>
+<!-- <li><a class="nav-link-btn" href="{{route('user.cart')}}" style="color: #fff; background: blue;"><span id="total_in_cart">0</span> <i class="fa fa-shopping-cart"></i> <span id="total_amount_in_cart">0.00</span></a></li> -->
           </ul>
         </div>
         <!-- / -->

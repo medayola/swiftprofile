@@ -48,14 +48,14 @@
     <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Format</button>
     <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Course Outline</button>
 
-    <button class="nav-link" id="nav-payment-tab" data-bs-toggle="tab" data-bs-target="#nav-payment" type="button" role="tab" aria-controls="nav-payment" aria-selected="false">Fees & Payments</button>
+    <button class="nav-link" id="nav-payment-tab" data-bs-toggle="tab" data-bs-target="#nav-payment" type="button" role="tab" aria-controls="nav-payment" aria-selected="false">Payment Options</button>
     <button class="nav-link" id="nav-outcome-tab" data-bs-toggle="tab" data-bs-target="#nav-outcome" type="button" role="tab" aria-controls="nav-outcome" aria-selected="false">Learning Outcomes</button>
-
 
   </div>
 </nav>
+<br/>
 <div class="tab-content" id="nav-tabContent">
-  <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">{!! $overview->course_overview !!}</div>
+  <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" style="">{!! $overview->course_overview !!}</div>
   <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">{!! $overview->format !!}</div>
   <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">{!! $overview->course_outline !!}</div>
 
@@ -74,23 +74,31 @@
           </div>
           <div class="col-md-4">
             <div>
-              <h5>Title</h5>
+              <p style="margin-bottom: 10px;"><b>Title</b></p>
               <p>{{$package->p_name}}</p>
             </div>
             <div>
-              <h5>Location (Online)</h5>
+              <p style="margin-bottom: 10px;"><b>Location</b></p>
+              <p>Online</p>
             </div>
             <div>
-              <h5>Duration</h5>
-              <p>(12 weeks online classes), 100 hours of external knowledge sharing, uncapped collaborative hours with program manager during the course.</p>
+              <p style="margin-bottom: 10px;"><b>Duration</b></p>
+              <p>{{$overview->duration}}</p>
             </div>
+<!-- 
+            ///////////////////////////////// -->
+            <div style="margin-bottom: 50px;">
+            
+              <p style="margin-bottom: 10px;"><b>Price</b></p>
+              <p>{{$symbol}}{{number_format(ceil($package->p_price * $rate))}} @if($package->p_old_price == '') @else <sup>{{$symbol}}<s>{{number_format(ceil($package->p_old_price * $rate))}}</s></sup>  @endif</p>
 
+            </div>
 
 @if(count($calenders) > 0)
 <div style="margin: 0px!important;">
-<h6>UPCOMING TRAININGS</h6>
+<h6><b>UPCOMING TRAININGS</b></h6>
 <hr style="border-top: 2px solid red;" />
-<h5><b>UPCOMING EVENTS</b></h5>
+<h5><!-- UPCOMING COHORTS --> {{$package->p_name}}</h5>
 </div>
   <ul class="list-unstyled">
 
@@ -107,9 +115,9 @@
             </div>
         </div>
     <div class="media-body">
-      <h5 class="mt-0 mb-1">{{$cal->p_name}}</h5>
+     <!--  <h5 class="mt-0 mb-1">{{$cal->p_name}}</h5> -->
       <i class="fa fa-hourglass-start"></i> Start Date: {{date('d M, Y',strtotime($cal->starting_date))}} <br/>
-        <p><b>Classes:</b></p>
+        <p style="margin-top: 10px; margin-left: 2px;"><b>Classes:</b></p>
             @foreach($cal->times as $time)
   
        <tr>
@@ -125,6 +133,34 @@
 
 @endif
 
+<br />
+<br />
+<h6>REGISTRATION</h6>
+<hr style="border-top: 2px solid red;" />
+<center>
+<div>
+<button class="btn btn-success btn-sm" id="registration_form">Register Now</button> 
+</div></center>
+              @if (Session::has('success'))
+                        <div class="alert alert-success text-center">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
+                            <p>{{ Session::get('success') }}</p>
+                        </div>
+                        <?php Session::forget('success');?>
+                    @endif
+
+
+                            @if (Session::has('error'))
+                        <div class="alert alert-danger text-center">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
+                            <p>{{ Session::get('error') }}</p>
+                        </div>
+                        <?php Session::forget('error');?>
+                    @endif
+<br />
+<p>Payments confirms your interest and registration for our {{$package->p_name}} courses.</p>
+<p>Please see Payments options for our flexible payment methods.</p>
+<p>pay 50% of the fees now and pay the rest later.</p>
 
 
 
@@ -157,6 +193,7 @@
   </div>
   <!-- /.content-wrapper -->
   <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
+    <script type="text/javascript" src="{{asset('js/time.js')}}"></script>
 <script type="text/javascript">
 	
 	$(document).ready(function(){
@@ -188,6 +225,124 @@
 
 var _tokens = $('input[name=_token]').val();
 
+$('#registration_form').click(function(event){
+
+var package_id = $('#package_id').val();
+
+FetchCalende(package_id);
+$('#BrintRegModal').show();
+
+
+});
+
+
+
+
+$('#close_up_brint_reg').click(function(){
+
+$('#BrintRegModal').hide();
+
+});
+
+
+
+
+function FetchCalende(package_id=""){
+
+        $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('user.fetchcalender')}}",
+        method:"POST",
+        data:{package_id:package_id,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+    var option = '<option value="">Choose Your Preferred Date</option>';
+    $('#calender_id').empty();
+    if (data == '') {
+      $('#calender_id').html('<option value="">No Record Found</option>');
+    }else{
+
+      $('#calender_id').append(option);
+       $.each(data, function(i, value){
+
+        let start_date = new Date(value.starting_date);
+        var starting_date = start_date.toLocaleString('en-us', { day: 'numeric', month: 'short', year: 'numeric' });
+
+         let end_date = new Date(value.ending_date);
+        var ending_date = end_date.toLocaleString('en-us', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        var calender_id = '<option value="'+value.calender_id+'">'+starting_date+' - '+ending_date+'</option>';
+          //$('#calender_id').html(option);
+          $('#calender_id').append(calender_id); 
+      });
+
+    }
+
+          }
+        
+         })
+
+}
+
+
+
+
+
+
+function FetchTime(calender_id=""){
+
+        $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('user.fetchtime')}}",
+        method:"POST",
+        data:{calender_id:calender_id,_tokens:_tokens},
+        success:function(data){
+
+   // console.log(data);
+    var option = '<option value="">Select Your Preferred Time</option>';
+    $('#time_id').empty();
+    if (data == '') {
+      $('#time_id').html('<option value="">No Record Found</option>');
+    }else{
+
+      //$('#time_id').append(option);
+       $.each(data, function(i, value){
+
+        var time_id = '<option value="'+value.calender_time_id+'">'+value.starting_time+' - '+value.ending_time+' ('+value.day_name+')</option>';
+
+          $('#time_id').append(time_id); 
+      });
+
+    }
+
+          }
+        
+         })
+
+}
+
+
+
+$("#calender_id").keyup(function(){
+    var calender_id = $(this).val();
+   
+   FetchTime(calender_id);
+
+ });
+
+$("#calender_id").bind("change keyup", function(event){
+  var calender_id = $(this).val();
+   
+   FetchTime(calender_id);
+
+ });
+
+
+
+
+
+
 
 
 
@@ -201,7 +356,5 @@ var _tokens = $('input[name=_token]').val();
 	});
 </script>
 
-
-
-@include('MainInc.testify')
+@include('MainInc.brint_reg')
 @endsection

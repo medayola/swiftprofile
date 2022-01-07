@@ -1,103 +1,112 @@
 @extends('AdminLayouts.app')
 @section('content')
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-	  <div class="container-full">
-		<!-- Content Header (Page header) -->	  
-		<div class="content-header">
-			<div class="d-flex align-items-center">
-				<div class="me-auto">
-					<h4 class="page-title">Calender</h4>
-					<div class="d-inline-block align-items-center">
-						<nav>
-							<ol class="breadcrumb">
-								<li class="breadcrumb-item"><a href="#"><i class="mdi mdi-home-outline"></i></a></li>
-								<li class="breadcrumb-item" aria-current="page">View</li>
-								<li class="breadcrumb-item active" aria-current="page"><a href="{{route('admin.calender.create')}}">Create</a></li>
-							</ol>
-						</nav>
-					</div>
-				</div>
-				
-			</div>
-		</div>
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+ <div class="container-full">
+  <!-- Content Header (Page header) -->	  
+  <div class="content-header">
+   <div class="d-flex align-items-center">
+    <div class="me-auto">
+     <h4 class="page-title">Calender</h4>
+     <div class="d-inline-block align-items-center">
+      <nav>
+       <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#"><i class="mdi mdi-home-outline"></i></a></li>
+        <li class="breadcrumb-item" aria-current="page">View</li>
+        <li class="breadcrumb-item active" aria-current="page"><a href="{{route('admin.calender.create')}}">Create</a></li>
+      </ol>
+    </nav>
+  </div>
+</div>
 
-		<!-- Main content -->
-		<section class="content">
-			<div class="row">
-				<div class="col-12">
-					<div class="box">
-						<div class="box-header with-border bg-twitter">
-						  <h4 class="box-title" style="color: #fff;">Record</h4>
-						</div>
-						<div class="box-body bg-twitter">
-						  
+</div>
+</div>
 
+<!-- Main content -->
+<section class="content">
+ <div class="row">
+  <div class="col-12">
+   <div class="box">
+  					<!-- 	<div class="box-header with-border bg-twitter">
+  						  <h4 class="box-title" style="color: #fff;">Record</h4>
+  						</div> -->
+  						<div class="box-body">
 
 
+                <div class="table-responsive">
+                  <table class="table table-centered table-nowrap table-hover table-stripped" id="table_datatable">
+                    <thead>
+                      <tr style="background: #fff; color: #000;">
+                        <th>#</th>
+                        <th>Batch</th>
+                        <th>Package</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Users</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                        <th>Created At</th>
+                      </tr>
+                    </thead>
+                    <tfoot style="background: #fff; color: #000;">
+                      <th>#</th>
+                      <th>Batch</th>
+                      <th>Package </th>
+                      <th>Start</th>
+                      <th>End</th>
+                      <th>Users</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                      <th>Created At</th>
+                    </tfoot>
 
-<div class="table-responsive">
-  <table class="table table-centered table-nowrap table-hover table-stripped" id="categories_datatable">
-    <thead>
-                                                    <tr style="background: #fff; color: #000;">
-                                                        <th>#</th>
-                                                         <th>Package Name</th>
-                                                        <th>Start</th>
-                                                        <th>End</th>
-                                                       <th>Status</th>
-                                                       <th>Action</th>
-                                                        <th>Created At</th>
-                                                    </tr>
-                                                </thead>
-                                                <tfoot style="background: #fff; color: #000;">
-                                                    <th>#</th>
-                                                        <th>Package Name</th>
-                                                        <th>Start</th>
-                                                        <th>End</th>
-                                                       <th>Status</th>
-                                                       <th>Action</th>
-                                                        <th>Created At</th>
-                                                </tfoot>
-                                                
-                                                <tbody>
-                                                  <?php $no = 1;?>
-                                                  @foreach($calenders as $cal)
+                    <tbody>
+                      <?php $no = 1;?>
+                      @foreach($calenders as $cal)
 
-                                                  <tr style="color: #fff;">
+                      <tr style="color: #000;">
 
-                                                    <td>{{$no}}</td>
-                                                    <td>{{$cal->p_name}}</td>
-                                                    <td>{{$cal->starting_date}}</td>
-                                                    <td>{{$cal->ending_date}}</td>
-                                                    <td>@if($cal->status == 'active') <span class="badge badge-success">Active</span> @elseif($cal->status == 'started') <span class="badge badge-primary">Started</span>  @elseif($cal->status == 'ended') <span class="badge badge-info">Ended</span> @else <span class="badge badge-danger">InActive</span> @endif</td>
-                                                    <td><a href="edit/{{$cal->calender_id}}" class="btn btn-warning btn-sm">Edit<i class="fa fa-pencil"></i></a> <button class="btn btn-success btn-sm" id="open_form" data-id="{{$cal->calender_id}}" data-from="{{$cal->starting_date}}" data-to="{{$cal->ending_date}}" data-title="{{$cal->p_name}}">Add Time</button> <a href="viewaddedtimes/{{$cal->calender_id}}" class="btn btn-info btn-sm">Time <i class="fa fa-eye"></i></a></td>
-                                                    
-                                                    <td>{{$cal->created_at}}</td>
-                                                    
-
-                                                  </tr>
-
-                                                  <?php $no++;?>
-                                                  @endforeach
-                                    
-                                                </tbody>
-
-                                            </table>
-                                        </div>
+                        <td>{{$no}}</td>
+                        <td>{{$cal->batch_name}}</td>
+                        <td>{{$cal->p_name}}</td>
+                        <td>{{$cal->starting_date}}</td>
+                        <td>{{$cal->ending_date}}</td>
+                        <td><a href="reg/{{$cal->calender_id}}" class="btn btn-primary btn-sm">{{count($cal->group)}} view</a> @if($cal->access == 0)
+                          <button class="btn btn-success btn-sm" id="access" data-id="{{$cal->calender_id}}" data-type="grant">Grant access</button>
+                          @else 
+                          <button class="btn btn-danger btn-sm" id="access" data-id="{{$cal->calender_id}}" data-type="decline">Decline access</button>
+                        @endif</td>
 
 
+                        <td>@if($cal->status == 'active') <span class="badge badge-success">Active</span> @elseif($cal->status == 'started') <span class="badge badge-primary">Started</span>  @elseif($cal->status == 'ended') <span class="badge badge-info">Ended</span> @else <span class="badge badge-danger">InActive</span> @endif</td>
+                        <td><a href="edit/{{$cal->calender_id}}" class="btn btn-warning btn-sm">Edit<i class="fa fa-pencil"></i></a> <button class="btn btn-success btn-sm" id="open_form" data-id="{{$cal->calender_id}}" data-from="{{$cal->starting_date}}" data-to="{{$cal->ending_date}}" data-title="{{$cal->p_name}}">Add Time</button> <a href="viewaddedtimes/{{$cal->calender_id}}" class="btn btn-info btn-sm">Time <i class="fa fa-eye"></i></a></td>
+
+                        <td>{{$cal->created_at}}</td>
+
+
+                      </tr>
+
+                      <?php $no++;?>
+                      @endforeach
+
+                    </tbody>
+
+                  </table>
+                </div>
 
 
 
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-		<!-- /.content -->
-	  
-	  </div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- /.content -->
+
+    </div>
   </div>
   <!-- /.content-wrapper -->
   <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
@@ -109,6 +118,8 @@
 <script type="text/javascript">
 	
 	$(document).ready(function(){
+
+    $('#table_datatable').DataTable();
 
 var _tokens = $('input[name=_token]').val();
 
@@ -209,6 +220,78 @@ swal("Day Name!", "Field is Required", "info");
 
 
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+$('body').delegate('#access', 'click', function(){
+
+  var type = $(this).data('type');
+  var id = $(this).data('id');
+ 
+
+  swal({
+      title: "Are you sure?",
+      text:"",
+      icon: "warning",
+      buttons: [
+        'No, cancel it!',
+        'Yes, I am sure!'
+      ],
+      dangerMode: true,
+    }).then(function(isConfirm) {
+      if (isConfirm) {
+
+         
+
+ $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.calender.access')}}",
+        method:"POST",
+        data:{type:type,id:id,_tokens:_tokens},
+        success:function(data){
+
+        //console.log(data);
+
+    if (data == 'success') {
+
+    swal("Success!", "Updated Successfully", "success");
+
+    window.location.reload();
+  
+   }else{
+
+    swal("Error!", data, "error");
+
+   }
+
+
+          }
+        
+         })
+
+      
+      } else {
+        swal("Cancelled", "No data was sent to database" ,"info");
+      }
+    })
+
+
+
+
+
+
+});
+
 
 
 

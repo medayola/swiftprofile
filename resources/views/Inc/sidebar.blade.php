@@ -1,5 +1,5 @@
   <!-- Left side column. contains the logo and sidebar -->
-  <aside class="main-sidebar">
+  <aside class="main-sidebar shadow">
     <!-- sidebar-->
     <section class="sidebar position-relative"> 
 	  	<div class="multinav">
@@ -7,26 +7,26 @@
 			  <!-- sidebar menu-->
 			  <ul class="sidebar-menu" data-widget="tree">	
 				<li>
-				  <a href="{{route('user.dashboard')}}" style="color: #3d59e8;" class="hovers"><i data-feather="home" style="color: #3d59e8;"></i><span class="hovers">Dashboard</span></a>
+				  <a href="{{route('user.dashboard')}}" style="color: #0828B9;" class="hovers"><i data-feather="home" style="color: #0828B9;"></i><span class="hovers">Dashboard</span></a>
 				</li>
 				<li>
-				  <a href="{{route('user.packages')}}" class="hovers"><i data-feather="grid" style="color: #3d59e8;"></i><span class="hovers">Packages</span></a>
-				</li>
-
-				<li>
-				  <a href="{{route('user.cart')}}" class="hovers"><i data-feather="shopping-cart" style="color: #3d59e8;"></i><span class="hovers">Cart</span></a>
+				  <a href="{{route('user.packages')}}" class="hovers"><i data-feather="grid" style="color: #0828B9;"></i><span class="hovers">Packages</span></a>
 				</li>
 
 				<li>
-				  <a href="{{route('user.record')}}" class="hovers"><i data-feather="grid" style="color: #3d59e8;"></i><span class="hovers">Record</span></a>
+				  <a href="{{route('user.cart')}}" class="hovers"><i data-feather="shopping-cart" style="color: #0828B9;"></i><span class="hovers">Cart</span></a>
 				</li>
 
 				<li>
-				  <a href="{{route('user.mybrintvideos')}}" class="hovers"><i data-feather="film" style="color: #3d59e8;"></i><span class="hovers">My Brint Vidoes</span></a>
+				  <a href="{{route('user.record')}}" class="hovers"><i data-feather="grid" style="color: #0828B9;"></i><span class="hovers">Record</span></a>
 				</li>
 
 				<li>
-				  <a href="{{route('user.transactions')}}" class="hovers"><i data-feather="grid" style="color: #3d59e8;"></i><span class="hovers">Transactions</span></a>
+				  <a href="{{route('user.mybrintvideos')}}" class="hovers"><i data-feather="film" style="color: #0828B9;"></i><span class="hovers">My Brint Vidoes</span></a>
+				</li>
+
+				<li>
+				  <a href="{{route('user.transactions')}}" class="hovers"><i data-feather="grid" style="color: #0828B9;"></i><span class="hovers">Transactions</span></a>
 				</li>
 							  
 				<li class="header" style="color: #000; font-weight: 700;">Components</li>
@@ -74,21 +74,21 @@
 
 				<li class="treeview">
 				  <a href="#">
-					<i data-feather="lock" style="color: #3d59e8;"></i>
+					<i data-feather="lock" style="color: #0828B9;"></i>
 					<span class="hovers">Authentication</span>
 					<span class="pull-right-container">
-					  <i class="fa fa-angle-right pull-right" style="color: #3d59e8;"></i>
+					  <i class="fa fa-angle-right pull-right" style="color: #0828B9;"></i>
 					</span>
 				  </a>
 				  <ul class="treeview-menu">
 					<li>
-						<a href="{{route('user.profilesettings')}}" class="d-light"><i class="icon-Commit" style="color: #3d59e8;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Account Settings</span></a>
-						<a href="{{route('user.profilesettings')}}" class="d-dark"><i class="icon-Commit" style="color: #3d59e8;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Account Settings</span></a>
+						<a href="{{route('user.profilesettings')}}" class="d-light"><i class="icon-Commit" style="color: #0828B9;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Account Settings</span></a>
+						<a href="{{route('user.profilesettings')}}" class="d-dark"><i class="icon-Commit" style="color: #0828B9;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Account Settings</span></a>
 					</li>
 
 					<li>
-						<a href="{{route('user.passwordreset')}}" class="d-light"><i class="icon-Commit" style="color: #3d59e8;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Password Reset</span></a>
-						<a href="{{route('user.passwordreset')}}" class="d-dark"><i class="icon-Commit" style="color: #3d59e8;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Password Reset</span></a>
+						<a href="{{route('user.passwordreset')}}" class="d-light"><i class="icon-Commit" style="color: #0828B9;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Password Reset</span></a>
+						<a href="{{route('user.passwordreset')}}" class="d-dark"><i class="icon-Commit" style="color: #0828B9;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Password Reset</span></a>
 					</li>
 				
 				  </ul>
@@ -96,7 +96,7 @@
 
 
 				<li>
-				  <a href="/" class="hovers"><i data-feather="home" style="color: #3d59e8;"></i><span class="hovers">Main Site</span></a>
+				  <a href="/" class="hovers"><i data-feather="home" style="color: #0828B9;"></i><span class="hovers">Main Site</span></a>
 				</li>
 
 

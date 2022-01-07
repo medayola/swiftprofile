@@ -859,6 +859,23 @@ public function package($name){
 
 
 
+public function isOnline(Request $request){
+
+  if ($request->ajax()) {
+   
+      if (auth()->check()) {
+
+       return response(1);
+
+     }else{
+
+  return response(2);    
+
+
+     }
+   
+  }
+}
 
 
 

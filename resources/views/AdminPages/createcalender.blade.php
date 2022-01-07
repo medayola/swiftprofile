@@ -40,7 +40,16 @@
  {{ csrf_field() }}
 
 <div class="row">
-    <div class="col-md-6">
+
+    <div class="col-md-4">
+      <div class="form-group">
+<label for="control-label" style="font-weight: 500; color: #fff;">Batch Name</label>
+<input type="text" name="batch_name" id="batch_name" class="form-control" placeholder="Enter Batch Name" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+    </div>
+
+    <div class="col-md-4">
                <div class="form-group">
              <label for="control-label" style="font-weight: 500; color: #fff;">Package</label>
              <select class="form-control" id="package_id" name="package_id">
@@ -52,7 +61,7 @@
              <small style="color: #fff; font-weight: 500;"></small>
            </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-4">
       <div class="form-group">
 <label for="control-label" style="font-weight: 500; color: #fff;">Starting Date</label>
 <input type="date" name="starting_date" id="starting_date" class="form-control">
@@ -158,12 +167,19 @@ $('#upload_testimony').on('submit', function(event){
   var package_id = $('#package_id').val();
   var starting_date = $('#starting_date').val();
 var ending_date = $('#ending_date').val();
-var status = $('#name').val();
+var status = $('#status').val();
 
   
 
 
-if (package_id == '') {
+if (batch_name == '') {
+
+$('#message').css('display', 'block');
+$('#message').html('Batch Name Field Must not be empty');
+$('#message').addClass('alert-danger');
+
+
+  }else if (package_id == '') {
 
 $('#message').css('display', 'block');
 $('#message').html('Package Field Must not be empty');
@@ -226,6 +242,7 @@ $.ajax({
   $('#starting_date').val('');
   $('#ending_date').val('');
   $('#status').val('');
+  $('#batch_name').val('');
 	
 
    }else{

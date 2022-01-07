@@ -115,7 +115,7 @@ public function edit($id){
 					$new = CourseOverview::find($request->id);
 					$new->package_id = $request->package_id;
 					if ($request->file_name != '') {
-						/File::delete('images/product_images/'.$new->file_name);
+						\File::delete('images/product_images/'.$new->file_name);
 						$new->file_name = $new_name;
 				}
 					

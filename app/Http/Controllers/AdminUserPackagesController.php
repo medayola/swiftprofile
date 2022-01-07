@@ -205,7 +205,7 @@ public function deleteadminuploadfile(Request $request){
 
 
             if ($request->status == 'delete') {
-            	File::delete('assets/fileupload'.$new->file_name);
+            	\File::delete('assets/fileupload'.$new->file_name);
             	$delete = $new->delete();
 
             if ($delete) {

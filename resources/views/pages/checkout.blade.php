@@ -83,12 +83,12 @@ $charge = ceil($char);
                  <div class="form-group">
                    <label for="control-label" style="font-weight: 500; color: #000;">Coupon Code</label>
                    <input type="text" name="coupon_code" id="coupon_code" class="form-control" placeholder="Enter Coupon Code" >
-                   <small style="color: red; font-weight: 500;">Optional.</small>
+                   <small style="color: #0828B9; font-weight: 500;">Optional.</small>
                  </div>
                </div>
                <div class="col-md-6">
                    <div class="form-group">
-                  <label style="color: #000;">Payment Chioce</label>
+                  <label style="color: #000;">Payment Options</label>
                   <select class="form-control" id="payment_status" name="payment_status">
                     <option value="full">Full Payment</option>
                     <option value="half">Part Payment(50%)</option>
@@ -119,7 +119,7 @@ $charge = ceil($char);
         </form>
         <br />
 
-        <p class="" align="left" style="color: red;"><span><b>Note:</b></span> For security reasons, we do not store or save card holders details. All payments is processed directly by Stripe.</p>
+        <p class="" align="left" style="color: #000"><span><b></span> Checkout security with paypal.</b></p>
 
       </div>
       <div class="col-lg-4">

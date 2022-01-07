@@ -21,6 +21,13 @@ class Calender extends Model
         return $this->hasMany('App\CalenderTime', 'time_c_id' ,'calender_id');
     }
 
+       public function group()
+    {
+        return $this->hasMany('App\BrintReg', 'b_calender_id' ,'calender_id');
+    }
+
+
+
 
 
 

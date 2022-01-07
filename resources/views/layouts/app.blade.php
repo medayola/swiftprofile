@@ -25,7 +25,7 @@
   <style type="text/css">
         
 .hovers {
-    color: #3d59e8;
+    color: grey;
 }
 
 .hovers:hover {
@@ -35,11 +35,12 @@
 .card.date {
     margin: 0px;
     width: 60px;
+    height: 90px;
     text-align: center;
 }
 
 .card.date .month {
-    padding: 2px 0px;
+    padding: 12px 0px;
     font-weight: 700;
     text-transform: uppercase;
 }
@@ -57,7 +58,7 @@
 <body class="hold-transition light-skin sidebar-mini theme-primary fixed">
   
 <div class="wrapper">
-  <div id="loader"></div>
+ <!--  <div id="loader"></div> -->
 
 
 
@@ -80,7 +81,7 @@
     
   <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     <script src="{{ asset('DataTables/datatables.js') }}" defer ></script>
-
+        <script type="text/javascript" src="{{asset('js/time.js')}}"></script>
   <!-- edulearn App -->
   <script src="{{asset('src/js/demo.js') }}"></script>
   <script src="{{asset('src/js/template.js') }}"></script>

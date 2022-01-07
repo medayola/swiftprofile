@@ -174,7 +174,7 @@ function FetchCalende(package_id=""){
         success:function(data){
 
     //console.log(data);
-    var option = '<option value="">Select</option>';
+    var option = '<option value="">Choose Your Preferred Date</option>';
     $('#calender_id').empty();
     if (data == '') {
       $('#calender_id').html('<option value="">No Record Found</option>');
@@ -183,7 +183,13 @@ function FetchCalende(package_id=""){
       $('#calender_id').append(option);
        $.each(data, function(i, value){
 
-        var calender_id = '<option value="'+value.calender_id+'">'+value.starting_date+' - '+value.ending_date+'</option>';
+        let start_date = new Date(value.starting_date);
+        var starting_date = start_date.toLocaleString('en-us', { day: 'numeric', month: 'short', year: 'numeric' });
+
+         let end_date = new Date(value.ending_date);
+        var ending_date = end_date.toLocaleString('en-us', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        var calender_id = '<option value="'+value.calender_id+'">'+starting_date+' - '+ending_date+'</option>';
           //$('#calender_id').html(option);
           $('#calender_id').append(calender_id); 
       });
@@ -211,16 +217,16 @@ function FetchTime(calender_id=""){
         success:function(data){
 
    // console.log(data);
-    var option = '<option value="">Select</option>';
+    var option = '<option value="">Select Your Preferred Time</option>';
     $('#time_id').empty();
     if (data == '') {
       $('#time_id').html('<option value="">No Record Found</option>');
     }else{
 
-      $('#time_id').append(option);
+      //$('#time_id').append(option);
        $.each(data, function(i, value){
 
-        var time_id = '<option value="'+value.calender_time_id+'">'+value.starting_time+' - '+value.ending_time+'</option>';
+        var time_id = '<option value="'+value.calender_time_id+'">'+value.starting_time+' - '+value.ending_time+' ('+value.day_name+')</option>';
 
           $('#time_id').append(time_id); 
       });

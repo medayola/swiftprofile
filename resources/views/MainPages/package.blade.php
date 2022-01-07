@@ -40,7 +40,7 @@
     <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Course Format</button>
     <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Course Outline</button>
 
-    <button class="nav-link" id="nav-payment-tab" data-bs-toggle="tab" data-bs-target="#nav-payment" type="button" role="tab" aria-controls="nav-payment" aria-selected="false">Fees & Payments</button>
+    <button class="nav-link" id="nav-payment-tab" data-bs-toggle="tab" data-bs-target="#nav-payment" type="button" role="tab" aria-controls="nav-payment" aria-selected="false">Payment Options</button>
     <button class="nav-link" id="nav-outcome-tab" data-bs-toggle="tab" data-bs-target="#nav-outcome" type="button" role="tab" aria-controls="nav-outcome" aria-selected="false">Learning Outcomes</button>
 
 
@@ -76,7 +76,13 @@
               <h5>Duration</h5>
               <p>{{$overview->duration}}</p>
             </div>
+<!-- 
+            /////////////////////////////////////////// -->
+            <div>
+            
+              <p>Price: {{$symbol}}{{number_format(ceil($package->p_price * $rate))}} @if($package->p_old_price == '') @else <sup>{{$symbol}}<s>{{number_format(ceil($package->p_old_price * $rate))}}</s></sup>  @endif</p>
 
+            </div>
 
 
 
@@ -123,7 +129,34 @@
 
 @endif
 
+<br />
+<br />
+<h6>REGISTRATION</h6>
+<hr style="border-top: 2px solid red;" />
+<center>
+<div>
+<button class="btn btn-success btn-sm" id="registration_form">Register Now</button> 
+</div></center>
+              @if (Session::has('success'))
+                        <div class="alert alert-success text-center">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
+                            <p>{{ Session::get('success') }}</p>
+                        </div>
+                        <?php Session::forget('success');?>
+                    @endif
 
+
+                            @if (Session::has('error'))
+                        <div class="alert alert-danger text-center">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
+                            <p>{{ Session::get('error') }}</p>
+                        </div>
+                        <?php Session::forget('error');?>
+                    @endif
+<br />
+<p>Payments confirms your interest and registration for our {{$package->p_name}} courses.</p>
+<p>Please see Payments options for our flexible payment methods.</p>
+<p>pay 50% of the fees now and pay the rest later.</p>
 
 
 
@@ -172,24 +205,37 @@
   }
 
 
-$('body').delegate('#testimony', 'click', function(){
 
-    var title = $(this).data('title');
-    var text = $(this).data('text');
 
-    $('#title_name').html(title);
-    $('#text_name').html(text);
+$('#registration_form').click(function(event){
 
-    $('#IndexModal').show();
-    
+  event.preventDefault();
+
+  $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('main.isOnline')}}",
+        method:"POST",
+        data:{_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    if (data == 1) {
+
+      var package_id = $('#package_id').val();
+FetchCalende(package_id);
+$('#BrintRegModal').show();
+
+    }else{
+$('#LoginModal').show();
+    }
+
+          }
+        
+         })
 
 });
 
-$('#close_up_index').click(function(){
-
-$('#IndexModal').hide();
-
-});
 
 $('#close_up_login').click(function(){
 
@@ -203,226 +249,13 @@ $('#RegisterModal').hide();
 
 });
 
+$('#close_up_brint_reg').click(function(){
+
+$('#BrintRegModal').hide();
+
+});
+
 var _tokens = $('input[name=_token]').val();
-
-
-
-Calculate();
-function Calculate(){
-
-
-   $.ajax({
-        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
-        url:"{{route('main.Calculate')}}",
-        method:"POST",
-        data:{_tokens:_tokens},
-        success:function(data){
-
-    //console.log(data);
-
-    $('#total_amount_in_cart').empty();
-    $('#total_in_cart').empty();
-
-    $('#total_amount_in_cart').html(data.symbol+''+data.total_amount);
-    $('#total_in_cart').html(data.total_num);
-
-          }
-        
-         })
-
-}
-
- var code = $('#code').val();
-    var rate = $('#rate').val();
-    var symbol = $('#symbol').val();
-
-
-fetchPackages();
-function fetchPackages(p_name="", p_cat_id=""){
-
-   $.ajax({
-        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
-        url:"{{route('main.fetchPackages_page')}}",
-        method:"POST",
-        data:{p_name:p_name,p_cat_id:p_cat_id,_tokens:_tokens},
-        success:function(data){
-
-          //console.log(data);
-
-          $('#packages_body').empty();
-
-          if (data == '') {
-
-        var packages_body = '<center><h5>NO RECORD FOUND</h5></center>';
-      $('#packages_body').html(packages_body);
-
-          }else{
-
-
-             $.each(data, function(i, value){
-
-
-                  if (value.usercart == '') {
-
-    var cart = '<a href="javascript:void(0);" class="btn btn-success" id="add_to_cart" data-id="'+value.package_id+'">Add <i class="fa fa-shopping-cart"></i></a> ';      
-var cart_status = 0;
-        }else{
-
-var cart = '<a href="javascript:void(0);" class="btn btn-danger" id="remove_from_cart" data-id="'+value.package_id+'">Remove <i class="fa fa-shopping-cart"></i></a> ';
-  var cart_status = 1;        
-        }
-
-            var price_1 = rate * value.p_price;
-        var price = Math.ceil(price_1);
-
-        if (value.p_old_price == '') {
-          older = '';
-        }else{
-          var old_price_1 = rate * value.p_old_price;
-        var old_price = Math.ceil(old_price_1);
-          older = '<span>/<s>'+symbol+''+addCommas(old_price)+'</s></span>';
-          
-        }
-
-
-              var packages_body = '<div class="col-lg-3 col-md-6 m-15px-tb"><div class="price-table"><div class="icon" style="background: #fff;"><img src="images/product_images/'+value.p_icon+'" title="" alt=""></div><div class="pt-head"><h6 class="dark-color">'+value.p_name+'</h6><div class="pt-price theme-color">'+symbol+''+addCommas(price)+''+older+'</div></div><div class="pt-body"><ul><li> '+value.category_name+' </li></ul></div><div class="pt-btn">'+cart+'<a href="javascript:void(0);" class="btn btn-primary" id="view_package" data-text="'+value.p_desc+'" data-title="'+value.p_name+'">View</a></div></div></div>';
-
-              $('#packages_body').append(packages_body);
- 
-        });
-          }
-
-    
-
-          }
-        
-         })
-
-
-}
-
-
-
-
-$('body').delegate('#view_package', 'click', function(){
-
-    var title = $(this).data('title');
-    var text = $(this).data('text');
-
-    $('#title_name').html(title);
-    $('#text_name').html(text);
-
-    $('#IndexModal').show();
-    
-
-});
-
-
-
-
-         $("#p_cat_id").keyup(function(){
-    var p_cat_id = $(this).val();
-    var p_name = $('#p_name').val();
-   
-   fetchPackages(p_name,p_cat_id);
-
- });
-
-
-
-$("#p_cat_id").bind("change keyup", function(event){
-    var p_cat_id = $(this).val();
-   
- var p_name = $('#p_name').val();
-   
-   fetchPackages(p_name,p_cat_id);
-
- });
-
-
-
-
-             $("#p_name").keyup(function(){
-    var p_name = $(this).val();
-   
-    var p_cat_id = $('#p_cat_id').val();
-   
-   fetchPackages(p_name,p_cat_id);
-
- });
-
-
-
-$("#p_name").bind("change keyup", function(event){
-    var p_name = $(this).val();
-   
-   var p_cat_id = $('#p_cat_id').val();
-   
-   fetchPackages(p_name,p_cat_id);
-
- });
-
-
-
-
-
-
-
-
-
-
-///////////////////////////////////////////Cart Area///////////////////////////////////////////////////////////////
-
-
-$('body').delegate('#add_to_cart', 'click', function(){
-
-var p_name = $('#p_name').val();
-var p_cat_id = $('#p_cat_id').val();
-
-  var id = $(this).data('id');
-
-    $.ajax({
-        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
-        url:"{{route('main.addTocart')}}",
-        method:"POST",
-        data:{id:id,_tokens:_tokens},
-        success:function(data){
-
-    //console.log(data);
-
-    if(data == 'success'){
-swal("Success!","Added Successfully", "success");
-
-fetchPackages(p_name,p_cat_id);
-Calculate();
-    }else if (data == 'login') {
-
-      $('#LoginModal').show();
-
-    }else{
-
-swal("Error!",data, "error");
-    }
-
-          }
-        
-         })
-
-
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -467,15 +300,17 @@ swal("Error!","Enter Valid Email Address", "error");
 
     //console.log(data);
 
-    if (data == 'success') {
+    if (data == 1) {
 
-      swal("Success!","Logged in successfully, you can now add to your cart.", "success");
+  swal("Success!","Logged in successfully, you can now add to your cart.", "success");
   $('#login_email').val('');
   $('#login_password').val('');
   $('#LoginModal').hide();
 
-  fetchPackages(p_name,p_cat_id);
-Calculate();
+  var package_id = $('#package_id').val();
+FetchCalende(package_id);
+$('#BrintRegModal').show();
+
 
     }else{
 
@@ -586,7 +421,7 @@ swal("Error!","Enter Valid Email Address", "error");
 
     //console.log(data);
 
-    if (data == 'success') {
+    if (data == 1) {
 
       swal("Success!","Registered in successfully, you can now add to your cart.", "success");
 
@@ -598,8 +433,13 @@ swal("Error!","Enter Valid Email Address", "error");
   $('#register_password_again').val('');
   $('#referred_by').val('');
   $('#RegisterModal').hide();
-  fetchPackages(p_name,p_cat_id);
-Calculate();
+
+   var package_id = $('#package_id').val();
+FetchCalende(package_id);
+$('#BrintRegModal').show();
+
+
+
 
     }else{
 
@@ -624,45 +464,6 @@ swal("Error!",data, "error");
 
 
 });
-
-
-
-$('body').delegate('#remove_from_cart','click', function(event){
-
-  event.preventDefault();
-
-  var id = $(this).data('id');
-  var p_name = $('#p_name').val();
-var p_cat_id = $('#p_cat_id').val();
-
-
- $.ajax({
-        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
-        url:"{{route('main.removeFromcart')}}",
-        method:"POST",
-        data:{id:id,_tokens:_tokens},
-        success:function(data){
-
-    //console.log(data);
-
-    if (data == 'success') {
-swal("Success!","Removed Successfully", "success");
-
-fetchPackages(p_name,p_cat_id);
-Calculate();
-    }else{
-swal("Opps!",data, "error");
-
-    }
-
-          }
-        
-         })
-
-
-
-});
-
 
 
 
@@ -722,6 +523,100 @@ swal("Opps!",data, "error");
 
 
 
+function FetchCalende(package_id=""){
+
+        $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('user.fetchcalender')}}",
+        method:"POST",
+        data:{package_id:package_id,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+    var option = '<option value="">Choose Your Preferred Date</option>';
+    $('#calender_id').empty();
+    if (data == '') {
+      $('#calender_id').html('<option value="">No Record Found</option>');
+    }else{
+
+      $('#calender_id').append(option);
+       $.each(data, function(i, value){
+
+        let start_date = new Date(value.starting_date);
+        var starting_date = start_date.toLocaleString('en-us', { day: 'numeric', month: 'short', year: 'numeric' });
+
+         let end_date = new Date(value.ending_date);
+        var ending_date = end_date.toLocaleString('en-us', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        var calender_id = '<option value="'+value.calender_id+'">'+starting_date+' - '+ending_date+'</option>';
+          //$('#calender_id').html(option);
+          $('#calender_id').append(calender_id); 
+      });
+
+    }
+
+          }
+        
+         })
+
+}
+
+
+
+
+
+
+function FetchTime(calender_id=""){
+
+        $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('user.fetchtime')}}",
+        method:"POST",
+        data:{calender_id:calender_id,_tokens:_tokens},
+        success:function(data){
+
+   // console.log(data);
+    var option = '<option value="">Select Your Preferred Time</option>';
+    $('#time_id').empty();
+    if (data == '') {
+      $('#time_id').html('<option value="">No Record Found</option>');
+    }else{
+
+      //$('#time_id').append(option);
+       $.each(data, function(i, value){
+
+        var time_id = '<option value="'+value.calender_time_id+'">'+value.starting_time+' - '+value.ending_time+' ('+value.day_name+')</option>';
+
+          $('#time_id').append(time_id); 
+      });
+
+    }
+
+          }
+        
+         })
+
+}
+
+
+
+$("#calender_id").keyup(function(){
+    var calender_id = $(this).val();
+   
+   FetchTime(calender_id);
+
+ });
+
+$("#calender_id").bind("change keyup", function(event){
+  var calender_id = $(this).val();
+   
+   FetchTime(calender_id);
+
+ });
+
+
+
+
 
 
 
@@ -743,4 +638,5 @@ swal("Opps!",data, "error");
 @include('MainInc.login')
 @include('MainInc.testify')
 @include('MainInc.register')
+@include('MainInc.brint_reg')
 @endsection

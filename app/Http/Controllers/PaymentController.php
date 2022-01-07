@@ -90,9 +90,9 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
 
   $new_total_amount = $total_amount * $rate;
 
-  if ($request->payment_status == 'first payment' AND $new_total_amount < 400) {
+  if ($request->payment_status == 'first payment' AND $new_total_amount < 350) {
 
-    Session::flash('error', 'Sorry 3-times payment apply only to payment of '.$symbol.'400 and above Thanks!');
+    Session::flash('error', 'Sorry 3-times payment apply only to payment of '.$symbol.'350 and above Thanks!');
           
             return redirect('/user/checkout');
   }
@@ -163,7 +163,19 @@ $amount = ceil($first_payment);
     $text_shuff = str_shuffle($text);
   $half = substr($text_shuff, 7, 4);
 
-   $order_id = 'SP_PK_'.date('hs').''.auth()->user()->id.''.rand(1011,5).'_'.$half;
+         $total_count = Orders::all();
+
+        if (strlen($total_count) == 1) {
+    $total_count_new =  '000'.$total_count;
+  }elseif (strlen($total_count) == 2) {
+    $total_count_new =  '00'.$total_count;
+  }elseif (strlen($total_count) == 3) {
+    $total_count_new =  '0'.$total_count;
+  }else{
+    $total_count_new =  $total_count;
+  }
+
+   $order_id = 'SP'.auth()->user()->id.''.$total_count_new;
 
 
 

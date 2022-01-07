@@ -1,14 +1,14 @@
- <header class="main-header" style="background: #3d59e8;">
-	<div class="d-flex align-items-center logo-box justify-content-start">	
+ <header class="main-header shadow" style="background: #0828B9;">
+	<div class="d-flex align-items-center logo-box justify-content-start" style="background: #0828B9;">	
 		<!-- Logo -->
 		<a href="{{route('user.dashboard')}}" class="logo hold-transition light-skin sidebar-mini theme-primary fixed">
 		  <!-- logo-->
 		  <div class="logo-mini w-30">
-			  <span class="light-logo"><img src="{{asset('images/favicon.png')}}" alt="logo"></span>
-			  <span class="dark-logo"><img src="{{asset('images/favicon.png')}}" alt="logo"></span>
+			  <span class="light-logo"><img src="{{asset('images/favicon-white.png')}}" alt="logo"></span>
+			  <span class="dark-logo"><img src="{{asset('images/favicon-white.png')}}" alt="logo"></span>
 		  </div>
 		  <div class="logo-lg">
-			  <span class="light-logo"><img src="{{asset('images/logo-dark-text.png')}}" alt="logo"></span>
+			  <span class="light-logo"><img src="{{asset('images/logo-light-text.png')}}" alt="logo"></span>
 			  <span class="dark-logo"><img src="{{asset('images/logo-light-text.png')}}" alt="logo"></span>
 		  </div>
 		</a>	
@@ -20,7 +20,7 @@
 		<ul class="header-megamenu nav">
 			<li class="btn-group nav-item">
 				<a href="#" class="waves-effect waves-light nav-link push-btn btn-primary-light ms-0" data-toggle="push-menu" role="button">
-					<i data-feather="menu" style="color: #3d59e8;"></i>
+					<i data-feather="menu" style="color: #0828B9;"></i>
 			    </a>
 			</li>
 			<li class="btn-group d-lg-inline-flex d-none">
@@ -39,12 +39,12 @@
 			</li>
 		</ul> 
 	  </div>
-<ul style="list-style-type: none; margin-top: 12px;">
+<!-- <ul style="list-style-type: none; margin-top: 12px;">
 	  <li style="text-decoration: none;">
-	  	<a href="{{route('user.cart')}}" class="btn-primary-light svg-bt-icon" style="font-size: 14px; color: #3d59e8;"><span id="total_in_cart" style="color: #3d59e8;">0</span> <i class="fa fa-shopping-cart" style="color: #3d59e8;"></i> <span id="total_amount_in_cart" style="font-size: 14px; color: #3d59e8;">0.00</span></a>
+	  	<a href="{{route('user.cart')}}" class="btn-primary-light svg-bt-icon" style="font-size: 14px; color: #0828B9;"><span id="total_in_cart" style="color: #0828B9;">0</span> <i class="fa fa-shopping-cart" style="color: #0828B9;"></i> <span id="total_amount_in_cart" style="font-size: 14px; color: #0828B9;">0.00</span></a>
 	  </li>
 
-	</ul>
+	</ul> -->
 
 	   <!-- <li class="btn-group">
 				<a href="#" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" title="Notificationss">
@@ -152,7 +152,7 @@
 			
 			<li class="btn-group nav-item d-xl-inline-flex d-none">
 				<a href="#" data-provide="fullscreen" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" title="Full Screen">
-					<i data-feather="maximize" style="color: #3d59e8;"></i>
+					<i data-feather="maximize" style="color: #0828B9;"></i>
 			    </a>
 			</li>
 			
@@ -200,30 +200,30 @@
 
 var _tokens = $('input[name=_token]').val();
 
-Calculate();
-function Calculate(){
+// Calculate();
+// function Calculate(){
 
 
-   $.ajax({
-        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
-        url:"{{route('user.Calculate')}}",
-        method:"POST",
-        data:{_tokens:_tokens},
-        success:function(data){
+//    $.ajax({
+//         headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+//         url:"{{route('user.Calculate')}}",
+//         method:"POST",
+//         data:{_tokens:_tokens},
+//         success:function(data){
 
-    //console.log(data);
+//     //console.log(data);
 
-    $('#total_amount_in_cart').empty();
-    $('#total_in_cart').empty();
+//     $('#total_amount_in_cart').empty();
+//     $('#total_in_cart').empty();
 
-    $('#total_amount_in_cart').html(data.symbol+''+data.total_amount);
-    $('#total_in_cart').html(data.total_num);
+//     $('#total_amount_in_cart').html(data.symbol+''+data.total_amount);
+//     $('#total_in_cart').html(data.total_num);
 
-          }
+//           }
         
-         })
+//          })
 
-}
+// }
 
 
 
