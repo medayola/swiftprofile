@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Coupon;
+use Mail;
+use DB;
+use App\User;
+use App\Mail\CouponAssignMail;
 
 class CouponController extends Controller
 {
@@ -17,7 +21,7 @@ class CouponController extends Controller
 public function index(){
 
 	$title = 'view';
- $coupon = Coupon::with('coupon_user')->with('coupon_order')->get();
+ $coupon = Coupon::with('coupon_user')->orderBy('coupon_id', 'DESC')->with('coupon_order')->get();
 	return view('AdminPages.viewcoupon')->with('title', $title)->with('coupon',$coupon);
 }
 
@@ -97,7 +101,41 @@ public function upload(Request $request){
 
 
 
+public function assign(Request $request){
 
+	if ($request->ajax()) {
+		
+		$users = User::where('email',$request->email)->get();
+
+		if (count($users) > 0) {
+
+			foreach ($users as $user) {
+				$email = $user->email;
+				$user_id = $user->id;
+				$user_name = $user->name;
+			}
+
+		$update = Coupon::find($request->coup_id);
+		$update->user_id = $user_id;
+
+		if ($update->save()) {
+
+Mail::to($email, $user_name)->send(new CouponAssignMail($user_name, $request->coup_code, $update->percentage,'user'));
+
+Mail::to('hello@swiftprofile.com', 'SwiftProfile')->send(new CouponAssignMail($user_name, $request->coup_code, $update->percentage,'admin'));
+
+				return response('success');
+			}else{
+
+				return response('Error, please Try Again.');
+			}	
+			
+		}else{
+			return response('User Not Found!!!');
+		}
+
+	}
+}
 
 
 

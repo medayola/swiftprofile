@@ -584,7 +584,7 @@ $amount = ceil($first_payment);
 
   // Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
   
-    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,ceil($total_amount * $rate), $amount,$order_id, 'admin'));
+    Mail::to('hello@swiftprofile.com', 'Admin')->send(new OrderMail(auth()->user()->name,ceil($total_amount * $rate), $amount,$order_id, 'admin'));
 ////////////////////////////////////////////////////////
 Session::flash('success', 'Your transaction was successful, Order ID '.$order_id);
           
@@ -835,7 +835,7 @@ public function balance($order_id){
 
   // Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
   
-    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
+    Mail::to('hello@swiftprofile.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
 ////////////////////////////////////////////////////////
 Session::flash('success', 'Your transaction was successful'); 
   return redirect('/user/invoice/'.$order->order_unique_id);
@@ -910,7 +910,7 @@ public function uploadcvfile(Request $request){
      if ($save) {
       $cat = Category::find($request->cat_id);
         $doc->move('assets/fileupload', $new_name);
-Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new FileUploadMail(auth()->user()->name,$request->order_id,$cat->category_name));
+Mail::to('hello@swiftprofile.com', 'Admin')->send(new FileUploadMail(auth()->user()->name,$request->order_id,$cat->category_name));
       return response()->json('success');
       }else{
 
@@ -1065,7 +1065,7 @@ public function secondpaymentpay(Request $request){
 
   // Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
   
-    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
+    Mail::to('hello@swiftprofile.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
 ////////////////////////////////////////////////////////
 Session::flash('success', 'Your transaction was successful'); 
   return redirect('/user/invoice/'.$order->order_unique_id);
@@ -1200,7 +1200,7 @@ public function thirdpaymentpay(Request $request){
 
   // Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
   
-    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
+    Mail::to('hello@swiftprofile.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
 ////////////////////////////////////////////////////////
 Session::flash('success', 'Your transaction was successful'); 
   return redirect('/user/invoice/'.$order->order_unique_id);
@@ -1360,7 +1360,7 @@ public function brintsetup(Request $request){
 
         if ($save) {
         Mail::to(auth()->user()->email, auth()->user()->name)->send(new BrintRegMail(auth()->user()->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'user'));
-        Mail::to('lasisisaheed5@gmail.com', 'SwiftProfile')->send(new BrintRegMail(auth()->user()->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'admin'));
+        Mail::to('hello@swiftprofile.com', 'SwiftProfile')->send(new BrintRegMail(auth()->user()->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'admin'));
           return response(1);
         }else{
           return response('Error, Try Again');

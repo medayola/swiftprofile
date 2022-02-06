@@ -205,7 +205,7 @@ class ThirdPaymentController extends Controller
 
   // Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
   
-    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
+    Mail::to('hello@swiftprofile.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
 ////////////////////////////////////////////////////////
 Session::flash('success', 'Your transaction was successful'); 
   return redirect('/user/invoice/'.$order->order_unique_id);

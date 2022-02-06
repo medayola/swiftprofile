@@ -37,12 +37,18 @@ public function alt_access()
 
 
 
+ public function consulted()
+    {
+        return $this->hasMany('App\Consultation', 'user_id','id');
+    }
 
 
 
 
-
-
+public function consult()
+    {
+        return $this->hasOne('App\Consultation', 'user_id');
+    }
 
 
 

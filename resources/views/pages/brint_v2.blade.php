@@ -97,10 +97,23 @@
                 <?php $no = 1;?>
                     @foreach($brint_reg as $reg)
 
+                    <tr style="background: #fff;">
+                    <th class="bg-success">Cohort:</th>
+                    <td>{{strtoupper($reg->batch_name)}}</td>
+                  </tr>
+
+
                    <tr style="background: #fff;">
                     <th class="bg-success">Date:</th>
 
                     <td>From: {{date('d M, Y', strtotime($reg->starting_date))}} - To: {{date('d M, Y', strtotime($reg->ending_date))}}</td>                            
+                                              
+                  </tr>
+
+                  <tr style="background: #fff;">
+                    <th class="bg-success">Every:</th>
+
+                    <td>{{ $reg->day_name}}</td>                            
                                               
                   </tr>
 
@@ -110,8 +123,12 @@
                     <td>From: {{date('h:i A', strtotime($reg->starting_time))}} - To: {{date('h:i A', strtotime($reg->ending_time))}}</td>                            
                                               
                   </tr>
+
+                  
+
+
                   <tr>
-                    <td class="bg-success">Name:</td>
+                    <td class="bg-success">Title:</td>
                     <td align="" class="bg-light">{{strtoupper($reg->p_name)}} <i class="fa fa-check" style="color: green;"></i></td>
                   </tr>
 
@@ -119,6 +136,8 @@
                     <td class="bg-success">Category:</td>
                     <td align="" class="bg-dark">{{strtoupper($reg->category_name)}} <i class="fa fa-check" style="color: green;"></i></td>
                   </tr>
+
+                  
                                                  
 
               <?php $no++;?>
@@ -301,7 +320,7 @@
     <div class="row">
         @if(count($videos) > 0)
 
-        @foreach($videos as $video)
+      @foreach($videos as $video)
         <div class="col-xl-4 col-lg-6">
           <div class="box">
           <div class="box-header p-0">
@@ -309,8 +328,8 @@
               <a href="#" class="media media-single">
                 <img class="avatar pull-left me-10" src="/../../../images/product_images/{{$video->p_icon}}" alt="" />
                 <div>
-                  <h5 class="mb-0">{{$video->p_name}}</h5>
-                  <p class="text-fade fs-12 mb-0">{{$video->category_name}}</p>             
+                  <h6 class="mb-0" style="font-size: 11px;">{{$video->p_name}}</h6>
+                 <!--  <p class="text-fade fs-12 mb-0">{{$video->category_name}}</p>   -->           
                 </div>
               </a>
             </div>
@@ -319,15 +338,12 @@
             <blockquote class="blockquote blockquote-inverse no-border no-margin">
               <!-- <p class="fs-22">{{$video->video_name}}</p> -->
               <!-- <footer>Someone famous in <cite title="Source Title">Source Title</cite></footer> -->
-                      <center>
 
-                        @if($access > 0)
-                        <a href="/user/brint/watch/{{$video->video_name}}/{{$video->brint_video_id}}/{{$order_id}}" class="btn btn-primary">Watch</a>
-                        @else
-                         <a href="javascript:void(0);" class="btn btn-danger" id="no_access">No Access</a> 
-                        @endif
-
-                        </center>
+              @if($video->access == 1)
+                      <center><a href="/user/watch/{{$video->video_name}}/{{$video->brint_video_id}}" class="btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
+                      @else
+                      <center><a href="javascript:void(0);" class="btn btn-danger" style="background: red; border: 1px solid red;" id="no_access">No Access</a> </center>
+                      @endif
             </blockquote>
           </div>
           <div class="box-body">

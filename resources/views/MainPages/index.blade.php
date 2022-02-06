@@ -539,7 +539,7 @@ Your browser does not support the video tag.
               <h4 class="dark-color font-alt m-20px-b">Say Something</h4>
               <div class="alert alert-success" id="alert_success" style="display: none;"></div>
               <div class="alert alert-danger" id="alert_danger" style="display: none;"></div>
-                <form>
+                <form id="upload_testimony" method="POST" enctype="multipart/form-data">
                   {{ csrf_field() }}
 
                     <div class="form-group">
@@ -562,8 +562,11 @@ Your browser does not support the video tag.
                       </div>
                     </div>
                     <div class="col-md-12">
+                      <div class="g-recaptcha" data-sitekey="6LeqoVoeAAAAABjeBBhiuUwF6J7TgnxXOGV9XkHJ"></div>
+                    </div>
+                    <div class="col-md-12">
                         <div class="send">
-                           <button class="m-btn m-btn-t-theme" type="submit" name="send" id="sendBtn">Get in touch</button>
+                           <button class="m-btn m-btn-t-theme" type="submit" name="send" id="sendBtn">Get in touch</button> 
                         </div>
                     </div>
                   </div>
@@ -581,6 +584,7 @@ Your browser does not support the video tag.
       </div>
     </section>
 <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script type="text/javascript">
     $(document).ready(function(){
 

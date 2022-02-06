@@ -163,7 +163,7 @@ $amount = ceil($first_payment);
     $text_shuff = str_shuffle($text);
   $half = substr($text_shuff, 7, 4);
 
-         $total_count = Orders::all();
+         $total_count = count(Orders::all());
 
         if (strlen($total_count) == 1) {
     $total_count_new =  '000'.$total_count;
@@ -400,7 +400,7 @@ $transaction->setAmount($paypal_amount)
 
   // Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,12000 + 30, 20000,'SP_PK_05051196_OI1J', 'user'));
   
-    Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new OrderMail(auth()->user()->name,ceil($total_amount * $rate), $amount,$order_id, 'admin'));
+    Mail::to('hello@swiftprofile.com', 'Admin')->send(new OrderMail(auth()->user()->name,ceil($total_amount * $rate), $amount,$order_id, 'admin'));
 ////////////////////////////////////////////////////////
 Session::flash('success', 'Your transaction was successful, Order ID '.$order_id);
           

@@ -12,88 +12,14 @@
     */
 
     Route::get('/test', function () {
-        //return view('welcome');
-
-        //return letterCount("i want apple");
-       // return PHP_INT_MIN + -19;
-
-    // $arr = array(3, -1, -1, 4, 3, -1);
-    // $count = count($arr);
-    // $max_sum = maxSubArraySum($arr, $count);
-
-    // echo "Maximum contiguous sum is ".$max_sum;
-
-
-
-    // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
-    // echo $xml->geoplugin_countryName;
-
-
-    // echo "<pre>";
-    // foreach ($xml as $key => $value)
-    // {
-    //     echo $key , "= " , $value ,  " \n" ;
-    // }
-    // echo "</pre>";
-
-     //    $amount = 2760;
-     //     echo $three = $amount / 3;
-
-     // echo $per = (10/100) * $amount;
-     // $new = $three - $per;
-
-        
-        echo (50/100) * 1200;        
+          
     });
 
 
 
-    function Bigtest($str){
-
-       
-    $map = new \Ds\Map();
-
-    $map->put("a", 1);
-    $map->put("b", 2);
-    $map->put("c", 3);
-
-    print_r($map);
 
 
-
-
-       
-
-         
-    }
-
-
-
-
-    function maxSubArraySum($arr, $count)
-    {
-        $max_so_far = PHP_INT_MIN;
-        $max_ending_here = 0;
-     
-        for ($i = 0; $i < $count; $i++)
-        {
-            $max_ending_here = $max_ending_here + $arr[$i];
-            if ($max_so_far < $max_ending_here){
-                $max_so_far = $max_ending_here;
-            }
-     
-            if ($max_ending_here < 0){
-                $max_ending_here = 0;
-            }
-        }
-
-        return $max_so_far;
-    }
-
-
-
-
-
+    
     function getRealIpAddr()
     {
         if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
@@ -114,48 +40,7 @@
 
 
 
-    function letterCount($str){
-
-    	//$arr = [];
-    	$str = strtolower($str);
-        $arr = explode(" ", $str);
-        //return count($arr);
-        $count = 0;
-        $word = "-1";
-
-        for ($i=0; $i < sizeof($arr); $i++) { 
-        	//echo strlen($arr[$i]);
-    		for ($j=0; $j < strlen($arr[$i]); $j++) { 
-
-    					$new_count = 0;
-
-    				for ($k= $j + 1; $k < strlen($arr[$i]); $k++) { 
-
-    						 if ($arr[$i][$j] === $arr[$i][$k]){
-
-    							$new_count += 1;
-
-
-                     		}  
-
-                		}
-
-                 		if ($new_count > $count) {
-                    			$count = $new_count;
-                    			$word = $arr[$i];
-                }
-    			
-    	}		
-
-
-    }
-
-        	
-
-    return $word;
-        
-
-    	}
+   
 
 
 
@@ -205,6 +90,10 @@
     Route::post('/user/updateprofile', ['as' => 'user.updateprofile', 'uses' => 'DashboardController@updateprofile']);
     Route::get('/user/profile', ['as' => 'user.profile', 'uses' => 'DashboardController@profile']);
     Route::post('/user/changeavatar', ['as' => 'user.changeavatar', 'uses' => 'DashboardController@changeavatar']);
+
+    //My coupon
+Route::get('/user/mycoupons', ['as' => 'user.mycoupons', 'uses' => 'DashboardController@mycoupons']);
+
 
     //Packages
 
@@ -283,6 +172,12 @@ Route::post('/user/resetsetup', ['as' => 'user.resetsetup', 'uses' => 'UserBrint
 Route::get('/user/brint/watch/{name}/{video_id}/{order_id}', ['as' => 'user.brint.watch', 'uses' => 'UserBrintController@watch']);
 
 
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+Route::post('/user/placement/create', ['as' => 'user.placement.create', 'uses' => 'UserPlacementController@create']);
+Route::get('/user/placement/view', ['as' => 'user.placement.view', 'uses' => 'UserPlacementController@index']);
+Route::get('/user/placement/index', ['as' => 'user.placement.index', 'uses' => 'UserPlacementController@indexCreate']);
 
 
 
@@ -366,6 +261,7 @@ Route::get('/user/brint/watch/{name}/{video_id}/{order_id}', ['as' => 'user.brin
     Route::get('coupon/view', ['as' => 'admin.coupon.view', 'uses' => 'CouponController@index']);
     Route::get('coupon/create', ['as' => 'admin.coupon.create', 'uses' => 'CouponController@create']);
     Route::post('coupon/upload', ['as' => 'admin.coupon.upload', 'uses' => 'CouponController@upload']);
+     Route::post('coupon/assign', ['as' => 'admin.coupon.assign', 'uses' => 'CouponController@assign']);
 
     //AdminUserPackagesController
     Route::get('packages/record', ['as' => 'admin.user.packages.record', 'uses' => 'AdminUserPackagesController@index']);
@@ -446,6 +342,33 @@ Route::post('brint/uploadfiles', ['as' => 'admin.brint.uploadfiles', 'uses' => '
 Route::post('brint/deleteuploadfiles', ['as' => 'admin.brint.deleteuploadfiles', 'uses' => 'AdminBrintController@deleteuploadfiles']);
 
 
-    });
+/////////////////////////////////////////////////////////////////////////////////////////////
+Route::post('brint/fetchbatches', ['as' => 'admin.brint.fetchbatches', 'uses' => 'AdminBrintController@fetchbatches']);
 
+//Ads Controller
+Route::get('ads/view', ['as' => 'admin.ads.view', 'uses' => 'AdsController@index']);
+Route::get('ads/create', ['as' => 'admin.ads.create', 'uses' => 'AdsController@create']);
+Route::post('ads/upload', ['as' => 'admin.ads.upload', 'uses' => 'AdsController@upload']);
+Route::get('ads/edit/{id}', ['as' => 'admin.ads.edit', 'uses' => 'AdsController@edit']);
+Route::post('ads/update', ['as' => 'admin.ads.update', 'uses' => 'AdsController@update']);
+Route::post('ads/delete', ['as' => 'admin.ads.delete', 'uses' => 'AdsController@delete']);
+
+
+
+//Consultation
+
+Route::get('consultation/viewconsultation', ['as' => 'admin.consultation.view', 'uses' => 'ConsultationController@index']);
+Route::post('consultation/consult', ['as' => 'admin.consultation.consult', 'uses' => 'ConsultationController@consult']);
+
+///
+Route::post('surveyform/generate', ['as' => 'admin.surveyform.generate', 'uses' => 'AdminSurveyFormController@generate']);
+
+
+
+
+
+
+
+
+    });
 

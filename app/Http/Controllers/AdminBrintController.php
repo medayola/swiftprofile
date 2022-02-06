@@ -47,17 +47,17 @@ public function videouploads(Request $request){
 
 	if ($request->ajax()) {
 	
-		$server_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_server_name',$request->video_server_name)->count();
-		$video_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_name',$request->video_name)->count();
+		$server_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_server_name',$request->video_server_name)->where('b_v_calender_id', $request->calender_id)->count();
+		$video_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_name',$request->video_name)->where('b_v_calender_id', $request->calender_id)->count();
 
 		 	$image = $request->file('cover_image');
 				$ext = $image->getClientOriginalExtension();
 
 
 		if ($server_name > 0) {
-			return response()->json('Existing...');
+			return response()->json('Existing Server Name...');
 		}else if ($video_name > 0) {
-			return response()->json('Existing...');
+			return response()->json('Existing Video Name...');
 		}else{
 
 			$new_name = 'BrintCoverPicture'.date('YmD').''.rand().'.'.$ext;
@@ -65,7 +65,7 @@ public function videouploads(Request $request){
 
 			$new = new BrintVideo;
 			$new->b_v_p_id = $request->package_id;
-	
+			$new->b_v_calender_id = $request->calender_id;
 			$new->video_name = $request->video_name;
 			$new->video_server_name = $request->video_server_name;
 			$new->cover_image = $new_name;
@@ -91,7 +91,7 @@ public function uploadedvideos(){
 
 	$title = "Uploaded Videos";
 
-	 $videos = BrintVideo::join('packages','packages.package_id','=','brint_videos.b_v_p_id')->with(['all_orders','all_access','views'])->get();
+	 $videos = BrintVideo::join('packages','packages.package_id','=','brint_videos.b_v_p_id')->join('calender','calender.calender_id','=','brint_videos.b_v_calender_id')->with(['all_orders','all_access','views'])->orderBy('brint_video_id', 'DESC')->get();
 
 	 return view('AdminPages.uploadedvideos')->with(['title'=>$title,'videos'=>$videos]);
 
@@ -266,6 +266,7 @@ public function videoupdate(Request $request){
 	
 			$new->video_name = $request->video_name;
 			$new->video_server_name = $request->video_server_name;
+			$new->b_v_calender_id = $request->calender_id;
 
 			if ($request->cover_image != '') {
 				\File::delete('images/brint/'.$new->cover_image);
@@ -558,6 +559,15 @@ public function viewers($video_id){
 
 
 
+public function fetchbatches(Request $request){
+
+	if ($request->ajax()) {
+		
+		$calender = Calender::where('c_p_id', $request->package_id)->get();
+		return response($calender);
+
+	}
+}
 
 
 

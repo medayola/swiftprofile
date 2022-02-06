@@ -33,7 +33,7 @@ class AdminUserController extends Controller
 
     	$title = "Users";
 
-    	$users = User::join('payment_system','payment_system.abbr', '=','users.country_name')->orderBy('id','DESC')->select('*', 'users.created_at As time_created')->get();
+    $users = User::join('payment_system','payment_system.abbr', '=','users.country_name')->orderBy('id','DESC')->select('*', 'users.created_at As time_created')->with('consulted')->get();
 
     	return view('AdminPages.user')->with(['title' => $title, 'users' => $users]);
 

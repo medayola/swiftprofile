@@ -43,6 +43,7 @@
                                                     <tr style="font-size: 10px;">
                                                       <th>#</th>
                                                         <th>Package Name</th>
+                                                        <th>Batch/Cohort</th>
                                                       <th>Video Name</th>
                                                       <th>Server Name</th>
                                                       <th>Viewers</th>
@@ -58,6 +59,7 @@
                                                   <tr style="font-size: 11px;">
                                                     <th>#</th>
                                                           <th>Package Name</th>
+                                                          <th>Batch/Cohort</th>
                                                       <th>Video Name</th>
                                                       <th>Server Name</th>
                                                       <th>Viewers</th>
@@ -77,7 +79,7 @@
 
                                                     <td>{{$no}}</td>
                                                     <td>{{$video->p_name}}</td>
-                                                   
+                                                   <td>{{$video->batch_name}}</td>
                                                     <td>{{$video->video_name}}</td>
                                                     <td>{{$video->video_server_name}}</td>
                                                     <td> <a href="/admin/brint/video/views/{{$video->brint_video_id}}" class="btn btn-success btn-sm">{{count($video->views)}} User(s)</a></td>

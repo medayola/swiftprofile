@@ -72,15 +72,15 @@
                         <td>{{$cal->p_name}}</td>
                         <td>{{$cal->starting_date}}</td>
                         <td>{{$cal->ending_date}}</td>
-                        <td><a href="reg/{{$cal->calender_id}}" class="btn btn-primary btn-sm">{{count($cal->group)}} view</a> @if($cal->access == 0)
-                          <button class="btn btn-success btn-sm" id="access" data-id="{{$cal->calender_id}}" data-type="grant">Grant access</button>
+                        <td><a href="reg/{{$cal->calender_id}}" class="btn btn-primary btn-sm" target="_blank">{{count($cal->group)}} view</a> @if($cal->access == 0)
+                          <button class="btn btn-success btn-sm" id="access" data-id="{{$cal->calender_id}}" data-type="grant">Grant <i class="fa fa-lock"></i></button>
                           @else 
-                          <button class="btn btn-danger btn-sm" id="access" data-id="{{$cal->calender_id}}" data-type="decline">Decline access</button>
+                          <button class="btn btn-danger btn-sm" id="access" data-id="{{$cal->calender_id}}" data-type="decline">Decline <i class="fa fa-lock"></i></button>
                         @endif</td>
 
 
                         <td>@if($cal->status == 'active') <span class="badge badge-success">Active</span> @elseif($cal->status == 'started') <span class="badge badge-primary">Started</span>  @elseif($cal->status == 'ended') <span class="badge badge-info">Ended</span> @else <span class="badge badge-danger">InActive</span> @endif</td>
-                        <td><a href="edit/{{$cal->calender_id}}" class="btn btn-warning btn-sm">Edit<i class="fa fa-pencil"></i></a> <button class="btn btn-success btn-sm" id="open_form" data-id="{{$cal->calender_id}}" data-from="{{$cal->starting_date}}" data-to="{{$cal->ending_date}}" data-title="{{$cal->p_name}}">Add Time</button> <a href="viewaddedtimes/{{$cal->calender_id}}" class="btn btn-info btn-sm">Time <i class="fa fa-eye"></i></a></td>
+                        <td><a href="edit/{{$cal->calender_id}}" class="btn btn-warning btn-sm" target="_blank"><i class="fa fa-pencil"></i></a> <button class="btn btn-success btn-sm" id="open_form" data-id="{{$cal->calender_id}}" data-from="{{$cal->starting_date}}" data-to="{{$cal->ending_date}}" data-title="{{$cal->p_name}}">Add Time</button> <a href="viewaddedtimes/{{$cal->calender_id}}" class="btn btn-info btn-sm" target="_blank">Time <i class="fa fa-eye"></i></a> <button class="btn btn-primary btn-sm" data-id="{{$cal->calender_id}}" id="survey_form" data-name="{{$cal->batch_name}}">Survey Form</button></td>
 
                         <td>{{$cal->created_at}}</td>
 
@@ -298,7 +298,79 @@ $('body').delegate('#access', 'click', function(){
 
 
 
+$('body').delegate('#survey_form', 'click', function(){
 
+    var id = $(this).data('id');
+    var name = $(this).data('name');
+
+    $('#cohort_id').val(id);
+    $('#cohort_name').html(name);
+  
+    $('#SurveyFormModal').show();
+    
+
+});
+
+$('#close_up_survey_form').click(function(){
+
+$('#SurveyFormModal').hide();
+
+});
+
+
+
+
+$('#generate_btn').click(function(event){
+
+  event.preventDefault();
+
+  var cohort_id = $('#cohort_id').val();
+  var week = $('#week').val();
+
+  if (week == '') {
+swal("Week!", "Field is Required", "info");
+  }else{
+
+
+      swal({
+      title: "Are you sure?",
+      text:"",
+      icon: "warning",
+      buttons: [
+        'No, cancel it!',
+        'Yes, I am sure!'
+      ],
+      dangerMode: true,
+    }).then(function(isConfirm) {
+      if (isConfirm) {
+
+      $('#cohort_status').html("Processing............");   
+
+ $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.surveyform.generate')}}",
+        method:"POST",
+        data:{week:week,cohort_id:cohort_id,_tokens:_tokens},
+        success:function(data){
+
+        console.log(data);
+        
+ 
+
+          }
+        
+         })
+
+      
+      } else {
+        swal("Cancelled", "No data was sent to database" ,"info");
+      }
+    })
+
+
+  }
+
+});
 
 
 
@@ -313,4 +385,5 @@ $('body').delegate('#access', 'click', function(){
 </script>
 
 @include('AdminInc.addtime')
+@include('AdminInc.survey_form')
 @endsection

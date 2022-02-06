@@ -17,6 +17,11 @@
 				<li>
 				  <a href="{{route('admin.user.packages.record')}}" class="hovers"><i data-feather="grid"></i><span class="hovers">Record</span></a>
 				</li>
+
+				<li>
+				  <a href="{{route('admin.consultation.view')}}" class="hovers"><i data-feather="user"></i><span class="hovers">Consultation</span></a>
+				</li>
+
 			<!-- 	<li>
 				  <a href="mailbox.html"><i data-feather="mail"></i><span>Mailbox</span></a>
 				</li>
@@ -27,6 +32,30 @@
 				  <a href="contact_app_chat.html"><i data-feather="message-circle"></i><span>Group chats</span></a>
 				</li> -->				  
 				<li class="header">System</li>
+
+
+				<li class="treeview">
+				  <a href="#">
+					<i data-feather="grid"></i>
+					<span class="">Ads</span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right"></i>
+					</span>
+				  </a>
+				  <ul class="treeview-menu">
+					<li>
+						<a href="{{route('admin.ads.create')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
+						<a href="{{route('admin.ads.create')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
+					</li>
+
+					<li>
+						<a href="{{route('admin.ads.view')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
+						<a href="{{route('admin.ads.view')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
+					</li>
+				
+				  </ul>
+				</li>
+
 
 
 

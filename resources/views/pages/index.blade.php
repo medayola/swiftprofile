@@ -146,9 +146,9 @@
 						<div class="flexbox mb-1">
 						  <span>
 							  <span class="icon-Selected-file fs-40"><span class="path1"></span><span class="path2"></span></span><br>
-							Orders
+							<a href="/user/record">Orders</a>
 						  </span>
-						  <span class="text-primary fs-20">01</span>
+						  <span class="text-primary fs-20"><a href="/user/record">{{$orders}}</a></span>
 						</div>
 						<div class="progress progress-xxs mt-10 mb-0">
 						  <div class="progress-bar" role="progressbar" style="width: 35%; height: 4px;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
@@ -164,7 +164,7 @@
 							  <span class="icon-User fs-40"><span class="path1"></span><span class="path2"></span></span><br>
 							Referrals
 						  </span>
-						  <span class="text-info fs-20">01</span>
+						  <span class="text-info fs-20">{{$referred}}</span>
 						</div>
 						<div class="progress progress-xxs mt-10 mb-0">
 						  <div class="progress-bar bg-info" role="progressbar" style="width: 55%; height: 4px;" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
@@ -178,9 +178,9 @@
 						<div class="flexbox mb-1">
 						  <span>
 							  <span class="icon-Info-circle fs-40"><span class="path1"></span><span class="path2"></span><span class="path3"></span></span><br>
-							Available Coupon
+							<a href="/user/mycoupons">Available Coupon</a>
 						  </span>
-						  <span class="text-warning fs-20">01</span>
+						  <span class="text-warning fs-20"><a href="/user/mycoupons">{{$av_coup}}</a></span>
 						</div>
 						<div class="progress progress-xxs mt-10 mb-0">
 						  <div class="progress-bar bg-warning" role="progressbar" style="width: 65%; height: 4px;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
@@ -194,9 +194,9 @@
 						<div class="flexbox mb-1">
 						  <span>
 							  <span class="icon-Wallet fs-40"><span class="path1"></span><span class="path2"></span></span><br>
-							Referrals Bonus
+							Referral Bonus
 						  </span>
-						  <span class="text-danger fs-20">{{$symbol}}2,00</span>
+						  <span class="text-danger fs-20">@if(auth()->user()->wallet == '') {{$symbol}}0.00 @else {{$symbol}}{{number_format(auth()->user()->wallet,2)}} @endif </span>
 						</div>
 						<div class="progress progress-xxs mt-10 mb-0">
 						  <div class="progress-bar bg-danger" role="progressbar" style="width: 40%; height: 4px;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
@@ -227,10 +227,10 @@
 			  <div class="col-lg-4 col-12">
 			  	<div class="box bg-img" style="background-image: url(/images/abstract-1.svg);background-position: right top; background-size: 30% auto;">
 					<div class="box-body">
-						<a href="#" class="box-title fw-600 hover-primary fs-18">Post-Graduate Placement</a>
-						<div class="fw-bold text-primary mt-20 mb-10"><a href="#" class="btn btn-info btn-sm">Apply</a></div>
+						<a href="javascript:void(0);" class="box-title fw-600 hover-primary fs-18">Post-Graduate Placement</a>
+						<div class="fw-bold text-primary mt-20 mb-10"><a href="{{route('user.placement.index')}}" class="btn btn-info btn-sm">Apply</a></div>
 						<p class="text-fade">
-							Gain technical skills through your placement year, and be job ready for UK&I Tech sector.
+							Gain technical skills through your placement year.
 						</p>
 					</div>
 				</div>
@@ -238,10 +238,10 @@
 			  <div class="col-lg-4 col-12">
 			  	<div class="box bg-img" style="background-image: url(/images/abstract-2.svg);background-position: right top; background-size: 30% auto;">
 					<div class="box-body">
-						<a href="#" class="box-title fw-600 hover-primary fs-18">Anuncio</a>
-						<div class="fw-bold text-primary mt-20 mb-10">16 Jan 2019</div>
+						<a href="#" class="box-title fw-600 hover-primary fs-18">My Certificate and Badges</a>
+						<div class="fw-bold text-primary mt-20 mb-10"><button class="btn btn-info btn-sm">info</button></div>
 						<p class="text-fade">
-							There is no one who loves pain<br> itself, who seeks after...
+							Access all your training certificates and badges.
 						</p>
 					</div>
 				</div>
@@ -249,10 +249,10 @@
 			  <div class="col-lg-4 col-12">
 			  	<div class="box bg-img" style="background-image: url(/images/abstract-3.svg);background-position: right top; background-size: 30% auto;">
 					<div class="box-body">
-						<a href="#" class="box-title fw-600 hover-primary fs-18">New Release</a>
-						<div class="fw-bold text-primary mt-20 mb-10">HTML</div>
+						<a href="#" class="box-title fw-600 hover-primary fs-18">My Brint Videos</a>
+						<div class="fw-bold text-primary mt-20 mb-10"><a href="/user/mybrintvideos" class="btn btn-success btn-sm">View</a></div>
 						<p class="text-fade">
-							There is no one who loves pain<br> itself, who seeks after...
+							Access all videos from your BrinT subscriptions.
 						</p>
 					</div>
 				</div>
@@ -265,6 +265,77 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+@if(count($ads) > 0)
+
+<div class="row">
+			<div class="col-12">
+				<div class="">
+				  
+
+
+
+
+<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+  	@foreach($ads_one as $one)
+    <div class="carousel-item active">
+      <img src="/images/preview/{{$one->image}}" class="d-block img-fluid" alt="..." width="700;">
+      <div class="carousel-caption d-none d-md-block">
+        <a href="{{$one->link}}" class="btn btn-primary btn-sm">Link</a>
+        <p>{!! $one->desc !!}</p>
+      </div>
+    </div>
+     @endforeach
+
+    	@foreach($ads as $ad)
+    <div class="carousel-item">
+      <img src="/images/preview/{{$ad->image}}" class="d-block img-fluid" alt="..." width="700;">
+      <div class="carousel-caption d-none d-md-block">
+        <a href="{{$ad->link}}" class="btn btn-primary btn-sm">Link</a>
+        <p>{!! $ad->desc !!}</p>
+      </div>
+    </div>
+     @endforeach
+  
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+
+
+
+
+
+				  </div>
+				</div>
+			</div>
+@else
+
+@endif
 
 
 
@@ -369,6 +440,93 @@ function Calculate(){
 
 
 
+$('#trigger_placement').click(function(){
+
+$('#PlacementModal').show();
+    
+});
+
+$('#close_up_placement').click(function(){
+
+$('#PlacementModal').hide();
+
+});
+
+
+
+$('#submit_application_form').click(function(event){
+
+	event.preventDefault();
+	var first_name = $('#first_name').val();
+	var second_name = $('#second_name').val();
+	var school_name = $('#school_name').val();
+	var course = $('#course').val();
+	
+
+	if (first_name == '') {
+swal("First Name!", "Field is Required", "info");
+	}else if (second_name == '') {
+swal("Second Name!", "Field is Required", "info");
+	}else if (school_name == '') {
+swal("School Name!", "Field is Required", "info");
+	}else if (course == '') {
+swal("Course!", "Field is Required", "info");
+	}else{
+
+swal({
+      title: "Are you sure?",
+      text:"",
+      icon: "warning",
+      buttons: [
+        'No, cancel it!',
+        'Yes, I am sure!'
+      ],
+      dangerMode: true,
+    }).then(function(isConfirm) {
+      if (isConfirm) {
+
+$.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('user.placement.create')}}",
+        method:"POST",
+        data:{first_name:first_name,second_name:second_name,school_name:school_name,course:course,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    if (data == 1) {
+
+swal("Success!", "Submitted Successfully", "success");
+
+    $('#first_name').val('');
+	$('#second_name').val('');
+	$('#school_name').val('');
+	$('#course').val('');
+
+    }else{
+
+swal("Opps!", data, "error");
+
+    }
+
+  		}
+        
+         })
+      
+      } else {
+        swal("Cancelled", "No data was sent to database" ,"info");
+      }
+    })
+
+
+	}
+
+
+
+
+});
+
+
 
 
 
@@ -379,5 +537,5 @@ function Calculate(){
 	});
 </script>
 
-
+@include('Inc.placement_form')
 @endsection

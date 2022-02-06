@@ -100,7 +100,8 @@ function validateEmail(email)
     }
 
 
-$('#sendBtn').click(function(event){
+// $('#sendBtn').click(function(event){
+  $('#upload_testimony').on('submit', function(event){
 
   event.preventDefault();
 
@@ -109,6 +110,8 @@ $('#sendBtn').click(function(event){
   var email = $('#email').val();
   var phone_no = $('#phone_no').val();
   var msg = $('#msg').val();
+  var s_key = '6LeqoVoeAAAAAM1ASY-3ieS7CnEP129LXL_FWfCW';
+  
 
 
 
@@ -141,18 +144,19 @@ $('#alert_danger').hide();
 $('#alert_success').show();
 $('#alert_success').html('<i>Processing......</i>');
 
+$.ajax({
+    url:"{{ route('main.contactuspost') }}",
+    method:"POST",
+    data:new FormData(this),
+    dataType:'JSON',
+    contentType:false,
+    cache:false,
+    processData:false,
+    success:function(data){
 
+    console.log(data);
 
-    $.ajax({
-        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
-        url:"{{route('main.contactuspost')}}",
-        method:"POST",
-        data:{name:name,phone_no:phone_no,email:email,msg:msg,_tokens:_tokens},
-        success:function(data){
-
-    //console.log(data);
-
-  if (data == 'success') {
+  if (data == 1) {
 
     $('#alert_success').show();
 $('#alert_success').html('<i>Sent, You will get a relpy from us ASAP.</i>');

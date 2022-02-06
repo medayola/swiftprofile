@@ -75,7 +75,11 @@ $orders = Orders::where('order_unique_id', $order_id)->where('order_user_id', au
 
   $brint_reg = BrintReg::join('packages','package_id','=','b_p_id')->join('category','category_id','=','b_c_id')->join('calender_time','calender_time.calender_time_id','=' ,'b_time_id')->join('calender','calender.calender_id','=', 'b_calender_id')->where('b_p_id',$package_id)->where('b_order_id',$order_id)->get();
 
-   $videos = BrintVideo::join('packages', 'package_id','=','b_v_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_v_p_id',$package_id)->orderby('brint_videos.video_name','ASC')->get();
+  foreach ($brint_reg as $key) {
+    $calen = $key->calender_id;
+  }
+
+    $videos = BrintVideo::join('packages', 'package_id','=','b_v_p_id')->join('category', 'category_id','=','p_cat_id')->join('calender','calender.calender_id','=', 'b_v_calender_id')->where('b_v_p_id',$package_id)->where('b_v_calender_id',$calen)->orderby('brint_videos.video_name','ASC')->get();
    
    $access = SingleAccess::where('s_a_user_id',auth()->user()->id)->where('s_a_p_id',$package_id)->where('s_a_order_id',$order_id)->count();
     $date = date('Y-m-d');
@@ -110,7 +114,7 @@ public function brintuploadfiles(Request $request){
      if ($save) {
       $pk = Packages::find($request->p_id);
         $doc->move('assets/fileupload', $new_name);
-Mail::to('lasisisaheed5@gmail.com', 'Admin')->send(new FileUploadMail(auth()->user()->name,$request->order_id,$pk->p_name));
+Mail::to('hello@swiftprofile.com', 'Admin')->send(new FileUploadMail(auth()->user()->name,$request->order_id,$pk->p_name));
       return response()->json('success');
       }else{
 

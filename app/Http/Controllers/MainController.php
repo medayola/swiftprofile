@@ -25,8 +25,6 @@
 
 
 
-
-
    public function index(){
 
     $title = "Ultimate platform to build strong profile for #Tech jobs in the UK, Ireland and Germany.";
@@ -58,6 +56,7 @@
       }
 
     }else{
+
 
       $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
       $systems = PaymentSystem::where('abbr',$xml->geoplugin_countryCode)->get();  
@@ -101,22 +100,7 @@
 
 
 
-    function getRealIpAddr()
-    {
-      if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
-      {
-        $ip=$_SERVER['HTTP_CLIENT_IP'];
-      }
-      elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
-      {
-        $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
-      }
-      else
-      {
-        $ip=$_SERVER['REMOTE_ADDR'];
-      }
-      return $ip;
-    }
+    
 
     return view('MainPages.index')->with('title')->with('testimonys',$testimonys)->with('category', $category)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
 
@@ -137,12 +121,28 @@
   public function contactuspost(Request $request){
 
   	if ($request->ajax()) {
+
+      // $s_key = '6LeqoVoeAAAAAM1ASY-3ieS7CnEP129LXL_FWfCW';
+        $res = 'g-recaptcha-response';
+      // $res_key = $request->$res;
+      // $ip = $_SERVER['REMOTE_ADDR'];
+      // $url = "https://www.google.com/recaptcha/api/siteverify?secret=$s_key&response=$res_key&remoteip=$id";
+
+      if($request->$res == ''){
+
+return response()->json("Please, Kindly prove you`re human being by ticking the RECAPTCHA field.");
+      }else{
+
+
+        Mail::to($request->email, $request->name)->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'user'));
+
+     Mail::to('hello@swiftprofile.com', 'SwiftProfile')->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'admin'));
+
+      return response()->json(1);
+
+      }
   		
-     Mail::to($request->email, $request->name)->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'user'));
-
-     Mail::to('lasisisaheed5@gmail.com', 'SwiftProfile')->send(new ContactUsMail($request->email, $request->name,$request->phone_no, $request->msg, 'admin'));
-
-     return response('success');
+     
 
    }
 
@@ -609,22 +609,22 @@ public function packages(){
 
 
 
-    function getRealIpAddr()
-    {
-      if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
-      {
-        $ip=$_SERVER['HTTP_CLIENT_IP'];
-      }
-      elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
-      {
-        $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
-      }
-      else
-      {
-        $ip=$_SERVER['REMOTE_ADDR'];
-      }
-      return $ip;
-    }
+    // function getRealIpAddr()
+    // {
+    //   if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
+    //   {
+    //     $ip=$_SERVER['HTTP_CLIENT_IP'];
+    //   }
+    //   elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
+    //   {
+    //     $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
+    //   }
+    //   else
+    //   {
+    //     $ip=$_SERVER['REMOTE_ADDR'];
+    //   }
+    //   return $ip;
+    // }
 
 $category = Category::where('status', 'active')->get();
   return view('MainPages.packages')->with(['title'=>$title,'category'=>$category,'code'=>$code,'rate'=>$rate,'symbol'=>$symbol]);
@@ -816,22 +816,22 @@ public function package($name){
 
 
 
-    function getRealIpAddr()
-    {
-      if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
-      {
-        $ip=$_SERVER['HTTP_CLIENT_IP'];
-      }
-      elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
-      {
-        $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
-      }
-      else
-      {
-        $ip=$_SERVER['REMOTE_ADDR'];
-      }
-      return $ip;
-    }
+    // function getRealIpAddr()
+    // {
+    //   if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
+    //   {
+    //     $ip=$_SERVER['HTTP_CLIENT_IP'];
+    //   }
+    //   elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
+    //   {
+    //     $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
+    //   }
+    //   else
+    //   {
+    //     $ip=$_SERVER['REMOTE_ADDR'];
+    //   }
+    //   return $ip;
+    // }
 
   $contents = CourseOverview::join('packages','packages.package_id','=','course_overview.package_id')->orderBy('course_overview_id','DESC')->where('p_name',$name)->where('p_cat_id',1)->get();
 

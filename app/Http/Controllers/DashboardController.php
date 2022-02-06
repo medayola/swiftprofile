@@ -27,7 +27,8 @@ use App\Icons;
 use App\PaymentSystem;
 use App\BrintVideo;
 use App\VideoView;
-
+use App\Ads;
+//use App\Mail\PlacementMail;
 
 class DashboardController extends Controller
 {
@@ -51,7 +52,7 @@ class DashboardController extends Controller
 
         $title = "Dashboard";
 
-        $total_count = User::all();
+        $total_count = count(User::all());
 
         if (strlen($total_count) == 1) {
     $total_count_new =  '000'.$total_count;
@@ -105,12 +106,17 @@ Mail::to(auth()->user()->email, auth()->user()->email)->send(new UserWelcomeMail
 
     }
 
+    //Mail::to(auth()->user()->email, auth()->user()->name)->send(new PlacementMail('Saheed', 'user'));
+
 
         $referred = User::where('referred_by', auth()->user()->id)->count();
         $orders = Orders::where('order_user_id', auth()->user()->id)->count();
         $coupon = Coupon::where('user_id', auth()->user()->id)->count();
+        $av_coup = Coupon::where('user_id',auth()->user()->id)->where('usage','active')->count();
+        $ads = Ads::all();
+        $ads_one = Ads::orderBy('ads_id', 'ASC')->take(1)->get();
 
-        return view('pages.index')->with(['title' => $title, 'referred' => $referred, 'coupon' => $coupon, 'orders' => $orders,'symbol'=> $symbol,'code'=>$code,'rate'=>$rate]);
+        return view('pages.index')->with(['title' => $title, 'referred' => $referred, 'coupon' => $coupon, 'orders' => $orders,'symbol'=> $symbol,'code'=>$code,'rate'=>$rate,'av_coup'=>$av_coup,'ads'=>$ads,'ads_one'=>$ads_one]);
     }
 
 
@@ -327,6 +333,13 @@ public function watch($name, $video_id){
 
 
 
+public function mycoupons(){
+
+  $title = "My Coupons";
+   $coupons = Coupon::where('user_id',auth()->user()->id)->where('usage','active')->get();
+
+   return view('pages.mycoupons')->with(['coupons'=>$coupons,'title'=>$title]);
+}
 
 
 

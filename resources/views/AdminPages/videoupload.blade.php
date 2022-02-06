@@ -40,7 +40,7 @@
  {{ csrf_field() }}
 
  <div class="row">
-   <div class="col-md-6">
+   <div class="col-md-4">
           <div class="form-group">
              <label for="control-label" style="font-weight: 500; color: #fff;">Package</label>
              <select class="form-control" id="package_id" name="package_id">
@@ -52,7 +52,20 @@
              <small style="color: #fff; font-weight: 500;"></small>
            </div>
    </div>
-   <div class="col-md-6">
+
+   <div class="col-md-4">
+          <div class="form-group">
+             <label for="control-label" style="font-weight: 500; color: #fff;">Cohort / Batch</label>
+             <select class="form-control" id="calender_id" name="calender_id">
+               <option value="">Select</option>
+              
+             </select>
+             <small style="color: #fff; font-weight: 500;"></small>
+           </div>
+   </div>
+
+
+   <div class="col-md-4">
                <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #fff;">Cover Picture</label>
             <input type="file" name="cover_image" id="cover_image" class="form-control" placeholder="Display Name" >
@@ -155,6 +168,7 @@ $('#upload_testimony').on('submit', function(event){
   var video_name = $('#video_name').val();
 var video_server_name = $('#video_server_name').val();
 var cover_image = $('#cover_image').val();
+var calender_id = $('#calender_id').val();
 
 
   
@@ -164,6 +178,13 @@ if (package_id == '') {
 
 $('#message').css('display', 'block');
 $('#message').html('Package Field Must not be empty');
+$('#message').addClass('alert-danger');
+
+
+  }else if (calender_id == '') {
+
+$('#message').css('display', 'block');
+$('#message').html('Batch / Cohort Field Must not be empty');
 $('#message').addClass('alert-danger');
 
 
@@ -223,6 +244,7 @@ $('#package_id').val('');
 $('#video_name').val('');
 $('#video_server_name').val('');
 $('#cover_image').val('');
+$('#calender_id').val('');
 
 
    }else{
@@ -254,6 +276,89 @@ $('#cover_image').val('');
 
 
 });
+
+
+
+
+
+
+
+
+
+
+
+
+function FetchCalender(package_id=""){
+
+        $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.brint.fetchbatches')}}",
+        method:"POST",
+        data:{package_id:package_id,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+    var option = '<option value="">Select</option>';
+    $('#calender_id').empty();
+    if (data == '') {
+      $('#calender_id').html('<option value="">No Record Found</option>');
+    }else{
+
+      $('#calender_id').append(option);
+       $.each(data, function(i, value){
+
+        let start_date = new Date(value.starting_date);
+        var starting_date = start_date.toLocaleString('en-us', { day: 'numeric', month: 'short', year: 'numeric' });
+
+         let end_date = new Date(value.ending_date);
+        var ending_date = end_date.toLocaleString('en-us', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        var calender_id = '<option value="'+value.calender_id+'">'+value.batch_name+' ('+starting_date+' - '+ending_date+')</option>';
+          //$('#calender_id').html(option);
+          $('#calender_id').append(calender_id); 
+      });
+
+    }
+
+          }
+        
+         })
+
+}
+
+
+
+
+
+
+
+$("#package_id").keyup(function(){
+
+  var package_id = $(this).val();
+   
+   FetchCalender(package_id);
+
+ });
+
+$("#package_id").bind("change keyup", function(event){
+  var package_id = $(this).val();
+   
+   FetchCalender(package_id);
+
+ });
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
