@@ -42,7 +42,7 @@
 
     $testimonys = Testimony::take(6)->inRandomOrder()->get();
     $category = Category::where('status', 'active')->get();
-
+    $code = '';
     if (auth()->check()) {
 
       $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
@@ -98,7 +98,7 @@
 
     }
 
-$code = '';
+
 
     // Mail::to('lasisisaheed5@gmail.com', 'Saheed')->send(new ContactUsMail('@test', 'name','5324', 'hello', 'user'));
 
