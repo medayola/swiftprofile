@@ -43,6 +43,9 @@
     $testimonys = Testimony::take(6)->inRandomOrder()->get();
     $category = Category::where('status', 'active')->get();
     $code = '';
+    $rate = '';
+    $symbol = '';
+    
     if (auth()->check()) {
 
       $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
