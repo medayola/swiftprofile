@@ -45,7 +45,7 @@
     $code = '';
     $rate = '';
     $symbol = '';
-    
+
     if (auth()->check()) {
 
       $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
@@ -465,7 +465,9 @@ public function Calculate(Request $request){
 
  if ($request->ajax()) {
 
-
+ $code = '';
+    $rate = '';
+    $symbol = '';
   if (auth()->check()) {
 
     $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
@@ -566,7 +568,9 @@ public function packages(){
 
   $title = "Packages";
 
-
+ $code = '';
+    $rate = '';
+    $symbol = '';
     if (auth()->check()) {
 
       $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
@@ -774,6 +778,10 @@ public function package($name){
 
   $title = $name;
 
+ $code = '';
+    $rate = '';
+    $symbol = '';
+    
   if (auth()->check()) {
 
       $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
