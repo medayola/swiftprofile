@@ -1,0 +1,12 @@
+
+Mine
+
+MAILGUN_DOMAIN=sandboxa6fa32c1cda74728a55824aad686e28a.mailgun.org
+MAILGUN_SECRET=c890be63ea84095699f26fb5448c043e-e687bab4-dfe8ab48
+
+MAIL_DRIVER=mailgun
+MAIL_HOST=smtp.mailgun.org
+MAIL_PORT=587  
+MAIL_USERNAME=postmaster@sandboxa6fa32c1cda74728a55824aad686e28a.mailgun.org
+MAIL_PASSWORD=dcdc2291cd99362504350f1c19ebbc3e-e687bab4-27b1881a 
+MAIL_ENCRYPTION=ssl
