@@ -103,16 +103,16 @@
 
 
 
-    Mail::to('lasisisaheed5@gmail.com', 'Saheed')->send(new ContactUsMail('@test', 'name','5324', 'hello', 'user'));
+    //Mail::to('lasisisaheed5@gmail.com', 'Saheed')->send(new ContactUsMail('@test', 'name','5324', 'hello', 'user'));
 
     
 //     $arr = [];
-//     $users = User::all();
-//     foreach ($users as $user) {
+    $users = User::whereIn('id',array(1,6))->get();
+    foreach ($users as $user) {
 
-//         //$arr[]= $user->email;
-// Mail::to($user->email)->send(new ContactUsMail($user->email, $user->name,'5324', 'hello', 'admin'));
-//     }
+        //$arr[]= $user->email;
+Mail::to($user->email)->send(new ContactUsMail($user->email, $user->name,'5324', 'hello', 'admin'));
+    }
   // dd($use);
     
 

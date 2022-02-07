@@ -1,5 +1,5 @@
 
-Mine
+Mine local
 
 MAILGUN_DOMAIN=sandboxa6fa32c1cda74728a55824aad686e28a.mailgun.org
 MAILGUN_SECRET=c890be63ea84095699f26fb5448c043e-e687bab4-dfe8ab48
@@ -10,3 +10,14 @@ MAIL_PORT=587
 MAIL_USERNAME=postmaster@sandboxa6fa32c1cda74728a55824aad686e28a.mailgun.org
 MAIL_PASSWORD=dcdc2291cd99362504350f1c19ebbc3e-e687bab4-27b1881a 
 MAIL_ENCRYPTION=ssl
+
+Mine for server
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.sendgrid.net
+MAIL_PORT=587
+MAIL_USERNAME=apikey
+MAIL_PASSWORD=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
+MAIL_ENCRYPTION=tls
+MAIL_FROM_NAME="SwiftProfile"
+MAIL_FROM_ADDRESS=hello@swiftprofile.com
