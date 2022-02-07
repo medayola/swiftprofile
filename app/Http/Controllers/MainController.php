@@ -98,7 +98,7 @@
 
     }
 
-
+$code = '';
 
     // Mail::to('lasisisaheed5@gmail.com', 'Saheed')->send(new ContactUsMail('@test', 'name','5324', 'hello', 'user'));
 
