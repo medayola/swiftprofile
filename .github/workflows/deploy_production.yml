@@ -1,0 +1,23 @@
+
+   
+name: Deploy Production
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Push to server and deploy
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.PROD_HOST }}
+          USERNAME: ${{ secrets.PROD_USERNAME }}
+          PORT: ${{ secrets.PORT }}
+          KEY: ${{ secrets.PROD_SSH_KEY }}
+          script: cd ${{ secrets.PROD_PATH }} && ls && git pull origin master && composer install && php artisan migrate && php artisan config:clear
