@@ -11,6 +11,7 @@ use App\SurveyForm;
 use App\Calender;
 use App\Packages;
 use App\Orders;
+use App\Mail\SurveyFormMail;
 
 class AdminSurveyFormController extends Controller
 {
@@ -37,7 +38,7 @@ public function generate(Request $request){
 				if ($check > 0) {
 				//
 				}else{
-
+					$link = $co->name.''.$request->week.''.$request->cohort_id.''.$co->email;
 					$new = new SurveyForm;
 					$new->cohort_id = $request->cohort_id;
 					$new->user_id = $co->id;
@@ -45,9 +46,11 @@ public function generate(Request $request){
 					$new->rate = '';
 					$new->comment = '';
 					$new->hear = '';
-					$new->url_link = md5($co->name);
+					$new->url_link = md5($link);
 					$new->save();
 					
+
+		Mail::to($co->email, $co->name)->send(new SurveyFormMail(md5($link)));
 
 				}
 

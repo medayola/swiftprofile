@@ -21,6 +21,11 @@
   <link href="{{asset('static/plugin/themify-icons/themify-icons.css') }}" rel="stylesheet">
   <link href="{{asset('static/plugin/owl-carousel/css/owl.carousel.min.css') }}" rel="stylesheet">
   <link href="{{asset('static/plugin/magnific/magnific-popup.css') }}" rel="stylesheet">
+  <style type="text/css">
+    .checked {
+  color: orange;
+}
+  </style>
   <!-- End -->
   <!-- JavaScript Bundle with Popper -->
 <!-- CSS only -->

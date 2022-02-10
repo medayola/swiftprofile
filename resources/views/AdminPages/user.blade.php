@@ -61,38 +61,8 @@
                                                         <th>Created At</th>
                                                 </tfoot>
                                                 
-                                                <tbody>
-                                                  <?php $no = 1;?>
-                                                  @foreach($users as $user)
-
-                                                  <tr>
-
-                                                    <td>{{$no}}</td>
-                                                    <td>{{$user->name}}</td>
-                                                   
-                                                    <td>{{$user->email}}</td>
-                                                    <td>{{$user->payment_symbol}}{{number_format($user->wallet)}}</td>
-                                                    <td>{{$user->phone_no}} - {{$user->country_name}}</td>
-                                                    <td>
-                                                      @if(count($user->consulted) > 0)
-                                                      <button class="btn btn-danger btn-sm" id="consult_btn" data-type="consulted" data-id="{{$user->id}}">Consulted</button>
-                                                      @else
-                                                      <button class="btn btn-success btn-sm" id="consult_btn" data-type="consult" data-id="{{$user->id}}">Consult</button>
-                                                      @endif
-                                                    </td>
-                                                    <td>
-                                                      <a href="account/{{$user->id}}" class="btn btn-primary btn-sm">Account Details</a> <a href="javascript:void(0);" class="btn btn-danger btn-icon btn-sm" data-id="{{$user->id}}" id="delete_file"><i class="fa fa-trash"></i></a>
-                                                    </td>
-                                                   
-                                                    <td>{{$user->time_created}}</td>
-                                                    
-
-                                                  </tr>
-                                                  
-
-                                                  <?php $no++;?>
-                                                  @endforeach
-                                      
+                                                <tbody id="user_lists">
+                                                 
                                                 </tbody>
 
                                             </table>
@@ -119,9 +89,9 @@
 
 var _tokens = $('input[name=_token]').val();
 
-$('#coupons_datatable').DataTable();
 
 
+fetchUsers();
 
 $('body').delegate('#delete_file', 'click', function(e){
 
@@ -157,16 +127,17 @@ swal({
     
 
     if (data == 'success') {
-    swal({
-    title: "Success!",
-    text: "Deleted Successfully",
-    icon: "success",
-    timer: 3000,
-    showConfirmButton: false
+  //   swal({
+  //   title: "Success!",
+  //   text: "Deleted Successfully",
+  //   icon: "success",
+  //   timer: 3000,
+  //   showConfirmButton: false
 
-  })
-     $('.overlays').hide();
-     window.location.reload();
+  // })
+  //    $('.overlays').hide();
+  //    window.location.reload();
+  fetchUsers();
     }else{
           swal({
     title: "Opps!",
@@ -201,6 +172,62 @@ swal({
 
 
 
+
+function fetchUsers(){
+
+      $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.user.fetchUsers')}}",
+        method:"POST",
+        data:{_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+$('#user_lists').empty();
+
+    if (data == '') {
+
+    }else{
+      var no = 1;
+       $.each(data, function(i, value){
+
+        if (value.consulted.length > 0) {
+          var consult = ' <button class="btn btn-danger btn-sm" id="consult_btn" data-type="consulted" data-id="'+value.id+'">Consulted</button>';
+        }else{
+          var consult = '<button class="btn btn-success btn-sm" id="consult_btn" data-type="consult" data-id="'+value.id+'">Consult</button>';
+        }
+
+        var delete_account = ' <a href="account/'+value.id+'" class="btn btn-primary btn-sm">Account Details</a> <a href="javascript:void(0);" class="btn btn-danger btn-icon btn-sm" data-id="'+value.id+'" id="delete_file"><i class="fa fa-trash"></i></a>';
+        var user_lists = '<tr><td>'+no+'</td><td>'+value.name+'</td><td>'+value.email+'</td><td>'+value.payment_symbol+' '+value.wallet+'</td><td>'+value.phone_no+' '+value.country_name+'</td><td>'+consult+'</td><td>'+delete_account+'</td><td>'+value.time_created+'</td></tr>';
+        $('#user_lists').append(user_lists);
+ no++;
+});
+
+    }
+
+    $('#coupons_datatable').DataTable();
+
+          }
+
+
+        
+         })
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 $('body').delegate('#consult_btn', 'click', function(e){
 
     e.preventDefault();
@@ -211,17 +238,17 @@ $('body').delegate('#consult_btn', 'click', function(e){
   
 
 
-swal({
-      title: "Are you sure?",
-      text:"",
-      icon: "warning",
-      buttons: [
-        'No, cancel it!',
-        'Yes, I am sure!'
-      ],
-      dangerMode: true,
-    }).then(function(isConfirm) {
-      if (isConfirm) {
+// swal({
+//       title: "Are you sure?",
+//       text:"",
+//       icon: "warning",
+//       buttons: [
+//         'No, cancel it!',
+//         'Yes, I am sure!'
+//       ],
+//       dangerMode: true,
+//     }).then(function(isConfirm) {
+//       if (isConfirm) {
 
        
         $.ajax({
@@ -240,16 +267,18 @@ swal({
       if (type == 'consult') {
 
     if (data == 1) {
-    swal({
-    title: "Success!",
-    text: "Consulted Successfully",
-    icon: "success",
-    timer: 3000,
-    showConfirmButton: false
+  //   swal({
+  //   title: "Success!",
+  //   text: "Consulted Successfully",
+  //   icon: "success",
+  //   timer: 3000,
+  //   showConfirmButton: false
 
-  })
-     $('.overlays').hide();
-     window.location.reload();
+  // })
+  //    $('.overlays').hide();
+  //    window.location.reload();
+
+  fetchUsers();
     }else{
           swal({
     title: "Opps!",
@@ -261,20 +290,24 @@ swal({
   })
  $('.overlays').hide();
     }
+
+
+
       }else{
 
 
     if (data == 1) {
-    swal({
-    title: "Success!",
-    text: "Remove Successfully",
-    icon: "success",
-    timer: 3000,
-    showConfirmButton: false
+  //   swal({
+  //   title: "Success!",
+  //   text: "Remove Successfully",
+  //   icon: "success",
+  //   timer: 3000,
+  //   showConfirmButton: false
 
-  })
-     $('.overlays').hide();
-     window.location.reload();
+  // })
+  //    $('.overlays').hide();
+  //    window.location.reload();
+  fetchUsers();
     }else{
           swal({
     title: "Opps!",
@@ -306,10 +339,10 @@ swal({
 
 
       
-      } else {
-        swal("Cancelled", "No data was sent to database" ,"info");
-      }
-    })
+    //   } else {
+    //     swal("Cancelled", "No data was sent to database" ,"info");
+    //   }
+    // })
 
 
     //}

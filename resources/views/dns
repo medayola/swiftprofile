@@ -21,3 +21,17 @@ MAIL_PASSWORD=SG.4Yz9tvAcTEGZUPG9CO5v6g.KDQmJpsk4eZZF3XoF2YgMr_bI71XTRxeLFWxt3Zf
 MAIL_ENCRYPTION=tls
 MAIL_FROM_NAME="SwiftProfile"
 MAIL_FROM_ADDRESS=hello@swiftprofile.com
+
+
+
+Sak for mail gun sandbox-domain
+
+MAILGUN_DOMAIN=sandbox714893cb42d14797b1895b7479130e1b.mailgun.org
+MAILGUN_SECRET=0812bb1fee6560e0d1aff9ed5de79f47-d2cc48bc-f16d8e64
+
+MAIL_DRIVER=mailgun
+MAIL_HOST=smtp.mailgun.org
+MAIL_PORT=587  
+MAIL_USERNAME=postmaster@sandbox714893cb42d14797b1895b7479130e1b.mailgun.org
+MAIL_PASSWORD=05e9d706c45bb0621ab082e32a49d981-d2cc48bc-ce40bd2d 
+MAIL_ENCRYPTION=ssl

@@ -353,8 +353,16 @@ swal("Week!", "Field is Required", "info");
         data:{week:week,cohort_id:cohort_id,_tokens:_tokens},
         success:function(data){
 
-        console.log(data);
+        //console.log(data);
         
+        if (data == 1) {
+    swal("Success!", "Generated Successfully", "success");
+    $('#week').val('');
+$('#cohort_status').html("Done.");
+        }else{
+
+          swal("Opps!", data, "error");
+        }
  
 
           }

@@ -152,6 +152,7 @@ return [
          */
 Unisharp\Ckeditor\ServiceProvider::class,
 SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
+Barryvdh\Debugbar\ServiceProvider::class,
         /*
          * Application Service Providers...
          */
@@ -160,6 +161,7 @@ SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+
 
     ],
 

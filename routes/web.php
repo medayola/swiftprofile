@@ -65,7 +65,8 @@
     Route::post('/fetchcountries', 'MainController@fetchcountries')->name('main.fetchcountries');
     Route::post('/isOnline', 'MainController@isOnline')->name('main.isOnline');
 //Route::post('/user/isOnline', ['as' => 'user.isOnline', 'uses' => 'UserPackagesController@isOnline']);
-
+    Route::get('/survey/form/{link}', 'UserSurveyFormController@index')->name('main.survey.form.index');
+    Route::post('/survey/form/post', 'UserSurveyFormController@post')->name('main.survey.form.post');
 
 
     //User
@@ -280,7 +281,7 @@ Route::get('/user/placement/index', ['as' => 'user.placement.index', 'uses' => '
     Route::post('deleteuser', ['as' => 'admin.user.delete', 'uses' => 'AdminUserController@delete']);
     Route::get('account/{id}', ['as' => 'admin.user.account', 'uses' => 'AdminUserController@account']);
     Route::post('updateaccount', ['as' => 'admin.user.updateaccount', 'uses' => 'AdminUserController@updateaccount']);
-
+Route::post('fetchUsers', ['as' => 'admin.user.fetchUsers', 'uses' => 'AdminUserController@fetchUsers']);
 
     //Admin Payment System
     Route::get('paymentsystem/view', ['as' => 'admin.paymentsystem.view', 'uses' => 'PaymentSystemController@index']);
