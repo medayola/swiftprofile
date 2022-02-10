@@ -35,3 +35,54 @@ MAIL_PORT=587
 MAIL_USERNAME=postmaster@sandbox714893cb42d14797b1895b7479130e1b.mailgun.org
 MAIL_PASSWORD=05e9d706c45bb0621ab082e32a49d981-d2cc48bc-ce40bd2d 
 MAIL_ENCRYPTION=ssl
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   //Mail::to('lasisisaheed5@gmail.com', 'Saheed')->send(new ContactUsMail('@test', 'name','5324', 'hello', 'user'));
+
+    
+//     $arr = [];
+//     $users = User::whereIn('id',array(1,6))->get();
+//     foreach ($users as $user) {
+
+//         //$arr[]= $user->email;
+// Mail::to($user->email)->send(new ContactUsMail($user->email, $user->name,'5324', 'hello', 'admin'));
+//     }
+  // dd($use);

@@ -102,18 +102,6 @@
     }
 
 
-
-    //Mail::to('lasisisaheed5@gmail.com', 'Saheed')->send(new ContactUsMail('@test', 'name','5324', 'hello', 'user'));
-
-    
-//     $arr = [];
-//     $users = User::whereIn('id',array(1,6))->get();
-//     foreach ($users as $user) {
-
-//         //$arr[]= $user->email;
-// Mail::to($user->email)->send(new ContactUsMail($user->email, $user->name,'5324', 'hello', 'admin'));
-//     }
-  // dd($use);
     
 
     return view('MainPages.index')->with('title')->with('testimonys',$testimonys)->with('category', $category)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
