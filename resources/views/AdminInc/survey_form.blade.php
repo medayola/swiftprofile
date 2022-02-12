@@ -29,7 +29,7 @@
     <div class="loader"></div>
       <button class="btn btn-success btn-sm" type="submit" id="generate_btn">
               Generate
-              </button> <a href="#" class="btn btn-primary btn-sm">View Record</a>
+              </button> <a href="javascript:void(0);" class="btn btn-primary btn-sm" id="view_survey_record">View Record</a>
               
 
 </div> 

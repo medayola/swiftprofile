@@ -33,8 +33,9 @@
 
 
 
-
+  <a href="/admin/csv/unconsultedusers" class="btn btn-primary btn-sm">Export</a>
 <div class="table-responsive">
+
   <table class="table table-centered table-nowrap table-hover table-stripped" id="coupons_datatable">
     <thead>
                                                     <tr>

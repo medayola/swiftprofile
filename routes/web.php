@@ -363,8 +363,12 @@ Route::post('consultation/consult', ['as' => 'admin.consultation.consult', 'uses
 
 ///
 Route::post('surveyform/generate', ['as' => 'admin.surveyform.generate', 'uses' => 'AdminSurveyFormController@generate']);
-
-
+Route::get('surveyform/view/{id}', ['as' => 'admin.surveyform.view
+    ', 'uses' => 'AdminSurveyFormController@view']);
+Route::post('surveyform/sendlink', ['as' => 'admin.surveyform.sendlink', 'uses' => 'AdminSurveyFormController@sendlink']);
+///CSV Controller
+Route::get('csv/index', ['as' => 'admin.csv.index', 'uses' => 'CSVController@index']);
+Route::get('csv/unconsultedusers', ['as' => 'admin.csv.unconsultedusers', 'uses' => 'CSVController@unconsultedusers']);
 
 
 

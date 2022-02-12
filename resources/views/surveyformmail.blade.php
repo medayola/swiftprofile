@@ -1,14 +1,19 @@
 @component('mail::message')
-# Introduction
+# Hello,
 
-The body of your message.
+Thanks for attending our “{{$p_name}}” cohort.
 
-<a href="http://swiftprofile.test/survey/form/{{$link}}">Click here</a>
+We would appreciate your feedback for us to improve on our services. Please click the link below to provide feedback to us about your instructor and the sessions you attended.
 
-@component('mail::button', ['url' => 'http://swiftprofile.test/survey/form/'.$link])
-Button Text
+
+@component('mail::button', ['url' => 'https://swiftprofile.com/survey/form/'.$link])
+Link
 @endcomponent
 
-Thanks,<br>
-{{ config('app.name') }}
+Please note that this will take approximately 5 minutes of your time.
+
+<i>if you have trouble clicking the button, kindly click here: https://swiftprofile.com/survey/form/{{$link}}</i>
+
+Thank You,<br>
+Olly from SwiftProfile.
 @endcomponent

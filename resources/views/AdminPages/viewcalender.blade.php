@@ -381,7 +381,12 @@ $('#cohort_status').html("Done.");
 });
 
 
+$('#view_survey_record').click(function(){
 
+  var cohort_id = $('#cohort_id').val();
+  window.open('/admin/surveyform/view/'+cohort_id,'_blank');
+
+});
 
 
 

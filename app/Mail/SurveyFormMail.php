@@ -16,9 +16,10 @@ class SurveyFormMail extends Mailable
      *
      * @return void
      */
-    public function __construct($link)
+    public function __construct($link,$p_name)
     {
         $this->link = $link;
+        $this->p_name = $p_name;
     }
 
     /**
@@ -28,6 +29,6 @@ class SurveyFormMail extends Mailable
      */
     public function build()
     {
-        return $this->from('hello@swiftprofile.com','SwiftProfile')->subject('Survey Form')->markdown('surveyformmail')->with(['link' => $this->link]);
+        return $this->from('hello@swiftprofile.com','SwiftProfile')->subject('Survey Form | '.$this->p_name)->markdown('surveyformmail')->with(['link' => $this->link,'p_name'=>$this->p_name]);
     }
 }
