@@ -51,7 +51,7 @@ public function videouploads(Request $request){
 		$video_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_name',$request->video_name)->where('b_v_calender_id', $request->calender_id)->count();
 
 		 	$image = $request->file('cover_image');
-				$ext = $image->getClientOriginalExtension();
+			$ext = $image->getClientOriginalExtension();
 
 
 		if ($server_name > 0) {
@@ -72,7 +72,7 @@ public function videouploads(Request $request){
 			$save = $new->save();
 
 			if ($save) {
-				$image->move('images/brint', $new_name);
+				$image->move('/images/brint', $new_name);
 
 				return response()->json('success');
 			}else{
@@ -274,7 +274,7 @@ public function videoupdate(Request $request){
 				$ext = $image->getClientOriginalExtension();
 				$new_name = 'BrintCoverPictureUpdate'.date('YmD').''.rand().'.'.$ext;
 				$new->cover_image = $new_name;
-				$image->move('images/brint', $new_name);	
+				$image->move('/images/brint', $new_name);	
 			}
 			
 			$save = $new->save();
