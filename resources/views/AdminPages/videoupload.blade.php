@@ -88,8 +88,8 @@
    </div>
    <div class="col-md-6">
     <div class="form-group">
-     <label for="control-label" style="font-weight: 500; color: #fff;">Video</label>
-            <input type="file" name="video_server_name" id="video_server_name" class="form-control" placeholder="must have .mp4 e.t.c" >
+     <label for="control-label" style="font-weight: 500; color: #fff;">Video Server Name</label>
+            <input type="text" name="video_server_name" id="video_server_name" class="form-control" placeholder="must have .mp4 e.t.c" >
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
    </div>
@@ -112,6 +112,7 @@
  	</div>
  
  </div>
+
 
 
 
@@ -228,7 +229,7 @@ $.ajax({
     processData:false,
     success:function(data){
 
-   //console.log(data);   
+   console.log(data);   
 
 
    if (data == 'success') {

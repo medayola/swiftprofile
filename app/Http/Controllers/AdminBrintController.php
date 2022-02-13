@@ -22,7 +22,6 @@ use App\BrintUpload;
 use Mail;
 use App\Mail\AdminUploadFileMail;
 use App\VideoView;
-use Storage;
 
 class AdminBrintController extends Controller
 {
@@ -47,13 +46,6 @@ public function videoupload(){
 public function videouploads(Request $request){
 
 	if ($request->ajax()) {
-
-
-
-		 $path = Storage::disk('s3')->put('videos', $request->file('video_server_name'));
-        $path = Storage::disk('s3')->url($path);
-
-        //return response()->json($path);
 	
 		$server_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_server_name',$request->video_server_name)->where('b_v_calender_id', $request->calender_id)->count();
 		$video_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_name',$request->video_name)->where('b_v_calender_id', $request->calender_id)->count();
@@ -75,7 +67,7 @@ public function videouploads(Request $request){
 			$new->b_v_p_id = $request->package_id;
 			$new->b_v_calender_id = $request->calender_id;
 			$new->video_name = $request->video_name;
-			$new->video_server_name = $path;
+			$new->video_server_name = $request->video_server_name;
 			$new->cover_image = $new_name;
 			$save = $new->save();
 
@@ -268,20 +260,12 @@ public function videoupdate(Request $request){
 
 	if ($request->ajax()) {
 
-			 
+		
 			$new = BrintVideo::find($request->id);
 			$new->b_v_p_id = $request->package_id;
 	
 			$new->video_name = $request->video_name;
-
-			if ($request->file('video_server_name') == '') {
-				
-			}else{
-		$path = Storage::disk('s3')->put('videos', $request->file('video_server_name'));
-        $path = Storage::disk('s3')->url($path);
-        	$new->video_server_name = $path;
-			}
-			
+			$new->video_server_name = $request->video_server_name;
 			$new->b_v_calender_id = $request->calender_id;
 
 			if ($request->cover_image != '') {

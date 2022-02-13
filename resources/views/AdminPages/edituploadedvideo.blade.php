@@ -96,8 +96,8 @@
    </div>
    <div class="col-md-6">
     <div class="form-group">
-     <label for="control-label" style="font-weight: 500; color: #fff;">Video</label>
-            <input type="file" name="video_server_name" id="video_server_name" class="form-control" placeholder="must have .mp4 e.t.c" value="">
+     <label for="control-label" style="font-weight: 500; color: #fff;">Video Server Name</label>
+            <input type="text" name="video_server_name" id="video_server_name" class="form-control" placeholder="must have .mp4 e.t.c" value="{{$video->video_server_name}}">
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
    </div>
@@ -192,14 +192,7 @@ var calender_id = $('#calender_id').val();
 
 //   } 
 
-// else if (video_server_name == '') {
 
-// $('#message').css('display', 'block');
-// $('#message').html('Video Server Name Field Must not be empty');
-// $('#message').addClass('alert-danger');
-
-
-//   }
 
 
   
@@ -223,6 +216,13 @@ $('#message').addClass('alert-danger');
 
 $('#message').css('display', 'block');
 $('#message').html('Video Name Field Must not be empty');
+$('#message').addClass('alert-danger');
+
+
+  }else if (video_server_name == '') {
+
+$('#message').css('display', 'block');
+$('#message').html('Video Server Name Field Must not be empty');
 $('#message').addClass('alert-danger');
 
 
