@@ -50,7 +50,7 @@ public function videouploads(Request $request){
 		  	$image = $request->file('cover_image');
 		$ext = $image->getClientOriginalExtension();
 		$new_name = 'BrintCoverPicture'.date('YmD').''.rand().'.'.$ext;
-		$image->move('public/images/brint', $new_name);
+		$image->move('/public/images/brint', $new_name);
 
 		return response()->json($new_name);
 
