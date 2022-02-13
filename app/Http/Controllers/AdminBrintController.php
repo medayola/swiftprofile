@@ -72,7 +72,7 @@ public function videouploads(Request $request){
 			$save = $new->save();
 
 			if ($save) {
-				$image->move('/images/brint', $new_name);
+				$image->move('images/brint', $new_name);
 
 				return response()->json('success');
 			}else{
@@ -274,7 +274,7 @@ public function videoupdate(Request $request){
 				$ext = $image->getClientOriginalExtension();
 				$new_name = 'BrintCoverPictureUpdate'.date('YmD').''.rand().'.'.$ext;
 				$new->cover_image = $new_name;
-				$image->move('/images/brint', $new_name);	
+				$image->move('images/brint', $new_name);	
 			}
 			
 			$save = $new->save();
