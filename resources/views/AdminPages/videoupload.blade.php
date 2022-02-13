@@ -88,7 +88,7 @@
    </div>
    <div class="col-md-6">
     <div class="form-group">
-     <label for="control-label" style="font-weight: 500; color: #fff;">Video Server Name</label>
+     <label for="control-label" style="font-weight: 500; color: #fff;">Video</label>
             <input type="file" name="video_server_name" id="video_server_name" class="form-control" placeholder="must have .mp4 e.t.c" >
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
@@ -115,7 +115,6 @@
 
 
 
-<img src="https://spbrintvideos.s3.eu-west-1.amazonaws.com/images/aaDGZgk3BW2EH0QnwhMNqdLJLQKhXDyFhnfBhsOB.jpg">
 
  
        
@@ -229,32 +228,32 @@ $.ajax({
     processData:false,
     success:function(data){
 
-   console.log(data);   
+   //console.log(data);   
 
 
-//    if (data == 'success') {
+   if (data == 'success') {
 
-//    	$('#loader').hide();
-//    	$('#message').hide();
+   	$('#loader').hide();
+   	$('#message').hide();
 
-//    	swal("Success!", "Inserted Successfully", "success");
-
-
-// $('#package_id').val('');
-// $('#video_name').val('');
-// $('#video_server_name').val('');
-// $('#cover_image').val('');
-// $('#calender_id').val('');
+   	swal("Success!", "Inserted Successfully", "success");
 
 
-//    }else{
+$('#package_id').val('');
+$('#video_name').val('');
+$('#video_server_name').val('');
+$('#cover_image').val('');
+$('#calender_id').val('');
 
-//    	 	$('#loader').hide();
-//    	$('#message').hide();
 
-//    	swal("Error!", data, "error");
+   }else{
 
-//    }
+   	 	$('#loader').hide();
+   	$('#message').hide();
+
+   	swal("Error!", data, "error");
+
+   }
 
 
 

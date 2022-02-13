@@ -81,7 +81,7 @@
                                                     <td>{{$video->p_name}}</td>
                                                    <td>{{$video->batch_name}}</td>
                                                     <td>{{$video->video_name}}</td>
-                                                    <td>{{$video->video_server_name}}</td>
+                                                    <td><a href="{{$video->video_server_name}}" target="_blank" class="btn btn-info btn-sm">watch</a></td>
                                                     <td> <a href="/admin/brint/video/views/{{$video->brint_video_id}}" class="btn btn-success btn-sm">{{count($video->views)}} User(s)</a></td>
                                                     <td>{{count($video->all_orders)}} User(s)</td>
                                                     <td>{{count($video->all_access)}} User(s)</td>

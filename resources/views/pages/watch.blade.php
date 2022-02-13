@@ -59,8 +59,8 @@ Your browser does not support the video tag.
   <!-- <iframe class="embed-responsive-item" src="static/video/v-1.mp4" allowfullscreen></iframe> -->
               <video width="1000" height="500" class="" poster="/../../../images/brint/{{$video->cover_image}}" controls controlsList="nodownload" >
 
-  <source src="/static/video/{{$video->video_server_name}}" type="video/mp4">
-  <source src="/static/video/{{$video->video_server_name}}" type="video/ogg">
+  <source src="{{$video->video_server_name}}" type="video/mp4">
+  <source src="{{$video->video_server_name}}" type="video/ogg">
 Your browser does not support the video tag.
 </video>
             </div>
