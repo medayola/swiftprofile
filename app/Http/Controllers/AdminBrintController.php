@@ -22,6 +22,7 @@ use App\BrintUpload;
 use Mail;
 use App\Mail\AdminUploadFileMail;
 use App\VideoView;
+use Storage;
 
 class AdminBrintController extends Controller
 {
@@ -46,48 +47,44 @@ public function videoupload(){
 public function videouploads(Request $request){
 
 	if ($request->ajax()) {
-
-		  	$image = $request->file('cover_image');
-		$ext = $image->getClientOriginalExtension();
-		$new_name = 'BrintCoverPicture'.date('YmD').''.rand().'.'.$ext;
-		$image->move('/public/images/brint', $new_name);
-
-		return response()->json($new_name);
-
 	
-		// $server_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_server_name',$request->video_server_name)->where('b_v_calender_id', $request->calender_id)->count();
-		// $video_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_name',$request->video_name)->where('b_v_calender_id', $request->calender_id)->count();
+		$server_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_server_name',$request->video_server_name)->where('b_v_calender_id', $request->calender_id)->count();
+		$video_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_name',$request->video_name)->where('b_v_calender_id', $request->calender_id)->count();
 
-		//  	$image = $request->file('cover_image');
-		// 	$ext = $image->getClientOriginalExtension();
+		 $path = Storage::disk('s3')->put('images', $request->file('cover_image'));
+        $path = Storage::disk('s3')->url($path);
+
+		 	// 	$image = $request->file('cover_image');
+				// $ext = $image->getClientOriginalExtension();
 
 
-		// if ($server_name > 0) {
-		// 	return response()->json('Existing Server Name...');
-		// }else if ($video_name > 0) {
-		// 	return response()->json('Existing Video Name...');
-		// }else{
+		if ($server_name > 0) {
+			return response()->json('Existing Server Name...');
+		}else if ($video_name > 0) {
+			return response()->json('Existing Video Name...');
+		}else{
 
-		// 	$new_name = 'BrintCoverPicture'.date('YmD').''.rand().'.'.$ext;
+			//$new_name = 'BrintCoverPicture'.date('YmD').''.rand().'.'.$ext;
 					
 
-		// 	$new = new BrintVideo;
-		// 	$new->b_v_p_id = $request->package_id;
-		// 	$new->b_v_calender_id = $request->calender_id;
-		// 	$new->video_name = $request->video_name;
-		// 	$new->video_server_name = $request->video_server_name;
-		// 	$new->cover_image = $new_name;
-		// 	$save = $new->save();
+			$new = new BrintVideo;
+			$new->b_v_p_id = $request->package_id;
+			$new->b_v_calender_id = $request->calender_id;
+			$new->video_name = $request->video_name;
+			$new->video_server_name = $request->video_server_name;
+			// $new->cover_image = $new_name;
+				$new->cover_image = $path;
+			$save = $new->save();
 
-		// 	if ($save) {
-		// 		$image->move('images/brint', $new_name);
+			if ($save) {
+				//$image->move('images/brint', $new_name);
 
-		// 		return response()->json('success');
-		// 	}else{
-		// 		return response()->json('Error, Try Again Later.');
-		// 	}
+				return response()->json('success');
+			}else{
+				return response()->json('Error, Try Again Later.');
+			}
 
-		// }
+		}
 
 
 
@@ -277,12 +274,16 @@ public function videoupdate(Request $request){
 			$new->b_v_calender_id = $request->calender_id;
 
 			if ($request->cover_image != '') {
-				\File::delete('images/brint/'.$new->cover_image);
-				$image = $request->file('cover_image');
-				$ext = $image->getClientOriginalExtension();
-				$new_name = 'BrintCoverPictureUpdate'.date('YmD').''.rand().'.'.$ext;
-				$new->cover_image = $new_name;
-				$image->move('images/brint', $new_name);	
+				 $path = Storage::disk('s3')->put('images', $request->file('cover_image'));
+        $path = Storage::disk('s3')->url($path);
+
+				// \File::delete('images/brint/'.$new->cover_image);
+				// $image = $request->file('cover_image');
+				// $ext = $image->getClientOriginalExtension();
+				// $new_name = 'BrintCoverPictureUpdate'.date('YmD').''.rand().'.'.$ext;
+				// $new->cover_image = $new_name;
+        			$new->cover_image = $path;
+				//$image->move('images/brint', $new_name);	
 			}
 			
 			$save = $new->save();

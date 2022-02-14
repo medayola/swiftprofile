@@ -334,7 +334,7 @@
               </a>
             </div>
           </div>
-          <div class="box-body bg-img py-70 bar-0" style="background-image: url(/../../../images/brint/{{$video->cover_image}})" data-overlay="3">
+          <div class="box-body bg-img py-70 bar-0" style="background-image: url({$video->cover_image}})" data-overlay="3">
             <blockquote class="blockquote blockquote-inverse no-border no-margin">
               <!-- <p class="fs-22">{{$video->video_name}}</p> -->
               <!-- <footer>Someone famous in <cite title="Source Title">Source Title</cite></footer> -->

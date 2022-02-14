@@ -74,7 +74,7 @@
      <label for="control-label" style="font-weight: 500; color: #fff;">Cover Picture</label>
             <input type="file" name="cover_image" id="cover_image" class="form-control" placeholder="Display Name" >
             <a class="float-start me-20" href="javascript:void(0)" style="width: 200px;">
-            <img src="{{asset('images/brint/'.$video->cover_image)}}">
+            <img src="{{$video->cover_image}}">
           
             </a>
 <small style="color: #fff; font-weight: 500;"></small>

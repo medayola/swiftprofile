@@ -43,7 +43,7 @@
        <!--        <img src="static/img/video-bg.png" title="" alt=""> -->
               <!-- <a href="https://www.youtube.com/watch?v=RPVS8uH6UOU" class="icon popup-youtube"><i class="fas fa-play"></i></a> -->
   <!-- <iframe class="embed-responsive-item" src="static/video/v-1.mp4" allowfullscreen></iframe> -->
-              <video width="320" height="240" class="" poster="/../../../images/brint/{{$video->cover_image}}" controls controlsList="nodownload" >
+              <video width="320" height="240" class="" poster="{{$video->cover_image}}" controls controlsList="nodownload" >
 
   <source src="/static/video/{{$video->video_server_name}}" type="video/mp4">
   <source src="/static/video/{{$video->video_server_name}}" type="video/ogg">
@@ -57,7 +57,7 @@ Your browser does not support the video tag.
        <!--        <img src="static/img/video-bg.png" title="" alt=""> -->
               <!-- <a href="https://www.youtube.com/watch?v=RPVS8uH6UOU" class="icon popup-youtube"><i class="fas fa-play"></i></a> -->
   <!-- <iframe class="embed-responsive-item" src="static/video/v-1.mp4" allowfullscreen></iframe> -->
-              <video width="1000" height="500" class="" poster="/../../../images/brint/{{$video->cover_image}}" controls controlsList="nodownload" >
+              <video width="1000" height="500" class="" poster="{{$video->cover_image}}" controls controlsList="nodownload" >
 
   <source src="{{$video->video_server_name}}" type="video/mp4">
   <source src="{{$video->video_server_name}}" type="video/ogg">
