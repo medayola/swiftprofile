@@ -34,7 +34,7 @@
 						  
 
 
-
+<a href="{{route('admin.csv.users')}}" class="btn btn-info btn-sm">Export Users</a>
 
 <div class="table-responsive">
   <table class="table table-centered table-nowrap table-hover table-stripped" id="coupons_datatable">

@@ -68,4 +68,17 @@ public function index(){
 
 
 
+    public function consulted(){
+
+        $title = "View";
+
+         $consulted = Consultation::join('users', 'users.id','user_id')->select('*','users.created_at As time_created')->get();
+
+         return view('AdminPages.viewconsulted')->with(['title'=>$title, 'consulted'=>$consulted]);
+    }
+
+
+
+
+
 }

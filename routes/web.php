@@ -359,16 +359,23 @@ Route::post('ads/delete', ['as' => 'admin.ads.delete', 'uses' => 'AdsController@
 //Consultation
 
 Route::get('consultation/viewconsultation', ['as' => 'admin.consultation.view', 'uses' => 'ConsultationController@index']);
+Route::get('consultation/consulted', ['as' => 'admin.consultation.consulted', 'uses' => 'ConsultationController@consulted']);
 Route::post('consultation/consult', ['as' => 'admin.consultation.consult', 'uses' => 'ConsultationController@consult']);
 
 ///
 Route::post('surveyform/generate', ['as' => 'admin.surveyform.generate', 'uses' => 'AdminSurveyFormController@generate']);
+
 Route::get('surveyform/view/{id}', ['as' => 'admin.surveyform.view
     ', 'uses' => 'AdminSurveyFormController@view']);
 Route::post('surveyform/sendlink', ['as' => 'admin.surveyform.sendlink', 'uses' => 'AdminSurveyFormController@sendlink']);
+
+
 ///CSV Controller
 Route::get('csv/index', ['as' => 'admin.csv.index', 'uses' => 'CSVController@index']);
 Route::get('csv/unconsultedusers', ['as' => 'admin.csv.unconsultedusers', 'uses' => 'CSVController@unconsultedusers']);
+Route::get('csv/users', ['as' => 'admin.csv.users', 'uses' => 'CSVController@users']);
+
+Route::get('csv/consulted', ['as' => 'admin.csv.consulted', 'uses' => 'CSVController@consulted']);
 
 
 
