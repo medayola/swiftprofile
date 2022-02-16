@@ -98,7 +98,7 @@ class CSVController extends Controller
 
          $fileName = 'users.csv';
 
-   $users = User::doesnthave('consult')->get();
+   $users = User::all();
 
    $headers = array(
             "Content-type"        => "text/csv",
