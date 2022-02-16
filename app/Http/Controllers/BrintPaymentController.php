@@ -250,7 +250,7 @@ $transaction->setAmount($paypal_amount)
           $code_cal_news = '';
         }else{
           $codes = $code;
-          $code_cal_new = $code_cal_new;
+          $code_cal_news = $code_cal_new;
         }
         /** add payment ID to session **/
         Session::put(['paypal_payment_id'=>$payment->getId(), 'amount'=>$amount,'order_id'=>$order_id,'new_total_amount'=>$new_total_amount,'charge'=>$charge,'total_count'=>1,'payment_status'=>$request->payment_status,'coupon_code'=>$request->coupon_code,'code'=>$codes,'code_cal_new'=>$code_cal_news,'rate'=>$rate,'total_amount'=>$total_amount,'package_id'=>$request->package_id,'calender_id'=>$request->calender_id,'time_id'=>$request->time_id]);
