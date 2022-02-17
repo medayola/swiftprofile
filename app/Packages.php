@@ -24,6 +24,17 @@ class Packages extends Model
     }
 
 
+    public function cohort()
+    {
+        return $this->hasMany('App\Calender', 'c_p_id','package_id');
+    }
+
+      public function orderedby()
+    {
+        return $this->hasMany('App\OrderDetails', 'detail_p_id','package_id');
+    }
+
+
    
 
 

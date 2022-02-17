@@ -339,6 +339,9 @@ Route::get('brint/v1/{category_id}/{order_id}', ['as' => 'admin.brint.v1', 'uses
 Route::get('brint/v2/{package_id}/{category_id}/{order_id}', ['as' => 'admin.brint.v2', 'uses' => 'AdminBrintController@brint_v2']);
 Route::post('brint/generateaccess', ['as' => 'admin.brint.generateaccess', 'uses' => 'AdminBrintController@generateaccess']);
 
+Route::get('brint/allpackages', ['as' => 'admin.brint.allpackages', 'uses' => 'AdminBrintController@allpackages']);
+Route::get('brint/package/breakdown/{package_id}', ['as' => 'admin.brint.package.breakdown', 'uses' => 'AdminBrintController@breakdown']);
+
 //////////////////////////////////////////
 Route::post('brint/uploadfiles', ['as' => 'admin.brint.uploadfiles', 'uses' => 'AdminBrintController@uploadfiles']);
 Route::post('brint/deleteuploadfiles', ['as' => 'admin.brint.deleteuploadfiles', 'uses' => 'AdminBrintController@deleteuploadfiles']);

@@ -144,12 +144,22 @@
 					<li>
 						<a href="{{route('admin.brint.videoupload')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Upload Video</span></a>
 						<a href="{{route('admin.brint.videoupload')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Upload Video</span></a>
+						
 					</li>
 
 					<li>
 						<a href="{{route('admin.brint.uploadedvideos')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View Uploaded Videos</span></a>
 						<a href="{{route('admin.brint.uploadedvideos')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View Uploaded Videos</span></a>
+						
 					</li>
+
+						<li>
+						<a href="{{route('admin.brint.allpackages')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Brint Packages</span></a>
+						<a href="{{route('admin.brint.allpackages')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Brint Packages</span></a>
+						
+					</li>
+
+
 				
 				  </ul>
 				</li>

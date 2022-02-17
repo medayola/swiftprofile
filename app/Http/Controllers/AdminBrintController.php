@@ -583,9 +583,29 @@ public function fetchbatches(Request $request){
 
 
 
+public function allpackages(){
+
+	$title = "All Brint Packages";
+
+	 $packages = Packages::where('p_cat_id',1)->select('package_id','p_name')->with(['cohort','orderedby'])->get();
+
+	 return view('AdminPages.allbrintpackages')->with(['packages'=>$packages, 'title'=>$title]);
+}
 
 
+public function breakdown($package_id){
 
+	$package = Packages::find($package_id);
+
+	$title = $package->p_name." Breakdown";
+
+	 return $brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id')->where('detail_cat_id',1)->with(['reg'=> function ($query){ 
+
+  $query->join('calender','calender_id', 'b_calender_id');
+
+ }])->get();
+
+}
 
 
 
