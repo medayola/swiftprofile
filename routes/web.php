@@ -381,6 +381,8 @@ Route::get('csv/users', ['as' => 'admin.csv.users', 'uses' => 'CSVController@use
 
 Route::get('csv/consulted', ['as' => 'admin.csv.consulted', 'uses' => 'CSVController@consulted']);
 
+Route::get('csv/brint/package/breakdown/{package_id}', ['as' => 'admin.csv.brint.package.breakdown', 'uses' => 'CSVController@brintpackagebreakdown']);
+
 
 
 

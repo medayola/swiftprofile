@@ -599,11 +599,13 @@ public function breakdown($package_id){
 
 	$title = $package->p_name." Breakdown";
 
-	 return $brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id')->where('detail_cat_id',1)->with(['reg'=> function ($query){ 
+	$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','country_name','email')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
 
-  $query->join('calender','calender_id', 'b_calender_id');
+  $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
 
  }])->get();
+
+	 return view('AdminPages.brintpackagebreakdown')->with(['title'=>$title,'brints'=>$brints,'package'=>$package]); 
 
 }
 

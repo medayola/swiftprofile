@@ -18,10 +18,20 @@ class Orders extends Model
 
 
 
-public function reg()
+public function usercohort()
     {
-        return $this->hasOne('App\BrintReg', 'b_p_id' ,'package_id');
+        return $this->hasOne('App\BrintReg', 'b_order_id' ,'order_unique_id');
     }
+
+    public function reg()
+    {
+        return $this->hasOne('App\BrintReg','b_order_id' ,'order_unique_id');
+    }
+
+// public function reg()
+//     {
+//         return $this->hasOne('App\BrintReg', 'b_p_id' ,'package_id');
+//     }
 
 public function details()
     {
