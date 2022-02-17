@@ -643,7 +643,7 @@ swal({
   })
      $('.overlays').hide();
 
-     window.location.href = '/user/brint/v1/'+cat_id+'/'+order;
+     window.location.href = '/user/mybrintpackages';
 
     }else{
           swal({

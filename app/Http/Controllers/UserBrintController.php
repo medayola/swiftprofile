@@ -73,8 +73,9 @@ $orders = Orders::where('order_unique_id', $order_id)->where('order_user_id', au
   $uploaded_files = BrintUpload::orderBy('brint_upload_id', 'DESC')->where('p_id', $package_id)->where('order_id',$order_id)->where('user_id',auth()->user()->id)->where('uploader','user')->get();
   $admin_uploaded_files = BrintUpload::orderBy('brint_upload_id', 'DESC')->where('p_id', $package_id)->where('order_id',$order_id)->where('status',1)->where('uploader','admin')->get();
 
-  $brint_reg = BrintReg::join('packages','package_id','=','b_p_id')->join('category','category_id','=','b_c_id')->join('calender_time','calender_time.calender_time_id','=' ,'b_time_id')->join('calender','calender.calender_id','=', 'b_calender_id')->where('b_p_id',$package_id)->where('b_order_id',$order_id)->get();
+   $brint_reg = BrintReg::join('packages','package_id','=','b_p_id')->join('category','category_id','=','b_c_id')->join('calender_time','calender_time.calender_time_id','=' ,'b_time_id')->join('calender','calender.calender_id','=', 'b_calender_id')->where('b_p_id',$package_id)->where('b_order_id',$order_id)->get();
 
+$calen = '';
   foreach ($brint_reg as $key) {
     $calen = $key->calender_id;
   }

@@ -181,8 +181,9 @@ Route::get('/user/placement/view', ['as' => 'user.placement.view', 'uses' => 'Us
 Route::get('/user/placement/index', ['as' => 'user.placement.index', 'uses' => 'UserPlacementController@indexCreate']);
 
 
-
-
+//Mybrintpackages
+Route::post('/user/mybrintpackages/list', ['as' => 'user.mybrintpackages.list', 'uses' => 'MyBrintPackagesController@list']);
+Route::get('/user/mybrintpackages', ['as' => 'user.mybrintpackages', 'uses' => 'MyBrintPackagesController@index']);
 
 
 

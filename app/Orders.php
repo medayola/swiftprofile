@@ -18,6 +18,11 @@ class Orders extends Model
 
 
 
+public function reg()
+    {
+        return $this->hasOne('App\BrintReg', 'b_p_id' ,'package_id');
+    }
+
 public function details()
     {
         return $this->hasMany('App\OrderDetails', 'detail_order_id' ,'order_unique_id');
