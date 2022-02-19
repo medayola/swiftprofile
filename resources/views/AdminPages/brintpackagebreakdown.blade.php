@@ -267,7 +267,7 @@ var payment_status = '<span class="badge badge-info">Second Payment</span> B=> '
 
 
 
-var list = '<tr><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+value.payment_symbol+''+addCommas(value.total_amount)+'</td><td>'+payment_status+'</td><td>'+cohort+'</td><td>'+resources+'</td></tr>';
+var list = '<tr style="font-size: 12px;"><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+value.payment_symbol+''+addCommas(value.total_amount)+'</td><td>'+payment_status+'</td><td>'+cohort+'</td><td>'+resources+'</td></tr>';
       $('#list').append(list);
 no++; 
 });
