@@ -49,7 +49,7 @@ public function list(Request $request){
 	
   $brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('order_user_id',auth()->user()->id)->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id')->where('detail_cat_id',1)->with(['reg'=> function ($query){ 
 
-  $query->join('calender','calender_id', 'b_calender_id')->join('order_details','detail_p_id','c_p_id')->where('detail_user_id',auth()->user()->id);
+  $query->join('calender','calender_id', 'b_calender_id')->join('order_details','detail_p_id','b_p_id')->where('detail_user_id',auth()->user()->id);
 
  }])->get();
 
