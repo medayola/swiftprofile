@@ -599,15 +599,113 @@ public function breakdown($package_id){
 
 	$title = $package->p_name." Breakdown";
 
-	$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','country_name','email')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
+	$cohorts = Calender::where('c_p_id',$package_id)->orderBy('batch_name','ASC')->get();
+	$payments = PaymentSystem::orderBy('country_name','ASC')->get();
+
+	// $brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
+
+ //  $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
+
+ // }])->get();
+
+	
+
+	 return view('AdminPages.brintpackagebreakdown')->with(['title'=>$title,'package'=>$package,'cohorts'=>$cohorts,'payments'=>$payments]); 
+
+}
+
+
+
+
+public function breakdownList(Request $request){
+
+	if ($request->ajax()) {
+		
+		$package_id = $request->package_id;
+
+		if ($request->cohort == '' AND $request->payment == '' AND $request->country != '') {
+$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
+
+  $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
+
+ }])->where('users.country_name',$request->country)->get();	
+
+	}else if ($request->cohort == '' AND $request->payment != '' AND $request->country == '') {
+		$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
+
+  $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
+
+ }])->where('payment_status',$request->payment)->get();
+
+	}else if ($request->cohort == '' AND $request->payment != '' AND $request->country != '') {
+		$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
+
+  $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
+
+ }])->where('payment_status',$request->payment)->where('users.country_name',$request->country)->get();
+	}else if ($request->cohort != '' AND $request->payment == '' AND $request->country == '') {
+			
+ $brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->join('brint_reg','b_order_id', 'order_unique_id')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
+
+  $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
+
+ }])->where('b_calender_id',$request->cohort)->get();
+
+}else if ($request->cohort == '' AND $request->payment != '' AND $request->country != '') {
+
+	$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
+
+  $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
+
+ }])->get();
+			
+}else if ($request->cohort != '' AND $request->payment == '' AND $request->country != '') {
+
+$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->join('brint_reg','b_order_id', 'order_unique_id')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
+
+  $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
+
+ }])->where('b_calender_id',$request->cohort)->where('users.country_name',$request->country)->get();
+			
+}else if ($request->cohort != '' AND $request->payment != '' AND $request->country == '') {
+
+$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->join('brint_reg','b_order_id', 'order_unique_id')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
+
+  $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
+
+ }])->where('b_calender_id',$request->cohort)->where('payment_status',$request->payment)->get();
+			
+}else if ($request->cohort != '' AND $request->payment != '' AND $request->country != '') {
+
+$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->join('brint_reg','b_order_id', 'order_unique_id')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
+
+  $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
+
+ }])->where('b_calender_id',$request->cohort)->where('payment_status',$request->payment)->where('users.country_name',$request->country)->get();
+			
+}else{
+
+		$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query) use ($package_id){ 
 
   $query->join('calender','calender_id', 'b_calender_id')->where('c_p_id',$package_id);
 
  }])->get();
 
-	 return view('AdminPages.brintpackagebreakdown')->with(['title'=>$title,'brints'=>$brints,'package'=>$package]); 
+		}
 
+		return response($brints);
+
+
+	}
 }
+
+
+
+
+
+
+
+
 
 
 

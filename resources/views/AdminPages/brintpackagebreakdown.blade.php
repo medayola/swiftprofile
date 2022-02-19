@@ -39,56 +39,103 @@
               <h4 class="box-title" style="color: #fff;">Record</h4>
             </div> -->
             <div class="box-body">
-              
+
+              <div class="row">
+                <div class="col-3">
+                           <div class="form-group">     
+ <label>Cohort</label>
+<select class="form-control" id="cohort" name="cohort" style="width: 150px;">
+
+  <option value="">default</option>
+  @if(count($cohorts) > 0)
+  @foreach($cohorts as $cohort)
+  <option value="{{$cohort->calender_id}}">{{$cohort->batch_name}}</option>
+  @endforeach
+  @else
+  @endif
+</select>
+</div> 
+                </div>
+
+                <div class="col-3">
+                           <div class="form-group">     
+ <label>Payment Option</label>
+<select class="form-control" id="payment" name="payment" style="width: 150px;">
+
+  <option value="">default</option>
+  <option value="half">Part</option>
+  <option value="first payment">First Payment</option>
+  <option value="Second payment">Second Payment</option>
+  <option value="full">Full Payment</option>
+</select>
+</div> 
+                </div>
+
+ <div class="col-3">
+  <div class="form-group">     
+ <label>Country</label>
+<select class="form-control" id="country" name="country" style="width: 150px;">
+
+  <option value="">default</option>
+  @if(count($payments) > 0)
+  @foreach($payments as $payment)
+  <option value="{{$payment->abbr}}">{{$payment->country_name}}</option>
+  @endforeach
+  @else
+  @endif
+</select>
+</div> 
+<input type="hidden" name="package_id" id="package_id" value="{{$package->package_id}}">
+</div>
+
+<div class="col-3"> 
+   <div class="form-group"> 
+    <label>Export by filter</label>
+    <a href="javascript:void(0);" class="btn btn-primary btn-sm" id="export_btn">Export Data</a> 
+<!--   <button class="btn btn-sm btn-primary" type="submit">Export Data</button>
+ -->
+     <!-- <a href="/admin/csv/brint/package/breakdown/{{$package->package_id}}" class="btn btn-primary btn-sm">Export Data</a>  -->
+    <!-- <button class="btn btn-success btn-sm" id="filter_btn">Filter</button> -->
+  </div></div>
+              </div>
+<!-- </form> -->
 
 
 
-  <a href="/admin/csv/brint/package/breakdown/{{$package->package_id}}" class="btn btn-primary btn-sm">Export Data</a>
+  
 <div class="table-responsive">
   
 
   <table class="table table-centered table-nowrap table-hover table-stripped" id="orders_datatable">
     <thead>
-                                                    <tr>
+                                                    <tr style="font-size: 10px;">
                                                       <th>#</th>
                                                         <th>User Name</th>
                                                      
                                                       <th>Email</th>
+                                                      <th>Total Payment</th>
+                                                      <th>Payment Status</th>
+                                                      
+
                                                       <th>Cohort</th>
                                                       
                                                       
                                                     </tr>
                                                 </thead>
                                                 <tfoot>
+                                                  <tr style="font-size: 10px;">
                                                      <th>#</th>
                                                         <th>User Name</th>
                                                      
                                                       <th>Email</th>
+                                                      <th>Total Payment</th>
+                                                      <th>Payment Status</th>
                                                       <th>Cohort</th>
-                                                      
+                                                    </tr>  
                                                 </tfoot>
                                                 
-                                                <tbody>
-                                                  <?php $no = 1;?>
-                                                  @foreach($brints as $brint)
-
-                                                  <tr>
-                                                    <td>{{$no}}</td>
-                                                    <td>{{$brint->name}} - {{$brint->country_name}}</td>
-                                                    <td>{{$brint->email}}</td>
-                                                    <td>@if($brint->usercohort == null)
-                                                      <i>No Setup</i>
-                                                    @else
-                                                    {{$brint->usercohort->batch_name}}
-                                                    @endif
-                                                    </td>
-                                                    
-                                                  
-                                                  </tr>
+                                                <tbody id="list">
                                                  
-
-                                                  <?php $no++;?>
-                                                  @endforeach
                                     
                                                 </tbody>
 
@@ -151,11 +198,167 @@
 
 var _tokens = $('input[name=_token]').val();
 
-$('#orders_datatable').DataTable();
+function addCommas(nStr){
+
+    nStr +='';
+    x = nStr.split('.');
+    x1 = x[0];
+    x2 = x.length > 1 ? '.' + x[1] : '';
+    var rgx = /(\d+)(\d{3})/;
+    while(rgx.test(x1)){
+      x1 = x1.replace(rgx, '$1' + ',' + '$2');
+    }
+    return x1 + x2;
+  }
+
+
 
 // $('#click').click(function(){
 //   Export();
 // });
+
+List();
+
+function List(cohort="",payment="",country=""){
+var package_id = $('#package_id').val();
+
+      $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.brint.package.breakdown.list')}}",
+        method:"POST",
+        data:{package_id:package_id,cohort:cohort,payment:payment,country:country,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    $('#list').empty();
+
+    if (data == '') {
+      $('#list').html('<center><h5>NO RECORD FOUND!</h5></center>');
+    }else{
+
+        var no = 1;
+ $.each(data, function(i, value){
+
+      if (value.usercohort == null) {
+          
+          var resources = '<i>No Setup</i>';
+          var cohort = '<i>No Setup</i>';
+        }else{
+
+          var resources = '';
+          var cohort = '<span>'+value.usercohort.batch_name+'</span>';
+        }
+
+        if (value.payment_status == 'half') {
+var payment_status = '<span class="badge badge-info">Part</span> B=> '+value.payment_symbol+''+addCommas(value.total_amount / 2);
+        }else if (value.payment_status == 'first payment') {
+        
+var payment_status = '<span class="badge badge-info">First Payment</span> B=> '+value.payment_symbol+''+addCommas(value.total_amount / 2);
+        }else if (value.payment_status == 'first payment') {
+  const fifty = (50/100) * value.total_amount;
+  var three = (50/100) * fifty;
+var payment_status = '<span class="badge badge-info">Second Payment</span> B=> '+value.payment_symbol+''+addCommas(three);
+        }else{
+        var payment_status = '<span class="badge badge-primary">Full Payment</span>';
+        
+        }
+
+
+
+var list = '<tr><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+value.payment_symbol+''+addCommas(value.total_amount)+'</td><td>'+payment_status+'</td><td>'+cohort+'</td></tr>';
+      $('#list').append(list);
+no++; 
+});
+
+  $('#orders_datatable').DataTable();    
+    }
+
+    
+
+          }
+        
+         })
+
+}
+
+
+
+
+
+
+
+
+
+$("#country").bind("change keyup", function(event){
+    var country = $(this).val();
+    var cohort = $('#cohort').val();
+    var payment = $('#payment').val();
+   
+   List(cohort,payment,country);
+
+ });
+
+$("#payment").bind("change keyup", function(event){
+    var payment = $(this).val();
+    var cohort = $('#cohort').val();
+    var country = $('#country').val();
+   
+   List(cohort,payment,country);
+
+ });
+
+
+$("#cohort").bind("change keyup", function(event){
+    var cohort = $(this).val();
+    var payment = $('#payment').val();
+    var country = $('#country').val();
+   
+   List(cohort,payment,country);
+
+ });
+
+
+// $('#filter_btn').click(function(){
+
+//         var cohort = $('#cohort').val();
+//     var payment = $('#payment').val();
+//     var country = $('#country').val();
+   
+//    List(cohort,payment,country);
+// });
+
+
+
+$('#export_btn').click(function(){
+
+        var cohort = $('#cohort').val();
+    var payment = $('#payment').val();
+    var country = $('#country').val();
+     var package_id = $('#package_id').val();
+
+     if (cohort == '') {
+  var cohort2 = 'e';
+     }else{
+        var cohort2 = cohort;
+     }
+
+       if (payment == '') {
+  var payment2 = 'e';
+     }else{
+        var payment2 = payment;
+     }
+
+       if (country == '') {
+  var country2 = 'e';
+     }else{
+        var country2 = country;
+     }
+
+    // window.open('/admin/csv/brint/package/breakdownNew/'+package_id+'/'+country2+'/'+cohort2+'/'+payment2,'_blank');
+
+    window.location.href = '/admin/csv/brint/package/breakdownNew/'+package_id+'/'+country2+'/'+cohort2+'/'+payment2;
+});
 
 
 

@@ -341,6 +341,7 @@ Route::post('brint/generateaccess', ['as' => 'admin.brint.generateaccess', 'uses
 
 Route::get('brint/allpackages', ['as' => 'admin.brint.allpackages', 'uses' => 'AdminBrintController@allpackages']);
 Route::get('brint/package/breakdown/{package_id}', ['as' => 'admin.brint.package.breakdown', 'uses' => 'AdminBrintController@breakdown']);
+Route::post('brint/package/breakdown/list', ['as' => 'admin.brint.package.breakdown.list', 'uses' => 'AdminBrintController@breakdownList']);
 
 //////////////////////////////////////////
 Route::post('brint/uploadfiles', ['as' => 'admin.brint.uploadfiles', 'uses' => 'AdminBrintController@uploadfiles']);
@@ -381,7 +382,11 @@ Route::get('csv/users', ['as' => 'admin.csv.users', 'uses' => 'CSVController@use
 
 Route::get('csv/consulted', ['as' => 'admin.csv.consulted', 'uses' => 'CSVController@consulted']);
 
-Route::get('csv/brint/package/breakdown/{package_id}', ['as' => 'admin.csv.brint.package.breakdown', 'uses' => 'CSVController@brintpackagebreakdown']);
+// Route::get('csv/brint/package/breakdown/{package_id}', ['as' => 'admin.csv.brint.package.breakdown', 'uses' => 'CSVController@brintpackagebreakdown']);
+
+Route::get('csv/brint/package/breakdownNew/{package_id}/{country}/{cohort}/{payment}', ['as' => 'admin.csv.brint.package.breakdownNew', 'uses' => 'CSVController@brintpackagebreakdownNew']);
+
+// Route::post('csv/brint/package/breakdownPost', ['as' => 'admin.csv.brint.package.breakdownPost', 'uses' => 'CSVController@brintpackagebreakdownPost']);
 
 
 
