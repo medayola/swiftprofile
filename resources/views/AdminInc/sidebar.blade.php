@@ -15,11 +15,15 @@
 				</li>
 
 				<li>
-				  <a href="{{route('admin.user.packages.record')}}" class="hovers"><i data-feather="grid"></i><span class="hovers">Record</span></a>
+				  <a href="{{route('admin.user.packages.record')}}" class="hovers"><i data-feather="book"></i><span class="hovers">Record</span></a>
 				</li>
 
 				<li>
 				  <a href="{{route('admin.consultation.view')}}" class="hovers"><i data-feather="user"></i><span class="hovers">Consultation</span></a>
+				</li>
+
+				<li>
+				  <a href="{{route('admin.consultation.consulted')}}" class="hovers"><i data-feather="mail"></i><span class="hovers">Consulted</span></a>
 				</li>
 
 			<!-- 	<li>
@@ -36,7 +40,7 @@
 
 				<li class="treeview">
 				  <a href="#">
-					<i data-feather="grid"></i>
+					<i data-feather="feather"></i>
 					<span class="">Ads</span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
@@ -61,7 +65,7 @@
 
 		<li class="treeview">
 				  <a href="#">
-					<i data-feather="grid"></i>
+					<i data-feather="command"></i>
 					<span class="">Categories</span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
@@ -85,7 +89,7 @@
 
 					<li class="treeview">
 				  <a href="#">
-					<i data-feather="grid"></i>
+					<i data-feather="package"></i>
 					<span class="">Packages</span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
@@ -108,7 +112,7 @@
 
 				<li class="treeview">
 				  <a href="#">
-					<i data-feather="grid"></i>
+					<i data-feather="cpu"></i>
 					<span class="">Content Overview</span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
@@ -134,7 +138,7 @@
 
 			<li class="treeview">
 				  <a href="#">
-					<i data-feather="grid"></i>
+					<i data-feather="box"></i>
 					<span class="">Brint Controller</span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
@@ -175,7 +179,7 @@
 
 				<li class="treeview">
 				  <a href="#">
-					<i data-feather="grid"></i>
+					<i data-feather="credit-card"></i>
 					<span class="">Payment System</span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
@@ -206,7 +210,7 @@
 
 				<li class="treeview">
 				  <a href="#">
-					<i data-feather="grid"></i>
+					<i data-feather="calendar"></i>
 					<span class="">Calender</span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
@@ -244,7 +248,7 @@
 
 				<li class="treeview">
 				  <a href="#">
-					<i data-feather="grid"></i>
+					<i data-feather="archive"></i>
 					<span class="">Coupon</span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
@@ -271,7 +275,7 @@
 
 				<li class="treeview">
 				  <a href="#">
-					<i data-feather="grid"></i>
+					<i data-feather="mic"></i>
 					<span class="">Testimonies</span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>

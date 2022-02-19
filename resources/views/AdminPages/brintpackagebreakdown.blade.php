@@ -118,7 +118,7 @@
                                                       
 
                                                       <th>Cohort</th>
-                                                      
+                                                      <th>Resources</th>
                                                       
                                                     </tr>
                                                 </thead>
@@ -131,6 +131,7 @@
                                                       <th>Total Payment</th>
                                                       <th>Payment Status</th>
                                                       <th>Cohort</th>
+                                                      <th>Resources</th>
                                                     </tr>  
                                                 </tfoot>
                                                 
@@ -246,7 +247,7 @@ var package_id = $('#package_id').val();
           var cohort = '<i>No Setup</i>';
         }else{
 
-          var resources = '';
+          var resources = '<a href="/admin/brint/v2/'+value.package_id+'/'+value.p_cat_id+'/'+value.order_unique_id+'" class="btn btn-info btn-sm">Open</a>';
           var cohort = '<span>'+value.usercohort.batch_name+'</span>';
         }
 
@@ -266,7 +267,7 @@ var payment_status = '<span class="badge badge-info">Second Payment</span> B=> '
 
 
 
-var list = '<tr><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+value.payment_symbol+''+addCommas(value.total_amount)+'</td><td>'+payment_status+'</td><td>'+cohort+'</td></tr>';
+var list = '<tr><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+value.payment_symbol+''+addCommas(value.total_amount)+'</td><td>'+payment_status+'</td><td>'+cohort+'</td><td>'+resources+'</td></tr>';
       $('#list').append(list);
 no++; 
 });

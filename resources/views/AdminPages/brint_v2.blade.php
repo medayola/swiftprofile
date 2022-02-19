@@ -130,7 +130,12 @@
 
                   <tr>
                     <td class="bg-primary">Access:</td>
-                    <td align="" class="bg-light">@if($access > 0) <button class="btn btn-success btn-sm btn-icon">Active <i class="fa fa-check"></i></button>@else <button class="btn btn-danger btn-sm btn-icon">InActive <i class="fa fa-times"></i></button> @endif</td>
+                    <td align="" class="bg-light">
+
+                      @foreach($brint_reg as $reg)
+                       @if($reg->access == 1) <button class="btn btn-success btn-sm btn-icon">Active <i class="fa fa-check"></i></button>@else <button class="btn btn-danger btn-sm btn-icon">InActive <i class="fa fa-times"></i></button> @endif</td>
+                      @endforeach
+                     
                   </tr>
                                                  
 
