@@ -100,10 +100,15 @@ $fifty = (50/100) * $order->total_amount;
   <input type="hidden" name="order_id" id="order_id" value="{{$order->order_id}}">
 
 
-  
+  @if($order->payment_status == 'second payment')
 <button class="btn btn-success btn-md " type="submit">Pay Now</button>
 
   
+@else
+
+@endif  
+  
+
 
 
       </form>

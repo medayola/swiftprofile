@@ -86,9 +86,13 @@
 
 
       
-
-  
+@if($order->payment_status == 'half')
 <button class="btn btn-success btn-md " type="submit">Pay Now</button>
+
+@else
+
+@endif
+  
 
   
 

@@ -389,6 +389,8 @@ Route::get('csv/brint/package/breakdownNew/{package_id}/{country}/{cohort}/{paym
 // Route::post('csv/brint/package/breakdownPost', ['as' => 'admin.csv.brint.package.breakdownPost', 'uses' => 'CSVController@brintpackagebreakdownPost']);
 
 
+Route::get('paymentlog/logs', ['as' => 'admin.paymentlog.logs', 'uses' => 'PaymentLogController@index']);
+Route::get('paymentlog/log/breakdown/{order_id}', ['as' => 'admin.paymentlog.log.breakdown', 'uses' => 'PaymentLogController@breakdown']);
 
 
 
