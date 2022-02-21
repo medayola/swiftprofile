@@ -18,7 +18,7 @@ class PaymentLogController extends Controller
 
     	$title = "Payment Logs";
 
-return Orders::where('order_unique_id',SP680017)->update(['payment_status'=> 'second payment']);
+
 
     	 $logs = Transactions::groupBy('tran_order_id')->select(DB::raw('SUM(transactions.amount) As total_amount_paid'),DB::raw('COUNT(transactions.tran_order_id) As payment_count'),'tran_order_id')->get();
 
@@ -29,7 +29,7 @@ return Orders::where('order_unique_id',SP680017)->update(['payment_status'=> 'se
     public function breakdown($order_id){
 
     	$title = "breakdown";
-
+Orders::where('order_unique_id',$order_id)->update(['payment_status'=> 'second payment']);
     	$logs = Transactions::where('tran_order_id',$order_id)->get();
 
     	return view('AdminPages.paymentlogsbreakdown')->with(['logs'=>$logs,'title'=>$title]);
