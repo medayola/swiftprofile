@@ -398,14 +398,17 @@
                                                       @endif
                                                     </td>
                                                     <td>
-                                                      @if($order->payment_status == 'half')
+                                                     @if($order->payment_status == 'half')
                                                       <span class="badge badge-info">Part</span>
 
+                                                      @elseif($order->payment_status == 'first payment')
+                                                      <span class="badge badge-info">First Payment</span>
+                                                      @elseif($order->payment_status == 'second payment')
+                                                      <span class="badge badge-info">Second Payment</span>
                                                       @else
 
                                                       <span class="badge badge-primary">Full Payment</span>
                                                       @endif
-
                                                         </td>
                                                     <td><a href="/admin/packages/invoice/{{$order->order_unique_id}}" class="btn btn-info btn-sm">Invoice</a> &nbsp;&nbsp;&nbsp; <a href="/admin/packages/start/{{$order->order_unique_id}}" class="btn btn-primary btn-sm">Start</a></td>
                                                     <td>{{$order->created_at}}</td>

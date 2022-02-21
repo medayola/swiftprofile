@@ -29,7 +29,7 @@ class PaymentLogController extends Controller
     public function breakdown($order_id){
 
     	$title = "breakdown";
-Orders::where('order_unique_id',$order_id)->update(['payment_status'=> 'second payment']);
+		//return Orders::where('order_unique_id',$order_id)->update(['orders.payment_status'=>'second payment']);
     	$logs = Transactions::where('tran_order_id',$order_id)->get();
 
     	return view('AdminPages.paymentlogsbreakdown')->with(['logs'=>$logs,'title'=>$title]);

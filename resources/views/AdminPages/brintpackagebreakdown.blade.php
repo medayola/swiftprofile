@@ -256,7 +256,7 @@ var payment_status = '<span class="badge badge-info">Part</span> B=> '+value.pay
         }else if (value.payment_status == 'first payment') {
         
 var payment_status = '<span class="badge badge-info">First Payment</span> B=> '+value.payment_symbol+''+addCommas(value.total_amount / 2);
-        }else if (value.payment_status == 'first payment') {
+        }else if (value.payment_status == 'second payment') {
   const fifty = (50/100) * value.total_amount;
   var three = (50/100) * fifty;
 var payment_status = '<span class="badge badge-info">Second Payment</span> B=> '+value.payment_symbol+''+addCommas(three);

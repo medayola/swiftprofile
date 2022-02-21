@@ -102,7 +102,7 @@
 
                                                       @elseif($order->payment_status == 'first payment')
                                                       <span class="badge badge-info">First Payment</span>
-                                                      @elseif($order->payment_status == 'first payment')
+                                                      @elseif($order->payment_status == 'second payment')
                                                       <span class="badge badge-info">Second Payment</span>
                                                       @else
 
