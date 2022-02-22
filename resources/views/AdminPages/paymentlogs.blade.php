@@ -54,7 +54,7 @@
                                                       <th>Name</th>
                                                         <th>Order ID</th>
                                                      
-                                                      <th>Total Payment</th>
+                                                      <th>Amount Paid</th>
                                                       <th>Count</th>
                                                       <th>Status</th>
                                                       <th>Breakdown</th>
@@ -67,7 +67,7 @@
                                                      <th>Name</th>
                                                         <th>Order ID</th>
                                                      
-                                                      <th>Total Payment</th>
+                                                      <th>Amount Paid</th>
                                                       <th>Count</th>
                                                       <th>Status</th>
                                                       <th>Breakdown</th>
