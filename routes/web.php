@@ -342,6 +342,11 @@ Route::post('brint/generateaccess', ['as' => 'admin.brint.generateaccess', 'uses
 Route::get('brint/allpackages', ['as' => 'admin.brint.allpackages', 'uses' => 'AdminBrintController@allpackages']);
 Route::get('brint/package/breakdown/{package_id}', ['as' => 'admin.brint.package.breakdown', 'uses' => 'AdminBrintController@breakdown']);
 Route::post('brint/package/breakdown/list', ['as' => 'admin.brint.package.breakdown.list', 'uses' => 'AdminBrintController@breakdownList']);
+Route::post('brint/package/fetchcalender', ['as' => 'admin.brint.package.fetchcalender', 'uses' => 'AdminBrintController@fetchcalender']);
+Route::post('brint/package/fetchtime', ['as' => 'admin.brint.package.fetchtime', 'uses' => 'AdminBrintController@fetchtime']);
+Route::post('brint/package/brintsetup', ['as' => 'admin.brint.package.brintsetup', 'uses' => 'AdminBrintController@brintsetup']);
+
+
 
 //////////////////////////////////////////
 Route::post('brint/uploadfiles', ['as' => 'admin.brint.uploadfiles', 'uses' => 'AdminBrintController@uploadfiles']);

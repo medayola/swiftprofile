@@ -1314,7 +1314,7 @@ public function fetchcalender(Request $request){
   if ($request->ajax()) {
     
     $date = date('Y-m-d');
-    $calender = Calender::where('c_p_id',$request->package_id)->where('status','active')->where('starting_date','>',$date)->get();
+    $calender = Calender::where('c_p_id',$request->package_id)->where('status','active')->get();
 
     return response($calender);
 
@@ -1344,7 +1344,7 @@ public function brintsetup(Request $request){
   if ($request->ajax()) {
     
 
-      $check = BrintReg::where('b_order_id', $request->order_id)->count();
+   $check = BrintReg::where('b_p_id', $request->package_id)->where('b_order_id',$request->order_id)->count();
 
       if ($check > 0) {
         return response(1);

@@ -23,6 +23,7 @@ use Mail;
 use App\Mail\AdminUploadFileMail;
 use App\VideoView;
 use Storage;
+use App\Mail\BrintRegMail;
 
 class AdminBrintController extends Controller
 {
@@ -703,8 +704,76 @@ $brints = Orders::join('order_details','order_details.detail_order_id','orders.o
 
 
 
+public function fetchcalender(Request $request){
+
+  if ($request->ajax()) {
+    
+    $date = date('Y-m-d');
+    $calender = Calender::where('c_p_id',$request->package_id)->get();
+
+    return response($calender);
 
 
+  }
+
+}
+
+
+
+
+public function fetchtime(Request $request){
+  if ($request->ajax()) {
+
+    $time = CalenderTime::where('time_c_id',$request->calender_id)->get();
+
+    return response($time);
+
+  }
+
+}
+
+
+
+
+
+public function brintsetup(Request $request){
+
+  if ($request->ajax()) {
+    
+  	$user = User::find($request->user_id);
+      $check = BrintReg::where('b_p_id', $request->package_id)->where('b_order_id',$request->order_id)->count();
+
+      if ($check > 0) {
+
+      BrintReg::where('b_p_id', $request->package_id)->where('b_order_id',$request->order_id)->update(['b_calender_id'=>$request->calender_id,'b_time_id'=>$request->time_id]);
+
+       Mail::to($user->email, $user->name)->send(new BrintRegMail($user->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'user'));
+        Mail::to('hello@swiftprofile.com', 'SwiftProfile')->send(new BrintRegMail($user->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'admin'));
+        return response(1);
+      }else{
+
+        $new = new BrintReg;
+        $new->b_p_id = $request->package_id;
+        $new->b_c_id = $request->category_id;
+        $new->b_order_id = $request->order_id;
+        $new->b_calender_id = $request->calender_id;
+        $new->b_time_id = $request->time_id;
+        $save = $new->save();
+
+        if ($save) {
+        Mail::to($user->email, $user->name)->send(new BrintRegMail($user->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'user'));
+        Mail::to('hello@swiftprofile.com', 'SwiftProfile')->send(new BrintRegMail($user->id,$request->package_id,$request->category_id,$request->order_id,$request->calender_id,$request->time_id,'admin'));
+          return response(1);
+        }else{
+          return response('Error, Try Again');
+        }
+
+
+      }
+
+  }
+
+}
 
 
 
