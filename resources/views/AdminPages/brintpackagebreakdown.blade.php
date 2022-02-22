@@ -247,7 +247,7 @@ var p_name = $('#p_name').val();
       if (value.usercohort == null) {
           
           var resources = '<i>No Setup</i>';
-          var cohort = '<button class="btn btn-primary btn-sm" id="open_setup" data-order="'+value.order_unique_id+'" data-package="'+value.package_id+'" data-category="'+value.p_cat_id+'" data-title="'+p_name+'" data-user="'+value.id+'">Setup Button</button>';
+          var cohort = '<button class="btn btn-primary btn-sm" id="open_setup" data-order="'+value.order_unique_id+'" data-package="'+value.package_id+'" data-category="'+value.p_cat_id+'" data-title="'+p_name+'" data-user="'+value.id+'">Setup</button>';
         }else{
 
           var resources = '<a href="/admin/brint/v2/'+value.package_id+'/'+value.p_cat_id+'/'+value.order_unique_id+'" class="btn btn-info btn-sm">Open</a> <button class="btn btn-warning btn-sm btn-icon" id="open_setup" data-order="'+value.order_unique_id+'" data-package="'+value.package_id+'" data-category="'+value.p_cat_id+'" data-title="'+p_name+'" data-user="'+value.id+'"><i class="fa fa-pencil"></i></button>';
