@@ -156,7 +156,7 @@
 
 
 
-         @if(count($regs) > 0)
+        @if(count($regs) > 0)
 
         @foreach($regs as $reg)
         <div class="col-xl-4 col-lg-6">
@@ -167,15 +167,14 @@
                 <img class="avatar pull-left me-10" src="/../../../images/product_images/{{$reg->p_icon}}" alt="" />
                 <div>
                   <h6 class="mb-0" style="font-size: 11px;">{{$reg->p_name}} - {{$reg->batch_name}}</h6>
-                 <!--  <p class="text-fade fs-12 mb-0">{{$video->category_name}}</p>   -->           
+                        
                 </div>
               </a>
             </div>
           </div>
           <div class="box-body bg-img py-70 bar-0" style="background-image: url({{$reg->cover_image}})" data-overlay="3">
             <blockquote class="blockquote blockquote-inverse no-border no-margin">
-              <!-- <p class="fs-22">{{$video->video_name}}</p> -->
-              <!-- <footer>Someone famous in <cite title="Source Title">Source Title</cite></footer> -->
+             
                          @if($reg->access == 1)
                       <center><a href="/user/watch/{{$reg->video_name}}/{{$reg->brint_video_id}}" class="btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
                       @else
