@@ -18,9 +18,7 @@ class PaymentLogController extends Controller
 
     	$title = "Payment Logs";
 
-
-
-    	 $logs = Transactions::groupBy('tran_order_id')->select(DB::raw('SUM(transactions.amount) As total_amount_paid'),DB::raw('COUNT(transactions.tran_order_id) As payment_count'),'tran_order_id')->get();
+      $logs = Transactions::join('users','tran_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->join('orders','orders.order_unique_id','tran_order_id')->groupBy('tran_order_id')->select(DB::raw('SUM(transactions.amount) As total_amount_paid'),DB::raw('COUNT(transactions.tran_order_id) As payment_count'),'tran_order_id','name','id','payment_status','payment_symbol','order_unique_id')->orderBy('order_id', 'DESC')->get();
 
     	 return view('AdminPages.paymentlogs')->with(['logs'=>$logs,'title'=>$title]);
     }
@@ -30,7 +28,7 @@ class PaymentLogController extends Controller
 
     	$title = "breakdown";
 		//return Orders::where('order_unique_id',$order_id)->update(['orders.payment_status'=>'second payment']);
-    	$logs = Transactions::where('tran_order_id',$order_id)->get();
+    	$logs = Transactions::join('users','tran_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->where('tran_order_id',$order_id)->get();
 
     	return view('AdminPages.paymentlogsbreakdown')->with(['logs'=>$logs,'title'=>$title]);
 

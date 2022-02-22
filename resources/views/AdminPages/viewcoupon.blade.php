@@ -40,7 +40,7 @@
 <div class="table-responsive">
   <table class="table table-centered table-nowrap table-hover table-stripped" id="coupons_datatable">
     <thead>
-                                                    <tr>
+                                                    <tr style="font-size: 11px;">
                                                       <th>#</th>
                                                         <th>Coupon ID</th>
                                                       <th>Percentage %</th>
@@ -51,6 +51,7 @@
                                                     </tr>
                                                 </thead>
                                                 <tfoot>
+                                                  <tr style="font-size: 11px;">
                                                     <th>#</th>
                                                         <th>Coupon ID</th>
                                                       <th>Percentage %</th>
@@ -58,13 +59,14 @@
                                                       <th>Used/Assign</th>
                                                       <th>On Order</th>
                                                         <th>Created At</th>
+                                                      </tr>
                                                 </tfoot>
                                                 
                                                 <tbody>
                                                   <?php $no = 1;?>
                                                   @foreach($coupon as $coup)
 
-                                                  <tr>
+                                                  <tr style="font-size: 11px;">
 
                                                     <td>{{$no}}</td>
                                                     <td>{{$coup->code}}</td>

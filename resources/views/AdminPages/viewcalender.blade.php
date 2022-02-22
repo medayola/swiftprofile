@@ -37,7 +37,7 @@
                 <div class="table-responsive">
                   <table class="table table-centered table-nowrap table-hover table-stripped" id="table_datatable">
                     <thead>
-                      <tr style="background: #fff; color: #000;">
+                      <tr style="background: #fff; color: #000; font-size: 11px;">
                         <th>#</th>
                         <th>Batch</th>
                         <th>Package</th>
@@ -49,7 +49,8 @@
                         <th>Created At</th>
                       </tr>
                     </thead>
-                    <tfoot style="background: #fff; color: #000;">
+                    <tfoot>
+                      <tr style="background: #fff; color: #000; font-size: 11px;">
                       <th>#</th>
                       <th>Batch</th>
                       <th>Package </th>
@@ -59,13 +60,14 @@
                       <th>Status</th>
                       <th>Action</th>
                       <th>Created At</th>
+                    </tr>
                     </tfoot>
 
                     <tbody>
                       <?php $no = 1;?>
                       @foreach($calenders as $cal)
 
-                      <tr style="color: #000;">
+                      <tr style="color: #000; font-size: 10px;">
 
                         <td>{{$no}}</td>
                         <td>{{$cal->batch_name}}</td>
@@ -80,7 +82,7 @@
 
 
                         <td>@if($cal->status == 'active') <span class="badge badge-success">Active</span> @elseif($cal->status == 'started') <span class="badge badge-primary">Started</span>  @elseif($cal->status == 'ended') <span class="badge badge-info">Ended</span> @else <span class="badge badge-danger">InActive</span> @endif</td>
-                        <td><a href="edit/{{$cal->calender_id}}" class="btn btn-warning btn-sm" target="_blank"><i class="fa fa-pencil"></i></a> <button class="btn btn-success btn-sm" id="open_form" data-id="{{$cal->calender_id}}" data-from="{{$cal->starting_date}}" data-to="{{$cal->ending_date}}" data-title="{{$cal->p_name}}">Add Time</button> <a href="viewaddedtimes/{{$cal->calender_id}}" class="btn btn-info btn-sm" target="_blank">Time <i class="fa fa-eye"></i></a> <button class="btn btn-primary btn-sm" data-id="{{$cal->calender_id}}" id="survey_form" data-name="{{$cal->batch_name}}">Survey Form</button></td>
+                        <td><a href="edit/{{$cal->calender_id}}" class="btn btn-warning btn-sm" target="_blank"><i class="fa fa-pencil"></i></a> <button class="btn btn-success btn-sm" id="open_form" data-id="{{$cal->calender_id}}" data-from="{{$cal->starting_date}}" data-to="{{$cal->ending_date}}" data-title="{{$cal->p_name}}"><i class="fa fa-plus"></i> Time</button> <a href="viewaddedtimes/{{$cal->calender_id}}" class="btn btn-info btn-sm" target="_blank">Time <i class="fa fa-eye"></i></a> <button class="btn btn-primary btn-sm" data-id="{{$cal->calender_id}}" id="survey_form" data-name="{{$cal->batch_name}}">Survey Form</button></td>
 
                         <td>{{$cal->created_at}}</td>
 

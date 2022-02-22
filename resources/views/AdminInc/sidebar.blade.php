@@ -204,7 +204,7 @@
 						<li class="treeview">
 				  <a href="#">
 					<i data-feather="credit-card"></i>
-					<span class="">Payment Logs</span>
+					<span class="">Payment Logs <sup style="color: red; font-weight: 700;">new</sup></span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
 					</span>

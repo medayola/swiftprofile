@@ -49,35 +49,55 @@
 
   <table class="table table-centered table-nowrap table-hover table-stripped" id="orders_datatable">
     <thead>
-                                                    <tr>
+                                                    <tr style="font-size: 11px;">
                                                       <th>#</th>
+                                                      <th>Name</th>
                                                         <th>Order ID</th>
                                                      
                                                       <th>Total Payment</th>
                                                       <th>Count</th>
+                                                      <th>Status</th>
                                                       <th>Breakdown</th>
                                                       
                                                     </tr>
                                                 </thead>
                                                 <tfoot>
+                                                  <tr style="font-size: 11px;">
                                                      <th>#</th>
+                                                     <th>Name</th>
                                                         <th>Order ID</th>
                                                      
                                                       <th>Total Payment</th>
                                                       <th>Count</th>
+                                                      <th>Status</th>
                                                       <th>Breakdown</th>
+                                                    </tr>
                                                 </tfoot>
                                                 
                                                 <tbody>
                                                   <?php $no = 1;?>
                                                   @foreach($logs as $log)
 
-                                                  <tr>
+                                                  <tr style="font-size: 11px;">
                                                     <td>{{$no}}</td>
-                                                      <td>{{$log->tran_order_id}}</td>
-                                                       <td>{{number_format($log->total_amount_paid)}}</td>
+                                                    <td><a href="/admin/account/{{$log->id}}" target="_blank">{{$log->name}}</a></td>
+                                                      <td><a href="invoice/{{$log->order_unique_id}}"title="Invoice Link" target="_blank"><i class="fa fa-book"></i> {{$log->tran_order_id}}</a></td>
+                                                       <td>{{$log->payment_symbol}}{{number_format($log->total_amount_paid)}}</td>
                                                         <td>{{$log->payment_count}}</td>
-                                                         <td><a href="/admin/paymentlog/log/breakdown/{{$log->tran_order_id}}" class="btn btn-primary btn-sm">Breakdown</a></td>
+                                                        <td>
+                                                            @if($log->payment_status == 'half')
+                                                      <span class="badge badge-info">Part</span>
+
+                                                      @elseif($log->payment_status == 'first payment')
+                                                      <span class="badge badge-info">First Payment</span>
+                                                      @elseif($log->payment_status == 'second payment')
+                                                      <span class="badge badge-info">Second Payment</span>
+                                                      @else
+
+                                                      <span class="badge badge-primary">Full Payment</span>
+                                                      @endif
+                                                        </td>
+                                                         <td><a href="/admin/paymentlog/log/breakdown/{{$log->tran_order_id}}" class="btn btn-primary btn-sm" target="_blank">Breakdown</a></td>
 
                                                      
                                                   

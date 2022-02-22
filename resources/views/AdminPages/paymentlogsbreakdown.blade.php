@@ -49,8 +49,9 @@
 
   <table class="table table-centered table-nowrap table-hover table-stripped" id="orders_datatable">
     <thead>
-                                                    <tr>
+                                                    <tr style="font-size: 12px;">
                                                       <th>#</th>
+                                                      <th>Name</th>
                                                         <th>Order ID</th>
                                                      
                                                       <th>Amount</th>
@@ -60,22 +61,26 @@
                                                     </tr>
                                                 </thead>
                                                 <tfoot>
+                                                  <tr style="font-size: 12px;">
                                                      <th>#</th>
+                                                     <th>Name</th>
                                                          <th>Order ID</th>
                                                      
                                                       <th>Amount</th>
                                                       <th>Ref</th>
                                                       <th>Created At</th>
+                                                    </tr>
                                                 </tfoot>
                                                 
                                                 <tbody>
                                                   <?php $no = 1;?>
                                                   @foreach($logs as $log)
 
-                                                  <tr>
+                                                  <tr style="font-size: 11px;">
                                                     <td>{{$no}}</td>
+                                                    <td><a href="/admin/account/{{$log->id}}" target="_blank">{{$log->name}}</a></td>
                                                       <td>{{$log->tran_order_id}}</td>
-                                                       <td>{{number_format($log->amount)}}</td>
+                                                       <td>{{$log->payment_symbol}}{{number_format($log->amount)}}</td>
                                                         <td>{{$log->ref_id}}</td>
                                                          <td>{{$log->created_at}}</td>
 

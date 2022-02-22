@@ -39,7 +39,7 @@
 
   <table class="table table-centered table-nowrap table-hover table-stripped" id="coupons_datatable">
     <thead>
-                                                    <tr>
+                                                    <tr style="font-size: 11px;">
                                                       <th>#</th>
                                                         <th>Name</th>
                                                       <th>Email</th>
@@ -49,19 +49,21 @@
                                                     </tr>
                                                 </thead>
                                                 <tfoot>
+                                                  <tr style="font-size: 11px;">
                                                     <th>#</th>
                                                        <th>Name</th>
                                                       <th>Email</th>
                                                       
                                                       <th>Action</th>
                                                         <th>Registered At</th>
+                                                      </tr>
                                                 </tfoot>
                                                 
                                                 <tbody>
                                                   <?php $no = 1;?>
                                                   @foreach($users as $user)
 
-                                                  <tr>
+                                                  <tr style="font-size: 11px;">
 
                                                     <td>{{$no}}</td>
                                                     <td>{{$user->name}}</td>

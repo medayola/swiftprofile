@@ -40,7 +40,7 @@
         <div class="col-xl-4 col-lg-5">
           <div class="card text-center">
             <div class="card-body">
-              <img src="../../../images/avatar/avatar-13.png" class="bg-light w-100 h-100 rounded-circle avatar-lg img-thumbnail" alt="profile-image">
+              <img src="../../../images/avatar/{{$user->icon}}" class="bg-light w-100 h-100 rounded-circle avatar-lg img-thumbnail" alt="profile-image">
 
               <h4 class="mb-0 mt-2">{{$user->name}}</h4>
               <p class="text-muted fs-14">{{$user->email}}</p>
@@ -219,7 +219,7 @@
                     <div class="table-responsive">
   <table class="table table-centered table-nowrap table-hover table-stripped" id="coupons_datatable">
     <thead>
-                                                    <tr>
+                                                    <tr style="font-size: 11px;">
                                                       <th>#</th>
                                                         <th>Coupon ID</th>
                                                       <th>%</th>
@@ -230,6 +230,7 @@
                                                     </tr>
                                                 </thead>
                                                 <tfoot>
+                                                  <tr style="font-size: 11px;">
                                                     <th>#</th>
                                                       <th>Coupon ID</th>
                                                       <th>%</th>
@@ -237,13 +238,14 @@
                                                       <th>Total Amount</th>
                                                       <th>Amount Paid</th>
                                                         <th>At</th>
+                                                      </tr>
                                                 </tfoot>
                                                 
                                                 <tbody>
                                                   <?php $no = 1;?>
                                                   @foreach($coupon as $coup)
 
-                                                  <tr>
+                                                  <tr style="font-size: 10px;">
 
                                                     <td>{{$no}}</td>
                                                     <td>{{$coup->code}}</td>
@@ -285,7 +287,7 @@
                     <div class="table-responsive">
   <table class="table table-centered table-nowrap table-hover table-stripped" id="referral_datatable">
     <thead>
-                                                    <tr>
+                                                    <tr style="font-size: 11px;">
                                                       <th>#</th>
                                                         <th>User</th>
                                                       <th>%</th>
@@ -295,19 +297,21 @@
                                                     </tr>
                                                 </thead>
                                                 <tfoot>
+                                                  <tr style="font-size: 11px;">
                                                     <th>#</th>
                                                      <th>User</th>
                                                       <th>%</th>
                                                       <th>Amount</th>
                                                       
                                                         <th>At</th>
+                                                      </tr>
                                                 </tfoot>
                                                 
                                                 <tbody>
                                                   <?php $no = 1;?>
                                                   @foreach($referral as $ref)
 
-                                                  <tr>
+                                                  <tr style="font-size: 11px;">
 
                                                     <td>{{$no}}</td>
                                                     <td>{{$ref->name}}</td>
@@ -349,38 +353,41 @@
 
 <div class="table-responsive">
   <table class="table table-centered table-nowrap table-hover table-stripped" id="orders_datatable">
-    <thead>
-                                                    <tr>
+       <thead>
+                                                    <tr style="font-size: 11px;">
                                                       <th>#</th>
+                                                    
                                                         <th>Order ID</th>
                                                      
-                                                      <th>Total Amount</th>
-                                                      <th>Amount Paid</th>
-                                                      <th>Selected</th>
+                                                      <th>Total <i class="fa fa-money" style="color: blue; font-weight: 700;"></i></th>
+                                                      <th><i class="fa fa-money" style="color: blue; font-weight: 700;"></i> Paid</th>
+                                                      <th><i class="fa fa-shopping-cart" style="color: blue; font-weight: 700;"></i></th>
                                                       <th>Status</th>
                                                       <th>Payment</th>
                                                       <th>Action</th>
-                                                        <th>Created At</th>
+                                                        <th>Date</th>
                                                     </tr>
                                                 </thead>
                                                 <tfoot>
+                                                  <tr style="font-size: 11px;">
                                                      <th>#</th>
+                                                 
                                                         <th>Order ID</th>
                                                      
-                                                      <th>Total Amount</th>
-                                                      <th>Amount Paid</th>
-                                                      <th>Selected</th>
+                                                      <th>Total <i class="fa fa-money" style="color: blue; font-weight: 700;"></i></th>
+                                                      <th><i class="fa fa-money" style="color: blue; font-weight: 700;"></i> Paid</th>
+                                                      <th><i class="fa fa-shopping-cart" style="color: blue; font-weight: 700;"></i></th>
                                                       <th>Status</th>
                                                       <th>Payment</th>
                                                       <th>Action</th>
-                                                        <th>Created At</th>
-                                                </tfoot>
-                                                
+                                                        <th>Date</th>
+                                                      </tr>
+                                                </tfoot>                   
                                                 <tbody>
                                                   <?php $no = 1;?>
                                                   @foreach($orders as $order)
 
-                                                  <tr>
+                                                  <tr style="font-size: 10px;">
                                                     <td>{{$no}}</td>
                                                     <td>{{$order->order_unique_id}}</td>
                                                     <td>{{$symbol}}{{number_format($order->total_amount)}}</td>
@@ -410,8 +417,8 @@
                                                       <span class="badge badge-primary">Full Payment</span>
                                                       @endif
                                                         </td>
-                                                    <td><a href="/admin/packages/invoice/{{$order->order_unique_id}}" class="btn btn-info btn-sm">Invoice</a> &nbsp;&nbsp;&nbsp; <a href="/admin/packages/start/{{$order->order_unique_id}}" class="btn btn-primary btn-sm">Start</a></td>
-                                                    <td>{{$order->created_at}}</td>
+                                                <td><a href="invoice/{{$order->order_unique_id}}" class="btn btn-success btn-sm btn-icon" title="Invoice Button" target="_blank"><i class="fa fa-book"></i></a> <a href="/admin/paymentlog/log/breakdown/{{$order->order_unique_id}}" class="btn btn-info btn-sm btn-icon" title="Payment Log Button" target="_blank"><i class="fa fa-money"></i></a> <a href="start/{{$order->order_unique_id}}" class="btn btn-primary btn-sm btn-icon" target="_blank" title="Start Button"><i class="fa fa-gear"></i></a></td>
+                                                    <td>{{date('Y-m-d',strtotime($order->created_at))}}</td>
                                                   
                                                   </tr>
                                                  
