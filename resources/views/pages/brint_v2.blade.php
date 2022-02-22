@@ -340,7 +340,7 @@
               <!-- <footer>Someone famous in <cite title="Source Title">Source Title</cite></footer> -->
 
               @if($video->access == 1)
-                      <center><a href="/user/brint/watch/{{$video->video_name}}/{{$video->brint_video_id}}" class="btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
+                      <center><a href="/user/brint/watch/{{$video->video_name}}//{{$video->order_unique_id}}" class="btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
                       @else
                       <center><a href="javascript:void(0);" class="btn btn-danger" style="background: red; border: 1px solid red;" id="no_access">No Access</a> </center>
                       @endif

@@ -176,7 +176,7 @@
             <blockquote class="blockquote blockquote-inverse no-border no-margin">
              
                          @if($reg->access == 1)
-                      <center><a href="/user/brint/watch/{{$reg->video_name}}/{{$reg->brint_video_id}}" class="btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
+                      <center><a href="/user/brint/watch/{{$reg->video_name}}/{{$reg->brint_video_id}}/{{$reg->order_unique_id}}" class="btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
                       @else
                       <center><a href="javascript:void(0);" class="btn btn-danger" style="background: red; border: 1px solid red;" id="no_access">No Access</a> </center>
                       @endif
