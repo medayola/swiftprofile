@@ -196,7 +196,7 @@ public function watch($name, $video_id,$order_id){
   $view->video_id = $video_id;
   $view->save();
 
-      $videos = BrintVideo::join('packages', 'package_id','=','b_v_p_id')->join('order_details','packages.package_id', '=', 'detail_p_id')->join('single_access','s_a_p_id', '=', 'detail_p_id')->join('category', 'category_id','=','p_cat_id')->where('brint_video_id',$video_id)->where('order_details.detail_order_id',$order_id)->get();
+      $videos = BrintVideo::join('packages', 'package_id','=','b_v_p_id')->join('order_details','packages.package_id', '=', 'detail_p_id')->join('calender','c_p_id', '=', 'detail_p_id')->join('category', 'category_id','=','p_cat_id')->where('brint_video_id',$video_id)->where('order_details.detail_order_id',$order_id)->get();
 
      return view('pages.watchbrint')->with(['videos'=>$videos,'title'=>$title,'name'=>$name]);
 }
