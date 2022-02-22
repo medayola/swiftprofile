@@ -151,6 +151,53 @@
         @endif
 
 
+
+
+
+
+
+         @if(count($regs) > 0)
+
+        @foreach($regs as $reg)
+        <div class="col-xl-4 col-lg-6">
+          <div class="box">
+          <div class="box-header p-0">
+            <div class="media-list media-list-hover">
+              <a href="#" class="media media-single">
+                <img class="avatar pull-left me-10" src="/../../../images/product_images/{{$reg->p_icon}}" alt="" />
+                <div>
+                  <h6 class="mb-0" style="font-size: 11px;">{{$reg->p_name}} - {{$reg->batch_name}}</h6>
+                 <!--  <p class="text-fade fs-12 mb-0">{{$video->category_name}}</p>   -->           
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="box-body bg-img py-70 bar-0" style="background-image: url({{$reg->cover_image}})" data-overlay="3">
+            <blockquote class="blockquote blockquote-inverse no-border no-margin">
+              <!-- <p class="fs-22">{{$video->video_name}}</p> -->
+              <!-- <footer>Someone famous in <cite title="Source Title">Source Title</cite></footer> -->
+                         @if($reg->access == 1)
+                      <center><a href="/user/watch/{{$reg->video_name}}/{{$reg->brint_video_id}}" class="btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
+                      @else
+                      <center><a href="javascript:void(0);" class="btn btn-danger" style="background: red; border: 1px solid red;" id="no_access">No Access</a> </center>
+                      @endif
+            </blockquote>
+          </div>
+          <div class="box-body">
+            <h4>{{$reg->video_name}}</h4>
+    
+          </div>
+          </div>
+        </div>
+        @endforeach
+
+
+        @else
+
+<!-- <center><p>You have no access to any of our videos</p></center> -->
+        @endif
+
+
         
       </div>
     </section>
@@ -186,7 +233,11 @@ var _tokens = $('input[name=_token]').val();
 
 $('#coupons_datatable').DataTable();
 
+$('body').delegate('#no_access','click',function(){
 
+swal("No Access!", "You`ve no access to this video", "error");
+
+});
 
 
 

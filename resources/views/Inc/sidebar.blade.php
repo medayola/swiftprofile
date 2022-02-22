@@ -26,7 +26,7 @@
 				</li>
 
 				<li>
-				  <a href="{{route('user.mybrintvideos')}}" class="hovers"><i data-feather="film" style="color: #0828B9;"></i><span class="hovers">My Brint Vidoes</span></a>
+				  <a href="{{route('user.mybrintvideos')}}" class="hovers"><i data-feather="film" style="color: #0828B9;"></i><span class="hovers">My Brint Videos</span></a>
 				</li>
 
 				<li>
