@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use DB;
 use File;
 use App\Ads;
+use Storage;
 
 class AdsController extends Controller
 {
@@ -36,15 +37,17 @@ class AdsController extends Controller
 
     	if ($request->ajax()) {
 
-    	$image = $request->file('image');
-		$ext = $image->getClientOriginalExtension();
+  //   	$image = $request->file('image');
+		// $ext = $image->getClientOriginalExtension();
 
-		$new_name = date('YmD').'Ads'.date('YmD').'Image'.rand().'.'.$ext;
-		$image->move('images\preview', $new_name);
+		// $new_name = date('YmD').'Ads'.date('YmD').'Image'.rand().'.'.$ext;
+		// $image->move('images\preview', $new_name);
 
+        $path = Storage::disk('s3')->put('AdsImages', $request->file('image'));
+        $path = Storage::disk('s3')->url($path);
 		$new = new Ads;
 		$new->link = $request->link;
-		$new->image = $new_name;
+		$new->image = $path;
 		$new->desc = $request->desc;
 
 		if ($new->save()) {
@@ -81,12 +84,14 @@ class AdsController extends Controller
     			//
     		}else{
 
-    	\File::delete('images/preview/'.$update->image);
-    	$image = $request->file('image');
-		$ext = $image->getClientOriginalExtension();
-		$new_name = date('YmD').'Ads'.date('YmD').'Image'.rand().'.'.$ext;
-		$update->image = $new_name;	
-		$image->move('images\preview', $new_name);
+  //   	\File::delete('images/preview/'.$update->image);
+  //   	$image = $request->file('image');
+		// $ext = $image->getClientOriginalExtension();
+		// $new_name = date('YmD').'Ads'.date('YmD').'Image'.rand().'.'.$ext;
+        $path = Storage::disk('s3')->put('AdsImages', $request->file('image'));
+        $path = Storage::disk('s3')->url($path);
+		$update->image = $path;	
+		//$image->move('images\preview', $new_name);
     		}
     		
 

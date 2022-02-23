@@ -56,7 +56,7 @@
      <label for="control-label" style="font-weight: 500; color: #fff;">Image</label>
             <input type="file" name="image" id="image" class="form-control" >
 <small style="color: #fff; font-weight: 500;"></small>
-<img src="/images/preview/{{$ad->image}}" width="300px;">
+<img src="{{$ad->image}}" width="300px;">
 </div>
  	</div>
 

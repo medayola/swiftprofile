@@ -42,7 +42,7 @@
 					  </div>
 				  </div>
 				  <blockquote class="blockquote blockquote-inverse no-border m-0 py-15">
-            <img src="/images/preview/{{$ad->image}}"  class="img-fluid" >
+            <img src="{{$ad->image}}"  class="img-fluid" >
 					<p>{!! $ad->desc !!}<br/></p>
 					<div class="flexbox">
 			
