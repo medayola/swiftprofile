@@ -7,6 +7,7 @@ use File;
 use DB;
 use App\Category;
 use App\Packages;
+use Storage;
 
 class PackagesController extends Controller
 {
@@ -47,8 +48,11 @@ class PackagesController extends Controller
 
 			if ($request->ajax()) {
 				
-			   	$image = $request->file('icon');
-				$ext = $image->getClientOriginalExtension();
+			 //   	$image = $request->file('icon');
+				// $ext = $image->getClientOriginalExtension();
+
+				$path = Storage::disk('s3')->put('packagesIcons', $request->file('icon'));
+       			 $path = Storage::disk('s3')->url($path);
 
 				$check = count(Packages::where('p_name', $request->name)->get());
 
@@ -59,13 +63,13 @@ class PackagesController extends Controller
 
 				}else{
 
-					$new_name = date('YmD').'Package'.date('YmD').'icon'.rand().'.'.$ext;
+					//$new_name = date('YmD').'Package'.date('YmD').'icon'.rand().'.'.$ext;
 					
 
 					$new = new Packages;
 					$new->p_name = $request->name;
 					$new->p_cat_id = $request->category_id;
-					$new->p_icon = $new_name;
+					$new->p_icon = $path;
 					$new->p_price = $request->price;
 					if ($request->old_price == '') {
 
@@ -92,7 +96,7 @@ class PackagesController extends Controller
 
 			if ($save) {
 
-				$image->move('images/product_images', $new_name);
+				//$image->move('images/product_images', $new_name);
 
     		return response()->json('success');
 
@@ -151,14 +155,16 @@ class PackagesController extends Controller
 						
 					}else{
 
-						\File::delete('images/product_images/'.$update->p_icon);
+						// \File::delete('images/product_images/'.$update->p_icon);
 						
-						$image = $request->file('icon');
-						$ext = $image->getClientOriginalExtension();
-						$new_name = date('YmD').'PackageUpdate'.date('YmD').'icon'.rand().'.'.$ext;
+						// $image = $request->file('icon');
+						// $ext = $image->getClientOriginalExtension();
+						// $new_name = date('YmD').'PackageUpdate'.date('YmD').'icon'.rand().'.'.$ext;
+						$path = Storage::disk('s3')->put('packagesIcons', $request->file('icon'));
+       			 $path = Storage::disk('s3')->url($path);
 
-						$update->p_icon = $new_name;
-						$image->move('images/product_images', $new_name);
+						$update->p_icon = $path;
+						// $image->move('images/product_images', $new_name);
 					}
 					
 					$update->p_price = $request->price;

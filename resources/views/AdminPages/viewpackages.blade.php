@@ -34,7 +34,7 @@
           <div class="box box-inverse box-primary">
           <div class="box-body">
             <a class="avatar float-start me-20" href="javascript:void(0)">
-            <img src="{{asset('images/product_images/'.$pac->p_icon) }}" alt="">
+            <img src="{{$pac->p_icon}}" alt="">
           
             </a>
             <div>

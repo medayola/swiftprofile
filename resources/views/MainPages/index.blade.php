@@ -721,7 +721,7 @@ var cart = '<a href="javascript:void(0);" class="btn btn-danger" id="remove_from
         }
 
 
-    var packages_body = '<div class="col-lg-3 col-md-6 m-15px-tb"><div class="price-table"><div class="icon" style="background: #fff;"><img src="images/product_images/'+value.p_icon+'" title="" alt=""></div><div class="pt-head"><h6 class="dark-color">'+value.p_name+'</h6><div class="pt-price theme-color">'+symbol+''+addCommas(price)+''+older+'</div></div><div class="pt-body"><ul><li> '+value.category_name+' </li></ul></div><div class="pt-btn">'+cart+''+view+'</div></div></div>';
+    var packages_body = '<div class="col-lg-3 col-md-6 m-15px-tb"><div class="price-table"><div class="icon" style="background: #fff;"><img src="'+value.p_icon+'" title="" alt=""></div><div class="pt-head"><h6 class="dark-color">'+value.p_name+'</h6><div class="pt-price theme-color">'+symbol+''+addCommas(price)+''+older+'</div></div><div class="pt-body"><ul><li> '+value.category_name+' </li></ul></div><div class="pt-btn">'+cart+''+view+'</div></div></div>';
 
               $('#packages_body').append(packages_body);
  

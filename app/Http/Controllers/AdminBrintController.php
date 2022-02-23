@@ -24,6 +24,7 @@ use App\Mail\AdminUploadFileMail;
 use App\VideoView;
 use Storage;
 use App\Mail\BrintRegMail;
+use Storage;
 
 class AdminBrintController extends Controller
 {

@@ -134,7 +134,7 @@ $charge = ceil($char);
 
                 <tr>
                   <td>
-                    <img src="../../../images/product_images/{{$cart->p_icon}}" class="rounded me-2" height="48" />
+                    <img src="{{$cart->p_icon}}" class="rounded me-2" height="48" />
                     <p class="m-0 d-inline-block align-middle">
                       <a href="#" class="text-body fw-500">{{$cart->p_name}}</a>
                       <br>

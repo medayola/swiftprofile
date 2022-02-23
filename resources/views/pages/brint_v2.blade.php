@@ -326,7 +326,7 @@
           <div class="box-header p-0">
             <div class="media-list media-list-hover">
               <a href="#" class="media media-single">
-                <img class="avatar pull-left me-10" src="/../../../images/product_images/{{$video->p_icon}}" alt="" />
+                <img class="avatar pull-left me-10" src="{{$video->p_icon}}" alt="" />
                 <div>
                   <h6 class="mb-0" style="font-size: 11px;">{{$video->p_name}}</h6>
                  <!--  <p class="text-fade fs-12 mb-0">{{$video->category_name}}</p>   -->           

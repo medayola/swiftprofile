@@ -87,7 +87,7 @@
             <input type="file" name="icon" id="icon" class="form-control" >
 <small style="color: #fff; font-weight: 500;">Optional</small>
 <a class="avatar float-start me-20" href="javascript:void(0)">
-            <img src="{{asset('images/product_images/'.$package->p_icon)}}">
+            <img src="{{$package->p_icon}}">
           
             </a>
 
