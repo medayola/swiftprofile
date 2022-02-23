@@ -295,7 +295,7 @@
   <div class="carousel-inner">
   	@foreach($ads_one as $one)
     <div class="carousel-item active">
-      <img src="/images/preview/{{$one->image}}" class="d-block img-fluid" alt="..." width="700;">
+      <img src="{{$one->image}}" class="d-block img-fluid" alt="..." width="700;">
       <div class="carousel-caption d-none d-md-block">
         <a href="{{$one->link}}" class="btn btn-primary btn-sm">Link</a>
         <p>{!! $one->desc !!}</p>
