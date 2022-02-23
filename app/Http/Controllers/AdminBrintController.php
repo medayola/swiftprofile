@@ -24,7 +24,7 @@ use App\Mail\AdminUploadFileMail;
 use App\VideoView;
 use Storage;
 use App\Mail\BrintRegMail;
-use Storage;
+
 
 class AdminBrintController extends Controller
 {
@@ -42,6 +42,14 @@ public function videoupload(){
 
 	$packages = Packages::where('p_cat_id', 1)->get();
 	return view('AdminPages.videoupload')->with(['title'=>$title, 'packages'=>$packages]);
+}
+
+public function videouploadfile(){
+
+	$title = "Upload Video";
+
+	$packages = Packages::where('p_cat_id', 1)->get();
+	return view('AdminPages.videouploadfile')->with(['title'=>$title, 'packages'=>$packages]);
 }
 
 
@@ -92,6 +100,73 @@ public function videouploads(Request $request){
 
 	}
 }
+
+
+
+
+
+
+public function videofileuploads(Request $request){
+
+	if ($request->ajax()) {
+	
+		$server_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_server_name',$request->video_server_name)->where('b_v_calender_id', $request->calender_id)->count();
+		$video_name = BrintVideo::where('b_v_p_id',$request->package_id)->where('video_name',$request->video_name)->where('b_v_calender_id', $request->calender_id)->count();
+
+		 $path = Storage::disk('s3')->put('images', $request->file('cover_image'));
+        $path = Storage::disk('s3')->url($path);
+        $batch_name = Calender::find($request->calender_id);
+        $v_path = Storage::disk('s3')->put($batch_name->batch_name, $request->file('video_server_name'));
+        $v_path = Storage::disk('s3')->url($v_path);
+
+		 	// 	$image = $request->file('cover_image');
+				// $ext = $image->getClientOriginalExtension();
+
+
+		if ($server_name > 0) {
+			return response()->json('Existing Server Name...');
+		}else if ($video_name > 0) {
+			return response()->json('Existing Video Name...');
+		}else{
+
+			//$new_name = 'BrintCoverPicture'.date('YmD').''.rand().'.'.$ext;
+					
+
+			$new = new BrintVideo;
+			$new->b_v_p_id = $request->package_id;
+			$new->b_v_calender_id = $request->calender_id;
+			$new->video_name = $request->video_name;
+			$new->video_server_name = $v_path;
+			// $new->cover_image = $new_name;
+				$new->cover_image = $path;
+			$save = $new->save();
+
+			if ($save) {
+				//$image->move('images/brint', $new_name);
+
+				return response()->json('success');
+			}else{
+				return response()->json('Error, Try Again Later.');
+			}
+
+		}
+
+
+
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 public function uploadedvideos(){
@@ -263,6 +338,19 @@ public function edit($video_id){
 }
 
 
+public function videofileuploadedit($video_id){
+
+	$title = "Edit";
+	$video = BrintVideo::find($video_id);
+	$packages = Packages::where('p_cat_id', 1)->get();
+	return view('AdminPages.videofileuploadedit')->with(['title'=>$title, 'packages'=>$packages,'video'=>$video]);
+}
+
+
+
+
+
+
 public function videoupdate(Request $request){
 
 	if ($request->ajax()) {
@@ -286,6 +374,62 @@ public function videoupdate(Request $request){
 				// $new->cover_image = $new_name;
         			$new->cover_image = $path;
 				//$image->move('images/brint', $new_name);	
+			}
+			
+			$save = $new->save();
+
+			if ($save) {
+				return response()->json('success');
+			}else{
+				return response()->json('Error, Try Again Later.');
+			}
+
+	}
+
+}
+
+
+
+
+
+public function videofileupdate(Request $request){
+
+	if ($request->ajax()) {
+
+		
+			$new = BrintVideo::find($request->id);
+			$new->b_v_p_id = $request->package_id;
+	
+			$new->video_name = $request->video_name;
+
+
+			
+			$new->b_v_calender_id = $request->calender_id;
+
+			if ($request->cover_image != '') {
+		$path = Storage::disk('s3')->put('images', $request->file('cover_image'));
+        $path = Storage::disk('s3')->url($path);
+
+				// \File::delete('images/brint/'.$new->cover_image);
+				// $image = $request->file('cover_image');
+				// $ext = $image->getClientOriginalExtension();
+				// $new_name = 'BrintCoverPictureUpdate'.date('YmD').''.rand().'.'.$ext;
+				// $new->cover_image = $new_name;
+        			$new->cover_image = $path;
+				//$image->move('images/brint', $new_name);	
+			}else{
+				//
+			}
+
+			if ($request->video_server_name != '') {
+
+		$batch_name = Calender::find($request->calender_id);
+        $v_path = Storage::disk('s3')->put($batch_name->batch_name, $request->file('video_server_name'));
+        $v_path = Storage::disk('s3')->url($v_path);
+        $new->video_server_name = $v_path;
+				
+			}else{
+				//
 			}
 			
 			$save = $new->save();

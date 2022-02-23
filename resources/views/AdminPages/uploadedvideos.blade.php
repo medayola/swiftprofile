@@ -14,7 +14,7 @@
 							<ol class="breadcrumb">
 								<li class="breadcrumb-item"><a href="#"><i class="mdi mdi-home-outline"></i></a></li>
 								<li class="breadcrumb-item" aria-current="page">View</li>
-								<li class="breadcrumb-item active" aria-current="page"><a href="{{route('admin.brint.videoupload')}}">Create</a></li>
+								<li class="breadcrumb-item active" aria-current="page"><a href="{{route('admin.brint.videoupload.file')}}">Create</a></li>
 							</ol>
 						</nav>
 					</div>
@@ -90,7 +90,7 @@
                                                       <a href="/admin/brint/video/access/{{$video->brint_video_id}}" class="btn btn-success btn-sm">Access <i class="fa fa-lock"></i></a>
                                                        <a href="/admin/brint/video/alt/access/{{$video->brint_video_id}}" class="btn btn-primary btn-sm">Alt Access <i class="fa fa-lock"></i></a>
                                                     </td>
-                                                    <td><a href="/admin/brint/videoupload/edit/{{$video->brint_video_id}}" class="btn btn-primary btn-icon btn-sm"><i class="fa fa-pencil"></i></a></td>
+                                                    <td><a href="/admin/brint/videofileupload/edit/{{$video->brint_video_id}}" class="btn btn-primary btn-icon btn-sm"><i class="fa fa-pencil"></i></a></td>
                                                     
 
                                                   </tr>
