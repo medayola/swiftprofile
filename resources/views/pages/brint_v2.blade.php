@@ -70,10 +70,10 @@
      <div class="row">
 
       <div class="col-md-6">
-         <div class="box bg-info">
+         <div class="box">
            <div class="box-body">
 
-            <h5 class="text-center" style="color: #fff;">{{$order->order_unique_id}}</h5>
+            <h5 class="text-center" style="color: #000;">{{$order->order_unique_id}}</h5>
             <div class="table-responsive">
             <table class="table table-hover" id="info_datatable">
               <thead>
@@ -151,7 +151,7 @@
 
       </div>
       <div class="col-md-6">
-         <div class="box bg-dark">
+         <div class="box bg-primary">
            <div class="box-body">
             <h6 class="text-center" style="color: #fff;">Upload File</h6>
              
@@ -195,10 +195,10 @@
          </div> 
       </div>
       <div class="col-md-12">
-         <div class="box bg-light">
+         <div class="box">
            <div class="box-body">
 
-                   <h5 class="text-center" style="color: #fff; font-size: 1000;">Uploaded Files</h5>
+                   <h5 class="text-center" style="color: #000; font-size: 1000;">Uploaded Files</h5>
             <div class="table-responsive">
             <table class="table table-hover" id="user_file_datatable">
               <thead>
@@ -218,7 +218,7 @@
                    <tr>
                     <td>{{$no}}</td>
                     <td>{{$file->desc}}</td>
-                    <td><a href="/assets/fileupload/{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a> <a href="javascript:void(0);" class="btn btn-danger btn-icon" data-id="{{$file->brint_upload_id}}" id="delete_file"><i class="fa fa-trash"></i></a></td>  
+                    <td><a href="{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a> <a href="javascript:void(0);" class="btn btn-danger btn-icon" data-id="{{$file->brint_upload_id}}" id="delete_file"><i class="fa fa-trash"></i></a></td>  
                     <td>{{$file->created_at}}</td>                            
                                               
                   </tr>
@@ -284,7 +284,7 @@
                    <tr>
                     <td>{{$no}}</td>
                     <td>{{$file->desc}}</td>
-                    <td><a href="/assets/fileupload/{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a>
+                    <td><a href="{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a>
 
                      
 

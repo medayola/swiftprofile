@@ -97,16 +97,19 @@ public function brintuploadfiles(Request $request){
 
    if ($request->ajax()) {
     
-    $doc = $request->file('file_name');
-  $ext = $doc->getClientOriginalExtension();
-  $new_name = date('YmD').'SP_PK_OPEN_Brint'.date('YmD').'Doc'.rand().'.'.$ext;
+  //   $doc = $request->file('file_name');
+  // $ext = $doc->getClientOriginalExtension();
+  // $new_name = date('YmD').'SP_PK_OPEN_Brint'.date('YmD').'Doc'.rand().'.'.$ext;
+
+    $path = Storage::disk('s3')->put('BRINT_FILE_USER_TO_ADMIN', $request->file('file_name'));
+        $path = Storage::disk('s3')->url($path);
 
 
     $new = new BrintUpload;
     $new->user_id = auth()->user()->id;
     $new->p_id = $request->p_id;
     $new->order_id = $request->order_id;
-    $new->file_name = $new_name;
+    $new->file_name = $path;
     $new->desc = $request->desc;
     $new->status = 1;
     $new->uploader = 'user';
@@ -114,7 +117,7 @@ public function brintuploadfiles(Request $request){
 
      if ($save) {
       $pk = Packages::find($request->p_id);
-        $doc->move('assets/fileupload', $new_name);
+        //$doc->move('assets/fileupload', $new_name);
 Mail::to('hello@swiftprofile.com', 'Admin')->send(new FileUploadMail(auth()->user()->name,$request->order_id,$pk->p_name));
       return response()->json('success');
       }else{
