@@ -733,7 +733,7 @@ public function allpackages(){
 
 	$title = "All Brint Packages";
 
-	 $users = OrderDetails::doesnthave('order_no_cohort')->join('users','users.id','detail_user_id')->join('packages','package_id','detail_p_id')->where('detail_cat_id',1)->get();
+	 //$users = OrderDetails::doesnthave('order_no_cohort')->join('users','users.id','detail_user_id')->join('packages','package_id','detail_p_id')->where('detail_cat_id',1)->get();
 	 $packages = Packages::where('p_cat_id',1)->select('package_id','p_name')->with(['cohort','orderedby'])->get();
 
 	 return view('AdminPages.allbrintpackages')->with(['packages'=>$packages, 'title'=>$title]);

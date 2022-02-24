@@ -28,7 +28,7 @@ class OrderDetails extends Model
 
     public function order_no_cohort()
     {
-        return $this->hasOne('App\BrintReg', 'b_order_id');
+        return $this->hasOne('App\BrintReg', 'b_order_id','detail_order_id');
     }
 
 
