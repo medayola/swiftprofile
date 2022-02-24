@@ -53,6 +53,14 @@ public function consult()
 
 
 
+    public function order_no_cohort()
+    {
+        return $this->hasOne('App\OrderDetails', 'detail_user_id','id');
+    }
+
+
+
+
 
 
 }
