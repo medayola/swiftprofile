@@ -360,6 +360,71 @@ $brints = Orders::join('order_details','order_details.detail_order_id','orders.o
 
 
 
+    public function resumepackagebreakdownNew($package_id,$country,$payment){
+
+        $pac = Packages::find($package_id);
+
+
+
+         $fileName = $pac->p_name.'.csv';
+
+                if ($payment == 'e' AND $country != 'e') {
+$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',2)->where('users.country_name',$country)->get(); 
+
+    }else if ($payment != 'e' AND $country == 'e') {
+        $brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',2)->where('payment_status',$payment)->get();
+
+    }else if ($payment != 'e' AND $country != 'e') {
+        $brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',2)->where('payment_status',$payment)->where('users.country_name',$country)->get();
+
+    }else{
+
+        $brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('package_id',$package_id)->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',2)->get();
+
+        }
+
+   $headers = array(
+            "Content-type"        => "text/csv",
+            "Content-Disposition" => "attachment; filename=$fileName",
+            "Pragma"              => "no-cache",
+            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+            "Expires"             => "0"
+        );
+
+   $columns = array('Row ID','UserName','User Email Address','Location');
+
+        $callback = function() use($brints, $columns) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, $columns);
+
+            $no = 1;
+                  foreach ($brints as $brint) {
+                    $row['UserName']  = $brint->name;
+                    $row['Location']  = $brint->country_name;
+                    $row['User Email Address']  = $brint->email;
+                    $row['Row ID'] = $no;
+
+                 
+
+                fputcsv($file, array($row['Row ID'],$row['UserName'],$row['User Email Address'],$row['Location']));
+                $no++;
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+
+
+    }
+
+
+
+
+
+
+
+
 
 
 

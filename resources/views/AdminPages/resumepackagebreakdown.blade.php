@@ -205,7 +205,7 @@ function addCommas(nStr){
 
 List();
 
-function List(cohort="",payment="",country=""){
+function List(payment="",country=""){
 var package_id = $('#package_id').val();
 var p_name = $('#p_name').val();
 
@@ -228,7 +228,7 @@ var p_name = $('#p_name').val();
  $.each(data, function(i, value){
 
     
-        var resources = '';
+        var resources = '<a href="/admin/packages/start/cv/'+value.p_cat_id+'/'+value.order_unique_id+'" class="btn btn-primary btn-sm" target="_blank">Open Cv</a>';
 
         if (value.payment_status == 'half') {
 var payment_status = '<span class="badge badge-info">Part</span> B=> '+value.payment_symbol+''+addCommas(value.total_amount / 2);
@@ -244,6 +244,8 @@ var payment_status = '<span class="badge badge-info">Second Payment</span> B=> '
         
         }
 
+        // const money = value.total_amount;
+        // var format = money.toFixed(2);
 
 
 var list = '<tr style="font-size: 12px;"><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+value.payment_symbol+''+addCommas(value.total_amount)+'</td><td>'+payment_status+'</td><td>'+resources+'</td></tr>';
@@ -272,31 +274,23 @@ no++;
 
 $("#country").bind("change keyup", function(event){
     var country = $(this).val();
-    var cohort = $('#cohort').val();
+  
     var payment = $('#payment').val();
    
-   List(cohort,payment,country);
+   List(payment,country);
 
  });
 
 $("#payment").bind("change keyup", function(event){
     var payment = $(this).val();
-    var cohort = $('#cohort').val();
+    
     var country = $('#country').val();
    
-   List(cohort,payment,country);
+   List(payment,country);
 
  });
 
 
-$("#cohort").bind("change keyup", function(event){
-    var cohort = $(this).val();
-    var payment = $('#payment').val();
-    var country = $('#country').val();
-   
-   List(cohort,payment,country);
-
- });
 
 
 // $('#filter_btn').click(function(){
@@ -312,16 +306,12 @@ $("#cohort").bind("change keyup", function(event){
 
 $('#export_btn').click(function(){
 
-    var cohort = $('#cohort').val();
+   
     var payment = $('#payment').val();
     var country = $('#country').val();
     var package_id = $('#package_id').val();
 
-     if (cohort == '') {
-  var cohort2 = 'e';
-     }else{
-        var cohort2 = cohort;
-     }
+ 
 
        if (payment == '') {
   var payment2 = 'e';
@@ -337,217 +327,12 @@ $('#export_btn').click(function(){
 
     // window.open('/admin/csv/brint/package/breakdownNew/'+package_id+'/'+country2+'/'+cohort2+'/'+payment2,'_blank');
 
-    window.location.href = '/admin/csv/brint/package/breakdownNew/'+package_id+'/'+country2+'/'+cohort2+'/'+payment2;
+    window.location.href = '/admin/csv/resume/package/breakdownNew/'+package_id+'/'+country2+'/'+payment2;
 });
 
 
 
 
-
-
-
-
-
-$('body').delegate('#open_setup', 'click', function(){
-
-    var order_id = $(this).data('order');
-    var category_id = $(this).data('category');
-    var package_id = $(this).data('package');
-     var title = $(this).data('title');
-      var user_id = $(this).data('user');
-
-
-   
-    $('#title').html(title);
-    $('#category_id').val(category_id);
-    $('#user_id').val(user_id);
-    $('#order_id').val(order_id);
-
-FetchCalende(package_id);
-  
-    $('#BrintModal').show();
-    
-
-});
-
-$('#close_up_brint').click(function(){
-
-$('#BrintModal').hide();
-
-});
-
-
-
-
-
-function FetchCalende(package_id=""){
-
-        $.ajax({
-        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
-        url:"{{route('admin.brint.package.fetchcalender')}}",
-        method:"POST",
-        data:{package_id:package_id,_tokens:_tokens},
-        success:function(data){
-
-    //console.log(data);
-    var option = '<option value="">Choose Your Preferred Date</option>';
-    $('#calender_id').empty();
-    if (data == '') {
-      $('#calender_id').html('<option value="">No Record Found</option>');
-    }else{
-
-      $('#calender_id').append(option);
-       $.each(data, function(i, value){
-
-        let start_date = new Date(value.starting_date);
-        var starting_date = start_date.toLocaleString('en-us', { day: 'numeric', month: 'short', year: 'numeric' });
-
-         let end_date = new Date(value.ending_date);
-        var ending_date = end_date.toLocaleString('en-us', { day: 'numeric', month: 'short', year: 'numeric' });
-
-        var calender_id = '<option value="'+value.calender_id+'"> '+value.batch_name+' '+starting_date+' - '+ending_date+'</option>';
-          //$('#calender_id').html(option);
-          $('#calender_id').append(calender_id); 
-      });
-
-    }
-
-          }
-        
-         })
-
-}
-
-
-
-
-
-
-function FetchTime(calender_id=""){
-
-        $.ajax({
-        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
-        url:"{{route('admin.brint.package.fetchtime')}}",
-        method:"POST",
-        data:{calender_id:calender_id,_tokens:_tokens},
-        success:function(data){
-
-   // console.log(data);
-    var option = '<option value="">Select Your Preferred Time</option>';
-    $('#time_id').empty();
-    if (data == '') {
-      $('#time_id').html('<option value="">No Record Found</option>');
-    }else{
-
-      //$('#time_id').append(option);
-       $.each(data, function(i, value){
-
-        var time_id = '<option value="'+value.calender_time_id+'">'+value.starting_time+' - '+value.ending_time+' ('+value.day_name+')</option>';
-
-          $('#time_id').append(time_id); 
-      });
-
-    }
-
-          }
-        
-         })
-
-}
-
-
-
-$("#calender_id").keyup(function(){
-    var calender_id = $(this).val();
-   
-   FetchTime(calender_id);
-
- });
-
-$("#calender_id").bind("change keyup", function(event){
-  var calender_id = $(this).val();
-   
-   FetchTime(calender_id);
-
- });
-
-
-
-
-
-
-
-$('#submit_setup').click(function(event){
-
-  event.preventDefault();
-
-  var time_id = $('#time_id').val();
-  var calender_id = $('#calender_id').val();
-  var category_id = $('#category_id').val();
-  var package_id = $('#package_id').val();
-  var order_id = $('#order_id').val();
-  var user_id = $('#user_id').val();
-
-    var cohort = $('#cohort').val();
-    var payment = $('#payment').val();
-    var country = $('#country').val();
-  
-
-  if (calender_id == '') {
-swal("Batch!", "Field is Required", "info");
-  }else if (time_id == '') {
-swal("Time!", "Field is Required", "info");
-  }else{
-
-         swal({
-      title: "Are you sure?",
-      text:"",
-      icon: "warning",
-      buttons: [
-        'No, cancel it!',
-        'Yes, I am sure!'
-      ],
-      dangerMode: true,
-    }).then(function(isConfirm) {
-      if (isConfirm) {
-
-         $.ajax({
-        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
-        url:"{{route('admin.brint.package.brintsetup')}}",
-        method:"POST",
-        data:{time_id:time_id,calender_id:calender_id,category_id:category_id,package_id:package_id,order_id:order_id,user_id:user_id,_tokens:_tokens},
-        success:function(data){
-
-    //console.log(data);
-
-    if (data == 1) {
-
-     
-
-  swal("Success!", "Successful", "success");
-List(cohort,payment,country);
-
-
-    }else{
-  swal("Error!", data, "error");
-
-    }
-
-          }
-        
-         })
-
-      
-      } else {
-        swal("Cancelled", "No data was sent to database" ,"info");
-      }
-    })
-
-  }
-
-
-
-});
 
 
 
@@ -560,5 +345,5 @@ List(cohort,payment,country);
 
 
 
-@include('AdminInc.brint_reg')
+
 @endsection
