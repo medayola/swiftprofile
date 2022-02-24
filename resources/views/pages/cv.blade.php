@@ -166,7 +166,7 @@
                    <tr style="background: #0096FF; color: #fff;">
                     <td>{{$no}}</td>
                     <td>{{$file->desc}}</td>
-                    <td><a href="/assets/fileupload/{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a> <a href="javascript:void(0);" class="btn btn-danger btn-icon" data-id="{{$file->file_upload_id}}" id="delete_file"><i class="fa fa-trash"></i></a></td>  
+                    <td><a href="{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a> <a href="javascript:void(0);" class="btn btn-danger btn-icon" data-id="{{$file->file_upload_id}}" id="delete_file"><i class="fa fa-trash"></i></a></td>  
                     <td>{{$file->created_at}}</td>                            
                                               
                   </tr>
@@ -228,7 +228,7 @@
                    <tr>
                     <td>{{$no}}</td>
                     <td>{{$file->desc}}</td>
-                    <td><a href="/assets/fileupload/{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a>
+                    <td><a href="{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a>
 
                      
 
@@ -250,7 +250,7 @@
 
   </div>
   <div class="tab-pane" id="settings1">
-    <p>coming soon ..... <i class="fa fa-eye"></i><i class="fa fa-eye"></i></p>
+    <p></p>
   </div>
 </div>
 

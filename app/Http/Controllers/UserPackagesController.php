@@ -29,6 +29,7 @@ use App\BrintReg;
 use App\Calender;
 use App\CalenderTime;
 use App\Mail\BrintRegMail;
+use Storage;
 
 class UserPackagesController extends Controller
 {
@@ -894,22 +895,25 @@ public function uploadcvfile(Request $request){
 
    if ($request->ajax()) {
     
-    $doc = $request->file('file_name');
-  $ext = $doc->getClientOriginalExtension();
-  $new_name = date('YmD').'SP_PK_OPEN'.date('YmD').'Doc'.rand().'.'.$ext;
+  //   $doc = $request->file('file_name');
+  // $ext = $doc->getClientOriginalExtension();
+  // $new_name = date('YmD').'SP_PK_OPEN'.date('YmD').'Doc'.rand().'.'.$ext;
+
+     $path = Storage::disk('s3')->put('CV_FILE_USER_TO_ADMIN', $request->file('file_name'));
+      $path = Storage::disk('s3')->url($path);
 
 
     $new = new FileUpload;
     $new->user_id = auth()->user()->id;
     $new->cat_id = $request->cat_id;
     $new->order_id = $request->order_id;
-    $new->file_name = $new_name;
+    $new->file_name = $path;
     $new->desc = $request->desc;
     $save = $new->save();
 
      if ($save) {
       $cat = Category::find($request->cat_id);
-        $doc->move('assets/fileupload', $new_name);
+       // $doc->move('assets/fileupload', $new_name);
 Mail::to('hello@swiftprofile.com', 'Admin')->send(new FileUploadMail(auth()->user()->name,$request->order_id,$cat->category_name));
       return response()->json('success');
       }else{
@@ -938,7 +942,7 @@ public function deleteuploadcvfile(Request $request){
 
             $new = FileUpload::find($request->id);
             
-            \File::delete('assets/fileupload'.$new->file_name);
+           // \File::delete('assets/fileupload'.$new->file_name);
             $delete = $new->delete();
 
             if ($delete) {

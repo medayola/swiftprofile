@@ -186,7 +186,7 @@
                    <tr style="background: #0096FF; color: #fff;">
                     <td>{{$no}}</td>
                     <td>{{$file->desc}}</td>
-                    <td><a href="/assets/fileupload/{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a> <!-- <a href="javascript:void(0);" class="btn btn-danger btn-icon" data-id="{{$file->file_upload_id}}" id="delete_file"><i class="fa fa-trash"></i></a> --></td>  
+                    <td><a href="{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a> <!-- <a href="javascript:void(0);" class="btn btn-danger btn-icon" data-id="{{$file->file_upload_id}}" id="delete_file"><i class="fa fa-trash"></i></a> --></td>  
                     <td>{{$file->created_at}}</td>                            
                                               
                   </tr>
@@ -236,7 +236,7 @@
                       @else
                       <span class="badge btn-danger">hidden</span>
                       @endif</td>
-                    <td><a href="/assets/fileupload/{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a> <a href="javascript:void(0);" class="btn btn-danger btn-icon" data-id="{{$file->admin_upload_file_id}}" id="delete_file" data-status="delete"><i class="fa fa-trash"></i></a>
+                    <td><a href="{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a> <a href="javascript:void(0);" class="btn btn-danger btn-icon" data-id="{{$file->admin_upload_file_id}}" id="delete_file" data-status="delete"><i class="fa fa-trash"></i></a>
 
                       @if($file->status == '1')
                       <a href="javascript:void(0);" class="btn btn-success btn-icon" data-id="{{$file->admin_upload_file_id}}" id="delete_file" data-status="deactivate"><i class="fa fa-eye" style="color: red;"></i></a>

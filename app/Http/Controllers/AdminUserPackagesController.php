@@ -25,6 +25,7 @@ use App\AdminUploadFile;
 use App\Mail\AdminUploadFileMail;
 use App\PaymentSystem;
 use App\Mail\OrderStatusMail;
+use Storage;
 
 class AdminUserPackagesController extends Controller
 {
@@ -160,16 +161,19 @@ public function adminuploadfile(Request $request){
 
    if ($request->ajax()) {
     
-    $doc = $request->file('file_name');
-  $ext = $doc->getClientOriginalExtension();
-  $new_name = date('YmD').'Admin_User_SP_PK_OPEN'.date('YmD').'Doc'.rand().'.'.$ext;
+  //   $doc = $request->file('file_name');
+  // $ext = $doc->getClientOriginalExtension();
+  // $new_name = date('YmD').'Admin_User_SP_PK_OPEN'.date('YmD').'Doc'.rand().'.'.$ext;
+
+    $path = Storage::disk('s3')->put('CV_FILE_ADMIN_TO_USER', $request->file('file_name'));
+        $path = Storage::disk('s3')->url($path);
 
 
     $new = new AdminUploadFile;
     $new->user_id = $request->user_id;
     $new->cat_id = $request->cat_id;
     $new->order_id = $request->order_id;
-    $new->file_name = $new_name;
+    $new->file_name = $path;
     $new->desc = $request->desc;
     $new->status = 1;
     $save = $new->save();
@@ -177,7 +181,7 @@ public function adminuploadfile(Request $request){
      if ($save) {
       $user = User::find($request->user_id);
       $cat = Category::find($request->cat_id);
-        $doc->move('assets/fileupload', $new_name);
+        //$doc->move('assets/fileupload', $new_name);
 Mail::to($user->email, $user->name)->send(new AdminUploadFileMail($user->name,$request->order_id,$cat->category_name));
       return response()->json('success');
       }else{
@@ -205,7 +209,7 @@ public function deleteadminuploadfile(Request $request){
 
 
             if ($request->status == 'delete') {
-            	\File::delete('assets/fileupload'.$new->file_name);
+            //	\File::delete('assets/fileupload'.$new->file_name);
             	$delete = $new->delete();
 
             if ($delete) {
