@@ -187,8 +187,8 @@ Route::get('/user/mybrintpackages', ['as' => 'user.mybrintpackages', 'uses' => '
 
 
 
-
-
+//My Resume Packages
+Route::get('/user/myresumepackages', ['as' => 'user.myresumepackages', 'uses' => 'MyResumePackagesController@index']);
 
 
 
@@ -399,12 +399,20 @@ Route::get('csv/consulted', ['as' => 'admin.csv.consulted', 'uses' => 'CSVContro
 
 Route::get('csv/brint/package/breakdownNew/{package_id}/{country}/{cohort}/{payment}', ['as' => 'admin.csv.brint.package.breakdownNew', 'uses' => 'CSVController@brintpackagebreakdownNew']);
 
+Route::get('csv/nocohortusers', ['as' => 'admin.csv.nocohortusers', 'uses' => 'CSVController@nocohortusers']);
+
 // Route::post('csv/brint/package/breakdownPost', ['as' => 'admin.csv.brint.package.breakdownPost', 'uses' => 'CSVController@brintpackagebreakdownPost']);
 
 
 Route::get('paymentlog/logs', ['as' => 'admin.paymentlog.logs', 'uses' => 'PaymentLogController@index']);
 Route::get('paymentlog/log/breakdown/{order_id}', ['as' => 'admin.paymentlog.log.breakdown', 'uses' => 'PaymentLogController@breakdown']);
 
+
+//Resume Controller
+Route::get('resume/controller/index', ['as' => 'admin.resume.controller.index', 'uses' => 'AdminUserResumeController@index']);
+Route::get('resume/controller/package/breakdown/{id}', ['as' => 'admin.resume.controller.package.breakdown', 'uses' => 'AdminUserResumeController@breakdown']);
+
+Route::get('resume/controller/package/breakdown/list', ['as' => 'admin.resume.controller.package.breakdown.list', 'uses' => 'AdminUserResumeController@list']);
 
 
 

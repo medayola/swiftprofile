@@ -41,7 +41,7 @@
             <div class="box-body">
               
 
-
+<a href="{{route('admin.csv.nocohortusers')}}" class="btn btn-primary btn-sm">Export No Cohort users</a>
 
 
 <div class="table-responsive">

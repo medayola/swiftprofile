@@ -178,6 +178,44 @@
 
 
 
+				<li class="treeview">
+				  <a href="#">
+					<i data-feather="box"></i>
+					<span class="">Resume Controller <sup style="color: red; font-weight: 700;">new</sup></span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right"></i>
+					</span>
+				  </a>
+				  <ul class="treeview-menu">
+			
+
+					<li>
+						<a href="{{route('admin.resume.controller.index')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Resume Packages</span></a>
+						<a href="{{route('admin.resume.controller.index')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Resume Packages</span></a>
+						
+					</li>
+
+					<li>
+						<a href="" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> </span></a>
+						<a href="" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> </span></a>
+						
+					</li>
+
+						<li>
+						<a href="" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> </span></a>
+						<a href="" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> </span></a>
+						
+					</li>
+
+
+				
+				  </ul>
+				</li>
+
+
+
+
+
 
 
 

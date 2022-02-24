@@ -34,6 +34,10 @@
 				</li>
 
 				<li>
+				  <a href="{{route('user.myresumepackages')}}" class="hovers"><i data-feather="star" style="color: #0828B9;"></i><span class="hovers">My Resume Packages</span></a>
+				</li>
+
+				<li>
 				  <a href="{{route('user.transactions')}}" class="hovers"><i data-feather="grid" style="color: #0828B9;"></i><span class="hovers">Transactions</span></a>
 				</li>
 							  
