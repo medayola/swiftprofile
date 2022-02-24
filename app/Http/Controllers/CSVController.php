@@ -326,7 +326,7 @@ $brints = Orders::join('order_details','order_details.detail_order_id','orders.o
             "Expires"             => "0"
         );
 
-   $columns = array('Row ID','Full Name','User Email Address','Package Registered For','Location');
+   $columns = array('Row ID','Full Name','User Email Address','Package Registered For','Order ID','Location');
 
         $callback = function() use($users, $columns) {
             $file = fopen('php://output', 'w');
@@ -338,10 +338,11 @@ $brints = Orders::join('order_details','order_details.detail_order_id','orders.o
                     $row['Location']  = $user->country_name;
                     $row['User Email Address']  = $user->email;
                     $row['Package Registered For']  = $user->p_name;
+                     $row['Order ID'] = $user->detail_order_id;
                     $row['Row ID'] = $no;
                 
 
-                fputcsv($file, array($row['Row ID'],$row['Full Name'],$row['User Email Address'],$row['Package Registered For'],$row['Location']));
+                fputcsv($file, array($row['Row ID'],$row['Full Name'],$row['User Email Address'],$row['Package Registered For'],$row['Order ID'],$row['Location']));
                 $no++;
             }
 
