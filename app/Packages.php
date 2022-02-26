@@ -35,6 +35,12 @@ class Packages extends Model
     }
 
 
+      public function total_videos()
+    {
+        return $this->hasMany('App\BrintVideo', 'b_v_p_id','package_id');
+    }
+
+
    
 
 

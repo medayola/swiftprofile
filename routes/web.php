@@ -363,6 +363,8 @@ Route::post('brint/deleteuploadfiles', ['as' => 'admin.brint.deleteuploadfiles',
 
 /////////////////////////////////////////////////////////////////////////////////////////////
 Route::post('brint/fetchbatches', ['as' => 'admin.brint.fetchbatches', 'uses' => 'AdminBrintController@fetchbatches']);
+Route::get('brint/videos/breakdown/{id}', ['as' => 'admin.brint.video.breakdown', 'uses' => 'AdminBrintController@videobreakdown']);
+Route::get('brint/videos/cohortbreakdown/{package_id}/{calender_id}', ['as' => 'admin.brint.video.cohortbreakdown', 'uses' => 'AdminBrintController@cohortbreakdown']);
 
 //Ads Controller
 Route::get('ads/view', ['as' => 'admin.ads.view', 'uses' => 'AdsController@index']);
@@ -418,6 +420,10 @@ Route::get('resume/controller/package/breakdown/{id}', ['as' => 'admin.resume.co
 
 Route::post('resume/controller/package/breakdown/list', ['as' => 'admin.resume.controller.package.breakdown.list', 'uses' => 'AdminUserResumeController@list']);
 
+//Cohort Controller
+Route::get('cohort/controller/index', ['as' => 'admin.cohort.controller.index', 'uses' => 'CohortController@index']);
+
+Route::get('cohort/controller/package/{id}', ['as' => 'admin.cohort.controller.package', 'uses' => 'CohortController@packageBreakdown']);
 
 
     });

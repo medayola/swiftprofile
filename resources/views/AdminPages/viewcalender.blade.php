@@ -43,7 +43,7 @@
                         <th>Package</th>
                         <th>Start</th>
                         <th>End</th>
-                        <th>Users</th>
+                        <th>Users & Access</th>
                         <th>Status</th>
                         <th>Action</th>
                         <th>Created At</th>
@@ -56,7 +56,7 @@
                       <th>Package </th>
                       <th>Start</th>
                       <th>End</th>
-                      <th>Users</th>
+                      <th>Users & Access</th>
                       <th>Status</th>
                       <th>Action</th>
                       <th>Created At</th>

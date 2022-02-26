@@ -30,7 +30,7 @@ class BrintVideo extends Model
 
  public function all_access()
     {
-        return $this->hasMany('App\BrintAccess', 'b_a_b_v_id' ,'brint_video_id');
+        return $this->hasMany('App\AltVideoAccess', 'b_a_a_b_v_id' ,'brint_video_id');
     }
 
 

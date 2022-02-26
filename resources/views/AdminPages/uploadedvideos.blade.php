@@ -48,7 +48,7 @@
                                                       <th>Server Name</th>
                                                       <th>Viewers</th>
                                                       <th>Ordered By</th>
-                                                      <th>Access To</th>
+                                                      <th>Alt Access</th>
                                                       
                                                       <th>Action</th>
                                                       <th></th>
@@ -64,7 +64,7 @@
                                                       <th>Server Name</th>
                                                       <th>Viewers</th>
                                                       <th>Ordered By</th>
-                                                      <th>Access To</th>
+                                                      <th>Alt Access</th>
                                                    
                                                       <th>Action</th>
                                                       <th></th>
@@ -87,7 +87,7 @@
                                                     <td>{{count($video->all_access)}} User(s)</td>
                                             
                                                     <td>
-                                                      <a href="/admin/brint/video/access/{{$video->brint_video_id}}" class="btn btn-success btn-sm">Access <i class="fa fa-lock"></i></a>
+                                                      <!-- <a href="/admin/brint/video/access/{{$video->brint_video_id}}" class="btn btn-success btn-sm">Access <i class="fa fa-lock"></i></a> -->
                                                        <a href="/admin/brint/video/alt/access/{{$video->brint_video_id}}" class="btn btn-primary btn-sm">Alt Access <i class="fa fa-lock"></i></a>
                                                     </td>
                                                     <td><a href="/admin/brint/videofileupload/edit/{{$video->brint_video_id}}" class="btn btn-primary btn-icon btn-sm"><i class="fa fa-pencil"></i></a></td>

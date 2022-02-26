@@ -27,6 +27,12 @@ class Calender extends Model
     }
 
 
+  public function videos()
+    {
+        return $this->hasMany('App\BrintVideo', 'b_v_calender_id' ,'calender_id');
+    }
+
+
 
 
 
