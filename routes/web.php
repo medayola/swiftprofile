@@ -425,6 +425,14 @@ Route::get('cohort/controller/index', ['as' => 'admin.cohort.controller.index', 
 
 Route::get('cohort/controller/package/{id}', ['as' => 'admin.cohort.controller.package', 'uses' => 'CohortController@packageBreakdown']);
 
+Route::get('cohort/controller/create/packageCohort/{id}', ['as' => 'admin.cohort.controller.create.packageCohort', 'uses' => 'CohortController@createpackageCohort']);
+
+Route::get('cohort/controller/package/registeredusers/{package_id}/{cohort_id}', ['as' => 'admin.cohort.controller.package.registeredusers', 'uses' => 'CohortController@registeredusers']);
+
+
+
+
+
 
     });
 

@@ -61,4 +61,47 @@ class CohortController extends Controller
    }
 
 
+
+
+
+public function createpackageCohort($package_id){
+
+    $package = Packages::find($package_id);
+
+    $title = 'Create '.$package->p_name." Cohort";
+
+    $packages = Packages::where('p_cat_id', 1)->where('package_id',$package_id)->get();
+    return view('AdminPages.cohort.createpackageCohort')->with(['title'=>$title, 'packages'=>$packages,'package'=>$package]);
+
+}
+
+
+
+
+public function registeredusers($package_id,$cohort_id){
+
+      $package = Packages::find($package_id);
+
+    $title = $package->p_name." Registered Users";
+
+    $cohorts = Calender::where('c_p_id',$package_id)->where('calender_id',$cohort_id)->orderBy('batch_name','ASC')->get();
+    $payments = PaymentSystem::orderBy('country_name','ASC')->get();
+    $calender = Calender::find($cohort_id);
+
+    return view('AdminPages.cohort.registeredusers')->with(['title'=>$title,'package'=>$package,'cohorts'=>$cohorts,'payments'=>$payments,'calender'=>$calender]); 
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
 }

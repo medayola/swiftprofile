@@ -74,7 +74,7 @@
                         <td>{{$cal->p_name}}</td>
                         <td>{{$cal->starting_date}}</td>
                         <td>{{$cal->ending_date}}</td>
-                        <td><a href="reg/{{$cal->calender_id}}" class="btn btn-primary btn-sm" target="_blank">{{count($cal->group)}} view</a> @if($cal->access == 0)
+                        <td><!-- <a href="reg/{{$cal->calender_id}}" class="btn btn-primary btn-sm" target="_blank">{{count($cal->group)}} view</a> --> <a href="/admin/cohort/controller/package/registeredusers/{{$cal->package_id}}/{{$cal->calender_id}}" class="btn btn-primary btn-sm" target="_blank">{{count($cal->group)}} view</a>@if($cal->access == 0)
                           <button class="btn btn-success btn-sm" id="access" data-id="{{$cal->calender_id}}" data-type="grant">Grant <i class="fa fa-lock"></i></button>
                           @else 
                           <button class="btn btn-danger btn-sm" id="access" data-id="{{$cal->calender_id}}" data-type="decline">Decline <i class="fa fa-lock"></i></button>

@@ -14,6 +14,10 @@
        <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="#"><i class="mdi mdi-home-outline"></i></a></li>
         <li class="breadcrumb-item" aria-current="page">{{$package->p_name}}</li>
+
+        <li class="breadcrumb-item" aria-current="page"><a href="/admin/cohort/controller/create/packageCohort/{{$package->package_id}}">Create</a></li>
+
+        
       
       </ol>
     </nav>
@@ -33,6 +37,7 @@
   						</div> -->
   						<div class="box-body">
 
+                
 
                 <div class="table-responsive">
                   <table class="table table-centered table-nowrap table-hover table-stripped" id="table_datatable">
@@ -74,7 +79,7 @@
              
                         <td>{{$cal->starting_date}}</td>
                         <td>{{$cal->ending_date}}</td>
-                        <td><a href="/admin/calender/reg/{{$cal->calender_id}}" class="btn btn-primary btn-sm" target="_blank">{{count($cal->group)}} view</a> @if($cal->access == 0)
+                        <td><a href="/admin/cohort/controller/package/registeredusers/{{$cal->package_id}}/{{$cal->calender_id}}" class="btn btn-primary btn-sm" target="_blank">{{count($cal->group)}} view</a> @if($cal->access == 0)
                           <button class="btn btn-success btn-sm" id="access" data-id="{{$cal->calender_id}}" data-type="grant">Grant <i class="fa fa-lock"></i></button>
                           @else 
                           <button class="btn btn-danger btn-sm" id="access" data-id="{{$cal->calender_id}}" data-type="decline">Decline <i class="fa fa-lock"></i></button>
