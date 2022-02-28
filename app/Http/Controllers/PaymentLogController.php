@@ -19,6 +19,12 @@ class PaymentLogController extends Controller
 
     	$title = "Payment Logs";
 
+ //             $brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_symbol')->where('detail_cat_id',1)->with(['usercohort'=> function ($query){ 
+
+ //  $query->join('calender','calender_id', 'b_calender_id');
+
+ // }])->get();
+
       $logs = Transactions::join('users','tran_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->join('orders','orders.order_unique_id','tran_order_id')->groupBy('tran_order_id')->select(DB::raw('SUM(transactions.amount) As total_amount_paid'),DB::raw('COUNT(transactions.tran_order_id) As payment_count'),'tran_order_id','name','id','payment_status','payment_symbol','order_unique_id')->orderBy('order_id', 'DESC')->get();
 
     	 return view('AdminPages.paymentlogs')->with(['logs'=>$logs,'title'=>$title]);

@@ -43,7 +43,7 @@
 
 
 
-
+<a href="{{route('admin.csv.AllBrintPaymentRecord')}}" class="btn btn-primary btn-sm">Export Brint Payment Record</a>
 <div class="table-responsive">
   
 

@@ -422,6 +422,75 @@ $brints = Orders::join('order_details','order_details.detail_order_id','orders.o
 
 
 
+public function AllBrintPaymentRecord(){
+
+
+         $fileName = 'BrintpaymentRecord.csv';
+
+$brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->join('users','detail_user_id', 'users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id','name','id','payment_system.country_name','email','total_amount','payment_code','p_name')->where('detail_cat_id',1)->with(['usercohort'=> function ($query){ 
+
+  $query->join('calender','calender_id', 'b_calender_id');
+
+ }])->get();
+
+   $headers = array(
+            "Content-type"        => "text/csv",
+            "Content-Disposition" => "attachment; filename=$fileName",
+            "Pragma"              => "no-cache",
+            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+            "Expires"             => "0"
+        );
+
+   $columns = array('Row ID','UserName','User Email Address','Location','Package Name','Cohort','Total Amount','Payment Status','Balance');
+
+        $callback = function() use($brints, $columns) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, $columns);
+
+            $no = 1;
+                  foreach ($brints as $brint) {
+                    $row['UserName']  = $brint->name;
+                    $row['Location']  = $brint->country_name;
+                    $row['User Email Address']  = $brint->email;
+                    $row['Row ID'] = $no;
+                    $row['Package Name'] = $brint->p_name;
+                     if ($brint->usercohort == null) {
+                        $cohort = $row['Cohort']  = 'No Setup';
+                    }else{
+                        $cohort = $row['Cohort']  = $brint->usercohort->batch_name;
+                    }
+                    $row['Total Amount'] = $brint->payment_code.' '.number_format($brint->total_amount);
+                    $row['Payment Status'] = $brint->payment_status;
+        if ($brint->payment_status == 'half') {
+            $balance = $row['Balance']  = $brint->payment_code.' '.number_format($brint->total_amount/2);
+        }else if ($brint->payment_status == 'first payment') {
+    $balance = $row['Balance']  = $brint->payment_code.' '.number_format($brint->total_amount/2);
+        }else if ($brint->payment_status == 'second payment') {
+  $fifty = (50/100) * $brint->total_amount;
+  $three = (50/100) * $fifty;
+   $balance = $row['Balance']  = $brint->payment_code.' '.number_format($three);
+        }else{
+        $balance = $row['Balance']  = 'Full Payment';
+        
+        }
+
+                 
+    fputcsv($file, array($row['Row ID'],$row['UserName'],$row['User Email Address'],$row['Location'],$row['Package Name'],$cohort,$row['Total Amount'],$row['Payment Status'],$balance));
+                $no++;
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+
+}
+
+
+
+
+
+
 
 
 
