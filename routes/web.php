@@ -431,6 +431,11 @@ Route::get('cohort/controller/create/packageCohort/{id}', ['as' => 'admin.cohort
 Route::get('cohort/controller/package/registeredusers/{package_id}/{cohort_id}', ['as' => 'admin.cohort.controller.package.registeredusers', 'uses' => 'CohortController@registeredusers']);
 
 
+//AdminPlacement
+
+Route::get('placement/index', ['as' => 'admin.placement.index', 'uses' => 'AdminPlacementController@index']);
+
+
 
 
 
