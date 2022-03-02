@@ -9,6 +9,7 @@ use App\User;
 use App\Placement;
 use App\Mail\PlacementMail;
 use File;
+use Storage;
 
 class UserPlacementController extends Controller
 {
@@ -58,10 +59,12 @@ public function create(Request $request){
 
     $unique_code = 'SPP'.''.auth()->user()->id.''.$total_count_new;
 
-  $doc = $request->file('cv');
-  $ext = $doc->getClientOriginalExtension();
-  $new_name = date('YmD').'SP_PK_CV'.date('YmD').'Doc'.rand().'.'.$ext;
+  // $doc = $request->file('cv');
+  // $ext = $doc->getClientOriginalExtension();
+  // $new_name = date('YmD').'SP_PK_CV'.date('YmD').'Doc'.rand().'.'.$ext;
 
+    $path = Storage::disk('s3')->put('CV_PLACEMENT_BY_USER', $request->file('cv'));
+    $path = Storage::disk('s3')->url($path);
 
 
 	
@@ -76,11 +79,11 @@ public function create(Request $request){
 			$new->second_name = $request->second_name;
 			$new->school_name = $request->school_name;
 			$new->course = $request->course;
-			$new->placement_status = $new_name;
+			$new->cv = $path;
 			$new->placement_status = 'pending';
 			
 			if ($new->save()) {
-				$doc->move('assets/fileupload', $new_name);
+				//$doc->move('assets/fileupload', $new_name);
 		Mail::to(auth()->user()->email, auth()->user()->name)->send(new PlacementMail($request->first_name, 'user'));
 		Mail::to('hello@swiftprofile.com','SwiftProfile')->send(new PlacementMail($request->first_name, 'admin'));
 		//support@swiftprofile.com

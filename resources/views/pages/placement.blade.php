@@ -42,15 +42,6 @@
                         
 <form id="submit_application_form" method="POST" enctype="multipart/form-data" >
 
-<!--  <div class="row">
-     <div class="col-md-6">
-  
-     </div>
-     <div class="col-md-6">
-    
-     </div>
- </div> -->
-
    <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #000;">First Name <i class="fa fa-info-circle" style="color: red;"></i></label>
     <input type="text" name="first_name" id="first_name" class="form-control" placeholder="First Name" >
@@ -147,7 +138,7 @@ swal("Last Name!", "Field is Required", "info");
 swal("School Name!", "Field is Required", "info");
   }else if (course == '') {
 swal("Course!", "Field is Required", "info");
-  }else if (Upload your CV == '') {
+  }else if (cv == '') {
 swal("Cv!", "Field is Required", "info");
   }else{
 
