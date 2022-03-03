@@ -97,6 +97,15 @@ $total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where(
             return redirect('/user/checkout');
   }
 
+
+  if ($request->payment_status == 'half' AND $new_total_amount < 350) {
+
+    Session::flash('error', 'Sorry part payment apply only to payment of '.$symbol.'350 and above Thanks!');
+          
+            return redirect('/user/checkout');
+  }
+
+
   $half = $new_total_amount / 2;
   $first_payment = (50/100) * $new_total_amount;
 
