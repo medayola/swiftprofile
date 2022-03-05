@@ -316,7 +316,9 @@ public function mybrintvideos(){
 
      $regs = Orders::where('order_user_id',auth()->user()->id)->join('brint_reg','b_order_id','order_unique_id')->join('calender','calender_id','b_calender_id')->join('brint_videos','b_v_calender_id','calender_id')->join('packages', 'package_id','=','c_p_id')->join('category', 'category_id','=','p_cat_id')->orderBy('brint_reg_id','ASC')->get();
 
-   return view('pages.mybrintvideos')->with(['videos'=>$videos,'title'=>$title,'regs'=>$regs]);
+     $count_videos = BrintVideo::count();
+
+   return view('pages.mybrintvideos')->with(['videos'=>$videos,'title'=>$title,'regs'=>$regs,'count_videos'=>$count_videos]);
 }
 
 

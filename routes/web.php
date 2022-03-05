@@ -329,6 +329,10 @@ Route::get('brint/uploadedvideos', ['as' => 'admin.brint.uploadedvideos', 'uses'
 Route::get('brint/video/access/{video_id}', ['as' => 'admin.brint.video.access', 'uses' => 'AdminBrintController@videoAccess']);
 Route::post('brint/access', ['as' => 'admin.brint.access', 'uses' => 'AdminBrintController@access']);
 Route::get('brint/video/alt/access/{video_id}', ['as' => 'admin.brint.video.alt.access', 'uses' => 'AdminBrintController@altVideoAccess']);
+
+Route::post('brint/video/alt/access/list', ['as' => 'admin.brint.video.alt.access.list', 'uses' => 'AdminBrintController@altVideoAccessList']);
+
+
 Route::post('brint/altaccess', ['as' => 'admin.brint.altaccess', 'uses' => 'AdminBrintController@altaccess']);
 
 Route::get('brint/videoupload/edit/{video_id}', ['as' => 'admin.brint.videoupload.edit', 'uses' => 'AdminBrintController@edit']);

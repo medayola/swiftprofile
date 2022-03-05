@@ -218,7 +218,11 @@ function addCommas(nStr){
 //   Export();
 // });
 
-List();
+var cohort = $('#cohort').val();
+    var payment = $('#payment').val();
+    var country = $('#country').val();
+
+ List(cohort,payment,country);
 
 function List(cohort="",payment="",country=""){
 var package_id = $('#package_id').val();

@@ -281,6 +281,30 @@ return view('AdminPages.altvideoaccess')->with(['title'=>$title,'video'=>$video,
 
 
 
+public function altVideoAccessList(Request $request){
+
+	if ($request->ajax()) {
+		
+
+		$video = BrintVideo::find($request->video_id);
+		$package = Packages::find($video->b_v_p_id);
+		$category = Category::find($package->p_cat_id);
+		$p_id = $package->package_id;
+		$v_id = $video->brint_video_id;
+		$users = User::with(['alt_access'=> function ($query) use ($p_id,$v_id) { 
+
+  $query->where('b_a_a_p_id',$p_id)->where('b_a_a_b_v_id',$v_id); 
+
+ }])->get();
+
+		return response($users);
+
+	}
+}
+
+
+
+
 
 
 public function altaccess(Request $request){

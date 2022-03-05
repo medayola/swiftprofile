@@ -36,7 +36,8 @@
 
 
 
-
+<input type="hidden" name="video_id" id="video_id" value="{{$v_id}}">
+<input type="hidden" name="package_id" id="package_id" value="{{$package->package_id}}">
 <div class="table-responsive">
   <table class="table table-centered table-nowrap table-hover table-stripped" id="coupons_datatable">
     <thead>
@@ -59,36 +60,8 @@
                                                       <th>Action</th>
                                                 </tfoot>
                                                 
-                                                <tbody>
-                                                  <?php $no = 1;?>
-                                                  @foreach($users as $video)
-
-                                                  <tr>
-
-                                                    <td>{{$no}}</td>
-                                                    <td>{{$video->name}} @if(count($video->alt_access) == 0)
-                                                        <button class="btn btn-danger btn-sm btn-icon"><i class="fa fa-times"></i></button>
-                                                      @else
-
-                                                      <button class="btn btn-success btn-sm btn-icon"><i class="fa fa-check"></i></button>
-                                                      @endif</td>
-                                                   
-                                                    <td>{{$video->email}}</td>
-                                                   
-                                                    <td>
-
-                                                      @if(count($video->alt_access) == 0)
-                                                      <button class="btn btn-success btn-sm" id="access" data-package="{{$package->package_id}}" data-user="{{$video->id}}" data-video="{{$v_id}}" data-type="grant">Grant Access</button>
-                                                      @else
-                                                       <button class="btn btn-danger btn-sm" id="access" data-package="{{$package->package_id}}" data-user="{{$video->id}}" data-video="{{$v_id}}" data-type="decline">Decline Access</button>
-
-                                                      @endif
-                                                    
-
-                                                  </tr>
-
-                                                  <?php $no++;?>
-                                                  @endforeach
+                                                <tbody id="list">
+                                                  
                                     
                                                 </tbody>
 
@@ -114,9 +87,10 @@
 	
 	$(document).ready(function(){
 
+    List();
+
 var _tokens = $('input[name=_token]').val();
 
-$('#coupons_datatable').DataTable();
 
 
 
@@ -130,17 +104,17 @@ $('body').delegate('#access', 'click', function(){
   var user = $(this).data('user');
   
 
-  swal({
-      title: "Are you sure?",
-      text:"",
-      icon: "warning",
-      buttons: [
-        'No, cancel it!',
-        'Yes, I am sure!'
-      ],
-      dangerMode: true,
-    }).then(function(isConfirm) {
-      if (isConfirm) {
+  // swal({
+  //     title: "Are you sure?",
+  //     text:"",
+  //     icon: "warning",
+  //     buttons: [
+  //       'No, cancel it!',
+  //       'Yes, I am sure!'
+  //     ],
+  //     dangerMode: true,
+  //   }).then(function(isConfirm) {
+  //     if (isConfirm) {
 
          
 
@@ -155,9 +129,11 @@ $('body').delegate('#access', 'click', function(){
 
            if (data == 'success') {
 
-    swal("Success!", "Updated Successfully", "success");
+    // swal("Success!", "Updated Successfully", "success");
 
-    window.location.reload();
+    // window.location.reload();
+
+    List();
   
    }else{
 
@@ -171,10 +147,10 @@ $('body').delegate('#access', 'click', function(){
          })
 
       
-      } else {
-        swal("Cancelled", "No data was sent to database" ,"info");
-      }
-    })
+    //   } else {
+    //     swal("Cancelled", "No data was sent to database" ,"info");
+    //   }
+    // })
 
 
 
@@ -182,6 +158,56 @@ $('body').delegate('#access', 'click', function(){
 
 
 });
+
+
+
+
+
+function List(){
+
+  var video_id = $('#video_id').val();
+var package_id = $('#package_id').val();
+
+         $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.brint.video.alt.access.list')}}",
+        method:"POST",
+        data:{video_id:video_id,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+    $('#list').empty();
+    if (data == '') {
+      $('#list').html("NO RECORD FOUND!!!");
+    }else{
+      var no = 1;
+       $.each(data, function(i, value){
+
+        if (value.alt_access.length == 0) {
+          var icon = value.name+' <button class="btn btn-danger btn-sm btn-icon"><i class="fa fa-times"></i></button>';
+          var button = '<button class="btn btn-success btn-sm" id="access" data-package="'+package_id+'" data-user="'+value.id+'" data-video="'+video_id+'" data-type="grant">Grant Access</button>';
+        }else{
+          var icon = value.name+' <button class="btn btn-success btn-sm btn-icon"><i class="fa fa-check"></i></button>';
+          var button = '<button class="btn btn-danger btn-sm" id="access" data-package="'+package_id+'" data-user="'+value.id+'" data-video="'+video_id+'" data-type="decline">Decline Access</button>';
+        }
+
+        var list = '<tr><td>'+no+'</td><td>'+icon+'</td><td>'+value.email+'</td><td>'+button+'</td></tr>';
+          $('#list').append(list);
+  no++; 
+});
+
+       $('#coupons_datatable').DataTable();
+
+
+    }
+
+
+
+          }
+        
+         })
+
+}
 
 
 

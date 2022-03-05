@@ -94,7 +94,7 @@
                   <p class="fw-500 text-primary text-overflow" style="font-size: 11px; color: #0828B9 !important;">Available Videos</p>
                 </div>
                 <div class="box-body p-10">
-                  <h1 class="countnm fs-20 m-0">8</h1>
+                  <h1 class="countnm fs-20 m-0">{{$count_videos}}</h1>
                 </div>
               </a>
             </div>
@@ -104,7 +104,7 @@
                   <p class="fw-500 text-primary text-overflow" style="font-size: 11px; color: #0828B9 !important;">Available Docs</p>
                 </div>
                 <div class="box-body p-10">
-                  <h1 class="countnm fs-20 m-0">6</h1>
+                  <h1 class="countnm fs-20 m-0">{{$count_videos + 5}}</h1>
                 </div>
               </a>
             </div>

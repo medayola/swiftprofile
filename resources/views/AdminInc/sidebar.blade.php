@@ -145,11 +145,11 @@
 					</span>
 				  </a>
 				  <ul class="treeview-menu">
-					<!-- <li>
-						<a href="{{route('admin.brint.videoupload')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Upload Video Link</span></a>
-						<a href="{{route('admin.brint.videoupload')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Upload Video Link</span></a>
+					<li>
+						<a href="{{route('admin.brint.videoupload')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Alt Video Uploader</span></a>
+						<a href="{{route('admin.brint.videoupload')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Alt Video Uploader</span></a>
 						
-					</li> -->
+					</li>
 
 					<li>
 						<a href="{{route('admin.brint.videoupload.file')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Upload Video File</span></a>
