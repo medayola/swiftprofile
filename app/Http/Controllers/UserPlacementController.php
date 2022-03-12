@@ -81,6 +81,9 @@ public function create(Request $request){
 			$new->course = $request->course;
 			$new->cv = $path;
 			$new->placement_status = 'pending';
+			$new->amount = '1800';
+			$new->paid = '0';
+			$new->payment_status = 'pending';
 			
 			if ($new->save()) {
 				//$doc->move('assets/fileupload', $new_name);
@@ -98,6 +101,122 @@ public function create(Request $request){
 
 
 	}
+}
+
+
+
+
+public function payment($id){
+
+	$title = "Placement First Payment";
+
+	$placements = Placement::where('unique_code',$id)->get();
+
+	foreach ($placements as $key) {
+		$placement_id = $key->placement_id;
+	}
+
+	$placement = Placement::find($placement_id);
+
+
+	return view('pages.placementInc.payment')->with(['title'=>$title,'placement'=>$placement]);
+
+}
+
+
+
+
+public function payment2($id){
+
+	$title = "Placement Second Payment";
+
+	$placements = Placement::where('unique_code',$id)->get();
+
+	foreach ($placements as $key) {
+		$placement_id = $key->placement_id;
+	}
+
+	$placement = Placement::find($placement_id);
+
+
+	return view('pages.placementInc.payment2')->with(['title'=>$title,'placement'=>$placement]);
+
+}
+
+
+
+public function payment3($id){
+
+	$title = "Placement Third Payment";
+
+	$placements = Placement::where('unique_code',$id)->get();
+
+	foreach ($placements as $key) {
+		$placement_id = $key->placement_id;
+	}
+
+	$placement = Placement::find($placement_id);
+
+
+	return view('pages.placementInc.payment3')->with(['title'=>$title,'placement'=>$placement]);
+
+}
+
+
+
+public function payment4($id){
+
+	$title = "Placement Fourth Payment";
+
+	$placements = Placement::where('unique_code',$id)->get();
+
+	foreach ($placements as $key) {
+		$placement_id = $key->placement_id;
+	}
+
+	$placement = Placement::find($placement_id);
+
+
+	return view('pages.placementInc.payment4')->with(['title'=>$title,'placement'=>$placement]);
+
+}
+
+
+
+public function payment5($id){
+
+	$title = "Placement Fifth Payment";
+
+	$placements = Placement::where('unique_code',$id)->get();
+
+	foreach ($placements as $key) {
+		$placement_id = $key->placement_id;
+	}
+
+	$placement = Placement::find($placement_id);
+
+
+	return view('pages.placementInc.payment5')->with(['title'=>$title,'placement'=>$placement]);
+
+}
+
+
+
+public function details($id){
+
+	$title = "Placement Details";
+
+	$placements = Placement::where('unique_code',$id)->get();
+
+	foreach ($placements as $key) {
+		$placement_id = $key->placement_id;
+	}
+
+	$placement = Placement::find($placement_id);
+
+
+	return view('pages.placementInc.details')->with(['title'=>$title,'placement'=>$placement]);
+
 }
 
 

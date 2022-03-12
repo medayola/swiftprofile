@@ -19,7 +19,7 @@ class UserSurveyFormController extends Controller
 
     	$title = $link;
 
-     $details = SurveyForm::join('calender','calender_id','cohort_id')->join('brint_reg', 'brint_reg.b_calender_id', 'calender_id')->join('orders','orders.order_unique_id', 'brint_reg.b_order_id')->join('users','users.id','order_user_id')->join('packages','b_p_id','package_id')->where('url_link',$link)->take(1)->get();
+      $details = SurveyForm::join('calender','calender_id','cohort_id')->join('brint_reg', 'brint_reg.b_calender_id', 'calender_id')->join('orders','orders.order_unique_id', 'brint_reg.b_order_id')->join('users','users.id','user_id')->join('packages','b_p_id','package_id')->where('url_link',$link)->take(1)->get();
 
     	return view('surveyform.index')->with(['title'=>$title, 'details'=>$details]);
 

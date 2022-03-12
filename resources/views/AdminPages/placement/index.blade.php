@@ -79,28 +79,8 @@
                                                     </tr>
                                                 </tfoot>
                                                 
-                                                <tbody>
-                                                  <?php $no = 1;?>
-                                                  @foreach($placements as $pla)
-
-                                                  <tr style="font-size: 12px;">
-                                                    <td>{{$no}}</td>
-                                                    <td>{{$pla->email}}</td>
-                                                      <td>{{$pla->first_name}}</td>
-                                                      <td>{{$pla->second_name}}</td>
-                                                      <td>{{$pla->school_name}}</td>
-                                                      <td>{{$pla->course}}</td>
-                                                      <td><a href="{{$pla->cv}}" class="btn btn-primary btn-sm btn-icon" target="_blank"><i class="fa fa-eye"></i></a></td>
-                                                      <td> @if($pla->placement_status == 'pending') <span class="badge badge-warning">Pending</span>@else @endif </td>
-                                                      <td>{{$pla->created_at}}</td>
-                                                     
-                                                  
-                                                  </tr>
-                                                 
-
-                                                  <?php $no++;?>
-                                                  @endforeach
-                                    
+                                                <tbody id="list">
+                                                
                                                 </tbody>
 
                                             </table>
@@ -162,12 +142,84 @@
 
 var _tokens = $('input[name=_token]').val();
 
-$('#orders_datatable').DataTable();
+
 
 // $('#click').click(function(){
 //   Export();
 // });
 
+List();
+
+
+function List(){
+
+     $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.placement.list')}}",
+        method:"POST",
+        data:{_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+    $('#list').empty();
+
+    if (data == '') {
+
+    }else{
+      var no = 1;
+      $.each(data, function(i, value){
+        var cv = '<a href="'+value.cv+'" class="btn btn-primary btn-sm btn-icon" target="_blank"><i class="fa fa-eye"></i></a>';
+
+        if (value.placement_status == 'pending') {
+          var placement_status = '<button class="btn btn-success btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="approval_btn">Approve</button>';
+        }else{
+          var placement_status = '<a href="" class="btn btn-primary btn-sm">Details</a>';
+        }
+
+var list = '<tr><td>'+no+'</td><td>'+value.email+'</td><td>'+value.first_name+'</td><td>'+value.second_name+'</td><td>'+value.school_name+'</td><td>'+value.course+'</td><td>'+cv+'</td><td>'+placement_status+'</td><td>'+value.created_at+'</td></tr>';
+$('#list').append(list);
+ no++;
+      });
+
+      $('#orders_datatable').DataTable();
+
+    }
+
+          }
+        
+         })
+
+}
+
+
+
+
+$('body').delegate('#approval_btn','click',function(e){
+
+  var id = $(this).data('id');
+  var user = $(this).data('user');
+
+  $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.placement.approval')}}",
+        method:"POST",
+        data:{id:id,user:user,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    if (data == 1) {
+List();
+    }else{
+ swal("Error!", data, "error");
+    }
+
+          }
+        
+         })
+
+
+});
 
 
 

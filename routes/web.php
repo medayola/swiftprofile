@@ -179,6 +179,12 @@ Route::get('/user/brint/watch/{name}/{video_id}/{order_id}', ['as' => 'user.brin
 Route::post('/user/placement/create', ['as' => 'user.placement.create', 'uses' => 'UserPlacementController@create']);
 Route::get('/user/placement/view', ['as' => 'user.placement.view', 'uses' => 'UserPlacementController@index']);
 Route::get('/user/placement/index', ['as' => 'user.placement.index', 'uses' => 'UserPlacementController@indexCreate']);
+Route::get('/user/placement/payment/{id}', ['as' => 'user.placement.payment', 'uses' => 'UserPlacementController@payment']);
+Route::get('/user/placement/payment2/{id}', ['as' => 'user.placement.payment2', 'uses' => 'UserPlacementController@payment2']);
+Route::get('/user/placement/payment3/{id}', ['as' => 'user.placement.payment3', 'uses' => 'UserPlacementController@payment3']);
+Route::get('/user/placement/payment4/{id}', ['as' => 'user.placement.payment4', 'uses' => 'UserPlacementController@payment4']);
+Route::get('/user/placement/payment5/{id}', ['as' => 'user.placement.payment5', 'uses' => 'UserPlacementController@payment5']);
+Route::get('/user/placement/details/{id}', ['as' => 'user.placement.details', 'uses' => 'UserPlacementController@details']);
 
 
 //Mybrintpackages
@@ -193,6 +199,29 @@ Route::get('/user/myresumepackages', ['as' => 'user.myresumepackages', 'uses' =>
 
 
 
+//placement Payment One
+    Route::post('/user/placement/paypal', ['as' => 'user.placement.paypal', 'uses' => 'UserPlacementPaymentOneController@paypal']);
+    Route::get('/user/placement/status', ['as' => 'user.placement.status', 'uses' => 'UserPlacementPaymentOneController@getPaymentStatus']);
+
+
+//placement Payment Two
+    Route::post('/user/placement2/paypal', ['as' => 'user.placement2.paypal', 'uses' => 'UserPlacementPaymentTwoController@paypal']);
+    Route::get('/user/placement2/status', ['as' => 'user.placement2.status', 'uses' => 'UserPlacementPaymentTwoController@getPaymentStatus']); 
+
+
+//placement Payment Third
+    Route::post('/user/placement3/paypal', ['as' => 'user.placement3.paypal', 'uses' => 'UserPlacementPaymentThirdController@paypal']);
+    Route::get('/user/placement3/status', ['as' => 'user.placement3.status', 'uses' => 'UserPlacementPaymentThirdController@getPaymentStatus']);        
+
+
+//placement Payment Fourth
+    Route::post('/user/placement4/paypal', ['as' => 'user.placement4.paypal', 'uses' => 'UserPlacementPaymentFourthController@paypal']);
+    Route::get('/user/placement4/status', ['as' => 'user.placement4.status', 'uses' => 'UserPlacementPaymentFourthController@getPaymentStatus']);        
+
+
+//placement Payment Fifth
+    Route::post('/user/placement5/paypal', ['as' => 'user.placement5.paypal', 'uses' => 'UserPlacementPaymentFifthController@paypal']);
+    Route::get('/user/placement5/status', ['as' => 'user.placement5.status', 'uses' => 'UserPlacementPaymentFifthController@getPaymentStatus']);        
 
 
 
@@ -438,6 +467,8 @@ Route::get('cohort/controller/package/registeredusers/{package_id}/{cohort_id}',
 //AdminPlacement
 
 Route::get('placement/index', ['as' => 'admin.placement.index', 'uses' => 'AdminPlacementController@index']);
+Route::post('placement/list', ['as' => 'admin.placement.list', 'uses' => 'AdminPlacementController@list']);
+Route::post('placement/approval', ['as' => 'admin.placement.approval', 'uses' => 'AdminPlacementController@approval']);
 
 
 

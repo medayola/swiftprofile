@@ -49,26 +49,28 @@
               <thead>
                 <tr>
                   <th style="font-size: 10px;">#</th>
-                  <th style="font-size: 10px;">First Name</th>
+                  <th style="font-size: 10px;">Status</th>
+                  <th style="font-size: 10px;">Payment Status</th>
+                  <th style="font-size: 10px;">Placement ID</th>
+                  <th style="font-size: 10px;">Amount Paid</th>
+                  <th style="font-size: 10px;">Total Amount</th>
+        <!--           <th style="font-size: 10px;">First Name</th>
 
                   <th style="font-size: 10px;">Second Name</th>
                   <th style="font-size: 10px;">School Name</th>
-                  <th style="font-size: 10px;">Course</th>
+                  <th style="font-size: 10px;">Course</th> -->
                 <!--   <th>Selected</th> -->
-                  <th style="font-size: 10px;">Status</th>
+                  
                
                 </tr>
               </thead>
               <tfoot>
                 <th style="font-size: 10px;">#</th>
-                  <th style="font-size: 10px;">First Name</th>
-
-                  <th style="font-size: 10px;">Second Name</th>
-                  <th style="font-size: 10px;">School Name</th>
-                  <th style="font-size: 10px;">Course</th>
-
-                <!--   <th>Selected</th> -->
                   <th style="font-size: 10px;">Status</th>
+                  <th style="font-size: 10px;">Payment Status</th>
+                  <th style="font-size: 10px;">Placement ID</th>
+                  <th style="font-size: 10px;">Amount Paid</th>
+                  <th style="font-size: 10px;">Total Amount</th>
              </tfoot>
 
              <tbody>
@@ -77,13 +79,18 @@
 
               <tr>
                 <td>{{$no}}</td>
-                <td>{{$placement->first_name}}</td>
-                <td>{{$placement->second_name}}</td>
-                <td>{{$placement->school_name}}</td>
-                <td>{{$placement->course}}</td>
-                <td>
-                  @if($placement->placement_status == 'pending') <span class="badge badge-warning">Pending</span>@else @endif 
+                 <td>
+                  @if($placement->placement_status == 'pending') <span class="badge badge-warning">Pending</span>@elseif($placement->placement_status == 'approved' AND $placement->paid == '0') <a href="/user/placement/payment/{{$placement->unique_code}}" class="btn btn-success btn-sm">Pay</a> @else  <a href="/user/placement/details/{{$placement->unique_code}}" class="btn btn-primary btn-sm">Details</a>@endif 
                 </td>
+                 <td>
+                  @if($placement->payment_status == 'pending' AND $placement->placement_status == 'approved') <a href="/user/placement/payment/{{$placement->unique_code}}" class="btn btn-success btn-sm">Pay</a> @elseif($placement->payment_status == 'pending' AND $placement->placement_status == 'pending') <span class="badge badge-warning">Pending</span> @elseif($placement->payment_status == 'FPP' ) <a href="/user/placement/payment2/{{$placement->unique_code}}" class="btn btn-success btn-sm">Proceed with second payment</a> @elseif($placement->payment_status == 'PSP' ) <a href="/user/placement/payment3/{{$placement->unique_code}}" class="btn btn-success btn-sm">Proceed with third payment</a> @elseif($placement->payment_status == 'PTP' ) <a href="/user/placement/payment4/{{$placement->unique_code}}" class="btn btn-success btn-sm">Proceed with fourth payment</a> @elseif($placement->payment_status == 'PFP' ) <a href="/user/placement/payment5/{{$placement->unique_code}}" class="btn btn-success btn-sm">Balance Up</a> @else <span class="badge badge-primary">Full Payment</span> @endif 
+                </td>
+                <td>{{$placement->unique_code}}</td>
+                <td>£{{number_format($placement->paid)}}</td>
+                <td>£{{number_format($placement->amount)}}</td>
+                
+      
+              
       
                
 

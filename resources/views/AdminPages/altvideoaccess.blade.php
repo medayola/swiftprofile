@@ -136,7 +136,7 @@ $('body').delegate('#access', 'click', function(){
     List();
   
    }else{
-
+//List();
     swal("Error!", data, "error");
 
    }
@@ -177,9 +177,11 @@ var package_id = $('#package_id').val();
 
     //console.log(data);
     $('#list').empty();
+
     if (data == '') {
       $('#list').html("NO RECORD FOUND!!!");
     }else{
+
       var no = 1;
        $.each(data, function(i, value){
 
@@ -193,7 +195,8 @@ var package_id = $('#package_id').val();
 
         var list = '<tr><td>'+no+'</td><td>'+icon+'</td><td>'+value.email+'</td><td>'+button+'</td></tr>';
           $('#list').append(list);
-  no++; 
+  no++;
+
 });
 
        $('#coupons_datatable').DataTable();
@@ -201,9 +204,11 @@ var package_id = $('#package_id').val();
 
     }
 
+    $('#coupons_datatable').DataTable();
 
 
-          }
+
+    }
         
          })
 
