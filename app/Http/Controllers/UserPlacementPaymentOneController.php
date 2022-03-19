@@ -31,7 +31,7 @@ use App\Admin;
 use App\User;
 use App\ReferralBonus;
 use App\Mail\OrderMail;
-use App\Mail\BalanceMail;
+use App\Mail\PlacementPaymentMail;
 use DB;
 use App\FileUpload;
 use File;
@@ -84,7 +84,7 @@ class UserPlacementPaymentOneController extends Controller
     }
 
 	$placement = Placement::find($request->placement_id);
-	$amount = (20/100) * $placement->amount;
+	$amount = (25/100) * $placement->amount;
 
   $char = (2.90/100) * $amount + 0.50;
   $charge = ceil($char);
@@ -194,10 +194,10 @@ class UserPlacementPaymentOneController extends Controller
  //////////////////////////////////////
 
  ////////////////////////////////////////////////////////
-  Mail::to(auth()->user()->email, auth()->user()->name)->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'user'));
+  Mail::to(auth()->user()->email, auth()->user()->name)->send(new PlacementPaymentMail(auth()->user()->name,$placement->unique_code,$amount,'FPP', 'user'));
 
   
-    Mail::to('hello@swiftprofile.com', 'Admin')->send(new BalanceMail(auth()->user()->name,$amount,$order->order_unique_id, 'admin'));
+    Mail::to('hello@swiftprofile.com', 'Admin')->send(new PlacementPaymentMail(auth()->user()->name,$placement->unique_code,$amount,'FPP', 'admin'));
 ////////////////////////////////////////////////////////
 Session::flash('success', 'Your transaction was successful'); 
   return redirect('/user/placement/payment/'.$placement->unique_code);

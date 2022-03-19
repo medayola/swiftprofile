@@ -185,6 +185,10 @@ Route::get('/user/placement/payment3/{id}', ['as' => 'user.placement.payment3', 
 Route::get('/user/placement/payment4/{id}', ['as' => 'user.placement.payment4', 'uses' => 'UserPlacementController@payment4']);
 Route::get('/user/placement/payment5/{id}', ['as' => 'user.placement.payment5', 'uses' => 'UserPlacementController@payment5']);
 Route::get('/user/placement/details/{id}', ['as' => 'user.placement.details', 'uses' => 'UserPlacementController@details']);
+Route::post('/user/placement/package/add', ['as' => 'user.placement.package.add', 'uses' => 'UserPlacementController@add']);
+Route::post('/user/placement/package/fetch', ['as' => 'user.placement.package.fetch', 'uses' => 'UserPlacementController@fetch']);
+Route::post('/user/placement/package/remove', ['as' => 'user.placement.package.remove', 'uses' => 'UserPlacementController@remove']);
+Route::post('/user/placement/package/submit', ['as' => 'user.placement.package.submit', 'uses' => 'UserPlacementController@submit']);
 
 
 //Mybrintpackages

@@ -55,6 +55,12 @@
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
 
+    <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #000;">Main Contact Number <i class="fa fa-info-circle" style="color: red;"></i></label>
+    <input type="text" name="contact_number" id="contact_number" class="form-control" placeholder="Main Contact Number" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+
 
       <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #000;">School Name <i class="fa fa-info-circle" style="color: red;"></i></label>
@@ -62,9 +68,24 @@
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
 
+
+
   <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #000;">Course <i class="fa fa-info-circle" style="color: red;"></i></label>
     <input type="text" name="course" id="course" class="form-control" placeholder="Course" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+
+
+ <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #000;">Starting Date <i class="fa fa-info-circle" style="color: red;"></i></label>
+    <input type="date" name="starting_date" id="starting_date" class="form-control" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+
+ <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #000;">Ending Date <i class="fa fa-info-circle" style="color: red;"></i></label>
+    <input type="date" name="ending_date" id="ending_date" class="form-control" >
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
 
@@ -128,16 +149,25 @@ $('#submit_application_form').on('submit', function(event){
   var school_name = $('#school_name').val();
   var course = $('#course').val();
   var cv = $('#cv').val();
+    var contact_number = $('#contact_number').val();
+  var starting_date = $('#starting_date').val();
+  var ending_date = $('#ending_date').val();
   
 
   if (first_name == '') {
 swal("First Name!", "Field is Required", "info");
   }else if (second_name == '') {
 swal("Last Name!", "Field is Required", "info");
+  }else if (contact_number == '') {
+swal("Contact Number!", "Field is Required", "info");
   }else if (school_name == '') {
 swal("School Name!", "Field is Required", "info");
   }else if (course == '') {
 swal("Course!", "Field is Required", "info");
+  }else if (starting_date == '') {
+swal("Starting Date!", "Field is Required", "info");
+  }else if (ending_date == '') {
+swal("Ending Date!", "Field is Required", "info");
   }else if (cv == '') {
 swal("Cv!", "Field is Required", "info");
   }else{

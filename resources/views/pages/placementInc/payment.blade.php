@@ -29,7 +29,7 @@
 
 <?php
 
-  $twenty = (20/100) * $placement->amount;
+  $twenty = (25/100) * $placement->amount;
 
   $char = (2.90/100) * $twenty + 0.50;
   $charge = ceil($char);
@@ -103,7 +103,7 @@
                     </div>
                     <div class="col-lg-4">
                       <div class="border p-3 mt-4 mt-lg-0 rounded">
-                        <h4 class="header-title mb-3">20% of £{{number_format($placement->amount)}}</h4>
+                        <h4 class="header-title mb-3">25% of £{{number_format($placement->amount)}}</h4>
 
                         <div class="table-responsive">
                           <table class="table table-centered mb-0">
