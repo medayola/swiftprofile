@@ -180,7 +180,11 @@
                     <td>{{strtoupper($placement->contact_number)}}</td>
                     <td></td>
                   </tr>
-                   
+                     <tr style="background: #fff;">
+                    <th class="bg-success">School:</th>
+                    <td>{{strtoupper($placement->school_name)}}</td>
+                    <td></td>
+                  </tr>
                   
               </tbody>
 
@@ -207,16 +211,18 @@
               </thead>
 
               <tbody>
-                <tr style="background: #fff;">
-                    <th class="bg-success">School:</th>
-                    <td>{{strtoupper($placement->school_name)}}</td>
-                    <td></td>
-                  </tr>
+              
                  <tr style="background: #fff;">
                     <th class="bg-success">Course:</th>
                     <td>{{strtoupper($placement->course)}}</td>
                     <td></td>
                   </tr>
+                  <tr style="background: #fff;">
+                    <th class="bg-success">Curriculum Vitae:</th>
+                    <td><a href="{{$placement->cv}}" class="btn btn-success btn-icon btn-sm" download ><i class="fa fa-download"></i></a></td>
+                    <td></td>
+                  </tr>
+
                 <tr style="background: #fff;">
                     <th class="bg-success">Starting Date:</th>
                     <td>{{strtoupper($placement->starting_date)}}</td>
