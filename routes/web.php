@@ -189,6 +189,9 @@ Route::post('/user/placement/package/add', ['as' => 'user.placement.package.add'
 Route::post('/user/placement/package/fetch', ['as' => 'user.placement.package.fetch', 'uses' => 'UserPlacementController@fetch']);
 Route::post('/user/placement/package/remove', ['as' => 'user.placement.package.remove', 'uses' => 'UserPlacementController@remove']);
 Route::post('/user/placement/package/submit', ['as' => 'user.placement.package.submit', 'uses' => 'UserPlacementController@submit']);
+Route::post('/user/placement/package/upload', ['as' => 'user.placement.package.upload', 'uses' => 'UserPlacementController@upload']);
+Route::post('/user/placement/package/delete', ['as' => 'user.placement.package.delete', 'uses' => 'UserPlacementController@delete']);
+
 
 
 //Mybrintpackages

@@ -84,6 +84,8 @@ class UserPlacementPaymentFourthController extends Controller
 
     }
 
+
+
 	$placement = Placement::find($request->placement_id);
 	$amount = (25/100) * $placement->amount;
 
@@ -135,7 +137,7 @@ class UserPlacementPaymentFourthController extends Controller
             }
         }
         /** add payment ID to session **/
-        Session::put(['paypal_payment_id'=>$payment->getId(), 'placement_id'=>$request->placement_id,'amount'=>$amount]);
+        Session::put(['paypal_payment_id'=>$payment->getId(), 'placement_id'=>$request->placement_id,'amount'=>$amount,'order_id'=>$request->order_id]);
         if (isset($redirect_url)) {
             /** redirect to paypal **/
             return Redirect::away($redirect_url);
@@ -155,10 +157,11 @@ class UserPlacementPaymentFourthController extends Controller
         /** Get the payment ID before session clear **/
         $payment_id = Session::get('paypal_payment_id');
         $placement_id = Session::get('placement_id');
+        $order_id = Session::get('order_id');
         $amount = Session::get('amount');
         $placement = Placement::find($placement_id);
         $new_amount = $placement->paid + $amount;	
- 
+        $order = Orders::find($order_id);
 
         /** clear the session payment ID **/
         Session::forget('paypal_payment_id');
@@ -181,6 +184,9 @@ class UserPlacementPaymentFourthController extends Controller
 
           if ($save) {
           
+            $order->amount_paid = $order->total_amount;
+            $order->payment_status = 'full';
+            $order->save();
 
             //////////////////////////////////////////////////////////////////////////////
 

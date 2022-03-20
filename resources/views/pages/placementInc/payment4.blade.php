@@ -84,6 +84,7 @@
  
   <input type="hidden" name="unique_code" id="unique_code" value="{{$placement->unique_code}}">
   <input type="hidden" name="placement_id" id="placement_id" value="{{$placement->placement_id}}">
+<input type="hidden" name="order_id" id="order_id" value="{{$order->order_id}}">
 
 
   @if($placement->payment_status == 'PTP')

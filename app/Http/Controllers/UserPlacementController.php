@@ -17,6 +17,8 @@ use App\PlacementCart;
 use App\PaymentSystem;
 use App\Category;
 use App\OrderDetails;
+use App\PlacementFileUpload;
+use App\Mail\PlacementFileUploadMail;
 
 class UserPlacementController extends Controller
 {
@@ -190,7 +192,16 @@ public function payment4($id){
 	$placement = Placement::find($placement_id);
 
 
-	return view('pages.placementInc.payment4')->with(['title'=>$title,'placement'=>$placement]);
+  $orders = Orders::where('order_unique_id',$id)->get();
+
+  foreach ($orders as $value) {
+    $order_id = $value->order_id;
+  }
+
+  $order = Orders::find($order_id);
+
+
+	return view('pages.placementInc.payment4')->with(['title'=>$title,'placement'=>$placement,'order'=>$order]);
 
 }
 
@@ -247,9 +258,12 @@ public function details($id){
 
  }])->where('order_unique_id',$id)->get();
 
+ $uploaded_files = PlacementFileUpload::orderBy('placement_file_upload_id', 'DESC')->where('placement_id',$id)->where('user_id',auth()->user()->id)->where('uploader','user')->get();
+ $admin_uploaded_files = PlacementFileUpload::orderBy('placement_file_upload_id', 'DESC')->where('placement_id',$id)->where('status',1)->where('uploader','admin')->get();
+
 //return $sum = PlacementCart::join('packages','package_id','cart_p_id')->where('cart_user_id', auth()->user()->id)->sum('p_price');
 
-	return view('pages.placementInc.details')->with(['title'=>$title,'placement'=>$placement,'order_count'=>$order_count,'packages'=>$packages, 'symbol'=> $symbol,'code'=>$code,'rate'=>$rate,'id'=>$id,'brints'=>$brints]);
+	return view('pages.placementInc.details')->with(['title'=>$title,'placement'=>$placement,'order_count'=>$order_count,'packages'=>$packages, 'symbol'=> $symbol,'code'=>$code,'rate'=>$rate,'id'=>$id,'brints'=>$brints,'uploaded_files'=>$uploaded_files,'admin_uploaded_files'=>$admin_uploaded_files]);
 
 }
 
@@ -419,6 +433,72 @@ public function submit(Request $request){
 	}
 }
 
+
+
+
+public function upload(Request $request){
+
+   if ($request->ajax()) {
+    
+
+    $path = Storage::disk('s3')->put('PLACEMENT_FILE_USER_TO_ADMIN', $request->file('file_name'));
+    $path = Storage::disk('s3')->url($path);
+
+
+    $new = new PlacementFileUpload;
+    $new->user_id = auth()->user()->id;
+    $new->placement_id = $request->placement_code;
+    $new->file_name = $path;
+    $new->desc = $request->desc;
+    $new->status = 1;
+    $new->uploader = 'user';
+    $save = $new->save();
+
+     if ($save) {
+      $pk = Packages::find($request->p_id);
+        //$doc->move('assets/fileupload', $new_name);
+Mail::to('hello@swiftprofile.com', 'Admin')->send(new PlacementFileUploadMail(auth()->user()->name,$request->placement_code,'user'));
+      return response()->json('success');
+      }else{
+
+        return response()->json('Error, Please Try Again.');
+      } 
+    
+
+
+
+  }
+
+
+}
+
+
+
+public function delete(Request $request){
+
+
+        if ($request->ajax()) {
+
+
+            $new = PlacementFileUpload::find($request->id);
+            
+            //\File::delete('assets/fileupload'.$new->file_name);
+            $delete = $new->delete();
+
+            if ($delete) {
+
+            return response()->json('success');
+
+            }else{
+
+                return response()->json('Error, Try Later');
+
+            }
+        
+            
+
+        }
+    }
 
 
 

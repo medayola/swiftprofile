@@ -27,7 +27,6 @@
 <input type="hidden" name="code" id="code" value="{{$code}}">
 <input type="hidden" name="rate" id="rate" value="{{$rate}}">
 <input type="hidden" name="symbol" id="symbol" value="{{$symbol}}">
-<input type="hidden" name="placement_code" id="placement_code" value="{{$id}}">
 
 
 
@@ -93,7 +92,7 @@
   <li class="nav-item">
     <a href="#profile1" data-bs-toggle="tab" aria-expanded="true" class="nav-link rounded-0">
       <i class="mdi mdi-account-circle d-md-none d-block"></i>
-      <span class="d-none d-md-block">Documents</span>
+      <span class="d-none d-md-block">Received Files</span>
     </a>
   </li>
 
@@ -256,7 +255,7 @@
 </div>
   
 
-
+<input type="hidden" name="placement_code" id="placement_code" value="{{$id}}">
 
             <div>
     <div class="loader"></div>
@@ -274,76 +273,106 @@
            </div>
          </div> 
       </div>
+            <div class="col-md-12">
+         <div class="box">
+           <div class="box-body">
+
+                   <h5 class="text-center" style="color: #000; font-size: 1000;">Files Sent</h5>
+            <div class="table-responsive">
+            <table class="table table-hover" id="user_file_datatable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Description</th>
+                  <th>Action</th>
+                  <th>Created At</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                <?php $no = 1;?>
+                    @foreach($uploaded_files as $file)
+
+                   <tr>
+                    <td>{{$no}}</td>
+                    <td>{{$file->desc}}</td>
+                    <td><a href="{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a> <a href="javascript:void(0);" class="btn btn-danger btn-icon" data-id="{{$file->placement_file_upload_id}}" id="delete_file"><i class="fa fa-trash"></i></a></td>  
+                    <td>{{$file->created_at}}</td>                            
+                                              
+                  </tr>
+                                                 
+
+              <?php $no++;?>
+              @endforeach
+              </tbody>
+            </table>
+            </div>
+
+
+             
+           </div>
+         </div> 
+      </div>
     </div>
   </div>
 
 
 
+    <div class="tab-pane" id="profile1">
+         <div class="box">
+      <div class="box-body">
+          
+        <!-- <h5 class="text-center" style="color: #fff;">Files</h5> -->
+          <div class="table-responsive">
+            <table class="table table-hover" id="admin_uploaded_file_datatable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Description</th>
+                  <th>Action</th>
+                  <th>Created At</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <?php $no = 1;?>
+                    @foreach($admin_uploaded_files as $file)
+
+                   <tr>
+                    <td>{{$no}}</td>
+                    <td>{{$file->desc}}</td>
+                    <td><a href="{{$file->file_name}}" class="btn btn-success btn-icon" download ><i class="fa fa-download"></i></a>
+
+                     
+
+
+                    </td>  
+                    <td>{{$file->created_at}}</td>                            
+                                              
+                  </tr>
+                                                 
+
+              <?php $no++;?>
+              @endforeach
+              </tbody>
+            </table>
+            </div>
+
+      </div>
+    </div>
+    </div>
+
+
+
+
+      <div class="tab-pane" id="chat1">
+    <p>...</p>
+  </div>
+
+
+
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
           @endif
 
@@ -805,6 +834,188 @@ window.location.reload();
 
 
 });
+
+
+
+
+$('#user_file_datatable').DataTable();
+$('#admin_uploaded_file_datatable').DataTable();
+
+
+
+
+
+$('#upload_file').on('submit', function(event){
+
+
+
+  event.preventDefault();
+
+
+
+  var file_name = $('#file_name').val();
+  var desc = $('#desc').val();
+
+  
+
+
+if (file_name == '') {
+
+$('#message').css('display', 'block');
+$('#message').html('File Name Field Must not be empty');
+$('#message').addClass('alert-danger');
+
+
+  }else if(desc == '') {
+
+$('#message').css('display', 'block');
+$('#message').html('Description Field Must not be empty');
+$('#message').addClass('alert-danger');
+
+
+  } else{
+
+ 
+    if (confirm("Are you sure?")) {
+
+      $('#message').css('display', 'block');
+$('#message').html('processing.........');
+$('#message').addClass('alert-success');
+
+      $('#loader').show();
+$.ajax({
+    url:"{{ route('user.placement.package.upload') }}",
+    method:"POST",
+    data:new FormData(this),
+    dataType:'JSON',
+    contentType:false,
+    cache:false,
+    processData:false,
+    success:function(data){
+
+   console.log(data);   
+
+
+   if (data == 'success') {
+
+    $('#loader').hide();
+    $('#message').hide();
+
+    swal("Success!", "Inserted Successfully", "success");
+
+window.location.reload();
+  $('#file_name').val('');
+  $('#desc').val('');
+  
+
+   }else{
+
+      $('#loader').hide();
+    $('#message').hide();
+
+    swal("Error!", data, "error");
+
+   }
+
+
+
+
+
+
+
+    }
+
+
+  });
+
+    }
+
+
+
+
+  }
+
+
+});
+
+
+
+
+$('body').delegate('#delete_file', 'click', function(e){
+
+    e.preventDefault();
+    var id = $(this).data('id');
+
+  
+
+
+swal({
+      title: "Are you sure?",
+      text:"",
+      icon: "warning",
+      buttons: [
+        'No, cancel it!',
+        'Yes, I am sure!'
+      ],
+      dangerMode: true,
+    }).then(function(isConfirm) {
+      if (isConfirm) {
+
+       
+        $.ajax({
+
+    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},    
+    url:"{{route('user.placement.package.delete')}}",
+    method:"POST",
+    data:{id:id,_tokens:_tokens},
+    success:function(data){
+
+    //console.log(data)
+    
+
+    if (data == 'success') {
+    swal({
+    title: "Success!",
+    text: "deleted successfully",
+    icon: "success",
+    timer: 3000,
+    showConfirmButton: false
+
+  })
+     $('.overlays').hide();
+     window.location.reload();
+    }else{
+          swal({
+    title: "Opps!",
+    text: data,
+    icon: "error",
+    timer: 3000,
+    showConfirmButton: false
+
+  })
+ $('.overlays').hide();
+    }
+    
+    
+       
+    }
+
+})       
+
+
+
+      
+      } else {
+        swal("Cancelled", "No data was sent to database" ,"info");
+      }
+    })
+
+
+    //}
+
+});
+
+
 
 
 

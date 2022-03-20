@@ -102,6 +102,8 @@
                   <a href="/user/secondpayment/{{$order->order_unique_id}}" class="btn btn-success btn-sm">second payment</a>
                   @elseif($order->payment_status == 'second payment')
                   <a href="/user/thirdpayment/{{$order->order_unique_id}}" class="btn btn-success btn-sm">final payment</a>
+                  @elseif($order->payment_status == 'placement')
+                  <a href="/user/placement/details/{{$order->order_unique_id}}" class="btn btn-primary btn-sm">Details</a>
                   @else
 
                   <span class="badge badge-primary">Full Payment</span>

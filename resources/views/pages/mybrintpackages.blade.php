@@ -144,6 +144,8 @@ var _tokens = $('input[name=_token]').val();
   var payment_status = '<a href="/user/secondpayment/'+value.order_unique_id+'" class="btn btn-success btn-sm">second payment</a>';
         }else if (value.payment_status == 'second payment') {
         var payment_status = '<a href="/user/thirdpayment/'+value.order_unique_id+'" class="btn btn-success btn-sm">final payment</a>';  
+        }else if (value.payment_status == 'placement') {
+        var payment_status = '<a href="/user/placement/details/'+value.order_unique_id+'" class="btn btn-success btn-sm">Details</a>';  
         }else{
          var payment_status = '<span class="badge badge-primary">Full Payment</span>'; 
         }
