@@ -188,7 +188,7 @@ function List(){
           var payment_status = '<span class="badge badge-primary">Full Payment</span>';
         }
 
-var list = '<tr style="font-size:9px;"><td>'+no+'</td><td>'+value.email+'- '+value.contact_number+'</td><td>'+value.first_name+' '+value.second_name+'</td><td>'+payment_status+'</td><td>'+value.school_name+'</td><td>'+value.course+'</td><td>'+cv+'</td><td>'+placement_status+'</td><td>'+value.created_at+'</td></tr>';
+var list = '<tr style="font-size:9px;"><td>'+no+'</td><td>'+value.email+' - '+value.contact_number+'</td><td>'+value.first_name+' '+value.second_name+'</td><td>'+payment_status+'</td><td>'+value.school_name+'</td><td>'+value.course+'</td><td>'+cv+'</td><td>'+placement_status+'</td><td>'+value.created_at+'</td></tr>';
 $('#list').append(list);
  no++;
       });
