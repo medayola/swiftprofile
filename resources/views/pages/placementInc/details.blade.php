@@ -151,7 +151,7 @@
                 <tr style="background: #fff;">
                     <th class="bg-success">Payment Status:</th>
                     <td>@if($placement->payment_status == 'pending' AND $placement->placement_status == 'approved') <a href="/user/placement/payment/{{$placement->unique_code}}" class="btn btn-success btn-sm">Pay</a> @elseif($placement->payment_status == 'pending' AND $placement->placement_status == 'pending') <span class="badge badge-warning">Pending</span> @elseif($placement->payment_status == 'FPP' ) <a href="/user/placement/payment2/{{$placement->unique_code}}" class="btn btn-success btn-sm">Proceed with second payment</a> @elseif($placement->payment_status == 'PSP' ) <a href="/user/placement/payment3/{{$placement->unique_code}}" class="btn btn-success btn-sm">Proceed with third payment</a> @elseif($placement->payment_status == 'PTP' ) <a href="/user/placement/payment4/{{$placement->unique_code}}" class="btn btn-success btn-sm">Proceed with fourth payment</a> @else <span class="badge badge-primary">Full Payment</span> @endif </td>
-                    <td>£{{number_format($placement->amount)}}</td>
+                    <td>£{{number_format($placement->paid)}}</td>
                   </tr>
               </tbody>
 

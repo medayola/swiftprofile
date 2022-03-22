@@ -48,13 +48,13 @@
 
   <table class="table table-centered table-nowrap table-hover table-stripped" id="orders_datatable">
     <thead>
-                                                    <tr style="font-size: 11px;">
+                                                    <tr style="font-size: 9px;">
                                                       <th>#</th>
                                                         <th>Email</th>
                                                      
                                                       <th>firstName</th>
                                                       
-                                                      <th>secondName</th>
+                                                      <th>Payment Status</th>
                                                       <th>schoolName</th>
                                                       <th>Course</th>
                                                       <th>cv</th>
@@ -64,13 +64,13 @@
                                                     </tr>
                                                 </thead>
                                                 <tfoot>
-                                                  <tr style="font-size: 11px;">
+                                                  <tr style="font-size: 9px;">
                                                      <th>#</th>
                                                         <th>Email</th>
                                                      
                                                       <th>firstName</th>
                                                       
-                                                      <th>secondName</th>
+                                                      <th>Payment Status</th>
                                                       <th>schoolName</th>
                                                       <th>Course</th>
                                                       <th>cv</th>
@@ -173,10 +173,22 @@ function List(){
         if (value.placement_status == 'pending') {
           var placement_status = '<button class="btn btn-success btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="approval_btn">Approve</button>';
         }else{
-          var placement_status = '<a href="" class="btn btn-primary btn-sm">Details</a>';
+          var placement_status = '<a href="/admin/placement/details/'+value.unique_code+'" class="btn btn-primary btn-sm">Details</a>';
         }
 
-var list = '<tr><td>'+no+'</td><td>'+value.email+'</td><td>'+value.first_name+'</td><td>'+value.second_name+'</td><td>'+value.school_name+'</td><td>'+value.course+'</td><td>'+cv+'</td><td>'+placement_status+'</td><td>'+value.created_at+'</td></tr>';
+        if (value.payment_status == 'FPP') {
+ var payment_status = '<span class="badge badge-info">First Payment</span>';
+        }else if (value.payment_status == 'PSP') {
+ var payment_status = '<span class="badge badge-info">Second Payment</span>';
+        }else if (value.payment_status == 'PTP') {
+           var payment_status = '<span class="badge badge-info">Third Payment</span>';
+        }else if (value.payment_status == 'pending') {
+           var payment_status = '<span class="badge badge-warning">Pending</span>';
+        }else{
+          var payment_status = '<span class="badge badge-primary">Full Payment</span>';
+        }
+
+var list = '<tr style="font-size:9px;"><td>'+no+'</td><td>'+value.email+'- '+value.contact_number+'</td><td>'+value.first_name+' '+value.second_name+'</td><td>'+payment_status+'</td><td>'+value.school_name+'</td><td>'+value.course+'</td><td>'+cv+'</td><td>'+placement_status+'</td><td>'+value.created_at+'</td></tr>';
 $('#list').append(list);
  no++;
       });

@@ -476,6 +476,9 @@ Route::get('cohort/controller/package/registeredusers/{package_id}/{cohort_id}',
 Route::get('placement/index', ['as' => 'admin.placement.index', 'uses' => 'AdminPlacementController@index']);
 Route::post('placement/list', ['as' => 'admin.placement.list', 'uses' => 'AdminPlacementController@list']);
 Route::post('placement/approval', ['as' => 'admin.placement.approval', 'uses' => 'AdminPlacementController@approval']);
+Route::get('placement/details/{id}', ['as' => 'admin.placement.details', 'uses' => 'AdminPlacementController@details']);
+Route::post('placement/upload', ['as' => 'admin.placement.upload', 'uses' => 'AdminPlacementController@upload']);
+Route::post('placement/delete', ['as' => 'admin.placement.delete', 'uses' => 'AdminPlacementController@delete']);
 
 
 
