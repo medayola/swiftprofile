@@ -12,6 +12,8 @@ use App\Orders;
 use App\PlacementFileUpload;
 use Storage;
 use App\Mail\PlacementFileUploadMail;
+use App\CompanyAssign;
+use App\Company;
 
 class AdminPlacementController extends Controller
 {
@@ -86,7 +88,11 @@ class AdminPlacementController extends Controller
  $uploaded_files = PlacementFileUpload::orderBy('placement_file_upload_id', 'DESC')->where('placement_id',$id)->where('uploader','user')->get();
  $admin_uploaded_files = PlacementFileUpload::orderBy('placement_file_upload_id', 'DESC')->where('placement_id',$id)->where('uploader','admin')->get();
 
-   return view('AdminPages.placement.details')->with(['title'=>$title,'placement'=>$placement,'id'=>$id,'brints'=>$brints,'uploaded_files'=>$uploaded_files,'admin_uploaded_files'=>$admin_uploaded_files,'user'=>$user]);
+  $coms = CompanyAssign::join('company','company.company_id','assigned_company_id')->where('placement_code',$id)->get();
+
+  $companys = Company::where('company_status',1)->get();
+
+   return view('AdminPages.placement.details')->with(['title'=>$title,'placement'=>$placement,'id'=>$id,'brints'=>$brints,'uploaded_files'=>$uploaded_files,'admin_uploaded_files'=>$admin_uploaded_files,'user'=>$user,'coms'=>$coms,'companys'=>$companys]);
 
 }
 
@@ -206,6 +212,41 @@ public function delete(Request $request){
 
 
 
+
+public function assign(Request $request){
+  if ($request->ajax()) {
+  
+      $check = CompanyAssign::where('user_id',$request->user_id)->where('placement_code',$request->placement_code)->where('placement_id',$request->placement_id)->count();
+
+
+      if ($check > 0) {
+        $update = CompanyAssign::where('user_id',$request->user_id)->where('placement_code',$request->placement_code)->where('placement_id',$request->placement_id)->update(['assigned_company_id'=>$request->company_id]);
+        if ($update) {
+          return response(1);
+        }else{
+          return response('Error, Try Again.');
+        }
+      }else{
+
+        $create = new CompanyAssign;
+        $create->user_id = $request->user_id;
+        $create->placement_id = $request->placement_id;
+        $create->assigned_company_id = $request->company_id;
+        $create->placement_code = $request->placement_code;
+
+         if ($create->save()) {
+          return response(1);
+        }else{
+          return response('Error, Try Again.');
+        }
+
+
+      }
+
+
+
+  }
+}
 
 
 

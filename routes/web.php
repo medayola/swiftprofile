@@ -479,8 +479,22 @@ Route::post('placement/approval', ['as' => 'admin.placement.approval', 'uses' =>
 Route::get('placement/details/{id}', ['as' => 'admin.placement.details', 'uses' => 'AdminPlacementController@details']);
 Route::post('placement/upload', ['as' => 'admin.placement.upload', 'uses' => 'AdminPlacementController@upload']);
 Route::post('placement/delete', ['as' => 'admin.placement.delete', 'uses' => 'AdminPlacementController@delete']);
+Route::post('placement/assign', ['as' => 'admin.placement.assign', 'uses' => 'AdminPlacementController@assign']);
 
 
+
+
+
+
+
+//Company
+Route::get('company/index', ['as' => 'admin.company.index', 'uses' => 'CompanyController@index']);
+Route::get('company/create', ['as' => 'admin.company.create', 'uses' => 'CompanyController@create']);
+Route::post('company/upload', ['as' => 'admin.company.upload', 'uses' => 'CompanyController@upload']);
+Route::post('company/action', ['as' => 'admin.company.action', 'uses' => 'CompanyController@action']);
+Route::get('company/edit/{id}', ['as' => 'admin.company.edit', 'uses' => 'CompanyController@edit']);
+Route::post('company/update', ['as' => 'admin.company.update', 'uses' => 'CompanyController@update']);
+Route::get('company/assign/{id}', ['as' => 'admin.company.assign', 'uses' => 'CompanyController@assign']);
 
 
 

@@ -80,7 +80,7 @@
             <table class="table table-hover" id="info_datatable">
               <thead>
                 <tr style="background: #fff;">
-                  <th>Packages</th>
+                  <th>Packages & Payment</th>
                   
                   <th align="center"></th>
                   <th></th>
@@ -145,6 +145,11 @@
                     <td>{{strtoupper($placement->school_name)}}</td>
                     <td></td>
                   </tr>
+                   <tr style="background: #fff;">
+                    <th class="bg-success">Course:</th>
+                    <td>{{strtoupper($placement->course)}}</td>
+                    <td></td>
+                  </tr>
                   
               </tbody>
 
@@ -172,11 +177,7 @@
 
               <tbody>
               
-                 <tr style="background: #fff;">
-                    <th class="bg-success">Course:</th>
-                    <td>{{strtoupper($placement->course)}}</td>
-                    <td></td>
-                  </tr>
+                
                   <tr style="background: #fff;">
                     <th class="bg-success">Curriculum Vitae:</th>
                     <td><a href="{{$placement->cv}}" class="btn btn-success btn-icon btn-sm" download ><i class="fa fa-download"></i></a></td>
@@ -195,6 +196,24 @@
                   </tr>
                  
                  
+              </tbody>
+
+                <thead>
+                <tr style="background: #fff;">
+                  <th>Company Assign</th>
+                  
+                  <th align="center"></th>
+                  <th></th>
+                </tr>
+              </thead>
+
+
+              <tbody>
+                  <tr style="background: #fff;">
+                    <th class="bg-success">Company:</th>
+                    <td>@if(count($coms) > 0) @foreach($coms as $com) {{$com->company_name}} @endforeach  @else <button class="btn btn-success btn-sm" id="open_assign">Assign</button>@endif</td>
+                    <td>@if(count($coms) > 0)  <button class="btn btn-warning btn-sm" id="open_assign"><i class="fa fa-pencil" title="update assign"></i></button> @else @endif</td>
+                  </tr>
               </tbody>
 
             </table>
@@ -223,6 +242,8 @@
 
 <input type="hidden" name="placement_code" id="placement_code" value="{{$id}}">
 <input type="hidden" name="user_id" id="user_id" value="{{$user->id}}">
+<input type="hidden" name="placement_id" id="placement_id" value="{{$placement->placement_id}}">
+
 
             <div>
     <div class="loader"></div>
@@ -812,9 +833,84 @@ swal({
 
 
 
+$('#open_assign').click(function(){
+
+$('#AssignModal').show();
+
+})
+
+
+$('#close_up_assign').click(function(){
+
+$('#AssignModal').hide();
+
+});
 
 
 
+
+
+$('#assign_btn').click(function(event){
+
+  event.preventDefault();
+
+  var placement_id = $('#placement_id').val();
+  var company_id = $('#company_id').val();
+  var user_id = $('#user_id').val();
+  var placement_code = $('#placement_code').val();
+
+
+  if (company_id == '') {
+swal("Company!", "Field is Required", "info");
+  }else{
+
+         swal({
+      title: "Are you sure?",
+      text:"",
+      icon: "warning",
+      buttons: [
+        'No, cancel it!',
+        'Yes, I am sure!'
+      ],
+      dangerMode: true,
+    }).then(function(isConfirm) {
+      if (isConfirm) {
+
+         $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.placement.assign')}}",
+        method:"POST",
+        data:{company_id:company_id,placement_code:placement_code,placement_id:placement_id,user_id:user_id,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    if (data == 1) {
+swal("Success!", "Successful", "success");
+//List(cohort,payment,country);
+window.location.reload();
+
+
+    }else{
+  swal("Error!", data, "error");
+
+    }
+
+          }
+        
+         })
+
+      
+      } else {
+        swal("Cancelled", "No data was sent to database" ,"info");
+      }
+    })
+
+  }
+
+
+
+});
 
 
 
@@ -833,4 +929,5 @@ swal({
 
 
 @include('AdminInc.brint_reg')
+@include('AdminPages.placement.inc.assign')
 @endsection
