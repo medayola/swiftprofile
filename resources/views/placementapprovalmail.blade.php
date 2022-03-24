@@ -1,7 +1,7 @@
 @component('mail::message')
 #Hello {{$name}},
 
-Your placement request has been approved, you can now proceed by paying 20% of of your first payment.
+Your placement request has been approved, you can now proceed by paying 25% of of your first payment.
 
 Total Amount: £1,800
 
