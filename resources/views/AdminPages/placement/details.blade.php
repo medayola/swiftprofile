@@ -180,7 +180,7 @@
                 
                   <tr style="background: #fff;">
                     <th class="bg-success">Curriculum Vitae:</th>
-                    <td><a href="{{$placement->cv}}" class="btn btn-success btn-icon btn-sm" download ><i class="fa fa-download"></i></a></td>
+                    <td><a href="{{$placement->cv}}" class="btn btn-success btn-icon btn-sm" target="_blank"><i class="fa fa-download"></i></a></td>
                     <td></td>
                   </tr>
 
