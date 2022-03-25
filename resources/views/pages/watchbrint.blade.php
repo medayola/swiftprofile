@@ -45,8 +45,8 @@
   <!-- <iframe class="embed-responsive-item" src="static/video/v-1.mp4" allowfullscreen></iframe> -->
               <video width="320" height="240" class="" poster="{{$video->cover_image}}" controls controlsList="nodownload" >
 
-  <source src="/static/video/{{$video->video_server_name}}" type="video/mp4">
-  <source src="/static/video/{{$video->video_server_name}}" type="video/ogg">
+  <source src="{{$video->video_server_name}}" type="video/mp4">
+  <source src="{{$video->video_server_name}}" type="video/ogg">
 Your browser does not support the video tag.
 </video>
             </div>
