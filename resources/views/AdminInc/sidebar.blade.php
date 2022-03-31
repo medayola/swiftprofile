@@ -26,6 +26,15 @@
 				  <a href="{{route('admin.consultation.consulted')}}" class="hovers"><i data-feather="mail"></i><span class="hovers">Consulted</span></a>
 				</li>
 
+
+				@if(auth()->guard('admin')->user()->type == 'Admin')
+				<li>
+				  <a href="{{route('admin.backend.user.index')}}" class="hovers"><i data-feather="users"></i><span class="hovers">Backend Users</span></a>
+				</li>
+				@endif
+
+				
+
 			<!-- 	<li>
 				  <a href="mailbox.html"><i data-feather="mail"></i><span>Mailbox</span></a>
 				</li>

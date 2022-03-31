@@ -1,4 +1,4 @@
- <header class="main-header">
+ <header class="main-header shadow">
 	<div class="d-flex align-items-center logo-box justify-content-start">	
 		<!-- Logo -->
 		<a href="{{route('admin.dashboard')}}" class="logo">
@@ -145,18 +145,18 @@
 					<div class="d-flex pt-1 align-items-center">
 						<div class="text-end me-10">
 							<p class="pt-5 fs-14 mb-0 fw-700">{{auth()->guard('admin')->user()->name}}</p>
-							<small class="fs-10 mb-0 text-uppercase text-mute">Admin</small>
+							<small class="fs-10 mb-0 text-uppercase text-mute">{{auth()->guard('admin')->user()->type}}</small>
 						</div>
 						<img src="{{asset('images/avatar/avatar-13.png') }}" class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
 					</div>
 				</a>
 			</li>		  
           <!-- Control Sidebar Toggle Button -->
-          <li class="btn-group nav-item d-xl-inline-flex d-none">
+          <!-- <li class="btn-group nav-item d-xl-inline-flex d-none">
               <a href="#" data-toggle="control-sidebar" title="Setting" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon me-0">
 			  	<i data-feather="sliders"></i>
 			  </a>
-          </li>
+          </li> -->
 			
         </ul>
       </div>

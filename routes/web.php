@@ -499,5 +499,14 @@ Route::get('company/assign/{id}', ['as' => 'admin.company.assign', 'uses' => 'Co
 
 
 
+//backend user Controller
+Route::get('backend/user/index', ['as' => 'admin.backend.user.index', 'uses' => 'BackendUserController@index']);
+Route::get('backend/user/create', ['as' => 'admin.backend.user.create', 'uses' => 'BackendUserController@create']);
+Route::post('backend/user/upload', ['as' => 'admin.backend.user.upload', 'uses' => 'BackendUserController@upload']);
+Route::get('backend/user/edit/{id}', ['as' => 'admin.backend.user.edit', 'uses' => 'BackendUserController@edit']);
+Route::post('backend/user/update', ['as' => 'admin.backend.user.update', 'uses' => 'BackendUserController@update']);
+
+
+
     });
 
