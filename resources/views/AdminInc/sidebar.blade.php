@@ -291,6 +291,7 @@
 
 
 
+   @if(auth()->guard('admin')->user()->type == 'Admin')
 						<li class="treeview">
 				  <a href="#">
 					<i data-feather="credit-card"></i>
@@ -312,7 +313,9 @@
 				
 				  </ul>
 				</li>
+@else
 
+@endif
 
 
 
@@ -365,7 +368,7 @@
 
 
 
-
+   @if(auth()->guard('admin')->user()->type == 'Admin')
 				<li class="treeview">
 				  <a href="#">
 					<i data-feather="archive"></i>
@@ -387,7 +390,9 @@
 				
 				  </ul>
 				</li>
+@else
 
+@endif
 
 
 

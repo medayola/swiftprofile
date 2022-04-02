@@ -24,7 +24,7 @@
 		</div>
 
 
-
+  <input type="hidden" name="user_type" id="user_type" value="{{auth()->guard('admin')->user()->type}}">
 
 
 
@@ -76,12 +76,15 @@
 
 </div>
 
-<div class="col-6 "> 
+<div class="col-6 ">
+   @if(auth()->guard('admin')->user()->type == 'Admin')
    <div class="form-group"> 
     <label>Export by filter</label>
     <a href="javascript:void(0);" class="btn btn-primary btn-sm" id="export_btn">Export Data</a> 
 
-  </div></div>
+  </div>
+@else - @endif
+</div>
               </div>
 
 
@@ -230,7 +233,13 @@ var p_name = $('#p_name').val();
     
         var resources = '<a href="/admin/packages/start/cv/'+value.p_cat_id+'/'+value.order_unique_id+'" class="btn btn-primary btn-sm" target="_blank">Open Cv</a>';
 
-        if (value.payment_status == 'half') {
+ 
+
+
+
+        if (user_type == 'Admin') {
+
+                 if (value.payment_status == 'half') {
 var payment_status = '<span class="badge badge-info">Part</span> B=> '+value.payment_symbol+''+addCommas(value.total_amount / 2);
         }else if (value.payment_status == 'first payment') {
         
@@ -239,16 +248,44 @@ var payment_status = '<span class="badge badge-info">First Payment</span> B=> '+
   const fifty = (50/100) * value.total_amount;
   var three = (50/100) * fifty;
 var payment_status = '<span class="badge badge-info">Second Payment</span> B=> '+value.payment_symbol+''+addCommas(three);
+        }else if(value.payment_status == 'placement'){
+var payment_status = '<span class="badge badge-dark">Placement</span>';
         }else{
         var payment_status = '<span class="badge badge-primary">Full Payment</span>';
         
         }
 
+        var total_payment = value.payment_symbol+''+addCommas(value.total_amount);
+
+        }else{
+
+                 if (value.payment_status == 'half') {
+var payment_status = '-';
+        }else if (value.payment_status == 'first payment') {
+        
+var payment_status = '-';
+        }else if (value.payment_status == 'second payment') {
+  
+var payment_status = '-';
+        }else if(value.payment_status == 'placement'){
+var payment_status = '-';
+        }else{
+        var payment_status = '-';
+        
+        }
+
+var total_payment = '-';
+
+        }
+
+
+
+
         // const money = value.total_amount;
         // var format = money.toFixed(2);
 
 
-var list = '<tr style="font-size: 12px;"><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+value.payment_symbol+''+addCommas(value.total_amount)+'</td><td>'+payment_status+'</td><td>'+resources+'</td></tr>';
+var list = '<tr style="font-size: 12px;"><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+total_payment+'</td><td>'+payment_status+'</td><td>'+resources+'</td></tr>';
       $('#list').append(list);
 no++; 
 });

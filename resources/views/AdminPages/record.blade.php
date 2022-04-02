@@ -87,9 +87,9 @@
                                                     <td>{{$no}}</td>
                                                     <td><a href="/admin/account/{{$order->id}}" target="_blank">{{$order->name}}</a></td>
                                                     <td>{{$order->order_unique_id}}</td>
-                                                    <td>{{$order->payment_symbol}}{{number_format($order->total_amount)}}</td>
-                                                    <td>{{$order->payment_symbol}}{{number_format($order->amount_paid)}}</td>
-                                                    <td>{{$order->selected}}</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$order->payment_symbol}}{{number_format($order->total_amount)}}@else - @endif</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$order->payment_symbol}}{{number_format($order->amount_paid)}} @else - @endif</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$order->selected}}@else - @endif</td>
                                                     <td>
                                                       @if($order->order_status == 'processing')
                                                       <span class="badge badge-info">Processing</span>
@@ -101,7 +101,7 @@
                                                       <span class="badge badge-success">Completed</span>
                                                       @endif
                                                     </td>
-                                                    <td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin')
                                                       @if($order->payment_status == 'half')
                                                       <span class="badge badge-info">Part</span>
 
@@ -114,8 +114,10 @@
                                                       <span class="badge badge-primary">Full Payment</span>
                                                       @endif
 
+                                                      @else - @endif
+
                                                     </td>
-                                                    <td><a href="invoice/{{$order->order_unique_id}}" class="btn btn-success btn-sm btn-icon" title="Invoice Button" target="_blank"><i class="fa fa-book"></i></a> <a href="/admin/paymentlog/log/breakdown/{{$order->order_unique_id}}" class="btn btn-info btn-sm btn-icon" title="Payment Log Button" target="_blank"><i class="fa fa-money"></i></a> <a href="start/{{$order->order_unique_id}}" class="btn btn-primary btn-sm btn-icon" target="_blank" title="Start Button"><i class="fa fa-gear"></i></a></td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin')<a href="invoice/{{$order->order_unique_id}}" class="btn btn-success btn-sm btn-icon" title="Invoice Button" target="_blank"><i class="fa fa-book"></i></a> <a href="/admin/paymentlog/log/breakdown/{{$order->order_unique_id}}" class="btn btn-info btn-sm btn-icon" title="Payment Log Button" target="_blank"><i class="fa fa-money"></i></a> <a href="start/{{$order->order_unique_id}}" class="btn btn-primary btn-sm btn-icon" target="_blank" title="Start Button"><i class="fa fa-gear"></i></a>@else - @endif</td>
                                                     <td>{{date('Y-m-d',strtotime($order->time_created))}}</td>
                                                   
                                                   </tr>

@@ -26,7 +26,7 @@
 
 
 
-
+  <input type="hidden" name="user_type" id="user_type" value="{{auth()->guard('admin')->user()->type}}">
 
 
 
@@ -171,12 +171,23 @@ function List(){
         var cv = '<a href="'+value.cv+'" class="btn btn-primary btn-sm btn-icon" target="_blank"><i class="fa fa-eye"></i></a>';
 
         if (value.placement_status == 'pending') {
-          var placement_status = '<button class="btn btn-success btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="approval_btn">Approve</button>';
+          if (user_type == 'Admin') {
+            var placement_status = '<button class="btn btn-success btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="approval_btn">Approve</button>';
+          }else{
+
+            var placement_status = '-';
+          }
+          
         }else{
           var placement_status = '<a href="/admin/placement/details/'+value.unique_code+'" class="btn btn-primary btn-sm">Details</a>';
         }
 
-        if (value.payment_status == 'FPP') {
+     
+
+
+        if (user_type == 'Admin') {
+
+             if (value.payment_status == 'FPP') {
  var payment_status = '<span class="badge badge-info">First Payment</span>';
         }else if (value.payment_status == 'PSP') {
  var payment_status = '<span class="badge badge-info">Second Payment</span>';
@@ -187,6 +198,23 @@ function List(){
         }else{
           var payment_status = '<span class="badge badge-primary">Full Payment</span>';
         }
+
+        }else{
+
+   if (value.payment_status == 'FPP') {
+ var payment_status = '-';
+        }else if (value.payment_status == 'PSP') {
+ var payment_status = '-';
+        }else if (value.payment_status == 'PTP') {
+           var payment_status = '-';
+        }else if (value.payment_status == 'pending') {
+           var payment_status = '-';
+        }else{
+          var payment_status = '-';
+        }
+
+        }
+
 
 var list = '<tr style="font-size:9px;"><td>'+no+'</td><td>'+value.email+' - '+value.contact_number+'</td><td>'+value.first_name+' '+value.second_name+'</td><td>'+payment_status+'</td><td>'+value.school_name+'</td><td>'+value.course+'</td><td>'+cv+'</td><td>'+placement_status+'</td><td>'+value.created_at+'</td></tr>';
 $('#list').append(list);

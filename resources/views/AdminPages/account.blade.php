@@ -148,7 +148,7 @@
     
 
  
-
+   @if(auth()->guard('admin')->user()->type == 'Admin')
 
             <div>
     <div class="loader"></div>
@@ -158,6 +158,8 @@
               
 
 </div>  
+
+@else - @endif
           
 
 
@@ -252,8 +254,8 @@
                                                    
                                                     <td>{{$coup->percentage}}</td>
                                                     <td>{{$coup->order_unique_id}}</td>
-                                                    <td>{{$symbol}}{{number_format($coup->total_amount)}}</td>
-                                                    <td>{{$symbol}}{{number_format($coup->amount_paid)}}</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$symbol}}{{number_format($coup->total_amount)}} @else - @endif</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$symbol}}{{number_format($coup->amount_paid)}} @else - @endif</td>
                                                     <td>{{date('Y-M-d', strtotime($coup->time_created))}}</td>
                                                     
 
@@ -318,7 +320,7 @@
                                                    
                                                     <td>{{$ref->percentage}}</td>
                                                     
-                                                    <td>{{$symbol}}{{number_format($ref->amount)}}</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$symbol}}{{number_format($ref->amount)}} @else - @endif</td>
                                                     <td>{{date('Y-M-d', strtotime($ref->time_created))}}</td>
                                                     
 
@@ -390,9 +392,9 @@
                                                   <tr style="font-size: 10px;">
                                                     <td>{{$no}}</td>
                                                     <td>{{$order->order_unique_id}}</td>
-                                                    <td>{{$symbol}}{{number_format($order->total_amount)}}</td>
-                                                    <td>{{$symbol}}{{number_format($order->amount_paid)}}</td>
-                                                    <td>{{$order->selected}}</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$symbol}}{{number_format($order->total_amount)}} @else - @endif</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$symbol}}{{number_format($order->amount_paid)}} @else - @endif</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$order->selected}} @else - @endif</td>
                                                     <td>
                                                       @if($order->order_status == 'processing')
                                                       <span class="badge badge-info">Processing</span>
@@ -405,6 +407,7 @@
                                                       @endif
                                                     </td>
                                                     <td>
+                                                         @if(auth()->guard('admin')->user()->type == 'Admin')
                                                      @if($order->payment_status == 'half')
                                                       <span class="badge badge-info">Part</span>
 
@@ -415,9 +418,9 @@
                                                       @else
 
                                                       <span class="badge badge-primary">Full Payment</span>
-                                                      @endif
+                                                      @endif @else - @endif
                                                         </td>
-                                                <td><a href="invoice/{{$order->order_unique_id}}" class="btn btn-success btn-sm btn-icon" title="Invoice Button" target="_blank"><i class="fa fa-book"></i></a> <a href="/admin/paymentlog/log/breakdown/{{$order->order_unique_id}}" class="btn btn-info btn-sm btn-icon" title="Payment Log Button" target="_blank"><i class="fa fa-money"></i></a> <a href="start/{{$order->order_unique_id}}" class="btn btn-primary btn-sm btn-icon" target="_blank" title="Start Button"><i class="fa fa-gear"></i></a></td>
+                                                <td>   @if(auth()->guard('admin')->user()->type == 'Admin')<a href="invoice/{{$order->order_unique_id}}" class="btn btn-success btn-sm btn-icon" title="Invoice Button" target="_blank"><i class="fa fa-book"></i></a> <a href="/admin/paymentlog/log/breakdown/{{$order->order_unique_id}}" class="btn btn-info btn-sm btn-icon" title="Payment Log Button" target="_blank"><i class="fa fa-money"></i></a> <a href="start/{{$order->order_unique_id}}" class="btn btn-primary btn-sm btn-icon" target="_blank" title="Start Button"><i class="fa fa-gear"></i></a>@else - @endif</td>
                                                     <td>{{date('Y-m-d',strtotime($order->created_at))}}</td>
                                                   
                                                   </tr>

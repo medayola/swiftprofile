@@ -68,7 +68,7 @@
                                                     <td>{{$con->p_name}}</td>
                                                    
                                                     <td>{{$con->duration}}</td>
-                                                    <td><a href="edit/{{$con->course_overview_id}}" class="btn btn-primary btn-sm">Edit</a></td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin')<a href="edit/{{$con->course_overview_id}}" class="btn btn-primary btn-sm">Edit</a> @else - @endif</td>
                                                   
                                                     <td>{{$con->created_at}}</td>
                                                     

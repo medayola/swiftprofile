@@ -38,7 +38,7 @@
           
             </a>
             <div>
-            <small class="float-end">${{number_format($pac->p_price,2)}}   <a href="edit/{{$pac->package_id}}" class="text-white"><i class="fa fa-pencil"> </i></a> @if($pac->p_status == 'active') <i class="fa fa-eye" style="color: red;" id="deactivate" data-id="{{$pac->package_id}}"></i> @else <i class="fa fa-eye" style="color: green;" id="activate" data-id="{{$pac->package_id}}"></i> @endif </small>
+            <small class="float-end">${{number_format($pac->p_price,2)}}      @if(auth()->guard('admin')->user()->type == 'Admin')<a href="edit/{{$pac->package_id}}" class="text-white"><i class="fa fa-pencil"> </i></a> @if($pac->p_status == 'active') <i class="fa fa-eye" style="color: red;" id="deactivate" data-id="{{$pac->package_id}}"></i> @else <i class="fa fa-eye" style="color: green;" id="activate" data-id="{{$pac->package_id}}"></i> @endif @else - @endif </small>
             <div class="fs-6">{{$pac->category_name}}</div>
             <div class="fs-5 mb-10">{{$pac->p_name}}</div>
             <blockquote class="blockquote my-20 fs-16 text-white"> {!! $pac->p_desc !!} </blockquote>

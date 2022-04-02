@@ -66,7 +66,7 @@
                                                     <td>{{$no}}</td>
                                                     <td>{{$cat->category_name}}</td>
                                                     <td>@if($cat->status == 'active') <span class="badge badge-success">Active</span> @else <span class="badge badge-danger">InActive</span> @endif</td>
-                                                    <td>@if($cat->status == 'active') <button class="btn btn-danger" id="deactivate" data-id="{{$cat->category_id}}" >Deactivate</button> @else <button class="btn btn-success" id="activate" data-id="{{$cat->category_id}}" >Activate</button> @endif <a href="edit/{{$cat->category_id}}" class="btn btn-info"><i class="fa fa-pencil"></i></a></td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin')@if($cat->status == 'active') <button class="btn btn-danger" id="deactivate" data-id="{{$cat->category_id}}" >Deactivate</button> @else <button class="btn btn-success" id="activate" data-id="{{$cat->category_id}}" >Activate</button> @endif <a href="edit/{{$cat->category_id}}" class="btn btn-info"><i class="fa fa-pencil"></i></a> @else - @endif</td>
                                                     <td>{{$cat->created_at}}</td>
                                                     
 

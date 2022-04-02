@@ -25,7 +25,7 @@
 
 
 
-
+  <input type="hidden" name="user_type" id="user_type" value="{{auth()->guard('admin')->user()->type}}">
 
 
 
@@ -91,6 +91,7 @@
 </div>
 
 <div class="col-3"> 
+     @if(auth()->guard('admin')->user()->type == 'Admin')
    <div class="form-group"> 
     <label>Export by filter</label>
     <a href="javascript:void(0);" class="btn btn-primary btn-sm" id="export_btn">Export Data</a> 
@@ -98,7 +99,9 @@
  -->
      <!-- <a href="/admin/csv/brint/package/breakdown/{{$package->package_id}}" class="btn btn-primary btn-sm">Export Data</a>  -->
     <!-- <button class="btn btn-success btn-sm" id="filter_btn">Filter</button> -->
-  </div></div>
+  </div>
+@else - @endif
+</div>
               </div>
 <!-- </form> -->
 
@@ -254,7 +257,12 @@ var p_name = $('#p_name').val();
           var cohort = '<span>'+value.usercohort.batch_name+'</span>';
         }
 
-        if (value.payment_status == 'half') {
+
+
+
+        if (user_type == 'Admin') {
+
+  if (value.payment_status == 'half') {
 var payment_status = '<span class="badge badge-info">Part</span> B=> '+value.payment_symbol+''+addCommas(value.total_amount / 2);
         }else if (value.payment_status == 'first payment') {
         
@@ -268,9 +276,34 @@ var payment_status = '<span class="badge badge-info">Second Payment</span> B=> '
         
         }
 
+var total_payment = value.payment_symbol+''+addCommas(value.total_amount);
+
+        }else{
 
 
-var list = '<tr style="font-size: 12px;"><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+value.payment_symbol+''+addCommas(value.total_amount)+'</td><td>'+payment_status+'</td><td>'+cohort+'</td><td>'+resources+'</td></tr>';
+          if (value.payment_status == 'half') {
+var payment_status = '-';
+        }else if (value.payment_status == 'first payment') {
+        
+var payment_status = '-';
+        }else if (value.payment_status == 'second payment') {
+ 
+var payment_status = '-';
+        }else if(value.payment_status == 'placement'){
+          var payment_status = '-';
+        }else{
+        var payment_status = '-';
+        
+        }
+
+var total_payment = '-';
+        }
+
+        
+
+
+
+var list = '<tr style="font-size: 12px;"><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+total_payment+'</td><td>'+payment_status+'</td><td>'+cohort+'</td><td>'+resources+'</td></tr>';
       $('#list').append(list);
 no++; 
 });

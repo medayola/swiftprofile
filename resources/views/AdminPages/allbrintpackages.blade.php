@@ -40,9 +40,9 @@
             </div> -->
             <div class="box-body">
               
-
+   @if(auth()->guard('admin')->user()->type == 'Admin')
 <a href="{{route('admin.csv.nocohortusers')}}" class="btn btn-primary btn-sm">Export No Cohort users</a>
-
+@else - @endif
 
 <div class="table-responsive">
   

@@ -22,6 +22,7 @@
 			</div>
 		</div>
 
+  <input type="hidden" name="user_type" id="user_type" value="{{auth()->guard('admin')->user()->type}}">
 		<!-- Main content -->
 		<section class="content">
 			<div class="row">
@@ -90,7 +91,7 @@
 	$(document).ready(function(){
 
 var _tokens = $('input[name=_token]').val();
-
+var user_type = $('#user_type').val();
 
 
 fetchUsers();
@@ -199,7 +200,13 @@ $('#user_lists').empty();
           var consult = '<button class="btn btn-success btn-sm" id="consult_btn" data-type="consult" data-id="'+value.id+'">Consult</button>';
         }
 
-        var delete_account = '<a href="account/'+value.id+'" class="btn btn-primary btn-sm" btn-icon><i class="fa fa-user"></i></a> <a href="javascript:void(0);" class="btn btn-danger btn-icon btn-sm" data-id="'+value.id+'" id="delete_file"><i class="fa fa-trash"></i></a>';
+        if (user_type == 'Admin') {
+         var delete_account = '<a href="account/'+value.id+'" class="btn btn-primary btn-sm" btn-icon><i class="fa fa-user"></i></a> <a href="javascript:void(0);" class="btn btn-danger btn-icon btn-sm" data-id="'+value.id+'" id="delete_file"><i class="fa fa-trash"></i></a>';
+        }else{
+          var delete_account = '<a href="account/'+value.id+'" class="btn btn-primary btn-sm" btn-icon><i class="fa fa-user"></i></a> ';
+        }
+
+        
         var user_lists = '<tr style="font-size: 11px;"><td>'+no+'</td><td>'+value.name+'</td><td>'+value.email+'</td><td>'+value.payment_symbol+' '+value.wallet+'</td><td>'+value.phone_no+' '+value.country_name+'</td><td>'+consult+'</td><td>'+delete_account+'</td><td>'+value.time_created+'</td></tr>';
         $('#user_lists').append(user_lists);
  no++;
