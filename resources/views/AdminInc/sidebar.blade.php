@@ -326,7 +326,7 @@
 
 
 
-
+@if(auth()->guard('admin')->user()->type == 'Admin')
 				<li class="treeview">
 				  <a href="#">
 					<i data-feather="calendar"></i>
@@ -356,7 +356,7 @@
 				</li>
 
 
-
+@endif
 
 
 

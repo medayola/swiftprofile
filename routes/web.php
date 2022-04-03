@@ -508,5 +508,16 @@ Route::post('backend/user/update', ['as' => 'admin.backend.user.update', 'uses' 
 
 
 
-    });
+
+//Badge and Cert
+Route::get('badge/index', ['as' => 'admin.badge.index', 'uses' => 'BadgeController@index']);
+Route::get('badge/create', ['as' => 'admin.badge.create', 'uses' => 'BadgeController@create']);
+
+
+
+
+
+
+
+});
 

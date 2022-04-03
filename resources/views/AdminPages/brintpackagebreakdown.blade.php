@@ -203,6 +203,7 @@
 	$(document).ready(function(){
 
 var _tokens = $('input[name=_token]').val();
+var user_type = $('#user_type').val();
 
 function addCommas(nStr){
 
