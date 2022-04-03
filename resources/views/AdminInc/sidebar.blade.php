@@ -81,10 +81,12 @@
 					</span>
 				  </a>
 				  <ul class="treeview-menu">
+				  	   @if(auth()->guard('admin')->user()->type == 'Admin')
 					<li>
 						<a href="{{route('admin.category.create')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
 						<a href="{{route('admin.category.create')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
 					</li>
+					@endif
 
 					<li>
 						<a href="{{route('admin.category.view')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
