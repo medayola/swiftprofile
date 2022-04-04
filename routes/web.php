@@ -12,6 +12,12 @@
     */
 
     Route::get('/test', function () {
+
+    // $fifty = (50/100) * 1000;
+    // $three = (50/100) * $fifty;
+ 
+    // echo $half = $three;
+
           
     });
 
@@ -512,6 +518,8 @@ Route::post('backend/user/update', ['as' => 'admin.backend.user.update', 'uses' 
 //Badge and Cert
 Route::get('badge/index', ['as' => 'admin.badge.index', 'uses' => 'BadgeController@index']);
 Route::get('badge/create', ['as' => 'admin.badge.create', 'uses' => 'BadgeController@create']);
+Route::post('badge/fetchUsers', ['as' => 'admin.badge.fetchUsers', 'uses' => 'BadgeController@fetchUsers']);
+Route::post('badge/upload', ['as' => 'admin.badge.upload', 'uses' => 'BadgeController@upload']);
 
 
 
