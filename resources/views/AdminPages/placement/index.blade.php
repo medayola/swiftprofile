@@ -139,7 +139,7 @@
 <script type="text/javascript">
 	
 	$(document).ready(function(){
-
+var user_type = $('#user_type').val();
 var _tokens = $('input[name=_token]').val();
 
 
