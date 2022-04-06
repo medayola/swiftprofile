@@ -14,4 +14,28 @@ class Badge extends Model
 
     //TImestamps
     public $timestamps = true;
+
+
+
+
+  public function by()
+    {
+        return $this->hasOne('App\Admin', 'id' ,'by');
+    }
+
+     public function user()
+    {
+        return $this->hasOne('App\User', 'id' ,'badge_user_id');
+    }
+
+
+
+
+
+
+
+
+
+
+
 }

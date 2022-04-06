@@ -10,6 +10,8 @@ use App\Packages;
 use App\BrintReg;
 use Storage;
 use App\Badge;
+use App\Mail\BadgeMail;
+use App\Calender;
 
 class BadgeController extends Controller
 {
@@ -20,6 +22,38 @@ class BadgeController extends Controller
 
 
 
+
+public function index(){
+
+	$title = "Record";
+
+	 $packages = Packages::where('p_cat_id',1)->where('p_status','active')->with(['badges'])->get();
+	return view('AdminPages.badge.index')->with(['title'=>$title,'packages'=>$packages]);
+
+}
+
+
+
+public function cohorts($id){
+
+	$package = Packages::find($id);
+	$title = $package->p_name;
+
+	 $calenders = Calender::where('c_p_id',$id)->with(['badges'])->get();
+	return view('AdminPages.badge.cohort')->with(['title'=>$title,'calenders'=>$calenders,'package'=>$package]);
+
+}
+
+
+public function certificates($id){
+
+	$calender = Calender::find($id);
+	$title = $calender->batch_name;
+
+	  $badges = Badge::join('admins','id','by')->where('badge_cohort_id',$id)->with(['user'])->get();
+	return view('AdminPages.badge.certificates')->with(['title'=>$title,'badges'=>$badges,'calender'=>$calender]);
+
+}
 
 
 
@@ -60,7 +94,7 @@ public function upload(Request $request){
 		$check = Badge::where('badge_user_id',$request->user_id)->where('badge_p_id',$request->package_id)->where('badge_cohort_id',$request->calender_id)->count();
 
 		if ($check > 0) {
-			return response()->json('Badge has been created for the cohort user');
+			return response()->json('Badge has been created for this cohort user');
 		}else{
 
 
@@ -80,6 +114,16 @@ public function upload(Request $request){
         $create->badge_status = 1;
         
         if ($create->save()) {
+
+        	$user = User::find($request->user_id);
+        	$package = Packages::find($request->package_id);
+        	$calender = Calender::find($request->calender_id);
+
+     Mail::to($user->email, $user->name)->send(new BadgeMail($user->name,$package->p_name,$calender->batch_name,'user'));
+
+	Mail::to('hello@swiftprofile.com', 'Admin')->send(new BadgeMail($user->name,$package->p_name,$calender->batch_name,'admin'));
+
+
         	return response()->json(1);
         }else{
         	return response()->json('Opp, Error Try Again Later.');
@@ -98,6 +142,29 @@ public function upload(Request $request){
 
 
 
+
+
+public function action(Request $request){
+
+	if ($request->ajax()) {
+		
+			$update = Badge::find($request->id);
+		if ($request->type == 'active') {
+			$update->badge_status = 1;
+		}else{
+			$update->badge_status = 0;
+		}
+
+		if ($update->save()) {
+			return response(1);
+		}else{
+			return response('Error, Try Again Later.');
+		}
+
+
+
+	}
+}
 
 
 

@@ -13,10 +13,11 @@
 
     Route::get('/test', function () {
 
-    // $fifty = (50/100) * 1000;
-    // $three = (50/100) * $fifty;
- 
-    // echo $half = $three;
+//     $string = '​Sim-only 500 ​| Internet 2500';
+// $pieces = explode(' ', $string);
+// $last_word = array_pop($pieces);
+
+// echo $last_word;
 
           
     });
@@ -236,7 +237,8 @@ Route::get('/user/myresumepackages', ['as' => 'user.myresumepackages', 'uses' =>
     Route::post('/user/placement5/paypal', ['as' => 'user.placement5.paypal', 'uses' => 'UserPlacementPaymentFifthController@paypal']);
     Route::get('/user/placement5/status', ['as' => 'user.placement5.status', 'uses' => 'UserPlacementPaymentFifthController@getPaymentStatus']);        
 
-
+//Badges 
+Route::get('/user/brint/badges', ['as' => 'user.brint.badges', 'uses' => 'UserBrintController@badges']);    
 
 
 
@@ -520,7 +522,9 @@ Route::get('badge/index', ['as' => 'admin.badge.index', 'uses' => 'BadgeControll
 Route::get('badge/create', ['as' => 'admin.badge.create', 'uses' => 'BadgeController@create']);
 Route::post('badge/fetchUsers', ['as' => 'admin.badge.fetchUsers', 'uses' => 'BadgeController@fetchUsers']);
 Route::post('badge/upload', ['as' => 'admin.badge.upload', 'uses' => 'BadgeController@upload']);
-
+Route::get('badge/cohorts/{id}', ['as' => 'admin.badge.cohorts', 'uses' => 'BadgeController@cohorts']);
+Route::get('badge/certificates/{id}', ['as' => 'admin.badge.certificates', 'uses' => 'BadgeController@certificates']);
+Route::post('badge/action', ['as' => 'admin.badge.action', 'uses' => 'BadgeController@action']);
 
 
 

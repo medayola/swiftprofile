@@ -181,6 +181,14 @@
 					</li>
 
 
+
+						<li>
+						<a href="{{route('admin.badge.index')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Badges</span></a>
+						<a href="{{route('admin.badge.index')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Badges</span></a>
+						
+					</li>
+
+
 				
 				  </ul>
 				</li>

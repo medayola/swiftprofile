@@ -18,6 +18,13 @@ class Packages extends Model
 
 
 
+ public function badges()
+    {
+        return $this->hasMany('App\Badge', 'badge_p_id');
+    }
+
+
+
   public function usercart()
     {
         return $this->hasMany('App\Cart', 'cart_p_id');

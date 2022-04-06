@@ -18,11 +18,11 @@
 				</li>
 
 				<li>
-				  <a href="{{route('user.record')}}" class="hovers"><i data-feather="grid" style="color: #0828B9;"></i><span class="hovers">Record</span></a>
+				  <a href="{{route('user.record')}}" class="hovers"><i data-feather="database" style="color: #0828B9;"></i><span class="hovers">Record</span></a>
 				</li>
 
 				<li>
-				  <a href="{{route('user.placement.view')}}" class="hovers"><i data-feather="grid" style="color: #0828B9;"></i><span class="hovers">Placement</span></a>
+				  <a href="{{route('user.placement.view')}}" class="hovers"><i data-feather="gift" style="color: #0828B9;"></i><span class="hovers">Placement</span></a>
 				</li>
 
 				<li>
@@ -34,11 +34,15 @@
 				</li>
 
 				<li>
-				  <a href="{{route('user.myresumepackages')}}" class="hovers"><i data-feather="star" style="color: #0828B9;"></i><span class="hovers">My Resume Packages</span></a>
+				  <a href="{{route('user.myresumepackages')}}" class="hovers"><i data-feather="book" style="color: #0828B9;"></i><span class="hovers">My Resume Packages</span></a>
 				</li>
 
 				<li>
-				  <a href="{{route('user.transactions')}}" class="hovers"><i data-feather="grid" style="color: #0828B9;"></i><span class="hovers">Transactions</span></a>
+				  <a href="{{route('user.brint.badges')}}" class="hovers"><i data-feather="award" style="color: #0828B9;"></i><span class="hovers">Certificate and Badges</span></a>
+				</li>
+
+				<li>
+				  <a href="{{route('user.transactions')}}" class="hovers"><i data-feather="credit-card" style="color: #0828B9;"></i><span class="hovers">Transactions</span></a>
 				</li>
 							  
 				<li class="header" style="color: #000; font-weight: 700;">Components</li>

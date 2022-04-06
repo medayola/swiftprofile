@@ -33,6 +33,7 @@ use App\BrintUpload;
 use App\BrintVideo;
 use App\SingleAccess;
 use App\VideoView;
+use App\Badge;
 
 class UserBrintController extends Controller
 {
@@ -208,6 +209,16 @@ public function watch($name, $video_id,$order_id){
 
 
 
+public function badges(){
+
+    $title = "Certificate and Badges";
+
+    $badges = Badge::join('packages','package_id','badge_p_id')->join('calender','calender_id','badge_cohort_id')->where('badge_user_id', auth()->user()->id)->where('badge_status',1)->select('*','badge.created_at As date')->get();
+
+     return view('pages.badges')->with(['title'=>$title, 'badges'=>$badges]);
+
+
+}
 
 
 

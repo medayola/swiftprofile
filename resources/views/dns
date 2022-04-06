@@ -1,4 +1,58 @@
 
+
+
+
+
+
+
+
+
+
+
+
+
+MAIL_DRIVER=mail
+MAIL_HOST=mail.swiftprofile.com
+MAIL_PORT=110
+MAIL_USERNAME=hello@swiftprofile.com
+MAIL_PASSWORD=Swiftprofile1!
+MAIL_ENCRYPTION=ssl
+
+    RewriteEngine On
+# Redirect Trailing Slashes...
+RewriteCond %{REQUEST_URI} !^
+RewriteRule ^(.*)$ /$1 [L]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Mine local
 
 MAILGUN_DOMAIN=sandboxa6fa32c1cda74728a55824aad686e28a.mailgun.org

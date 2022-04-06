@@ -16,6 +16,13 @@ class Calender extends Model
     public $timestamps = true;
 
 
+
+     public function badges()
+    {
+        return $this->hasMany('App\Badge', 'badge_cohort_id');
+    }
+
+
       public function times()
     {
         return $this->hasMany('App\CalenderTime', 'time_c_id' ,'calender_id');

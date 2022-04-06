@@ -239,7 +239,7 @@
 			  	<div class="box bg-img" style="background-image: url(/images/abstract-2.svg);background-position: right top; background-size: 30% auto;">
 					<div class="box-body">
 						<a href="#" class="box-title fw-600 hover-primary fs-18">My Certificate and Badges</a>
-						<div class="fw-bold text-primary mt-20 mb-10"><button class="btn btn-info btn-sm">info</button></div>
+						<div class="fw-bold text-primary mt-20 mb-10"><a href="{{route('user.brint.badges')}}" class="btn btn-primary btn-sm">View</a></div>
 						<p class="text-fade">
 							Access all your training certificates and badges.
 						</p>
