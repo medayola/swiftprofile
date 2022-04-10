@@ -3,6 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use DB;
+use App\User;
+use App\Consultation;
+use App\Orders;
+use App\Category;
+use App\Placement;
+use App\Calender;
+use App\Badge;
 
 class AdminDashboardController extends Controller
 {
@@ -16,8 +24,20 @@ class AdminDashboardController extends Controller
     public function index(){
 
     	$title = "Dashboard";
+    	$users = User::count();
+    	$consulted = Consultation::join('users', 'users.id','user_id')->select('*','users.created_at As time_created')->count();
+    	$consultation = User::doesnthave('consult')->with('consulted')->count();
+    	$orders = Orders::count();
 
-    	return view('AdminPages.index')->with('title', $title);
+    	$cat_one = Category::where('category_id',1)->withCount('cat_details')->get();
+        $cat_two = Category::where('category_id',2)->withCount('cat_details')->get();
+    	$cat_three = Category::where('category_id',3)->withCount('cat_details')->get();
+    	$cat_four = Category::where('category_id',4)->withCount('cat_details')->get();
+    	$placement = Placement::count();
+    	$cohort = Calender::count();
+    	$badge = Badge::count();
+
+    	return view('AdminPages.index')->with(['title' => $title, 'users'=>$users,'consulted'=>$consulted,'consultation'=>$consultation,'orders'=>$orders,'cat_one'=>$cat_one,'cat_two'=>$cat_two,'cat_three'=>$cat_three,'cat_four'=>$cat_four,'placement'=>$placement,'cohort'=>$cohort,'badge'=>$badge]);
     }
 
 

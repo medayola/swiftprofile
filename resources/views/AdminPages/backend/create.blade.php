@@ -73,10 +73,13 @@
             <select name="user_type" id="user_type" class="form-control">
               <option value="">Select</option>
               <option value="Admin">Admin</option>
-              <option value="Finance">Finance</option>
+              <option value="Finance LEAD">Finance LEAD</option>
               <option value="GMHR">GMHR</option>
+              <option value="GMHR LEAD">GMHR LEAD</option>
               <option value="ENGR">ENGR</option>
+              <option value="ENGR LEAD">ENGR LEAD</option>
               <option value="OPS">OPS</option>
+              <option value="OPS LEAD">OPS LEAD</option>
             </select>
 <small style="color: #000; font-weight: 500;"></small>
 </div>

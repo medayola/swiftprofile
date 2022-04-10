@@ -25,7 +25,10 @@ class OrderDetails extends Model
     }
 
 
-
+public function task()
+    {
+        return $this->hasOne('App\Task', 'task_order_detail_id');
+    }
 
 
 

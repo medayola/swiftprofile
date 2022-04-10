@@ -7,12 +7,12 @@
 
 Click on the link below to view your Certificates and Badges.
 
-@component('mail::button', ['url' => 'https://swiftprofile.com/admin/login'])
+@component('mail::button', ['url' => 'https://swiftprofile.com/user/brint/badges'])
 Login
 @endcomponent
 
 
-<i>if you have trouble clicking the button, kindly click here: https://swiftprofile.com/admin/login</i>
+<i>if you have trouble clicking the button, kindly click here: https://swiftprofile.com/user/brint/badges</i>
 
 
 

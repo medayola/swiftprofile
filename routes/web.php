@@ -527,6 +527,23 @@ Route::get('badge/certificates/{id}', ['as' => 'admin.badge.certificates', 'uses
 Route::post('badge/action', ['as' => 'admin.badge.action', 'uses' => 'BadgeController@action']);
 
 
+//Task Controller
+Route::get('task/create', ['as' => 'admin.task.create', 'uses' => 'TaskController@create']);
+Route::post('task/fetchPackages', ['as' => 'admin.task.fetchPackages', 'uses' => 'TaskController@fetchPackages']);
+Route::post('task/fetchPackages', ['as' => 'admin.task.fetchPackages', 'uses' => 'TaskController@fetchPackages']);
+Route::post('task/upload', ['as' => 'admin.task.upload', 'uses' => 'TaskController@upload']);
+Route::get('task/index', ['as' => 'admin.task.index', 'uses' => 'TaskController@index']);
+Route::get('task/mytask', ['as' => 'admin.task.mytask', 'uses' => 'TaskController@mytask']);
+Route::post('task/adminUpdateStatus', ['as' => 'admin.task.adminUpdateStatus', 'uses' => 'TaskController@adminUpdateStatus']);
+Route::get('task/adminFileUpload/{id}', ['as' => 'admin.task.adminFileUpload', 'uses' => 'TaskController@adminFileUpload']);
+Route::post('task/adminUploadFile', ['as' => 'admin.task.adminUploadFile', 'uses' => 'TaskController@adminUploadFile']);
+Route::get('task/fileUpload/{id}/{type}', ['as' => 'admin.task.fileUpload', 'uses' => 'TaskController@fileUpload']);
+Route::post('task/uploadFile', ['as' => 'admin.task.uploadFile', 'uses' => 'TaskController@uploadFile']);
+Route::post('task/updateStatus', ['as' => 'admin.task.updateStatus', 'uses' => 'TaskController@updateStatus']);
+Route::get('task/overall', ['as' => 'admin.task.overall', 'uses' => 'TaskController@overall']);
+Route::post('task/delete', ['as' => 'admin.task.delete', 'uses' => 'TaskController@delete']);
+
+
 
 
 
