@@ -95,13 +95,13 @@
 						<a href="{{route('admin.task.index')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Assigned</span></a>
 					</li>
 
-					@if(auth()->guard('admin')->user()->type == 'Admin')
+					
 					<li>
 						<a href="{{route('admin.task.overall')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Overall</span></a>
 						<a href="{{route('admin.task.overall')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Overall</span></a>
 					</li>
 
-					@endif
+					
 				
 				  </ul>
 				</li>
@@ -129,18 +129,54 @@
 						<a href="{{route('admin.task.index')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Assigned</span></a>
 					</li>
 
-					@if(auth()->guard('admin')->user()->type == 'Admin')
+					
 					<li>
 						<a href="{{route('admin.task.overall')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Overall</span></a>
 						<a href="{{route('admin.task.overall')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Overall</span></a>
 					</li>
 
-					@endif
+					
+				
+				  </ul>
+				</li>
+
+
+
+				@elseif(auth()->guard('admin')->user()->type == 'GMHR LEAD')
+
+
+					<li class="treeview">
+				  <a href="#">
+					<i data-feather="cpu"></i>
+					<span class="">Task Controller</span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right"></i>
+					</span>
+				  </a>
+				  <ul class="treeview-menu">
+					<li>
+						<a href="{{route('admin.task.create')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
+						<a href="{{route('admin.task.create')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
+					</li>
+
+					<li>
+						<a href="{{route('admin.task.index')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Assigned</span></a>
+						<a href="{{route('admin.task.index')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Assigned</span></a>
+					</li>
+
+					
+					<li>
+						<a href="{{route('admin.task.overall')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Overall</span></a>
+						<a href="{{route('admin.task.overall')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Overall</span></a>
+					</li>
+
+					
 				
 				  </ul>
 				</li>
 
 				@else
+
 
 				@endif
 

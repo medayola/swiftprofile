@@ -37,6 +37,10 @@ class ManualPaymentController extends Controller
 
 
 
+    
+
+
+
     public function manual(Request $request){
     	if ($request->ajax()) {
 
@@ -83,7 +87,7 @@ foreach ($orders as $key) {
          	$order->payment_status = 'manual';
          	}
 
-          
+
          	$order->amount_paid = $money;
          	
 

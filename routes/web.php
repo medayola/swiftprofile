@@ -548,6 +548,7 @@ Route::post('task/delete', ['as' => 'admin.task.delete', 'uses' => 'TaskControll
 
 ///////////////////////////////Manual Payment//////////////////////////////////////
 Route::post('manualpayment/manual', ['as' => 'admin.manualpayment.manual', 'uses' => 'ManualPaymentController@manual']);
+Route::get('manualpayment/brintmanual', ['as' => 'admin.manualpayment.brintmanual', 'uses' => 'ManualPaymentController@brintmanual']);
 
 
 
