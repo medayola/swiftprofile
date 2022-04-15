@@ -55,6 +55,7 @@
                   <th>Order ID</th>
 
                   <th>Amount</th>
+                  <th>Payment Type</th>
                   <th>Ref</th>
                   <th>Created At</th>
 
@@ -67,6 +68,7 @@
                  <th>Order ID</th>
 
                  <th>Amount</th>
+                 <th>Payment Type</th>
                  <th>Ref</th>
                  <th>Created At</th>
                </tr>
@@ -80,7 +82,8 @@
                 <td>{{$no}}</td>
                 <td><a href="/admin/account/{{$log->id}}" target="_blank">{{$log->name}}</a></td>
                 <td>{{$log->tran_order_id}}</td>
-                <td>{{$log->payment_symbol}}{{number_format($log->amount)}}</td>
+                <td>{{$log->payment_symbol}}{{number_format($log->amount,1)}}</td>
+                <th>{{$log->trans_payment_type}}</th>
                 <td>{{$log->ref_id}}</td>
                 <td>{{$log->created_at}}</td>
 

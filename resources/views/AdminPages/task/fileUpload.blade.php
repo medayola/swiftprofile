@@ -86,7 +86,7 @@
              <label for="control-label" style="font-weight: 500; color: #000;">Status</label>
            <select class="form-control" id="task_status" name="task_status">
             <option value="">Select</option>
-             <option value="OK">OK - represent, admin status seen/recieved</option>
+           <!--   <option value="OK">OK - represent, admin status seen/recieved</option> -->
              <option value="reviewing">Review - means, you're reviewing admin update</option>
              <option value="correction">Correct - this means error was found in the admin update and it requires immediate amendment.</option>
              <option value="completed">Complete - means the task has been completed</option>

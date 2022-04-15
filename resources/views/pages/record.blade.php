@@ -50,7 +50,7 @@
                 <tr>
                   <th style="font-size: 10px;">#</th>
                   <th style="font-size: 10px;">Order ID</th>
-
+                  <th style="font-size: 10px;">Payment Type</th>
                   <th style="font-size: 10px;">Total Amount</th>
                   <th style="font-size: 10px;">Amount Paid</th>
                 <!--   <th>Selected</th> -->
@@ -63,7 +63,7 @@
               <tfoot>
                <th style="font-size: 10px;">#</th>
                <th style="font-size: 10px;">Order ID</th>
-
+               <th style="font-size: 10px;">Payment Type</th>
                <th style="font-size: 10px;">Total Amount</th>
                <th style="font-size: 10px;">Amount Paid</th>
             <!--    <th>Selected</th> -->
@@ -80,6 +80,7 @@
               <tr>
                 <td>{{$no}}</td>
                 <td>{{$order->order_unique_id}}</td>
+                <td>{{$order->order_payment_type}}</td>
                 <td>{{$symbol}}{{number_format($order->total_amount)}}</td>
                 <td>{{$symbol}}{{number_format($order->amount_paid)}}</td>
                <!--  <td>{{$order->selected}}</td> -->
@@ -103,7 +104,9 @@
                   @elseif($order->payment_status == 'second payment')
                   <a href="/user/thirdpayment/{{$order->order_unique_id}}" class="btn btn-success btn-sm">final payment</a>
                   @elseif($order->payment_status == 'placement')
-                  <a href="/user/placement/details/{{$order->order_unique_id}}" class="btn btn-primary btn-sm">Details</a>
+                 <span class="badge badge-info">Placement</span> - <a href="/user/placement/details/{{$order->order_unique_id}}" class="btn btn-primary btn-sm">Pay</a>
+                 @elseif($order->payment_status == 'manual')
+                 <span class="badge badge-info">Manual</span> - 
                   @else
 
                   <span class="badge badge-primary">Full Payment</span>

@@ -24,6 +24,8 @@ class AdminDashboardController extends Controller
     public function index(){
 
     	$title = "Dashboard";
+
+        Orders::where('coupon_amount','')->update(['coupon_amount'=>'0']);
     	$users = User::count();
     	$consulted = Consultation::join('users', 'users.id','user_id')->select('*','users.created_at As time_created')->count();
     	$consultation = User::doesnthave('consult')->with('consulted')->count();

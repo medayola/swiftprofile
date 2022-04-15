@@ -261,18 +261,49 @@ var p_name = $('#p_name').val();
 
 
 
-        if (user_type == 'Admin') {
+////////////////////////////
+
+var c = value.coupon_amount;
+ var p = value.amount_paid;
+ var a = c + p;
+ var b = Math.abs(a - value.total_amount);
+
+//////////////////////////
+
+  if (user_type == 'Admin') {
 
   if (value.payment_status == 'half') {
-var payment_status = '<span class="badge badge-info">Part</span> B=> '+value.payment_symbol+''+addCommas(value.total_amount / 2);
+ 
+var payment_status = '<span class="badge badge-info">Part</span> B=> '+value.payment_symbol+''+addCommas(b);
+
+var manual = '<button class="btn btn-dark btn-sm btn-icon" id="manual_open" data-name="'+value.name+'" data-order="'+value.order_unique_id+'" data-total="'+value.total_amount+'" data-symbol="'+value.payment_symbol+'" data-balance="'+b+'" data-user_id="'+value.id+'" data-coup="'+value.coupon_amount+'" data-paid="'+value.amount_paid+'"><i class="fa fa-money text-white"></i></button>';
+
         }else if (value.payment_status == 'first payment') {
         
-var payment_status = '<span class="badge badge-info">First Payment</span> B=> '+value.payment_symbol+''+addCommas(value.total_amount / 2);
+var payment_status = '<span class="badge badge-info">First Payment</span> B=> '+value.payment_symbol+''+addCommas(b);
+
+var manual = '<button class="btn btn-dark btn-sm btn-icon" id="manual_open" data-name="'+value.name+'" data-order="'+value.order_unique_id+'" data-total="'+value.total_amount+'" data-symbol="'+value.payment_symbol+'" data-balance="'+b+'" data-user_id="'+value.id+'" data-coup="'+value.coupon_amount+'" data-paid="'+value.amount_paid+'"><i class="fa fa-money text-white"></i></button>';
+
         }else if (value.payment_status == 'second payment') {
-  const fifty = (50/100) * value.total_amount;
-  var three = (50/100) * fifty;
-var payment_status = '<span class="badge badge-info">Second Payment</span> B=> '+value.payment_symbol+''+addCommas(three);
+
+var payment_status = '<span class="badge badge-info">Second Payment</span> B=> '+value.payment_symbol+''+addCommas(b);
+
+var manual = '<button class="btn btn-dark btn-sm btn-icon" id="manual_open" data-name="'+value.name+'" data-order="'+value.order_unique_id+'" data-total="'+value.total_amount+'" data-symbol="'+value.payment_symbol+'" data-balance="'+b+'" data-user_id="'+value.id+'" data-coup="'+value.coupon_amount+'" data-paid="'+value.amount_paid+'"><i class="fa fa-money text-white"></i></button>';
+
+        }else if (value.payment_status == 'placement') {
+
+var payment_status = '<span class="badge badge-info">Placement</span> B=> '+value.payment_symbol+''+addCommas(b);
+
+var manual = '';
+
+        }else if (value.payment_status == 'manual') {
+
+var payment_status = '<span class="badge badge-info">Manual</span> B=> '+value.payment_symbol+''+addCommas(b);
+
+var manual = '<button class="btn btn-dark btn-sm btn-icon" id="manual_open" data-name="'+value.name+'" data-order="'+value.order_unique_id+'" data-total="'+value.total_amount+'" data-symbol="'+value.payment_symbol+'" data-balance="'+b+'" data-user_id="'+value.id+'" data-coup="'+value.coupon_amount+'" data-paid="'+value.amount_paid+'"><i class="fa fa-money text-white"></i></button>';
+
         }else{
+          var manual = '';
         var payment_status = '<span class="badge badge-primary">Full Payment</span>';
         
         }
@@ -284,16 +315,24 @@ var total_payment = value.payment_symbol+''+addCommas(value.total_amount);
 
           if (value.payment_status == 'half') {
 var payment_status = '-';
+var manual = '';
         }else if (value.payment_status == 'first payment') {
         
 var payment_status = '-';
+var manual = '';
         }else if (value.payment_status == 'second payment') {
  
 var payment_status = '-';
+var manual = '';
         }else if(value.payment_status == 'placement'){
           var payment_status = '-';
+          var manual = '';
+        }else if(value.payment_status == 'manual'){
+          var payment_status = '-';
+          var manual = '';
         }else{
         var payment_status = '-';
+        var manual = '';
         
         }
 
@@ -304,7 +343,7 @@ var total_payment = '-';
 
 
 
-var list = '<tr style="font-size: 12px;"><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+total_payment+'</td><td>'+payment_status+'</td><td>'+cohort+'</td><td>'+resources+'</td></tr>';
+var list = '<tr style="font-size: 12px;"><td>'+no+'</td><td>'+value.name+' - '+value.country_name+'</td><td>'+value.email+'</td><td>'+total_payment+'</td><td>'+payment_status+' '+manual+'</td><td>'+cohort+'</td><td>'+resources+'</td></tr>';
       $('#list').append(list);
 no++; 
 });
@@ -611,6 +650,166 @@ List(cohort,payment,country);
 
 
 
+$('body').delegate('#manual_open','click',function(){
+
+  var name = $(this).data('name');
+  var order = $(this).data('order');
+  var symbol = $(this).data('symbol');
+  var total = $(this).data('total');
+   var balance = $(this).data('balance');
+   var user_id = $(this).data('user_id');
+   var coup = $(this).data('coup');
+   var paid = $(this).data('paid');
+
+
+
+
+  $('#user').html(name);
+  $('#user_name').val(name);
+  $('#manual_order_id').val(order);
+  $('#total_amount').val(total);
+   $('#balance').val(balance);
+   $('#manual_user_id').val(user_id);
+   $('#amount_paid').val(paid);
+   $('#coupon_amount').val(coup);
+   $('#symbol').html(symbol);
+   $('#a_symbol').html(symbol);
+   $('#c_symbol').html(symbol);
+   $('#b_symbol').html(symbol);
+  $('#t_symbol').html(symbol);
+  $('#user_symbol').val(symbol);
+
+  $('#ManualOpenModal').show();
+});
+
+$('#close_up_manual_open').click(function(){
+$('#ManualOpenModal').hide();
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$('#make_manual_payment').on('submit', function(event){
+
+  event.preventDefault();
+
+    var amount = $('#amount').val();
+    var total_amount = $('#total_amount').val();
+     var balance = $('#balance').val();
+    var coupon_amount = $('#coupon_amount').val();
+    var amount_paid = $('#amount_paid').val();
+
+      var cohort = $('#cohort').val();
+    var payment = $('#payment').val();
+    var country = $('#country').val();
+  
+
+
+if (amount == '') {
+
+$('#message').css('display', 'block');
+$('#message').html('Amount Field Must not be empty');
+$('#message').addClass('alert-danger');
+
+
+  }else if (amount == 0) {
+
+$('#message').css('display', 'block');
+$('#message').html('Amount Field cannot be Zero');
+$('#message').addClass('alert-danger');
+
+
+  }else if (parseFloat(amount) > parseFloat(balance)) {
+
+$('#message').css('display', 'block');
+$('#message').html('Amount cannot be  greater than Balance');
+$('#message').addClass('alert-danger');
+
+
+  }else{
+
+ 
+    if (confirm("Are you sure?")) {
+
+      $('#message').css('display', 'block');
+$('#message').html('processing.........');
+$('#message').addClass('alert-success');
+
+      $('#loader').show();
+$.ajax({
+    url:"{{ route('admin.manualpayment.manual') }}",
+    method:"POST",
+    data:new FormData(this),
+    dataType:'JSON',
+    contentType:false,
+    cache:false,
+    processData:false,
+    success:function(data){
+
+   console.log(data);   
+
+
+   if (data == 1) {
+
+List(cohort,payment,country);
+    $('#loader').hide();
+    $('#message').hide();
+
+    swal("Success!", "Paid Successfully", "success");
+
+
+  $('#amount').val('');
+  $('#ManualOpenModal').hide();
+
+  
+
+   }else{
+
+      $('#loader').hide();
+    $('#message').hide();
+
+    swal("Error!", data, "error");
+
+   }
+
+
+
+
+
+
+
+    }
+
+
+  });
+
+    }
+
+
+
+
+  }
+
+
+});
+
+
+
+
+
+
 
 
 	});
@@ -619,4 +818,5 @@ List(cohort,payment,country);
 
 
 @include('AdminInc.brint_reg')
+@include('AdminInc.manual_open')
 @endsection

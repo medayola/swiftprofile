@@ -57,6 +57,7 @@
                                                       <th>Total <i class="fa fa-money" style="color: blue; font-weight: 700;"></i></th>
                                                       <th><i class="fa fa-money" style="color: blue; font-weight: 700;"></i> Paid</th>
                                                       <th><i class="fa fa-shopping-cart" style="color: blue; font-weight: 700;"></i></th>
+                                                      <th>Type</th>
                                                       <th>Status</th>
                                                       <th>Payment</th>
                                                       <th>Action</th>
@@ -72,6 +73,7 @@
                                                       <th>Total <i class="fa fa-money" style="color: blue; font-weight: 700;"></i></th>
                                                       <th><i class="fa fa-money" style="color: blue; font-weight: 700;"></i> Paid</th>
                                                       <th><i class="fa fa-shopping-cart" style="color: blue; font-weight: 700;"></i></th>
+                                                      <th>Type</th>
                                                       <th>Status</th>
                                                       <th>Payment</th>
                                                       <th>Action</th>
@@ -90,6 +92,7 @@
                                                     <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$order->payment_symbol}}{{number_format($order->total_amount)}}@else - @endif</td>
                                                     <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$order->payment_symbol}}{{number_format($order->amount_paid)}} @else - @endif</td>
                                                     <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$order->selected}}@else - @endif</td>
+                                                    <td><span class="badge badge-success">{{$order->order_payment_type}}</span></td>
                                                     <td>
                                                       @if($order->order_status == 'processing')
                                                       <span class="badge badge-info">Processing</span>
@@ -109,6 +112,10 @@
                                                       <span class="badge badge-info">First Payment</span>
                                                       @elseif($order->payment_status == 'second payment')
                                                       <span class="badge badge-info">Second Payment</span>
+                                                      @elseif($order->payment_status == 'manual')
+                                                      <span class="badge badge-info">Manual Payment</span>
+                                                      @elseif($order->payment_status == 'placement')
+                                                      <span class="badge badge-info">Placement Payment</span>
                                                       @else
 
                                                       <span class="badge badge-primary">Full Payment</span>

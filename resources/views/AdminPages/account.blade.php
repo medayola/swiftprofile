@@ -391,7 +391,7 @@
 
                                                   <tr style="font-size: 10px;">
                                                     <td>{{$no}}</td>
-                                                    <td>{{$order->order_unique_id}}</td>
+                                                    <td>{{$order->order_unique_id}} - <span class="badge badge-success">{{$order->order_payment_type}}</span></td>
                                                     <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$symbol}}{{number_format($order->total_amount)}} @else - @endif</td>
                                                     <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$symbol}}{{number_format($order->amount_paid)}} @else - @endif</td>
                                                     <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$order->selected}} @else - @endif</td>
@@ -415,6 +415,11 @@
                                                       <span class="badge badge-info">First Payment</span>
                                                       @elseif($order->payment_status == 'second payment')
                                                       <span class="badge badge-info">Second Payment</span>
+                                                       @elseif($order->payment_status == 'manual')
+                                                      <span class="badge badge-info">Manual</span>
+                                                      @elseif($order->payment_status == 'placement')
+                                                      <span class="badge badge-info">Placement</span>
+
                                                       @else
 
                                                       <span class="badge badge-primary">Full Payment</span>

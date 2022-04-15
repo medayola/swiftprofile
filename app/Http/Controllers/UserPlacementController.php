@@ -385,13 +385,14 @@ public function submit(Request $request){
           $order->order_unique_id = $request->placement_code;
           $order->total_amount = $sum * $rate;
           $order->charges = '0';
+          $order->order_payment_type = 'paypal';
           $order->amount_paid = '450';
           $order->selected = 2;
           $order->payment_status = 'placement';
          $order->order_status = 'processing';
 		$order->coupon = '';
            $order->coupon_percentage = '';
-           $order->coupon_amount = '';
+           $order->coupon_amount = '0';
           $order->user_notify = 0;
           $order->admin_notify = 1;
          $save = $order->save();

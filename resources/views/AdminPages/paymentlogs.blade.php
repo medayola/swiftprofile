@@ -53,7 +53,7 @@
                                                       <th>#</th>
                                                       <th>Name</th>
                                                         <th>Order ID</th>
-                                                     
+                                                     <th>Payment Type</th>
                                                       <th>Amount Paid</th>
                                                       <th>Count</th>
                                                       <th>Status</th>
@@ -66,7 +66,7 @@
                                                      <th>#</th>
                                                      <th>Name</th>
                                                         <th>Order ID</th>
-                                                     
+                                                     <th>Payment Type</th>
                                                       <th>Amount Paid</th>
                                                       <th>Count</th>
                                                       <th>Status</th>
@@ -82,7 +82,8 @@
                                                     <td>{{$no}}</td>
                                                     <td><a href="/admin/account/{{$log->id}}" target="_blank">{{$log->name}}</a></td>
                                                       <td><a href="invoice/{{$log->order_unique_id}}"title="Invoice Link" target="_blank"><i class="fa fa-book"></i> {{$log->tran_order_id}}</a></td>
-                                                       <td>{{$log->payment_symbol}}{{number_format($log->total_amount_paid)}}</td>
+                                                      <td><span class="badge badge-success">{{$log->order_payment_type}}</span></td>
+                                                       <td>{{$log->payment_symbol}}{{number_format($log->total_amount_paid,1)}}</td>
                                                         <td>{{$log->payment_count}}</td>
                                                         <td>
                                                             @if($log->payment_status == 'half')
@@ -92,6 +93,10 @@
                                                       <span class="badge badge-info">First Payment</span>
                                                       @elseif($log->payment_status == 'second payment')
                                                       <span class="badge badge-info">Second Payment</span>
+                                                      @elseif($log->payment_status == 'placement')
+                                                      <span class="badge badge-info">Placement Payment</span>
+                                                      @elseif($log->payment_status == 'manual')
+                                                      <span class="badge badge-info">Manual</span>
                                                       @else
 
                                                       <span class="badge badge-primary">Full Payment</span>

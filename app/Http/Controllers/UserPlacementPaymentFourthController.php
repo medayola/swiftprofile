@@ -196,6 +196,7 @@ class UserPlacementPaymentFourthController extends Controller
           $trans->tran_user_id = auth()->user()->id;
           $trans->amount = $amount;
           $trans->ref_id = $payment_id;
+          $trans->trans_payment_type = 'paypal';
           $trans->save();
 
 

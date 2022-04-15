@@ -320,6 +320,7 @@ public function registerbrintstatus()
           $order->order_unique_id = $order_id;
           $order->total_amount = $new_total_amount;
           $order->charges = $charge;
+          $order->order_payment_type = 'paypal';
           $order->amount_paid = $amount;
           $order->selected = $total_count;
           if ($payment_status == 'first payment') {
@@ -333,7 +334,7 @@ public function registerbrintstatus()
           if ($coupon_code == '') {
             $order->coupon = '';
             $order->coupon_percentage = '';
-            $order->coupon_amount = '';
+            $order->coupon_amount = '0';
           }else{
             
             $order->coupon = $coupon_code;
@@ -372,6 +373,7 @@ public function registerbrintstatus()
           $trans->tran_user_id = auth()->user()->id;
           $trans->amount = $amount;
           $trans->ref_id = $payment_id;
+          $trans->trans_payment_type = 'paypal';
           $trans->save();
 
 
