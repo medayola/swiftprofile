@@ -87,7 +87,7 @@
 
                                                     <td>@if($task->deadline != '') {{$task->deadline}} 
 
-                                                      @if($task->deadline > date('Y-m-d') AND $task->task_status != 'completed') <i class="fa fa-info-circle" style="color: green;" title="active"></i>@else <i class="fa fa-info-circle" style="color: red;" title="Due"></i> @endif
+                                                      @if($task->deadline > date('Y-m-d') AND $task->task_status != 'completed') @else <i class="fa fa-info-circle" style="color: red;" title="Due"></i> @endif
 
 
                                                     @else
@@ -96,7 +96,7 @@
 
                                                     {{$date->ending_date}}
 
-                                                    @if(date('Y-m-d',strtotime($date->ending_date)) > date('Y-m-d') AND $task->task_status != 'completed') <i class="fa fa-info-circle" style="color: green;" title="active"></i>@else <i class="fa fa-info-circle" style="color: red;" title="Due"></i> @endif
+                                                    @if(date('Y-m-d',strtotime($date->ending_date)) > date('Y-m-d') AND $task->task_status != 'completed') @else <i class="fa fa-info-circle" style="color: red;" title="Due"></i> @endif
 
                                                     @endforeach
 
