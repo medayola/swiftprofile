@@ -14,7 +14,7 @@ class AddPaymentTypeToTransactionsTable extends Migration
     public function up()
     {
         Schema::table('transactions', function (Blueprint $table) {
-            $table->text('trans_payment_type')->after('ref_id')->default('paypal');
+            $table->string('trans_payment_type')->after('ref_id')->default('paypal');
         });
     }
 

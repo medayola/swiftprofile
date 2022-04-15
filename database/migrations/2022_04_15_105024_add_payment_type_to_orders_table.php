@@ -14,7 +14,7 @@ class AddPaymentTypeToOrdersTable extends Migration
     public function up()
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->text('order_payment_type')->after('charges')->default('paypal');
+            $table->string('order_payment_type')->after('charges')->default('paypal');
         });
     }
 
