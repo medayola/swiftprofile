@@ -83,6 +83,7 @@ foreach ($orders as $key) {
          	$order->payment_status = 'manual';
          	}
 
+          
          	$order->amount_paid = $money;
          	
 
