@@ -263,10 +263,10 @@ var p_name = $('#p_name').val();
 
 ////////////////////////////
 
-var c = value.coupon_amount;
- var p = value.amount_paid;
+var c = parseFloat(value.coupon_amount);
+ var p = parseFloat(value.amount_paid);
  var a = c + p;
- var b = Math.abs(a - value.total_amount);
+ var b = Math.abs(a - parseFloat(value.total_amount));
 
 //////////////////////////
 

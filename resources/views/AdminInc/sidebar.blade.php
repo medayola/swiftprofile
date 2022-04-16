@@ -26,9 +26,15 @@
 				  <a href="{{route('admin.consultation.consulted')}}" class="hovers"><i data-feather="user-check"></i><span class="hovers">Consulted</span></a>
 				</li>
 
+				
+
+				@if(auth()->guard('admin')->user()->type == 'Admin')
+					
 				<li>
-				  <a href="{{route('admin.task.mytask')}}" class="hovers"><i data-feather="bookmark"></i><span class="hovers">My Task</span></a>
+				  <a href="{{route('admin.manualpayment.create')}}" class="hovers"><i data-feather="shopping-bag"></i><span class="hovers">Create Manual Payment</span></a>
 				</li>
+
+				@endif
 
 
 				@if(auth()->guard('admin')->user()->type == 'Admin')
@@ -297,6 +303,10 @@
 						<a href="{{route('admin.badge.index')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Badges</span></a>
 						
 					</li>
+
+
+
+					 
 
 
 				

@@ -282,7 +282,7 @@ public function registerbrintstatus()
         $new_total_amount = Session::get('new_total_amount');
         $charge = Session::get('charge');
         $amount = Session::get('amount');
-        $total_count = Session::get('total_count');
+        $total_selected = Session::get('total_count');
         $total_amount = Session::get('total_amount');
         $payment_status = Session::get('payment_status');
         $coupon_code = Session::get('coupon_code');
@@ -322,7 +322,7 @@ public function registerbrintstatus()
           $order->charges = $charge;
           $order->order_payment_type = 'paypal';
           $order->amount_paid = $amount;
-          $order->selected = $total_count;
+          $order->selected = $total_selected;
           if ($payment_status == 'first payment') {
            $order->payment_status = 'first payment';
           }else{

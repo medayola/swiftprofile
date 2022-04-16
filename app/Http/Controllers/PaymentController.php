@@ -84,7 +84,7 @@ class PaymentController extends Controller
 
   $carts = Cart::join('packages', 'package_id','=','cart.cart_p_id')->join('category','category.category_id','=', 'p_cat_id')->where('cart_user_id', auth()->user()->id)->get();
 
-$total_count = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->count();
+$total_selected = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->count();
 
   $total_amount = Cart::join('packages', 'package_id','=','cart.cart_p_id')->where('cart_user_id', auth()->user()->id)->sum('p_price');
 
@@ -253,7 +253,7 @@ $transaction->setAmount($paypal_amount)
           $code_cal_news = $code_cal_new;
         }
         /** add payment ID to session **/
-        Session::put(['paypal_payment_id'=>$payment->getId(), 'amount'=>$amount,'order_id'=>$order_id,'new_total_amount'=>$new_total_amount,'charge'=>$charge,'total_count'=>$total_count,'payment_status'=>$request->payment_status,'coupon_code'=>$request->coupon_code,'code'=>$codes,'code_cal_new'=>$code_cal_news,'rate'=>$rate,'total_amount'=>$total_amount]);
+        Session::put(['paypal_payment_id'=>$payment->getId(), 'amount'=>$amount,'order_id'=>$order_id,'new_total_amount'=>$new_total_amount,'charge'=>$charge,'total_count'=>$total_selected,'payment_status'=>$request->payment_status,'coupon_code'=>$request->coupon_code,'code'=>$codes,'code_cal_new'=>$code_cal_news,'rate'=>$rate,'total_amount'=>$total_amount]);
         if (isset($redirect_url)) {
             /** redirect to paypal **/
             return Redirect::away($redirect_url);
@@ -274,7 +274,7 @@ $transaction->setAmount($paypal_amount)
         $new_total_amount = Session::get('new_total_amount');
         $charge = Session::get('charge');
         $amount = Session::get('amount');
-        $total_count = Session::get('total_count');
+        $total_selected = Session::get('total_count');
         $total_amount = Session::get('total_amount');
         $payment_status = Session::get('payment_status');
         $coupon_code = Session::get('coupon_code');
@@ -309,7 +309,7 @@ $transaction->setAmount($paypal_amount)
           $order->charges = $charge;
           $order->order_payment_type = 'paypal';
           $order->amount_paid = $amount;
-          $order->selected = $total_count;
+          $order->selected = $total_selected;
           if ($payment_status == 'first payment') {
            $order->payment_status = 'first payment';
           }else{

@@ -19,6 +19,8 @@
 
 // echo $last_word;
 
+        echo (10/100) * 909.5;
+
           
     });
 
@@ -548,7 +550,12 @@ Route::post('task/delete', ['as' => 'admin.task.delete', 'uses' => 'TaskControll
 
 ///////////////////////////////Manual Payment//////////////////////////////////////
 Route::post('manualpayment/manual', ['as' => 'admin.manualpayment.manual', 'uses' => 'ManualPaymentController@manual']);
-Route::get('manualpayment/brintmanual', ['as' => 'admin.manualpayment.brintmanual', 'uses' => 'ManualPaymentController@brintmanual']);
+Route::get('manualpayment/brintmanual/{id}', ['as' => 'admin.manualpayment.brintmanual', 'uses' => 'ManualPaymentController@brintmanual']);
+Route::get('manualpayment/create', ['as' => 'admin.manualpayment.create', 'uses' => 'ManualPaymentController@create']);
+Route::post('manualpayment/fetchUser', ['as' => 'admin.manualpayment.fetchUser', 'uses' => 'ManualPaymentController@fetchUser']);
+Route::post('manualpayment/fetchPrice', ['as' => 'admin.manualpayment.fetchPrice', 'uses' => 'ManualPaymentController@fetchPrice']);
+Route::post('manualpayment/fetchCoupon', ['as' => 'admin.manualpayment.fetchCoupon', 'uses' => 'ManualPaymentController@fetchCoupon']);
+Route::post('manualpayment/makeOrder', ['as' => 'admin.manualpayment.makeOrder', 'uses' => 'ManualPaymentController@makeOrder']);
 
 
 
