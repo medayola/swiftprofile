@@ -289,6 +289,14 @@ $('#message').addClass('alert-danger');
   }else{
 
         if (confirm("Are you sure?")) {
+
+$('#message').css('display', 'block');
+$('#message').html('processing.........');
+$('#message').addClass('alert-success');
+
+      $('#loader').show();
+
+
 $.ajax({
     url:"{{ route('admin.manualpayment.makeOrder') }}",
     method:"POST",
