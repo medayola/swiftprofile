@@ -1,7 +1,7 @@
 @component('mail::message')
 
 @if($type == 'user')
-# Hello <?php $string = $name; $pieces = explode(' ', $string); $last_word = array_pop($pieces); echo $last_word;?>
+# Hello <?php echo strtok($name, " "); ?>
 
 {{$category_name}} task was assigned to you.
 

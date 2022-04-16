@@ -58,11 +58,8 @@
               <div class="description-block">
               <h5 class="description-header"><i class="fa fa-user" title="{{$badge->name}}"></i></h5>
               <span class="description-text text-fade"><?php   
-                       $string = $badge->name;
-                        $pieces = explode(' ', $string);
-                        $last_word = array_pop($pieces);
-
-                        echo $last_word;?></span>
+                       
+                        echo strtok($badge->name, " ");?></span>
               </div>
             </div>
             @if(auth()->guard('admin')->user()->type == 'Admin')

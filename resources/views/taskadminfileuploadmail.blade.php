@@ -1,7 +1,7 @@
 @component('mail::message')
 
 @if($type == 'user')
-# Hello <?php $string = $name; $pieces = explode(' ', $string); $last_word = array_pop($pieces); echo $last_word;?>
+# Hello <?php echo strtok($name, " ");?>
 
 A File was Uploaded on Task: {{$code}} you assigned to {{auth()->guard('admin')->user()->name}}.<br>
 {{auth()->guard('admin')->user()->name}} is awaiting your <strong>Review</strong> response on the Task: {{$code}}.

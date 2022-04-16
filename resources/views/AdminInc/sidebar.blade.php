@@ -26,6 +26,10 @@
 				  <a href="{{route('admin.consultation.consulted')}}" class="hovers"><i data-feather="user-check"></i><span class="hovers">Consulted</span></a>
 				</li>
 
+				<li>
+				  <a href="/admin/task/mytask" class="hovers"><i data-feather="bookmark"></i><span class="hovers">My Task</span></a>
+				</li>
+
 				
 
 				@if(auth()->guard('admin')->user()->type == 'Admin')

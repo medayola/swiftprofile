@@ -89,14 +89,20 @@
 
                                                     <td>@if($task->deadline != '') {{$task->deadline}} 
 
-                                                      @if($task->deadline > date('Y-m-d') AND $task->task_status != 'completed') @else <i class="fa fa-info-circle" style="color: red;" title="Due"></i> @endif
+                                                      @if($task->deadline == date('Y-m-d') AND $task->task_status != 'completed')
+                                                      
+                                                      @elseif($task->deadline > date('Y-m-d') AND $task->task_status != 'completed') @else <i class="fa fa-info-circle" style="color: red;" title="Due"></i> @endif
 
 
                                                     @else
 
-                                                    @foreach($task->cohort as $date)
+                                                     @foreach($task->cohort as $date)
+
                                                     {{$date->ending_date}}
-                                                    @if(date('Y-m-d',strtotime($date->ending_date)) > date('Y-m-d') AND $task->task_status != 'completed') @else <i class="fa fa-info-circle" style="color: red;" title="Due"></i> @endif
+
+                                                    @if(date('Y-m-d',strtotime($date->ending_date)) == date('Y-m-d') AND $task->task_status != 'completed')
+
+                                                    @elseif(date('Y-m-d',strtotime($date->ending_date)) > date('Y-m-d') AND $task->task_status != 'completed') @else <i class="fa fa-info-circle" style="color: red;" title="Due"></i> @endif
 
                                                     @endforeach
 
@@ -104,17 +110,11 @@
 
 
                                                      <td><?php   
-                       $string = $task->assigned_name;
-                        $pieces = explode(' ', $string);
-                        $last_word = array_pop($pieces);
-
-                        echo $last_word;?></td>
+                       
+                        echo strtok($task->assigned_name, " ");?></td>
                                                     <td><?php   
-                       $string = $task->admin_name;
-                        $pieces = explode(' ', $string);
-                        $last_word = array_pop($pieces);
-
-                        echo $last_word;?></td>
+                       
+                        echo strtok($task->admin_name, " ");?></td>
                                                     
                                                   </tr>
 
