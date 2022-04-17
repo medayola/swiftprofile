@@ -127,7 +127,7 @@
                                                
                                               
                                         </div>
-                                       <small style="color: red; font-weight: 500;">Optional: enter who referred you referral code</small>
+                                      <!--  <small style="color: red; font-weight: 500;">Optional: enter who referred you referral code</small> -->
                                     </div>
 
 
