@@ -320,7 +320,7 @@ $.ajax({
     swal("Success!", "Created Successfully", "success");
 
 
-  //window.location.reload();
+  window.location.reload();
 
   
 

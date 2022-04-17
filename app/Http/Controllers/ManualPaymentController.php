@@ -210,16 +210,8 @@ public function makeOrder(Request $request){
 
         Mail::to('hello@swiftprofile.com', 'Admin')->send(new OrderMail($user->name,$request->p_price, $request->amount,$order_id, 'admin'));
 
-      ////////////////////////////////////////////////////////////////
-
-
-  //  Mail::to($user->email, $user->name)->send(new ManualPaymentMail($user->name,$request->amount,$payment_type,$order_id,$request->payment_symbol,'user'));
-
-  // Mail::to('task@swiftprofile.com', 'Task Mail')->send(new ManualPaymentMail($user->name,$request->amount,$payment_type,$order_id,$request->payment_symbol,'admin'));
-
-      /////////////////////////////////////////////////////////
-
         return response()->json(1);
+
           }else{
 
             return response()->json('Error, Try Again.');
