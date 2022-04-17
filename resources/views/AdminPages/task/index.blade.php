@@ -72,10 +72,16 @@
                                                   <tr style="font-size: 10px;">
 
                                                     <td>{{$no}}</td>
-                                                    <td>{{$task->detail->p_name}}</td>
+                                                    <td>@foreach($task->detail as $det)
+                                                      {{$det->p_name}} @endforeach</td>
+
                                                     <td>{{$task->task_unique_code}}</td>
 
-                                                    <td><a href="/admin/task/fileUpload/{{$task->task_id}}/Upload" class="btn btn-info btn-sm btn-icon" title="Upload" target="_blank"><i class="fa fa-upload"></i></a> <a href="/admin/task/fileUpload/{{$task->task_id}}/Status" target="_blank" class="btn btn-warning btn-sm btn-icon" title="Status Update"><i class="fa fa-refresh"></i></a> <button class="btn btn-dark btn-sm btn-icon" title="View Details" id="view_detail_btn" data-code="{{$task->task_unique_code}}" data-package="{{$task->detail->p_name}}" data-name="{{$task->detail->name}}" data-email="{{$task->detail->email}}" data-phone="{{$task->detail->phone_no}}" data-country="{{$task->detail->country_name}}" data-category="{{$task->category_name}}" data-assigned_date="{{$task->task_assigned_date}}" data-desc="{!! $task->task_desc !!}"><i class="fa fa-eye"></i></button></td>
+                                                    <td>
+                                                      @foreach($task->detail as $det2)
+                                                      <a href="/admin/task/fileUpload/{{$task->task_id}}/Upload" class="btn btn-info btn-sm btn-icon" title="Upload" target="_blank"><i class="fa fa-upload"></i></a> <a href="/admin/task/fileUpload/{{$task->task_id}}/Status" target="_blank" class="btn btn-warning btn-sm btn-icon" title="Status Update"><i class="fa fa-refresh"></i></a> <button class="btn btn-dark btn-sm btn-icon" title="View Details" id="view_detail_btn" data-code="{{$task->task_unique_code}}" data-package="{{$det2->p_name}}" data-name="{{$det2->name}}" data-email="{{$det2->email}}" data-phone="{{$det2->phone_no}}" data-country="{{$det2->country_name}}" data-category="{{$task->category_name}}" data-assigned_date="{{$task->task_assigned_date}}" data-desc="{!! $task->task_desc !!}"><i class="fa fa-eye"></i></button>
+                                                      @endforeach
+                                                    </td>
 
                                                     <td>@if($task->task_admin_status == 'pending') <span class="badge badge-warning">{{$task->task_admin_status }}</span>@elseif($task->task_admin_status == 'in progress') <span class="badge badge-info">{{$task->task_admin_status }}</span> @elseif($task->task_admin_status == 'review') <span class="badge badge-primary">{{$task->task_admin_status }}</span> @elseif($task->task_admin_status == 'file uploaded') <span class="badge badge-success">{{$task->task_admin_status }}</span>  @else <span class="badge badge-dark">{{$task->task_admin_status }}</span> @endif</td>
 
