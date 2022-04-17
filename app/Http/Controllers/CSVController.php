@@ -459,7 +459,7 @@ $brints = Orders::join('order_details','order_details.detail_order_id','orders.o
                     }else{
                         $cohort = $row['Cohort']  = $brint->usercohort->batch_name;
                     }
-                    $row['Total Amount'] = $brint->payment_code.' '.number_format($brint->total_amount,2);
+                    $row['Total Amount'] = $brint->payment_code.' '.number_format($brint->total_amount - $brint->coupon_amount,2);
                     $row['Payment Status'] = $brint->payment_status;
                      $row['Payment Type'] = $brint->order_payment_type;
 

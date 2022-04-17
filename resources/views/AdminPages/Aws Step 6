@@ -1,0 +1,12 @@
+
+1. grant folder permission: sudo chmod -R ugo+rw storage
+
+2. generate laravel key: php artisan key:generate
+
+
+restrict for https
+
+1. sudo apt install certbot python3-certbot-nginx
+
+2. sudo certbot
+

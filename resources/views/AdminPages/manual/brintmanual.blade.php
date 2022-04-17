@@ -136,7 +136,7 @@
   <label for="control-label" style="font-weight: 500; color: #000;">Amount</label>
   <div class="input-group mb-3">
       <span class="input-group-text bg-primary"><i class="" id="">{{$payment->payment_symbol}}</i></span>
-    <input type="text" name="trial_amount" id="trial_amount" class="form-control" placeholder="Enter Amount">
+    <input type="text" name="amount" id="amount" class="form-control" placeholder="Enter Amount">
         </div>
                                        
         </div>
@@ -148,7 +148,7 @@
   <label for="control-label" style="font-weight: 500; color: #000;">Total Amount</label>
   <div class="input-group mb-3">
       <span class="input-group-text bg-primary"><i class="" id="">{{$payment->payment_symbol}}</i></span>
-    <input type="text" name="amount" id="amount" class="form-control" value="0" readonly >
+    <input type="text" name="total_amount" id="total_amount" class="form-control" value="0" readonly >
         </div>
                                        
         </div>
@@ -233,7 +233,16 @@ $('#make_manual_payment').on('submit', function(event){
     var amount = $('#amount').val();
     // var total_amount = $('#total_amount').val();
     var p_price = $('#p_price').val();
-    var trial_amount = $('#trial_amount').val();
+    //var trial_amount = $('#trial_amount').val();
+
+//     else if (trial_amount == 0) {
+
+// $('#message').css('display', 'block');
+// $('#message').html('Total Amount Field Must not be Zero (0)');
+// $('#message').addClass('alert-danger');
+
+
+//   }
 
 
 
@@ -255,13 +264,6 @@ $('#message').addClass('alert-danger');
 
 $('#message').css('display', 'block');
 $('#message').html('Package Price Field Must not be Zero (0)');
-$('#message').addClass('alert-danger');
-
-
-  }else if (trial_amount == 0) {
-
-$('#message').css('display', 'block');
-$('#message').html('Total Amount Field Must not be Zero (0)');
 $('#message').addClass('alert-danger');
 
 
@@ -406,8 +408,9 @@ $("#package_id").keyup(function(){
   $('#coupon_code').val('');
   $('#coupon_rate').val('');
   $('#coupon_bonus').val('0');
-  $('#trial_amount').val('0');
+  // $('#trial_amount').val('0');
   $('#amount').val('0');
+  $('#total_amount').val('0');
  
 
   var package_id = $(this).val();
@@ -438,8 +441,9 @@ $("#package_id").bind("change keyup", function(event){
   $('#coupon_code').val('');
   $('#coupon_rate').val('');
   $('#coupon_bonus').val('0');
-  $('#trial_amount').val('0');
+  // $('#trial_amount').val('0');
   $('#amount').val('0');
+  $('#total_amount').val('0');
 
     var package_id = $(this).val();
  var rate = $('#rate').val();
@@ -501,11 +505,13 @@ function FetchPrice(package_id,rate){
     if (data == '') {
       var p_price = 0;
       $('#p_price').val(p_price);
+      $('#total_amount').val('0');
       //TotalAmount(p_price,coupon_bonus)
     }else{
 
       var p_price = data * rate;
       $('#p_price').val(p_price);
+      $('#total_amount').val(p_price);
 
       //TotalAmount(p_price,coupon_bonus)
 
@@ -555,8 +561,12 @@ var user_id = $('#user_id').val();
    var coupon_bonus = 0;   
    $('#coupon_bonus').val(coupon_bonus);
    $('#coupon_rate').val(coupon_rate);
-   $('#trial_amount').val('0');
+   // $('#trial_amount').val('0');
   $('#amount').val('0');
+
+  var total_amount = parseFloat(p_price) - parseFloat(coupon_bonus);
+
+   $('#total_amount').val(total_amount);
    //TotalAmount(p_price,coupon_bonus)
 
 $('#message').css('display', 'block');
@@ -571,13 +581,16 @@ $('#message').addClass('alert-danger');
        $.each(data, function(i, value){
 
   var coupon_rate = value.percentage;
-   var coupon_bonus = (coupon_rate/100) * p_price;
+   var coupon_bonus = (coupon_rate/100) * parseFloat(p_price);
 
     $('#coupon_bonus').val(coupon_bonus);
    $('#coupon_rate').val(coupon_rate);
-   $('#trial_amount').val('0');
+   // $('#trial_amount').val('0');
   $('#amount').val('0');
 
+var total_amount = parseFloat(p_price) - parseFloat(coupon_bonus);
+
+   $('#total_amount').val(total_amount);
    //TotalAmount(p_price,coupon_bonus)
       
       });
@@ -612,27 +625,29 @@ $("#coupon_code").bind("change keyup", function(event){
 
 
 
-$("#trial_amount").keyup(function(){
-    var trial_amount = $(this).val();
-   var coupon_bonus = $('#coupon_bonus').val();
-   var total_amount = parseFloat(trial_amount) - parseFloat(coupon_bonus);
+// $("#amount").keyup(function(){
+//     var amount = $(this).val();
+//    var coupon_bonus = $('#coupon_bonus').val();
+//     var p_price = $('#p_price').val();
+//    var total_amount = parseFloat(p_price) - parseFloat(coupon_bonus);
 
-   $('#amount').val(total_amount);
+//    $('#total_amount').val(total_amount);
    
 
- });
+//  });
 
 
 
-$("#trial_amount").bind("change keyup", function(event){
-    var trial_amount = $(this).val();
-   var coupon_bonus = $('#coupon_bonus').val();
-   var total_amount = parseFloat(trial_amount) - parseFloat(coupon_bonus);
+// $("#amount").bind("change keyup", function(event){
+//     var amount = $(this).val();
+//    var coupon_bonus = $('#coupon_bonus').val();
+//     var p_price = $('#p_price').val();
+//    var total_amount = parseFloat(p_price) - parseFloat(coupon_bonus);
 
-   $('#amount').val(total_amount);
+//    $('#total_amount').val(total_amount);
    
 
- });
+//  });
 
 
 

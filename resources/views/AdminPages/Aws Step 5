@@ -1,0 +1,9 @@
+Step 5 — Modifying Your Local Hosts File for Testing (Optional)
+
+1. sudo nano /etc/hosts
+
+	add IP site url with www.site.com
+		IP site url without www - site.com
+
+2. Then Test
+	http://example.com

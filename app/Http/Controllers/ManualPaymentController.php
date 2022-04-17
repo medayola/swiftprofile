@@ -213,9 +213,9 @@ public function makeOrder(Request $request){
       ////////////////////////////////////////////////////////////////
 
 
-   Mail::to($user->email, $user->name)->send(new ManualPaymentMail($user->name,$request->amount,$payment_type,$order_id,$request->payment_symbol,'user'));
+  //  Mail::to($user->email, $user->name)->send(new ManualPaymentMail($user->name,$request->amount,$payment_type,$order_id,$request->payment_symbol,'user'));
 
-  Mail::to('task@swiftprofile.com', 'Task Mail')->send(new ManualPaymentMail($user->name,$request->amount,$payment_type,$order_id,$request->payment_symbol,'admin'));
+  // Mail::to('task@swiftprofile.com', 'Task Mail')->send(new ManualPaymentMail($user->name,$request->amount,$payment_type,$order_id,$request->payment_symbol,'admin'));
 
       /////////////////////////////////////////////////////////
 
@@ -296,7 +296,7 @@ foreach ($orders as $key) {
          $order = Orders::find($id);
          $c = $order->coupon_amount;
          $p = $order->amount_paid;
-         $t = $order->total_amount;
+         $t = $order->total_amount - $order->coupon_amount;
          $a = $c + $p;
          $b = abs($a - $t);
 

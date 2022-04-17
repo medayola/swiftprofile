@@ -1,0 +1,51 @@
+Nginx Step 3
+
+ 
+
+1. cd /etc/nginx/sites-available/ - First route to /etc/nginx/sites-available/
+
+2. ls - checking for folder or files
+
+if there is an existing folder with your block file desire name the delete and create a new one
+	i. Delete - sudo rm file name
+	ii. Create - touch file name
+then ls
+access it with sudo nano file name
+
+Paste this inside
+
+server {
+    listen 80;
+    server_name www.website.com;
+    root /var/www/foldername/public;
+ 
+    add_header X-Frame-Options "SAMEORIGIN";
+    add_header X-Content-Type-Options "nosniff";
+ 
+    index index.php;
+ 
+    charset utf-8;
+ 
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+ 
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt  { access_log off; log_not_found off; }
+ 
+    error_page 404 /index.php;
+ 
+    location ~ \.php$ {
+        fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+ 
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+}	
+
+Note: dont forget change php version to server php version
+
+php -v = to check server php version

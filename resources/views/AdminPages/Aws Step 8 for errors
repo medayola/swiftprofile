@@ -1,0 +1,5 @@
+Incase for new package updates
+
+1. composer update --ignore-platform-reqs
+
+2. error logs : cat /var/log/nginx/error.log

@@ -1,0 +1,24 @@
+Nginx Step 4
+
+Enabling your Server Blocks and Restart Nginx
+
+1. sudo ln -s /etc/nginx/sites-available/foldername /etc/nginx/sites-enabled/
+	this will create a folder with specify foldername and enable it.
+
+	if says folder exists
+
+	then
+
+	route to - cd /etc/nginx/sites-enabled/
+			   ls
+			   then remove what seen there
+			   sudo rm filename
+
+			   then run 
+
+			sudo ln -s /etc/nginx/sites-available/foldername /etc/nginx/sites-enabled/
+			
+			again
+
+2. sudo nginx -t	
+3. sudo systemctl restart nginx		   	

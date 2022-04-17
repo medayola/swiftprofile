@@ -392,7 +392,7 @@
                                                   <tr style="font-size: 10px;">
                                                     <td>{{$no}}</td>
                                                     <td>{{$order->order_unique_id}} - <span class="badge badge-success">{{$order->order_payment_type}}</span></td>
-                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$symbol}}{{number_format($order->total_amount)}} @else - @endif</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$symbol}}{{number_format($order->total_amount - $order->coupon_amount)}} @else - @endif</td>
                                                     <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$symbol}}{{number_format($order->amount_paid)}} @else - @endif</td>
                                                     <td>   @if(auth()->guard('admin')->user()->type == 'Admin'){{$order->selected}} @else - @endif</td>
                                                     <td>

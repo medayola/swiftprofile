@@ -1,0 +1,32 @@
+https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql
+
+check mysql first - mysql --version
+
+MYSQL
+
+1. sudo mysql
+
+2. CREATE USER 'sammy'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+
+3. GRANT ALL PRIVILEGES ON *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
+
+4. FLUSH PRIVILEGES;
+
+exit
+
+Create Database
+
+1. Log into MySQL as root: mysql -u root -p
+2. CREATE DATABASE db_name;
+
+5. exit
+
+6. mysql -u username -p database_name < file.sql
+
+Show table
+1. Log into MySQL as root: mysql -u root -p
+2. USE database_name;
+3. SHOW TABLES;
+
+exit
+
