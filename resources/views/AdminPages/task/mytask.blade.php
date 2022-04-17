@@ -72,10 +72,7 @@
                                                   <tr style="font-size: 11px;">
 
                                                     <td>{{$no}}</td>
-                                                    <td></td>
-                                                    <td>{{$task->task_unique_code}}</td>
-
-                                                    <td><a href="/admin/task/adminFileUpload/{{$task->task_id}}" class="btn btn-info btn-sm btn-icon" title="Upload" target="_blank"><i class="fa fa-upload"></i></a> @if($task->task_admin_status == 'pending') <a href="javascript:void(0);" class="btn btn-warning btn-sm btn-icon" title="Status Update" id="status_btn" data-id="{{$task->task_id}}"><i class="fa fa-refresh"></i></a> @endif <button class="btn btn-dark btn-sm btn-icon" title="View Details" id="view_detail_btn" data-code="{{$task->task_unique_code}}" data-package="" data-name="{{$task->detail->name}}" data-email="{{$task->detail->email}}" data-phone="{{$task->detail->phone_no}}" data-country="{{$task->detail->country_name}}" data-category="{{$task->category_name}}" data-assigned_date="{{$task->task_assigned_date}}" data-desc="{!! $task->task_desc !!}"><i class="fa fa-eye"></i></button></td>
+                                                    
 
                                                     <td>@if($task->task_admin_status == 'pending') <span class="badge badge-warning">{{$task->task_admin_status }}</span>@elseif($task->task_admin_status == 'in progress') <span class="badge badge-info">{{$task->task_admin_status }}</span> @elseif($task->task_admin_status == 'review') <span class="badge badge-primary">{{$task->task_admin_status }}</span> @elseif($task->task_admin_status == 'file uploaded') <span class="badge badge-success">{{$task->task_admin_status }}</span>  @else <span class="badge badge-dark">{{$task->task_admin_status }}</span> @endif</td>
 
