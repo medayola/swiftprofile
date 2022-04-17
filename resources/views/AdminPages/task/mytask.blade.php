@@ -87,7 +87,7 @@
                                                         @endforeach
                                                       </td>
                                                
-                                                      <td>{{$task->task_unique_code}}</td>
+                                                     
 
                                                     <td>@if($task->task_admin_status == 'pending') <span class="badge badge-warning">{{$task->task_admin_status }}</span>@elseif($task->task_admin_status == 'in progress') <span class="badge badge-info">{{$task->task_admin_status }}</span> @elseif($task->task_admin_status == 'review') <span class="badge badge-primary">{{$task->task_admin_status }}</span> @elseif($task->task_admin_status == 'file uploaded') <span class="badge badge-success">{{$task->task_admin_status }}</span>  @else <span class="badge badge-dark">{{$task->task_admin_status }}</span> @endif</td>
 
