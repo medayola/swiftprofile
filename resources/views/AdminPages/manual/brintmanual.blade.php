@@ -510,8 +510,11 @@ function FetchPrice(package_id,rate){
     }else{
 
       var p_price = data * rate;
-      $('#p_price').val(p_price);
-      $('#total_amount').val(p_price);
+      // $('#p_price').val(p_price);
+      // $('#total_amount').val(p_price);
+
+      $('#p_price').val(Math.round(p_price));
+      $('#total_amount').val(Math.round(p_price));
 
       //TotalAmount(p_price,coupon_bonus)
 
@@ -566,7 +569,7 @@ var user_id = $('#user_id').val();
 
   var total_amount = parseFloat(p_price) - parseFloat(coupon_bonus);
 
-   $('#total_amount').val(total_amount);
+   $('#total_amount').val(Math.round(total_amount));
    //TotalAmount(p_price,coupon_bonus)
 
 $('#message').css('display', 'block');
@@ -583,14 +586,14 @@ $('#message').addClass('alert-danger');
   var coupon_rate = value.percentage;
    var coupon_bonus = (coupon_rate/100) * parseFloat(p_price);
 
-    $('#coupon_bonus').val(coupon_bonus);
+    $('#coupon_bonus').val(Math.round(coupon_bonus));
    $('#coupon_rate').val(coupon_rate);
    // $('#trial_amount').val('0');
   $('#amount').val('0');
 
 var total_amount = parseFloat(p_price) - parseFloat(coupon_bonus);
 
-   $('#total_amount').val(total_amount);
+   $('#total_amount').val(Math.round(total_amount));
    //TotalAmount(p_price,coupon_bonus)
       
       });

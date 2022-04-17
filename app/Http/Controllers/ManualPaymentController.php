@@ -24,7 +24,7 @@ use App\Mail\ManualPaymentMail;
 use App\VideoView;
 use Storage;
 use App\Mail\BrintRegMail;
-use App\Mail\OrderMail;
+use App\Mail\ManualOrderMail;
 use App\Transactions;
 use App\Coupon;
 
@@ -72,6 +72,7 @@ class ManualPaymentController extends Controller
       $user = User::find($id);
        $payments = PaymentSystem::where('abbr',$user->country_name)->take(1)->get();
 
+//Mail::to('lasisisaheed5@gmail.com', 'Saheed')->send(new ManualOrderMail('Saheed','400', '200','3456-pp','IE', 'user'));
 
       $packages = Packages::where('p_cat_id',1)->where('p_status','active')->get();
       return view('AdminPages.manual.brintmanual')->with(['title' => $title,'packages'=>$packages,'user'=>$user,'payments'=>$payments]);
@@ -198,7 +199,13 @@ public function makeOrder(Request $request){
         $save = $new->save();
 
 
-      /////////////////////////////////////////////////////////////////
+      
+       Mail::to($user->email, $user->name)->send(new ManualOrderMail($user->name,$request->p_price, $request->amount,$order_id,$user->country_name, 'user'));
+
+        Mail::to('hello@swiftprofile.com', 'Admin')->send(new ManualOrderMail($user->name,$request->p_price, $request->amount,$order_id,$user->country_name, 'admin'));
+
+
+        /////////////////////////////////////////////////////////////////
 
       Mail::to($user->email, $user->name)->send(new BrintRegMail($user->id,$request->package_id,$package->p_cat_id,$order_id,$request->calender_id,5,'user'));
 
@@ -206,9 +213,6 @@ public function makeOrder(Request $request){
       
       ////////////////////////////////////////////////////////////// 
 
-       Mail::to($user->email, $user->name)->send(new OrderMail($user->name,$request->p_price, $request->amount,$order_id, 'user'));
-
-        Mail::to('hello@swiftprofile.com', 'Admin')->send(new OrderMail($user->name,$request->p_price, $request->amount,$order_id, 'admin'));
 
         return response()->json(1);
 
