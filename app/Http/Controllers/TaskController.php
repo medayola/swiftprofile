@@ -75,7 +75,7 @@ public function mytask(){
 
 	$title = "My Task";
 
-      $tasks = Task::join('category','category_id','task_cat_id')->join('admins','id','task_assigned_by')->where('task_admin_id',auth()->guard('admin')->user()->id)->orderBy('task_id','DESC')->with(['detail'=> function ($query){ 
+      return $tasks = Task::join('category','category_id','task_cat_id')->join('admins','id','task_assigned_by')->where('task_admin_id',auth()->guard('admin')->user()->id)->orderBy('task_id','DESC')->with(['detail'=> function ($query){ 
 
   $query->join('users','detail_user_id','id')->join('packages','package_id','detail_p_id');
 
