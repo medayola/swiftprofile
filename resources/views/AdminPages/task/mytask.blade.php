@@ -79,6 +79,7 @@
 
                                                         @endforeach
                                                       </td>
+                                                      <td>{{$task->task_unique_code}}</td>
 
                                                       <td>
                                                         @foreach($task->detail as $det)
