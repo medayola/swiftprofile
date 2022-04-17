@@ -32,11 +32,11 @@ public function index(){
 
 	$tasks = Task::join('category','category_id','task_cat_id')->join('admins','id','task_admin_id')->where('task_assigned_by',auth()->guard('admin')->user()->id)->orderBy('task_id','DESC')->with(['detail'=> function ($query){ 
 
-  $query->join('users','detail_user_id','id')->join('packages','package_id','detail_p_id');
+  $query->join('users','detail_user_id','id')->join('packages','package_id','detail_p_id')->take(1);
 
  }])->with(['cohort'=> function ($query){ 
 
-  $query->join('brint_reg','b_order_id','detail_order_id')->join('calender','calender_id','b_calender_id');
+  $query->join('brint_reg','b_order_id','detail_order_id')->join('calender','calender_id','b_calender_id')->take(1);
 
  }])->get();
 
@@ -55,11 +55,11 @@ public function overall(){
 
 	 $tasks = Task::join('category','category_id','task_cat_id')->join('admins As Admin','Admin.id','task_admin_id')->join('admins As Assigned','Assigned.id','task_assigned_by')->orderBy('task_id','DESC')->with(['detail'=> function ($query){ 
 
-  $query->join('users','detail_user_id','id')->join('packages','package_id','detail_p_id');
+  $query->join('users','detail_user_id','id')->join('packages','package_id','detail_p_id')->take(1);
 
  }])->with(['cohort'=> function ($query){ 
 
-  $query->join('brint_reg','b_order_id','detail_order_id')->join('calender','calender_id','b_calender_id');
+  $query->join('brint_reg','b_order_id','detail_order_id')->join('calender','calender_id','b_calender_id')->take(1);
 
  }])->select('*', 'Admin.name As admin_name','Assigned.name As assigned_name')->get();
 
@@ -75,13 +75,13 @@ public function mytask(){
 
 	$title = "My Task";
 
-    $tasks = Task::join('category','category_id','task_cat_id')->join('admins','id','task_assigned_by')->where('task_admin_id',auth()->guard('admin')->user()->id)->orderBy('task_id','DESC')->with(['detail'=> function ($query){ 
+     $tasks = Task::join('category','category_id','task_cat_id')->join('admins','id','task_assigned_by')->where('task_admin_id',auth()->guard('admin')->user()->id)->orderBy('task_id','DESC')->with(['detail'=> function ($query){ 
 
-  $query->join('users','detail_user_id','id')->join('packages','package_id','detail_p_id');
+  $query->join('users','detail_user_id','id')->join('packages','package_id','detail_p_id')->take(1);
 
  }])->with(['cohort'=> function ($query){ 
 
-  $query->join('brint_reg','b_order_id','detail_order_id')->join('calender','calender_id','b_calender_id');
+  $query->join('brint_reg','b_order_id','detail_order_id')->join('calender','calender_id','b_calender_id')->take(1);
 
  }])->get();
 

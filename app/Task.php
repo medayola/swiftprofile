@@ -19,7 +19,7 @@ class Task extends Model
 
     public function detail()
     {
-        return $this->hasOne('App\OrderDetails', 'order_detail_id','task_order_detail_id');
+        return $this->hasMany('App\OrderDetails', 'order_detail_id','task_order_detail_id');
     }
 
 
