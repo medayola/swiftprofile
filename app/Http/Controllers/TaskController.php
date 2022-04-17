@@ -75,13 +75,13 @@ public function mytask(){
 
 	$title = "My Task";
 
-    return  $tasks = Task::join('category','category_id','task_cat_id')->join('admins','id','task_assigned_by')->where('task_admin_id',auth()->guard('admin')->user()->id)->orderBy('task_id','DESC')->with(['detail'=> function ($query){ 
+      $tasks = Task::join('category','category_id','task_cat_id')->join('admins','id','task_assigned_by')->where('task_admin_id',auth()->guard('admin')->user()->id)->orderBy('task_id','DESC')->with(['detail'=> function ($query){ 
 
   $query->join('users','detail_user_id','id')->join('packages','package_id','detail_p_id');
 
  }])->with(['cohort'=> function ($query){ 
 
-  $query->join('brint_reg','b_order_id','detail_order_id')->join('calender','calender_id','b_calender_id')->take(1);
+ $query->join('brint_reg','b_order_id','detail_order_id')->join('calender','calender_id','b_calender_id');
 
  }])->get();
 
