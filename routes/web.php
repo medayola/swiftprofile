@@ -499,6 +499,7 @@ Route::get('placement/details/{id}', ['as' => 'admin.placement.details', 'uses' 
 Route::post('placement/upload', ['as' => 'admin.placement.upload', 'uses' => 'AdminPlacementController@upload']);
 Route::post('placement/delete', ['as' => 'admin.placement.delete', 'uses' => 'AdminPlacementController@delete']);
 Route::post('placement/assign', ['as' => 'admin.placement.assign', 'uses' => 'AdminPlacementController@assign']);
+Route::post('placement/reject', ['as' => 'admin.placement.reject', 'uses' => 'AdminPlacementController@reject']);
 
 
 

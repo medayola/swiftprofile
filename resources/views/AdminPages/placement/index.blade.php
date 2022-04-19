@@ -172,14 +172,28 @@ function List(){
 
         if (value.placement_status == 'pending') {
           if (user_type == 'Admin') {
-            var placement_status = '<button class="btn btn-success btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="approval_btn">Approve</button>';
+            var placement_status = '<button class="btn btn-success btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="approval_btn">Approve</button> <button class="btn btn-danger btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="reject_btn" title="Reject Option"><i class="fa fa-trash"></i></button>';
           }else{
 
             var placement_status = '-';
           }
           
-        }else{
+        }else if (value.placement_status == 'rejected') {
+
+                if (user_type == 'Admin') {
+          var placement_status = '<span class="badge badge-danger">Rejected</span>';
+          }else{
+
+            var placement_status = '-';
+          } 
+
+          }else{
+             if (user_type == 'Admin') {
           var placement_status = '<a href="/admin/placement/details/'+value.unique_code+'" class="btn btn-primary btn-sm">Details</a>';
+          }else{
+
+            var placement_status = '-';
+          }
         }
 
      
@@ -257,6 +271,46 @@ List();
           }
         
          })
+
+
+});
+
+
+
+
+
+
+
+
+$('body').delegate('#reject_btn','click',function(e){
+
+  var id = $(this).data('id');
+  var user = $(this).data('user');
+
+  if (confirm("Reject Option: Are you sure about this ?")) {
+
+    $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.placement.reject')}}",
+        method:"POST",
+        data:{id:id,user:user,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    if (data == 1) {
+List();
+    }else{
+ swal("Error!", data, "error");
+    }
+
+          }
+        
+         })
+    
+  }
+
+  
 
 
 });

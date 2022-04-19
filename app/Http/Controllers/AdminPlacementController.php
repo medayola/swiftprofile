@@ -14,6 +14,7 @@ use Storage;
 use App\Mail\PlacementFileUploadMail;
 use App\CompanyAssign;
 use App\Company;
+use App\Mail\PlacementRejectMail;
 
 class AdminPlacementController extends Controller
 {
@@ -249,6 +250,24 @@ public function assign(Request $request){
 }
 
 
+
+
+
+   public function reject(Request $request){
+    if ($request->ajax()) {
+      
+      $user = User::find($request->user);
+      $update = Placement::find($request->id);
+      $update->placement_status = 'rejected';
+
+      if ($update->save()) {
+      Mail::to($user->email, $user->name)->send(new PlacementRejectMail($user->name));   
+        return response(1);
+      }else{
+        return response('Error, Try Again Later.');
+      }
+    }
+   }
 
 
 
