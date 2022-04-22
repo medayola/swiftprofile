@@ -19,16 +19,18 @@
 // echo $last_word;
 //echo (10/100) * 909.5;
 
-$fake = "2022-04-16";
-$date = date('Y-m-d');
+// $fake = "2022-04-16";
+// $date = date('Y-m-d');
 
-if ($fake == $date) {
-    echo 'active';
-}else if ($fake > $date) {
-        echo 'active';
-}else{
-    echo 'due';
-}
+// if ($fake == $date) {
+//     echo 'active';
+// }else if ($fake > $date) {
+//         echo 'active';
+// }else{
+//     echo 'due';
+// }
+
+        echo 450 - 360;
 
           
     });

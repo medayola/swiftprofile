@@ -22,7 +22,7 @@ use App\Packages;
 use App\Cart;
 use Session;
 //use Stripe;
-use App\Coupon;
+use App\PlacementCoupon;
 use App\Orders;
 use App\OrderDetails;
 use App\Transactions;
@@ -83,8 +83,38 @@ class UserPlacementPaymentOneController extends Controller
 
     }
 
+    //$amount = 0;
 	$placement = Placement::find($request->placement_id);
-	$amount = (25/100) * $placement->amount;
+	
+
+    if ($request->coupon_code != '') {
+$coupon_code = PlacementCoupon::where('code', $request->coupon_code)->where('usage','active')->get();
+
+if (count($coupon_code) != 1) {
+
+         Session::flash('error', 'Invalid Coupon code / Used!');
+          
+    return redirect('/user/placement/payment/'.$placement->unique_code);
+       }else{
+
+
+        foreach ($coupon_code as $c) {
+          $code = $c->percentage;
+        }
+
+          $code_cal = ($code/100) * $placement->amount;
+          $code_cal_new = ceil($code_cal);
+
+          $pay = (25/100) * $placement->amount;
+
+          $amount = ceil($pay - $code_cal_new);
+
+       }
+//----------------------------------//
+    }else{
+
+        $amount = (25/100) * $placement->amount;
+    }
 
   $char = (2.90/100) * $amount + 0.50;
   $charge = ceil($char);
@@ -133,8 +163,18 @@ class UserPlacementPaymentOneController extends Controller
                 break;
             }
         }
+
+         if ($request->coupon_code == '') {
+          $codes = '';
+          $code_cal_news = '';
+        }else{
+          $codes = $code;
+          $code_cal_news = $code_cal_new;
+        }
+
+
         /** add payment ID to session **/
-        Session::put(['paypal_payment_id'=>$payment->getId(), 'placement_id'=>$request->placement_id,'amount'=>$amount]);
+        Session::put(['paypal_payment_id'=>$payment->getId(), 'placement_id'=>$request->placement_id,'amount'=>$amount,'coupon_code'=>$request->coupon_code,'code'=>$codes,'code_cal_new'=>$code_cal_news]);
         if (isset($redirect_url)) {
             /** redirect to paypal **/
             return Redirect::away($redirect_url);
@@ -156,6 +196,9 @@ class UserPlacementPaymentOneController extends Controller
         $placement_id = Session::get('placement_id');
         $amount = Session::get('amount');
         $placement = Placement::find($placement_id);	
+        $coupon_code = Session::get('coupon_code');
+        $code = Session::get('code');
+        $code_cal_new = Session::get('code_cal_new');
  
 
         /** clear the session payment ID **/
@@ -175,6 +218,13 @@ class UserPlacementPaymentOneController extends Controller
         
        	  $placement->paid = $amount;
           $placement->payment_status = 'FPP';
+
+            if ($coupon_code != '') {
+           $placement->coupon = $coupon_code;
+            $placement->coupon_percentage = $code;
+            $placement->coupon_amount = $code_cal_new;
+            PlacementCoupon::where('code',$coupon_code)->update(['usage'=>'used', 'user_id'=>auth()->user()->id, 'placement_id' => $placement_id]);
+          }
           $save = $placement->save();
 
           if ($save) {

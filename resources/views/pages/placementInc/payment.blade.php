@@ -80,7 +80,11 @@
 <form role="form" id="payment-form" method="POST" action="{!! URL::to('/user/placement/paypal') !!}">
  
  {{ csrf_field() }}
-
+     <div class="form-group">
+                   <label for="control-label" style="font-weight: 500; color: #000;">Coupon Code</label>
+                   <input type="text" name="coupon_code" id="coupon_code" class="form-control" placeholder="Enter Coupon Code" >
+                   <small style="color: #0828B9; font-weight: 500;">Optional.</small>
+                 </div>
  
   <input type="hidden" name="unique_code" id="unique_code" value="{{$placement->unique_code}}">
   <input type="hidden" name="placement_id" id="placement_id" value="{{$placement->placement_id}}">
