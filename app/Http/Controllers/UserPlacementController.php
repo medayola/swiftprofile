@@ -99,6 +99,9 @@ public function create(Request $request){
 			$new->amount = '1800';
 			$new->paid = '0';
 			$new->payment_status = 'pending';
+      $new->coupon = '';
+      $new->coupon_percentage = '';
+      $new->coupon_amount = '0';
 			
 			if ($new->save()) {
 				//$doc->move('assets/fileupload', $new_name);

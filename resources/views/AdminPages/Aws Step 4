@@ -21,4 +21,4 @@ Enabling your Server Blocks and Restart Nginx
 			again
 
 2. sudo nginx -t	
-3. sudo systemctl restart nginx		   	
+3. sudo systemctl restart nginx

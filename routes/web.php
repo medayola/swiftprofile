@@ -320,6 +320,17 @@ Route::get('/user/brint/badges', ['as' => 'user.brint.badges', 'uses' => 'UserBr
     Route::post('coupon/upload', ['as' => 'admin.coupon.upload', 'uses' => 'CouponController@upload']);
      Route::post('coupon/assign', ['as' => 'admin.coupon.assign', 'uses' => 'CouponController@assign']);
 
+     //-----------Placement Coupon---------------//
+
+Route::get('placementcoupon/create', ['as' => 'admin.placementcoupon.create', 'uses' => 'CouponController@createPlacementCoupon']);
+Route::post('placementcoupon/upload', ['as' => 'admin.placementcoupon.upload', 'uses' => 'CouponController@uploadPlacementCoupon']);
+Route::get('placementcoupon/view', ['as' => 'admin.placementcoupon.view', 'uses' => 'CouponController@viewPlacementCoupon']);
+  Route::post('placementcoupon/assign', ['as' => 'admin.placementcoupon.assign', 'uses' => 'CouponController@assignPlacementCoupon']);
+
+
+
+
+
     //AdminUserPackagesController
     Route::get('packages/record', ['as' => 'admin.user.packages.record', 'uses' => 'AdminUserPackagesController@index']);
     Route::get('packages/invoice/{order_id}', ['as' => 'admin.user.packages.invoice', 'uses' => 'AdminUserPackagesController@invoice']);

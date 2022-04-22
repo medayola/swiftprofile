@@ -10,3 +10,10 @@ restrict for https
 
 2. sudo certbot
 
+
+to list https
+
+1. sudo certbot certificates
+
+2. sudo certbot delete
+

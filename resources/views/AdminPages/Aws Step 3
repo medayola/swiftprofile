@@ -44,7 +44,11 @@ server {
     location ~ /\.(?!well-known).* {
         deny all;
     }
-}	
+}
+
+
+restart
+sudo systemctl restart nginx	
 
 Note: dont forget change php version to server php version
 

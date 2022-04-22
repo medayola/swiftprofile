@@ -1,0 +1,12 @@
+1. sudo apt install certbot python3-certbot-nginx
+
+2. sudo certbot
+
+3. sudo systemctl restart nginx
+
+to list https
+
+1. sudo certbot certificates
+
+2. sudo certbot delete
+
