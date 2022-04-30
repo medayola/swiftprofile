@@ -44,16 +44,16 @@ cd
 nano file_name to open file
 rm file name to remove file	
 
-2. cp .env.example .env - copy everything from .env.example to .env
+2. git clone clone_link . - it must end with space and .
 
-3. git clone clone_link . - it must end with space and .
+3. cp .env.example .env - copy everything from .env.example to .env
 
 4. composer install
 
 if there is error like
 
         i. ext-simplexml - sudo apt install php7.0-mbstring php7.0-zip php7.0-xml (always remember php version)
-        ii. ext-dom - sudo apt-get update sudo apt install php-xml 
+       -(mostly) - ii. ext-dom - sudo apt-get update sudo apt install php-xml 
         iii. ext-curl - sudo apt-get install php7.4-curl (always remember php version)
 
 restart after - sudo systemctl restart nginx

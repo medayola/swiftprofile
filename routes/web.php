@@ -480,6 +480,8 @@ Route::get('csv/resume/package/breakdownNew/{package_id}/{country}/{payment}', [
 Route::get('csv/nocohortusers', ['as' => 'admin.csv.nocohortusers', 'uses' => 'CSVController@nocohortusers']);
 Route::get('csv/AllBrintPaymentRecord', ['as' => 'admin.csv.AllBrintPaymentRecord', 'uses' => 'CSVController@AllBrintPaymentRecord']);
 
+Route::get('csv/paymentLog', ['as' => 'admin.csv.paymentLog', 'uses' => 'CSVController@paymentLog']);
+
 // Route::post('csv/brint/package/breakdownPost', ['as' => 'admin.csv.brint.package.breakdownPost', 'uses' => 'CSVController@brintpackagebreakdownPost']);
 
 
