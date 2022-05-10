@@ -318,7 +318,18 @@ public function mybrintvideos(){
 
      $count_videos = BrintVideo::count();
 
-   return view('pages.mybrintvideos')->with(['videos'=>$videos,'title'=>$title,'regs'=>$regs,'count_videos'=>$count_videos]);
+      $alt_group = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->orderBy('brint_videos.video_name','ASC')->groupBy('package_id')->select('package_id','p_name','p_icon',DB::raw('count(brint_video_id) As total_count'))->get();
+
+   return view('pages.mybrintvideos')->with(['videos'=>$videos,'title'=>$title,'regs'=>$regs,'count_videos'=>$count_videos,'alt_group'=>$alt_group]);
+}
+
+
+
+
+public function AltbrintVideos($id){
+
+$title = "My Brint Video";
+
 }
 
 

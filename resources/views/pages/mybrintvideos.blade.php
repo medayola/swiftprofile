@@ -113,6 +113,40 @@
 
 
 
+@if(count($alt_group) > 0)
+  <div class="row">
+        @foreach($alt_group as $alt)
+              <div class="col-xl-4 col-12"><a href="/admin/badge/cohorts/{{$alt->package_id}}" target="_blank">
+        <div class="box box-body bg-primary shadow">
+          <h6 class="text-uppercase">{{$alt->p_name}}</h6>
+          <div class="flexbox mt-2">
+          <span class="icon-Group-chat fs-40"><img src="{{$alt->p_icon}}" width="50px;" class="bg-white shadow"></span>
+          <span class="fs-30 text-white-70">{{$alt->total_count}}</span>
+          </div>
+        </div></a>
+      </div>
+        @endforeach
+        </div>
+
+        @else
+
+<center><p>You have no access to any of our videos</p></center>
+        @endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         @if(count($videos) > 0)
 
         @foreach($videos as $video)

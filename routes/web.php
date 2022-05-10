@@ -99,6 +99,9 @@
       Route::get('/user/mybrintvideos', ['as' => 'user.mybrintvideos', 'uses' => 'DashboardController@mybrintvideos']);
             Route::get('/user/watch/{name}/{video_id}', ['as' => 'user.watch', 'uses' => 'DashboardController@watch']);
 
+Route::get('/user/alt/brintvideos/{id}', ['as' => 'user.alt.brintvideos', 'uses' => 'DashboardController@AltbrintVideos']);
+
+
     //Verify
 
     Route::get('user/verification/{code}/{id}', ['as' => 'user.verify', 'uses' => 'DashboardController@verify']);
