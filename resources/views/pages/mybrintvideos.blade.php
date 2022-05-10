@@ -130,6 +130,33 @@
 
         @else
 
+<!-- <center><p>You have no access to any of our videos</p></center> -->
+        @endif
+
+
+
+
+
+
+
+
+        @if(count($reg_group) > 0)
+  <div class="row">
+        @foreach($reg_group as $reg)
+              <div class="col-xl-4 col-12"><a href="/user/brint/brintvideos/{{$reg->package_id}}" target="_blank">
+        <div class="box box-body bg-primary shadow">
+          <h6 class="text-uppercase">{{$reg->p_name}}</h6>
+          <div class="flexbox mt-2">
+          <span class="icon-Group-chat fs-40"><img src="{{$reg->p_icon}}" width="50px;" class="bg-white shadow"></span>
+          <span class="fs-30 text-white-70">{{$reg->total_count}}</span>
+          </div>
+        </div></a>
+      </div>
+        @endforeach
+        </div>
+
+        @else
+
 <center><p>You have no access to any of our videos</p></center>
         @endif
 
@@ -154,45 +181,7 @@
 
 
 
-        @if(count($regs) > 0)
-
-        @foreach($regs as $reg)
-        <div class="col-xl-4 col-lg-6">
-          <div class="box">
-          <div class="box-header p-0">
-            <div class="media-list media-list-hover">
-              <a href="#" class="media media-single">
-                <img class="avatar pull-left me-10" src="{{$reg->p_icon}}" alt="" />
-                <div>
-                  <h6 class="mb-0" style="font-size: 11px;">{{$reg->p_name}} - {{$reg->batch_name}}</h6>
-                        
-                </div>
-              </a>
-            </div>
-          </div>
-          <div class="box-body bg-img py-70 bar-0" style="background-image: url({{$reg->cover_image}})" data-overlay="3">
-            <blockquote class="blockquote blockquote-inverse no-border no-margin">
-             
-                         @if($reg->access == 1)
-                      <center><a href="/user/brint/watch/{{$reg->video_name}}/{{$reg->brint_video_id}}/{{$reg->order_unique_id}}" class="btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
-                      @else
-                      <center><a href="javascript:void(0);" class="btn btn-danger" style="background: red; border: 1px solid red;" id="no_access">No Access</a> </center>
-                      @endif
-            </blockquote>
-          </div>
-          <div class="box-body">
-            <h4>{{$reg->video_name}}</h4>
-    
-          </div>
-          </div>
-        </div>
-        @endforeach
-
-
-        @else
-
-<!-- <center><p>You have no access to any of our videos</p></center> -->
-        @endif
+      
 
 
         

@@ -312,17 +312,31 @@ public function mybrintvideos(){
 
   $title = "My Brint Video";
 
-  $videos = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->orderBy('brint_videos.video_name','ASC')->get();
+  // $videos = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->orderBy('brint_videos.video_name','ASC')->get();
 
-     $regs = Orders::where('order_user_id',auth()->user()->id)->join('brint_reg','b_order_id','order_unique_id')->join('calender','calender_id','b_calender_id')->join('brint_videos','b_v_calender_id','calender_id')->join('packages', 'package_id','=','c_p_id')->join('category', 'category_id','=','p_cat_id')->orderBy('brint_reg_id','ASC')->get();
+     
 
      $count_videos = BrintVideo::count();
 
       $alt_group = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->orderBy('brint_videos.video_name','ASC')->groupBy('package_id')->select('package_id','p_name','p_icon',DB::raw('count(brint_video_id) As total_count'))->get();
 
-   return view('pages.mybrintvideos')->with(['videos'=>$videos,'title'=>$title,'regs'=>$regs,'count_videos'=>$count_videos,'alt_group'=>$alt_group]);
+       $reg_group = Orders::where('order_user_id',auth()->user()->id)->join('brint_reg','b_order_id','order_unique_id')->join('calender','calender_id','b_calender_id')->join('brint_videos','b_v_calender_id','calender_id')->join('packages', 'package_id','=','c_p_id')->join('category', 'category_id','=','p_cat_id')->orderBy('brint_reg_id','ASC')->groupBy('package_id')->select('package_id','p_name','p_icon',DB::raw('count(brint_video_id) As total_count'))->get();
+
+   return view('pages.mybrintvideos')->with(['title'=>$title,'count_videos'=>$count_videos,'alt_group'=>$alt_group,'reg_group'=>$reg_group]);
 }
 
+
+
+public function BrintbrintVideos($id){
+
+$title = "My Brint Video";
+
+$count_videos = BrintVideo::count();
+
+$regs = Orders::where('order_user_id',auth()->user()->id)->join('brint_reg','b_order_id','order_unique_id')->join('calender','calender_id','b_calender_id')->join('brint_videos','b_v_calender_id','calender_id')->join('packages', 'package_id','=','c_p_id')->join('category', 'category_id','=','p_cat_id')->orderBy('brint_reg_id','ASC')->where('package_id',$id)->get();
+
+return view('pages.BrintbrintVideos')->with(['regs'=>$regs,'title'=>$title,'count_videos'=>$count_videos]);
+}
 
 
 public function AltbrintVideos($id){
@@ -335,6 +349,9 @@ $videos = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_i
 
 return view('pages.AltbrintVideos')->with(['videos'=>$videos,'title'=>$title,'count_videos'=>$count_videos]);
 }
+
+
+
 
 
 public function watch($name, $video_id){
