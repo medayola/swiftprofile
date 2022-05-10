@@ -47,7 +47,7 @@ class AdminDashboardController extends Controller
         foreach ($videos as $video) {
             
             $new = new AltVideoAccess;
-            $new->b_a_a_user_id = 1;
+            $new->b_a_a_user_id = 6;
             $new->b_a_a_p_id = $video->b_v_p_id;
             $new->b_a_a_b_v_id = $video->brint_video_id;
             $new->save();
