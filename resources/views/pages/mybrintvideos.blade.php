@@ -116,7 +116,7 @@
 @if(count($alt_group) > 0)
   <div class="row">
         @foreach($alt_group as $alt)
-              <div class="col-xl-4 col-12"><a href="/user/alt/brintvideos/{{$alt->package_id}}" target="_blank">
+              <div class="col-xl-4 col-12"><a href="/user/alt/brintvideos/{{$alt->package_id}}">
         <div class="box box-body bg-primary shadow">
           <h6 class="text-uppercase">{{$alt->p_name}}</h6>
           <div class="flexbox mt-2">
@@ -143,7 +143,7 @@
         @if(count($reg_group) > 0)
   <div class="row">
         @foreach($reg_group as $reg)
-              <div class="col-xl-4 col-12"><a href="/user/brint/brintvideos/{{$reg->package_id}}" target="_blank">
+              <div class="col-xl-4 col-12"><a href="/user/brint/brintvideos/{{$reg->package_id}}">
         <div class="box box-body bg-primary shadow">
           <h6 class="text-uppercase">{{$reg->p_name}}</h6>
           <div class="flexbox mt-2">
