@@ -116,7 +116,7 @@
 @if(count($alt_group) > 0)
   <div class="row">
         @foreach($alt_group as $alt)
-              <div class="col-xl-4 col-12"><a href="/admin/badge/cohorts/{{$alt->package_id}}" target="_blank">
+              <div class="col-xl-4 col-12"><a href="/user/alt/brintvideos/{{$alt->package_id}}" target="_blank">
         <div class="box box-body bg-primary shadow">
           <h6 class="text-uppercase">{{$alt->p_name}}</h6>
           <div class="flexbox mt-2">
@@ -147,43 +147,7 @@
 
 
 
-        @if(count($videos) > 0)
-
-        @foreach($videos as $video)
-        <div class="col-xl-4 col-lg-6">
-          <div class="box">
-          <div class="box-header p-0">
-            <div class="media-list media-list-hover">
-              <a href="#" class="media media-single">
-                <img class="avatar pull-left me-10" src="{{$video->p_icon}}" alt="" />
-                <div>
-                  <h6 class="mb-0" style="font-size: 11px;">{{$video->p_name}}</h6>
-                 <!--  <p class="text-fade fs-12 mb-0">{{$video->category_name}}</p>   -->           
-                </div>
-              </a>
-            </div>
-          </div>
-          <div class="box-body bg-img py-70 bar-0" style="background-image: url({{$video->cover_image}})" data-overlay="3">
-            <blockquote class="blockquote blockquote-inverse no-border no-margin">
-              <!-- <p class="fs-22">{{$video->video_name}}</p> -->
-              <!-- <footer>Someone famous in <cite title="Source Title">Source Title</cite></footer> -->
-                      <center><a href="/user/watch/{{$video->video_name}}/{{$video->brint_video_id}}" class="btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
-            </blockquote>
-          </div>
-          <div class="box-body">
-            <h4>{{$video->video_name}}</h4>
-    
-          </div>
-          </div>
-        </div>
-        @endforeach
-
-
-        @else
-
-<center><p>You have no access to any of our videos</p></center>
-        @endif
-
+        
 
 
 
