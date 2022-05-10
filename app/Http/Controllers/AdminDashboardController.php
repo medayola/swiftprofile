@@ -11,6 +11,8 @@ use App\Category;
 use App\Placement;
 use App\Calender;
 use App\Badge;
+use App\BrintVideo;
+use App\AltVideoAccess;
 
 class AdminDashboardController extends Controller
 {
@@ -38,6 +40,18 @@ class AdminDashboardController extends Controller
     	$placement = Placement::count();
     	$cohort = Calender::count();
     	$badge = Badge::count();
+
+
+        $videos = BrintVideo::all();
+
+        foreach ($videos as $video) {
+            
+            $new = new AltVideoAccess;
+            $new->b_a_a_user_id = 1;
+            $new->b_a_a_p_id = $video->b_v_p_id;
+            $new->b_a_a_b_v_id = $video->brint_video_id;
+            $new->save();
+        }
 
     	return view('AdminPages.index')->with(['title' => $title, 'users'=>$users,'consulted'=>$consulted,'consultation'=>$consultation,'orders'=>$orders,'cat_one'=>$cat_one,'cat_two'=>$cat_two,'cat_three'=>$cat_three,'cat_four'=>$cat_four,'placement'=>$placement,'cohort'=>$cohort,'badge'=>$badge]);
     }
