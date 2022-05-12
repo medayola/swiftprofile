@@ -107,7 +107,10 @@ if (count($coupon_code) != 1) {
 
           $pay = (25/100) * $placement->amount;
 
-          $amount = ceil($pay - $code_cal_new);
+          $new_pay = $placement->amount - $code_cal_new;
+
+          //$amount = ceil($pay - $code_cal_new);
+          $amount = (25/100) * $new_pay;
 
        }
 //----------------------------------//
@@ -220,10 +223,11 @@ if (count($coupon_code) != 1) {
           $placement->payment_status = 'FPP';
 
             if ($coupon_code != '') {
-           $placement->coupon = $coupon_code;
-            $placement->coupon_percentage = $code;
-            $placement->coupon_amount = $code_cal_new;
-            PlacementCoupon::where('code',$coupon_code)->update(['usage'=>'used', 'user_id'=>auth()->user()->id, 'placement_id' => $placement_id]);
+          $placement->amount = $placement->amount - $code_cal_new;
+          $placement->coupon = $coupon_code;
+          $placement->coupon_percentage = $code;
+          $placement->coupon_amount = $code_cal_new;
+    PlacementCoupon::where('code',$coupon_code)->update(['usage'=>'used', 'user_id'=>auth()->user()->id, 'placement_id' => $placement_id]);
           }
           $save = $placement->save();
 
