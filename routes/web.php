@@ -87,6 +87,9 @@
 //Route::post('/user/isOnline', ['as' => 'user.isOnline', 'uses' => 'UserPackagesController@isOnline']);
     Route::get('/survey/form/{link}', 'UserSurveyFormController@index')->name('main.survey.form.index');
     Route::post('/survey/form/post', 'UserSurveyFormController@post')->name('main.survey.form.post');
+    Route::get('/trtg/event', 'MainController@trtgEvent')->name('main.trtg.event');
+    Route::post('/trtg/eventForm', 'MainController@eventForm')->name('main.trtg.eventForm');
+
 
 
     //User

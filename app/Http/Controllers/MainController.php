@@ -18,6 +18,7 @@
   use App\CourseOverview;
   use App\Calender;
   use App\CalenderTime;
+  use App\TrtgEvent;
 
 
   class MainController extends Controller
@@ -888,6 +889,48 @@ public function isOnline(Request $request){
 }
 
 
+
+
+
+
+public function trtgEvent(){
+
+  $title = "TRTG EVENT";
+
+  return view('trtg.event')->with(['title'=>$title]);
+}
+
+
+public function eventForm(Request $request){
+  if ($request->ajax()) {
+    
+   $check_email = TrtgEvent::where('email', $request->email)->count();
+  $check_phone = TrtgEvent::where('phone_no', $request->phone_no)->count();
+
+  if ($check_email > 0) {
+    return response()->json('Email Address has been Taken!!');
+  }elseif ($check_phone > 0) {
+      return response()->json('Phone Number has been Taken!!');
+  }else{
+
+    $new = new TrtgEvent;
+    $new->name = $request->name;
+    $new->email = $request->email;
+    $new->phone_no = $request->phone_no;
+    $new->school_name = $request->school_name;
+    $new->country_name = $request->country_name;
+
+    if ($new->save()) {
+      return response()->json(1);
+    }else{
+      return response()->json('Error, Try Again Later!!');
+    }
+
+  }
+
+
+  }
+}
 
 
 
