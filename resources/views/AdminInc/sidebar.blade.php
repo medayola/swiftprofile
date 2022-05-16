@@ -487,6 +487,69 @@
 				  </ul>
 				</li>
 
+				@elseif(auth()->guard('admin')->user()->type == 'OPS')
+				<li class="treeview">
+				  <a href="#">
+					<i data-feather="calendar"></i>
+					<span class="">Calender <sup style="color: red; font-weight: 700;">upd</sup></span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right"></i>
+					</span>
+				  </a>
+				  <ul class="treeview-menu">
+					<li>
+						<a href="{{route('admin.calender.create')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
+						<a href="{{route('admin.calender.create')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
+					</li>
+
+					<li>
+						<a href="{{route('admin.calender.view')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
+						<a href="{{route('admin.calender.view')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
+					</li>
+
+
+					<li>
+						<a href="{{route('admin.cohort.controller.index')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Cohort</span></a>
+						<a href="{{route('admin.cohort.controller.index')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Cohort</span></a>
+					</li>
+				
+				  </ul>
+				</li>
+
+
+
+				@elseif(auth()->guard('admin')->user()->type == 'OPS LEAD')
+				<li class="treeview">
+				  <a href="#">
+					<i data-feather="calendar"></i>
+					<span class="">Calender <sup style="color: red; font-weight: 700;">upd</sup></span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right"></i>
+					</span>
+				  </a>
+				  <ul class="treeview-menu">
+					<li>
+						<a href="{{route('admin.calender.create')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
+						<a href="{{route('admin.calender.create')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Create</span></a>
+					</li>
+
+					<li>
+						<a href="{{route('admin.calender.view')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
+						<a href="{{route('admin.calender.view')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">View</span></a>
+					</li>
+
+
+					<li>
+						<a href="{{route('admin.cohort.controller.index')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Cohort</span></a>
+						<a href="{{route('admin.cohort.controller.index')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Cohort</span></a>
+					</li>
+				
+				  </ul>
+				</li>
+
+
+				@else
+
 
 @endif
 

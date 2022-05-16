@@ -39,14 +39,14 @@
         <div class="row">
           <div class="col-lg-3 col-md-6 col-sm-6 m-15px-tb">
             <div class="our-team box-shadow">
-              <div class="team-img">
+              <div class="img">
                 <img src="/static/img/sak.png" title="" alt="" width="320px;">
-                <ul class="social-icons">
+               <!--  <ul class="social-icons">
                   <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
                   <li><a href="#"><i class="fab fa-twitter"></i></a></li>
                   <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
                   <li><a href="#"><i class="fab fa-google-plus-g"></i></a></li>
-                </ul>
+                </ul> -->
               </div>
               <div class="team-info">
                 <h5 class="dark-color">SAK ADELEYE</h5>
@@ -57,14 +57,14 @@
 
           <div class="col-lg-3 col-md-6 col-sm-6 m-15px-tb">
             <div class="our-team box-shadow">
-              <div class="team-img">
+              <div class="img">
                 <img src="/static/img/keji.png" title="" alt="" width="320px;">
-                <ul class="social-icons">
+               <!--  <ul class="social-icons">
                   <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
                   <li><a href="#"><i class="fab fa-twitter"></i></a></li>
                   <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
                   <li><a href="#"><i class="fab fa-google-plus-g"></i></a></li>
-                </ul>
+                </ul> -->
               </div>
               <div class="team-info">
                 <h5 class="dark-color">KEJI BARUWA</h5>
@@ -75,14 +75,14 @@
 
           <div class="col-lg-3 col-md-6 col-sm-6 m-15px-tb">
             <div class="our-team box-shadow">
-              <div class="team-img">
+              <div class="img">
                 <img src="/static/img/febi.png" title="" alt="" width="320px;">
-                <ul class="social-icons">
+                <!-- <ul class="social-icons">
                   <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
                   <li><a href="#"><i class="fab fa-twitter"></i></a></li>
                   <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
                   <li><a href="#"><i class="fab fa-google-plus-g"></i></a></li>
-                </ul>
+                </ul> -->
               </div>
               <div class="team-info">
                 <h5 class="dark-color">FEB OLANIPEKUN</h5>
@@ -93,14 +93,14 @@
 
           <div class="col-lg-3 col-md-6 col-sm-6 m-15px-tb">
             <div class="our-team box-shadow">
-              <div class="team-img">
+              <div class="img">
                 <img src="/static/img/trtg.png" title="" alt="" width="320px;">
-                <ul class="social-icons">
+               <!--  <ul class="social-icons">
                   <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
                   <li><a href="#"><i class="fab fa-twitter"></i></a></li>
                   <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
                   <li><a href="#"><i class="fab fa-google-plus-g"></i></a></li>
-                </ul>
+                </ul> -->
               </div>
               <div class="team-info">
                 <h5 class="dark-color">SEUN AKINYERA</h5>

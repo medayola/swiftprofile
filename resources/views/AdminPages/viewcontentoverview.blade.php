@@ -68,7 +68,7 @@
                                                     <td>{{$con->p_name}}</td>
                                                    
                                                     <td>{{$con->duration}}</td>
-                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin')<a href="edit/{{$con->course_overview_id}}" class="btn btn-primary btn-sm">Edit</a> @else - @endif</td>
+                                                    <td>   @if(auth()->guard('admin')->user()->type == 'Admin')<a href="edit/{{$con->course_overview_id}}" class="btn btn-primary btn-sm">Edit</a> @elseif(auth()->guard('admin')->user()->type == 'OPS LEAD') <a href="edit/{{$con->course_overview_id}}" class="btn btn-primary btn-sm">Edit</a> @elseif(auth()->guard('admin')->user()->type == 'OPS') <a href="edit/{{$con->course_overview_id}}" class="btn btn-primary btn-sm">Edit</a> @else - @endif</td>
                                                   
                                                     <td>{{$con->created_at}}</td>
                                                     

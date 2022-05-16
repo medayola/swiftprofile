@@ -52,7 +52,7 @@ rm file name to remove file
 
 if there is error like
 
-        i. ext-simplexml - sudo apt install php7.0-mbstring php7.0-zip php7.0-xml (always remember php version)
+        i. ext-simplexml - sudo apt install php7.4-mbstring php7.4-zip php7.4-xml (always remember php version)
        -(mostly) - ii. ext-dom - sudo apt-get update sudo apt install php-xml 
         iii. ext-curl - sudo apt-get install php7.4-curl (always remember php version)
 

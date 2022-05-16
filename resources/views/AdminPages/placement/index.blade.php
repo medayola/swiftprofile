@@ -213,6 +213,34 @@ function List(){
           var payment_status = '<span class="badge badge-primary">Full Payment</span>';
         }
 
+        }else if (user_type == 'OPS') {
+
+             if (value.payment_status == 'FPP') {
+ var payment_status = '<span class="badge badge-info">First Payment</span>';
+        }else if (value.payment_status == 'PSP') {
+ var payment_status = '<span class="badge badge-info">Second Payment</span>';
+        }else if (value.payment_status == 'PTP') {
+           var payment_status = '<span class="badge badge-info">Third Payment</span>';
+        }else if (value.payment_status == 'pending') {
+           var payment_status = '<span class="badge badge-warning">Pending</span>';
+        }else{
+          var payment_status = '<span class="badge badge-primary">Full Payment</span>';
+        }
+
+        }else if (user_type == 'OPS LEAD') {
+
+             if (value.payment_status == 'FPP') {
+ var payment_status = '<span class="badge badge-info">First Payment</span>';
+        }else if (value.payment_status == 'PSP') {
+ var payment_status = '<span class="badge badge-info">Second Payment</span>';
+        }else if (value.payment_status == 'PTP') {
+           var payment_status = '<span class="badge badge-info">Third Payment</span>';
+        }else if (value.payment_status == 'pending') {
+           var payment_status = '<span class="badge badge-warning">Pending</span>';
+        }else{
+          var payment_status = '<span class="badge badge-primary">Full Payment</span>';
+        }
+
         }else{
 
    if (value.payment_status == 'FPP') {
