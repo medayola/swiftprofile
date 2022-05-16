@@ -65,7 +65,7 @@
             @if(auth()->guard('admin')->user()->type == 'Admin')
             <div class="col-sm-4">
               <div class="description-block">
-              <h5 class="description-header">@if($badge->badge_status == 1) <i class="fa fa-check color-info" style="color: green;" id="action_btn" data-type="inactive" data-id="{{$badge->badge_id}}" title="Active"></i>@else <i class="fa fa-times" style="color: red;" id="action_btn" data-type="active" data-id="{{$badge->badge_id}}" title="Inactive" ></i> @endif</h5>
+              <h5 class="description-header">@if($badge->badge_status == 1) <i class="fa fa-check color-info" style="color: green;" id="action_btn" data-type="inactive" data-id="{{$badge->badge_id}}" title="Active"></i>@else <i class="fa fa-times" style="color: red;" id="action_btn" data-type="active" data-id="{{$badge->badge_id}}" title="Inactive" ></i> @endif @if($badge->by == auth()->guard('admin')->user()->id) <i class="fa fa-times" style="color: red;" id="action_btn" data-type="delete" data-id="{{$badge->badge_id}}" title="Revoke" ></i> @else @endif</h5>
               <span class="description-text text-fade">Action</span>
               </div>
             </div>
@@ -73,7 +73,7 @@
 
              <div class="col-sm-4">
               <div class="description-block">
-              <h5 class="description-header">@if($badge->badge_status == 1) <i class="fa fa-check color-info" style="color: green;" title="Active"></i>@else <i class="fa fa-times" style="color: red;" title="Inactive" ></i> @endif</h5>
+              <h5 class="description-header">@if($badge->badge_status == 1) <i class="fa fa-check color-info" style="color: green;" title="Active"></i>@else <i class="fa fa-times" style="color: red;" title="Inactive" ></i> @endif @if($badge->by == auth()->guard('admin')->user()->id) <i class="fa fa-times" style="color: red;" id="action_btn" data-type="delete" data-id="{{$badge->badge_id}}" title="Revoke" ></i> @else @endif</h5>
               <span class="description-text text-fade">Action</span>
               </div>
             </div>

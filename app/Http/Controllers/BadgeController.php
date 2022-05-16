@@ -148,18 +148,47 @@ public function action(Request $request){
 
 	if ($request->ajax()) {
 		
-			$update = Badge::find($request->id);
-		if ($request->type == 'active') {
-			$update->badge_status = 1;
-		}else{
+	
+		if ($request->type == 'inactive') {
+				$update = Badge::find($request->id);
 			$update->badge_status = 0;
-		}
-
-		if ($update->save()) {
+			if ($update->save()) {
 			return response(1);
 		}else{
 			return response('Error, Try Again Later.');
 		}
+
+
+
+		}elseif ($request->type == 'active') {
+
+			$update = Badge::find($request->id);
+			$update->badge_status = 1;
+			if ($update->save()) {
+			return response(1);
+		}else{
+			return response('Error, Try Again Later.');
+		}
+
+
+
+		}else{
+
+$update = Badge::find($request->id);
+		
+			if ($update->delete()) {
+			return response(1);
+		}else{
+			return response('Error, Try Again Later.');
+		}
+		}
+
+
+
+
+
+
+
 
 
 
