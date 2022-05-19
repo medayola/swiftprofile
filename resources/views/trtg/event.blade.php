@@ -163,7 +163,7 @@ margin-left: 80%;
              
                <h4 class="dark-color font-alt m-20px-b">Event Details</h4>
        
-              <p><strong class="dark-color">Date</strong><br/>June 3rd, Wednesday</p>
+              <p><strong class="dark-color">Date</strong><br/>Friday, 3 June 2022</p>
               <p><strong class="dark-color">Time</strong><br/>11:00 AM</p>
               <p><strong class="dark-color">Location</strong><br/>Zoom App</p>
             </div>
