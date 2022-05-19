@@ -118,38 +118,35 @@ margin-left: 80%;
  -->
 
 
+<!-- <section class="section gray-bg" >-->
+<div class="" style="background: #f5f7fd;">
 
-<!-- Header -->
-  <header class="header-nav">
-    <nav class="navbar navbar-expand-lg">
-      <div class="container">
-        <!-- Brand -->
-        <a class="navbar-brand" href="#">
-          <img src="{{asset('static/img/logo.png') }}" title="" alt="">
-        </a>
-        <!-- / -->
-
-      
-
-     <a class="navbar-brand" href="#">
-          <img src="https://trtglimited.com/wp-content/uploads/2019/11/logo-dark.png" title="" alt="">
-        </a>
-
-
+  <div class="row">
+    <div class="col-md-4">
     
+         <img src="{{asset('static/img/swift-logo.png') }}" title="" alt="">
+   
+    </div>
+    <div class="col-md-4"></div>
+    <div class="col-md-4">
+    
+        
+         
+      <img src="{{asset('static/img/trtg-logo.png') }}">  
 
+         <!--   <img src="https://trtglimited.com/wp-content/uploads/2019/11/logo-dark.png" title="" alt="" class="" style="margin-top: 20px;"> -->
        
-        </div>
-        <!-- / -->
+    </div>
+  </div>
+  
 
-      </div><!-- Container -->
-    </nav> <!-- Navbar -->
-  </header>
-  <!-- Header End -->
+         
+</div>
+<!-- </section> -->
 
 
-<section class="section gray-bg">
-      <div class="container" style="margin-top: 30px !important;">
+<section class="section gray-bg" style="margin-top: -30px;">
+      <div class="container" style="margin-top: -25px;">
         
  <div class="row m-45px-b sm-m-25px-b justify-content-center">
           <div class="col-md-10 col-lg-11">
@@ -237,8 +234,8 @@ margin-left: 80%;
     Our Team
     =======================
     -->
-    <section class="section gray-bg">
-      <div class="container" style="margin-top: -160px !important;">
+    <section class="section gray-bg" style="margin-top: -60px !important;">
+      <div class="container">
         <div class="row m-45px-b sm-m-25px-b justify-content-center">
           <div class="col-md-10 col-lg-8">
             <div class="section-title text-center">
@@ -324,6 +321,25 @@ margin-left: 80%;
         </div> <!-- row -->
       </div>
     </section>
+
+
+<div class="container" style="background: #f5f7fd;">
+
+  <div class="row">
+ 
+    <div class="col-md-6">
+      <img src="{{asset('static/img/SP ABOUT FLYER.png') }}">
+    </div>
+    <div class="col-md-6">
+   
+       
+    </div>
+  </div>
+  
+
+         
+</div>
+
 
 
 

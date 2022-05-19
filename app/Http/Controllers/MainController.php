@@ -19,6 +19,7 @@
   use App\Calender;
   use App\CalenderTime;
   use App\TrtgEvent;
+  use App\Mail\TrgtEventMail;
 
 
   class MainController extends Controller
@@ -921,7 +922,11 @@ public function eventForm(Request $request){
     $new->country_name = $request->country_name;
 
     if ($new->save()) {
-      return response()->json(1);
+      
+      Mail::to($request->email, $request->name)->send(new TrgtEventMail($request->name,'user'));
+
+     Mail::to('support@swiftprofile.com', 'SwiftProfile')->send(new TrgtEventMail($request->name,'admin'));
+     return response()->json(1);
     }else{
       return response()->json('Error, Try Again Later!!');
     }
