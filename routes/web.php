@@ -488,6 +488,7 @@ Route::get('csv/nocohortusers', ['as' => 'admin.csv.nocohortusers', 'uses' => 'C
 Route::get('csv/AllBrintPaymentRecord', ['as' => 'admin.csv.AllBrintPaymentRecord', 'uses' => 'CSVController@AllBrintPaymentRecord']);
 
 Route::get('csv/paymentLog', ['as' => 'admin.csv.paymentLog', 'uses' => 'CSVController@paymentLog']);
+Route::get('csv/trtg/event', ['as' => 'admin.csv.trtg.event', 'uses' => 'CSVController@trtgEvent']);
 
 // Route::post('csv/brint/package/breakdownPost', ['as' => 'admin.csv.brint.package.breakdownPost', 'uses' => 'CSVController@brintpackagebreakdownPost']);
 
@@ -588,6 +589,11 @@ Route::post('manualpayment/fetchUser', ['as' => 'admin.manualpayment.fetchUser',
 Route::post('manualpayment/fetchPrice', ['as' => 'admin.manualpayment.fetchPrice', 'uses' => 'ManualPaymentController@fetchPrice']);
 Route::post('manualpayment/fetchCoupon', ['as' => 'admin.manualpayment.fetchCoupon', 'uses' => 'ManualPaymentController@fetchCoupon']);
 Route::post('manualpayment/makeOrder', ['as' => 'admin.manualpayment.makeOrder', 'uses' => 'ManualPaymentController@makeOrder']);
+
+
+
+///////////////////////////////////////////TRTG/////////////////////////////////////////
+Route::get('trtg/event', ['as' => 'admin.trtg.event', 'uses' => 'TrtgController@event']);
 
 
 

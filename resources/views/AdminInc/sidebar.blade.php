@@ -84,6 +84,30 @@
 				</li>
 
 
+
+				<li class="treeview">
+				  <a href="#">
+					<i data-feather="users"></i>
+					<span class="">TRTG</span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right"></i>
+					</span>
+				  </a>
+				  <ul class="treeview-menu">
+					<li>
+						<a href="{{route('admin.trtg.event')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Event</span></a>
+						<a href="{{route('admin.trtg.event')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Event</span></a>
+					</li>
+
+					<li>
+						<a href="#" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> </span></a>
+						<a href="#" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> </span></a>
+					</li>
+				
+				  </ul>
+				</li>
+
+
 @if(auth()->guard('admin')->user()->type == 'Admin')
 
 				<li class="treeview">

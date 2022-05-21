@@ -9,6 +9,7 @@ use App\Consultation;
 use App\Orders;
 use App\Packages;
 use App\OrderDetails;
+use App\TrtgEvent;
 
 class CSVController extends Controller
 {
@@ -589,6 +590,52 @@ $brints = Orders::join('users','order_user_id', 'users.id')->join('payment_syste
 
 
 
+
+
+public function trtgEvent(){
+
+
+         $fileName = 'trtgEventRegRecord.csv';
+
+   $users = TrtgEvent::orderBy('trtg_event_id','DESC')->get();
+
+   $headers = array(
+            "Content-type"        => "text/csv",
+            "Content-Disposition" => "attachment; filename=$fileName",
+            "Pragma"              => "no-cache",
+            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+            "Expires"             => "0"
+        );
+
+   $columns = array('Row ID','Full Name','User Email Address','Location','School','Phone','Date');
+
+        $callback = function() use($users, $columns) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, $columns);
+
+            $no = 1;
+                  foreach ($users as $user) {
+                    $row['Full Name']  = $user->name;
+                    $row['Location']  = $user->country_name;
+                    $row['User Email Address']  = $user->email;
+                    $row['School']  = $user->school_name;
+                    $row['Phone']  = $user->phone_no;
+                    $row['Date']  = (string)date('Y-m-d',strtotime($user->created_at));
+                    $row['Row ID'] = $no;
+                
+
+                fputcsv($file, array($row['Row ID'],$row['Full Name'],$row['User Email Address'],$row['Location'],$row['School'],$row['Phone'],$row['Date']));
+                $no++;
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+
+
+
+    }
 
 
 
