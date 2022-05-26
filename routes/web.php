@@ -594,6 +594,20 @@ Route::post('manualpayment/makeOrder', ['as' => 'admin.manualpayment.makeOrder',
 
 ///////////////////////////////////////////TRTG/////////////////////////////////////////
 Route::get('trtg/event', ['as' => 'admin.trtg.event', 'uses' => 'TrtgController@event']);
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+
+////////////////////////////////Facilitator////////////////////////////////////////////////////
+
+Route::get('facilitator/account/create', ['as' => 'admin.facilitator.account.create', 'uses' => 'FacilitatorAccountController@create']);
+Route::post('facilitator/account/upload', ['as' => 'admin.facilitator.account.upload', 'uses' => 'FacilitatorAccountController@upload']);
+Route::get('facilitator/account/index', ['as' => 'admin.facilitator.account.index', 'uses' => 'FacilitatorAccountController@index']);
+Route::get('facilitator/account/edit/{id}', ['as' => 'admin.facilitator.account.edit', 'uses' => 'FacilitatorAccountController@edit']);
+
+Route::post('facilitator/account/update', ['as' => 'admin.facilitator.account.update', 'uses' => 'FacilitatorAccountController@update']);
+
+
+
 
 
 
