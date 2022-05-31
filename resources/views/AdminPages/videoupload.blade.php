@@ -79,17 +79,24 @@
 
   <div class="row">
    
-   <div class="col-md-6">
+   <div class="col-md-5">
                <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #fff;">Video Name</label>
             <input type="text" name="video_name" id="video_name" class="form-control" placeholder="Display Name" >
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
    </div>
-   <div class="col-md-6">
+   <div class="col-md-5">
     <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #fff;">Video Server Name</label>
             <input type="text" name="video_server_name" id="video_server_name" class="form-control" placeholder="must have .mp4 e.t.c" >
+<small style="color: #fff; font-weight: 500;"></small>
+</div>
+   </div>
+      <div class="col-md-2">
+    <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #fff;">By Text</label>
+            <input type="text" name="by_text" id="by_text" class="form-control">
 <small style="color: #fff; font-weight: 500;"></small>
 </div>
    </div>
@@ -169,6 +176,7 @@ $('#upload_testimony').on('submit', function(event){
 var video_server_name = $('#video_server_name').val();
 var cover_image = $('#cover_image').val();
 var calender_id = $('#calender_id').val();
+var by_text = $('#by_text').val();
 
 
   
@@ -209,6 +217,13 @@ $('#message').html('Video Server Name Field Must not be empty');
 $('#message').addClass('alert-danger');
 
 
+  }else if (by_text == '') {
+
+$('#message').css('display', 'block');
+$('#message').html('By Text Field Must not be empty');
+$('#message').addClass('alert-danger');
+
+
   }else{
 
  
@@ -245,6 +260,7 @@ $('#video_name').val('');
 $('#video_server_name').val('');
 $('#cover_image').val('');
 $('#calender_id').val('');
+$('#by_text').val('');
 
 
    }else{

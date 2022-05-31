@@ -42,7 +42,7 @@
     <thead>
                                                     <tr style="font-size: 10px;">
                                                       <th>#</th>
-                                                      
+                                                      <th><i class="fa fa-search"></i></th>
                                                         <th>Batch/Cohort</th>
                                                       <th>Video Name</th>
                                                       <th>Server Name</th>
@@ -58,8 +58,8 @@
                                                 <tfoot>
                                                   <tr style="font-size: 11px;">
                                                     <th>#</th>
-                                                       
-                                                          <th>Batch/Cohort</th>
+                                                       <th><i class="fa fa-search"></i></th>
+                                                      <th>Batch/Cohort</th>
                                                       <th>Video Name</th>
                                                       <th>Server Name</th>
                                                       <th>Viewers</th>
@@ -78,7 +78,7 @@
                                                   <tr style="font-size: 11px;">
 
                                                     <td>{{$no}}</td>
-                                               
+                                                    <td>{{$video->by_text}}</td>
                                                    <td>{{$video->batch_name}}</td>
                                                     <td>{{$video->video_name}}</td>
                                                     <td><a href="{{$video->video_server_name}}" target="_blank" class="btn btn-info btn-sm">watch</a></td>

@@ -333,7 +333,7 @@ $title = "My Brint Video";
 
 $count_videos = BrintVideo::count();
 
-$regs = Orders::where('order_user_id',auth()->user()->id)->join('brint_reg','b_order_id','order_unique_id')->join('calender','calender_id','b_calender_id')->join('brint_videos','b_v_calender_id','calender_id')->join('packages', 'package_id','=','c_p_id')->join('category', 'category_id','=','p_cat_id')->orderBy('brint_reg_id','ASC')->where('package_id',$id)->get();
+$regs = Orders::where('order_user_id',auth()->user()->id)->join('brint_reg','b_order_id','order_unique_id')->join('calender','calender_id','b_calender_id')->join('brint_videos','b_v_calender_id','calender_id')->join('packages', 'package_id','=','c_p_id')->join('category', 'category_id','=','p_cat_id')->orderBy('brint_videos.by_text','ASC')->groupBy('brint_video_id')->where('package_id',$id)->get();
 
 return view('pages.BrintbrintVideos')->with(['regs'=>$regs,'title'=>$title,'count_videos'=>$count_videos]);
 }
@@ -345,7 +345,7 @@ $title = "My Brint Video";
 
 $count_videos = BrintVideo::count();
 
-$videos = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->orderBy('brint_videos.video_name','ASC')->where('package_id',$id)->get();
+$videos = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->orderBy('brint_videos.by_text','ASC')->where('package_id',$id)->get();
 
 return view('pages.AltbrintVideos')->with(['videos'=>$videos,'title'=>$title,'count_videos'=>$count_videos]);
 }

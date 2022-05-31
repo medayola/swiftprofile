@@ -79,6 +79,7 @@ public function videouploads(Request $request){
 					
 
 			$new = new BrintVideo;
+			$new->by_text = $request->by_text;
 			$new->b_v_p_id = $request->package_id;
 			$new->b_v_calender_id = $request->calender_id;
 			$new->video_name = $request->video_name;
@@ -134,6 +135,7 @@ public function videofileuploads(Request $request){
 					
 
 			$new = new BrintVideo;
+			$new->by_text = $request->by_text;
 			$new->b_v_p_id = $request->package_id;
 			$new->b_v_calender_id = $request->calender_id;
 			$new->video_name = $request->video_name;
@@ -382,6 +384,7 @@ public function videoupdate(Request $request){
 
 		
 			$new = BrintVideo::find($request->id);
+			$new->by_text = $request->by_text;
 			$new->b_v_p_id = $request->package_id;
 	
 			$new->video_name = $request->video_name;
@@ -423,6 +426,7 @@ public function videofileupdate(Request $request){
 
 		
 			$new = BrintVideo::find($request->id);
+			$new->by_text = $request->by_text;
 			$new->b_v_p_id = $request->package_id;
 	
 			$new->video_name = $request->video_name;
@@ -981,7 +985,7 @@ public function cohortbreakdown($package_id,$calender_id){
 	$title = $package->p_name.' '.$calender->batch_name.' Breakdown';
 
 
-	  $videos = BrintVideo::join('packages','packages.package_id','=','brint_videos.b_v_p_id')->join('calender','calender.calender_id','=','brint_videos.b_v_calender_id')->with(['all_orders','all_access','views'])->orderBy('brint_video_id', 'DESC')->where('b_v_p_id',$package_id)->where('b_v_calender_id',$calender_id)->get();
+	  $videos = BrintVideo::join('packages','packages.package_id','=','brint_videos.b_v_p_id')->join('calender','calender.calender_id','=','brint_videos.b_v_calender_id')->with(['all_orders','all_access','views'])->orderBy('by_text', 'ASC')->where('b_v_p_id',$package_id)->where('b_v_calender_id',$calender_id)->get();
 
 	 return view('AdminPages.cohortvideosbreakdown')->with(['package'=>$package, 'title'=>$title, 'videos'=>$videos,'calender'=>$calender]);
 

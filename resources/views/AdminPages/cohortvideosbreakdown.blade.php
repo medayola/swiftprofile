@@ -44,7 +44,7 @@
                                                     <tr style="font-size: 10px;">
                                                       <th>#</th>
                                                       
-                                                      
+                                                        <th><i class="fa fa-search"></i></th>
                                                       <th>Video Name</th>
                                                       <th>Server Name</th>
                                                       <th>Viewers</th>
@@ -60,7 +60,7 @@
                                                   <tr style="font-size: 11px;">
                                                     <th>#</th>
                                                        
-                                                        
+                                                       <th><i class="fa fa-search"></i></th> 
                                                       <th>Video Name</th>
                                                       <th>Server Name</th>
                                                       <th>Viewers</th>
@@ -79,7 +79,7 @@
                                                   <tr style="font-size: 11px;">
 
                                                     <td>{{$no}}</td>
-                                               
+                                                 <td>{{$video->by_text}}</td>
                                           
                                                     <td>{{$video->video_name}}</td>
                                                     <td><a href="{{$video->video_server_name}}" target="_blank" class="btn btn-info btn-sm">watch</a></td>
@@ -91,7 +91,7 @@
                                                       <!-- <a href="/admin/brint/video/access/{{$video->brint_video_id}}" class="btn btn-success btn-sm">Access <i class="fa fa-lock"></i></a> -->
                                                        <a href="/admin/brint/video/alt/access/{{$video->brint_video_id}}" class="btn btn-primary btn-sm">Alt Access <i class="fa fa-lock"></i></a>
                                                     </td>
-                                                    <td><a href="/admin/brint/videoupload/edit/{{$video->brint_video_id}}" class="btn btn-primary btn-icon btn-sm"><i class="fa fa-pencil"></i></a></td>
+                                                    <td><a href="/admin/brint/videoupload/edit/{{$video->brint_video_id}}" class="btn btn-primary btn-icon btn-sm" target="_blank"><i class="fa fa-pencil"></i></a></td>
                                                     
 
                                                   </tr>
