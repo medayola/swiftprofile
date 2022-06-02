@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-//use App\Notifications\AdminResetPasswordNotification;
+use App\Notifications\FacilitatorResetPasswordNotification;
 
 class Facilitator extends Authenticatable
 {
@@ -15,7 +15,7 @@ class Facilitator extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name','email','phone_no','avatar','contract','currency','password',
+        'name','email','phone_no','avatar','job_title','contract','currency','password',
     ];
 
     /**
@@ -28,8 +28,8 @@ class Facilitator extends Authenticatable
     ];
 
     
-    // public function sendPasswordResetNotification($token)
-    // {
-    //     $this->notify(new AdminResetPasswordNotification($token));
-    // }
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new FacilitatorResetPasswordNotification($token));
+    }
 }

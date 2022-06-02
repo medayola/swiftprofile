@@ -292,6 +292,10 @@ Route::get('/user/brint/badges', ['as' => 'user.brint.badges', 'uses' => 'UserBr
     //Dashboard
     Route::get('dashboard', ['as' => 'admin.dashboard', 'uses' => 'AdminDashboardController@index']);
 
+        Route::get('account/passwordsettings', ['as' => 'admin.account.passwordsettings', 'uses' => 'AdminDashboardController@passwordsettings']);
+    Route::post('account/passwordupdate', ['as' => 'admin.account.passwordupdate', 'uses' => 'AdminDashboardController@passwordupdate']);
+    Route::get('account/settings', ['as' => 'admin.account.settings', 'uses' => 'AdminDashboardController@accountsettings']);
+    Route::post('account/update', ['as' => 'admin.account.update', 'uses' => 'AdminDashboardController@accountupdate']);
 
     //Testimony
     Route::get('testimony/view', ['as' => 'admin.testimony.view', 'uses' => 'TestimonyController@index']);
@@ -614,3 +618,72 @@ Route::post('facilitator/account/update', ['as' => 'admin.facilitator.account.up
 
 });
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Facilitator Area
+
+    Route::group(['prefix'=>'facilitator'], function() {
+
+    // Login Routes...
+    Route::get('login', ['as' => 'facilitator.login', 'uses' => 'FacilitatorAuth\LoginController@showLoginForm']);
+
+     Route::post('login', ['uses' => 'FacilitatorAuth\LoginController@login']);
+
+     Route::post('logout', ['as' => 'facilitator.logout', 'uses' => 'FacilitatorAuth\LoginController@logout']);
+
+
+    // Password Reset Routes...
+    Route::get('password/reset', ['as' => 'facilitator.password.request', 'uses' => 'FacilitatorAuth\ForgotPasswordController@showLinkRequestForm']);
+
+
+    Route::post('password/email', ['as' => 'facilitator.password.email', 'uses' => 'FacilitatorAuth\ForgotPasswordController@sendResetLinkEmail']);
+
+
+    Route::get('password/reset/{token}', ['as' => 'facilitator.password.reset', 'uses' => 'FacilitatorAuth\ResetPasswordController@showResetForm']);
+
+
+    Route::post('password/reset', ['uses' => 'FacilitatorAuth\ResetPasswordController@reset']);
+
+
+    //Dashboard
+    Route::get('dashboard', ['as' => 'facilitator.dashboard', 'uses' => 'FacilitatorDashboardController@index']);
+    Route::get('account/settings', ['as' => 'facilitator.account.settings', 'uses' => 'FacilitatorDashboardController@accountsettings']);
+    Route::post('account/update', ['as' => 'facilitator.account.update', 'uses' => 'FacilitatorDashboardController@accountupdate']);
+    Route::get('account/passwordsettings', ['as' => 'facilitator.account.passwordsettings', 'uses' => 'FacilitatorDashboardController@passwordsettings']);
+    Route::post('account/passwordupdate', ['as' => 'facilitator.account.passwordupdate', 'uses' => 'FacilitatorDashboardController@passwordupdate']);
+    Route::get('account/profile', ['as' => 'facilitator.account.profile', 'uses' => 'FacilitatorDashboardController@profile']);
+    Route::post('account/changeavatar', ['as' => 'facilitator.account.changeavatar', 'uses' => 'FacilitatorDashboardController@changeavatar']);
+
+
+});

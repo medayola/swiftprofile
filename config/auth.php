@@ -51,6 +51,11 @@ return [
             'provider' => 'admin',
         ],
 
+          'facilitator' => [
+            'driver' => 'session',
+            'provider' => 'facilitator',
+        ],
+
     ],
 
     /*
@@ -79,6 +84,11 @@ return [
          'admin' => [
             'driver' => 'eloquent',
             'model' => App\Admin::class,
+        ],
+
+          'facilitator' => [
+            'driver' => 'eloquent',
+            'model' => App\Facilitator::class,
         ],
 
         // 'users' => [
@@ -112,6 +122,12 @@ return [
 
           'admin' => [
             'provider' => 'admin',
+            'table' => 'password_resets',
+            'expire' => 60,
+        ],
+
+           'facilitator' => [
+            'provider' => 'facilitator',
             'table' => 'password_resets',
             'expire' => 60,
         ],

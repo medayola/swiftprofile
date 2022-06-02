@@ -13,6 +13,7 @@ use App\Calender;
 use App\Badge;
 use App\BrintVideo;
 use App\AltVideoAccess;
+use App\Admin;
 
 class AdminDashboardController extends Controller
 {
@@ -60,12 +61,79 @@ class AdminDashboardController extends Controller
 
 
 
+    public function passwordsettings(){
+
+        $title = "Password Reset";
+        return view('AdminPages.passwordsettings')->with(['title' => $title]);
+    }
+
+
+public function passwordupdate(Request $request){
+    if ($request->ajax()) {
+
+        if (auth()->guard('admin')->validate(['email' => auth()->guard('admin')->user()->email, 'password' => $request->old_password]))
+
+{
+
+        $update = Admin::find(auth()->guard('admin')->user()->id);
+        $update->password = bcrypt($request->password);
+        $save = $update->save();
+
+        if ($save) {
+         return response()->json('success');
+        }else{
+            return response()->json('Opps, please try again later.');
+
+        }
+
+     
+          
+
+                    }else{
+    
+    return response()->json('Incorrect Old Password');
+
+                    }
+
+
+
+    }
+}
 
 
 
 
 
 
+
+public function accountsettings(){
+
+        $title = "Account Settings";
+        return view('AdminPages.accountsettings')->with(['title' => $title]);
+    }
+
+
+    public function accountupdate(Request $request){
+        if ($request->ajax()) {
+
+                $update = Admin::find(auth()->guard('admin')->user()->id);
+                $update->name = $request->name; 
+                $update->email = $request->email;
+                $update->phone_no = $request->phone_no;
+                $save =  $update->save();
+
+
+               if ($save) {
+
+                return response()->json('success');
+                
+               }else{
+
+                return response()->json('Error, Please Try Again.');
+
+               }
+        }
+    }
 
 
 

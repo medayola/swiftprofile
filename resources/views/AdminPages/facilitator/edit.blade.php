@@ -67,26 +67,25 @@
 
 
 <div class="row">
-  <div class="col-md-4">
+  <div class="col-md-3">
       <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #000;">Phone Number</label>
             <input type="number" name="phone_no" id="phone_no" class="form-control" placeholder="Enter Phone Number" value="{{$fac->phone_no}}">
 <small style="color: #000; font-weight: 500;"></small>
 </div>
   </div>
-  <div class="col-md-4">
+    <div class="col-md-3">
+      <div class="form-group">
+     <label for="control-label" style="font-weight: 500; color: #000;">Job Title</label>
+            <input type="text" name="job_title" id="job_title" class="form-control" placeholder="Job title" value="{{$fac->job_title}}">
+<small style="color: #000; font-weight: 500;"></small>
+</div>
+  </div>
+  <div class="col-md-2">
       <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #000;">Currency</label>
             <select name="currency" id="currency" class="form-control">
-              <!-- <option value="">Select</option>
-              <option value="Admin">Admin</option>
-              <option value="Finance LEAD">Finance LEAD</option>
-              <option value="GMHR">GMHR</option>
-              <option value="GMHR LEAD">GMHR LEAD</option>
-              <option value="ENGR">ENGR</option>
-              <option value="ENGR LEAD">ENGR LEAD</option>
-              <option value="OPS">OPS</option>
-              <option value="OPS LEAD">OPS LEAD</option> -->
+        
             </select>
             <input type="hidden" name="id" id="id" value="{{$fac->id}}">
 
@@ -94,7 +93,7 @@
 <small style="color: #000; font-weight: 500;"></small>
 </div>
   </div>
-    <div class="col-md-4">
+    <div class="col-md-3">
       <div class="form-group">
      <label for="control-label" style="font-weight: 500; color: #000;">Password <i class="fa fa-lock"></i></label>
             <input type="text" name="password" id="password" class="form-control" placeholder="Enter Password" >

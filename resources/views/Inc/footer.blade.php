@@ -57,7 +57,7 @@
                 </div>
              <!--    <div class="d-flex align-items-center mb-30">
                     <div class="me-15 bg-danger-light h-50 w-50 l-h-60 rounded text-center">
-                        <span class="icon-Write fs-24"><span class="path1"></span><span class="path2"></span></span>
+                        <span class="icon-Group-chat fs-24"><span class="path1"></span><span class="path2"></span></span>
                     </div>
                     <div class="d-flex flex-column fw-500">
                         <a href="mailbox.html" class="text-dark hover-danger mb-1 fs-16">My Messages</a>
@@ -66,7 +66,7 @@
                 </div> -->
                 <div class="d-flex align-items-center mb-30">
                     <div class="me-15 bg-success-light h-50 w-50 l-h-60 rounded text-center">
-                        <span class="icon-Group-chat fs-24"><span class="path1"></span><span class="path2"></span></span>
+                        <span class="icon-Write fs-24"><span class="path1"></span><span class="path2"></span></span>
                     </div>
                     <div class="d-flex flex-column fw-500">
                         <a href="{{route('user.profilesettings')}}" class="text-dark hover-success mb-1 fs-16">Settings</a>

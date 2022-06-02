@@ -84,7 +84,7 @@
 				</li>
 
 
-				<!-- 	<li class="treeview">
+					<!-- <li class="treeview">
 				  <a href="#">
 					<i data-feather="trello"></i>
 					<span class="">Facilitator</span>
@@ -104,8 +104,8 @@
 					</li>
 				
 				  </ul>
-				</li> -->
-
+				</li>
+ -->
 
 				<li class="treeview">
 				  <a href="#">
@@ -698,12 +698,40 @@
 
 
 
+<li class="header" style="color: #000; font-weight: 700;">Components</li>
 
 
 
 
 
+				<li class="treeview">
+				  <a href="#">
+					<i data-feather="lock" style="color: #0828B9;"></i>
+					<span class="hovers">Authentication</span>
+					<span class="pull-right-container">
+					  <i class="fa fa-angle-right pull-right" style="color: #0828B9;"></i>
+					</span>
+				  </a>
+				  <ul class="treeview-menu">
+					<li>
+						<a href="{{route('admin.account.settings')}}" class="d-light"><i class="icon-Commit" style="color: #0828B9;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Account Settings</span></a>
+						<a href="{{route('admin.account.settings')}}" class="d-dark"><i class="icon-Commit" style="color: #0828B9;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Account Settings</span></a>
+					</li>
 
+					<li>
+						<a href="{{route('admin.account.passwordsettings')}}" class="d-light"><i class="icon-Commit" style="color: #0828B9;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Password Reset</span></a>
+						<a href="{{route('admin.account.passwordsettings')}}" class="d-dark"><i class="icon-Commit" style="color: #0828B9;"><span class="path1"></span><span class="path2"></span></i><span class="hovers">Password Reset</span></a>
+					</li>
+				
+				  </ul>
+				</li>
+
+
+
+
+<li>
+				  <a href="/" class="hovers" target="_blank"><i data-feather="home" style="color: #0828B9;"></i><span class="hovers">Main Site</span></a>
+				</li>
 
 
 

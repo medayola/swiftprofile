@@ -57,7 +57,7 @@ public function upload(Request $request){
 			$new->email = $request->email;
 			$new->phone_no = $request->phone_no;
 			$new->avatar = 'noimage.jpg';
-
+			$new->job_title = $request->job_title;
 			if ($request->file('contract') != '') {
 			$path = Storage::disk('s3')->put('FACILITATORS_CONTRACT', $request->file('contract'));	
 			$path = Storage::disk('s3')->url($path);
@@ -111,7 +111,7 @@ public function update(Request $request){
 			$update->name = $request->name;
 			$update->email = $request->email;
 			$update->phone_no = $request->phone_no;
-
+			$update->job_title = $request->job_title;
 			if ($request->file('contract') != '') {
 			$path = Storage::disk('s3')->put('FACILITATORS_CONTRACT', $request->file('contract'));	
 			$path = Storage::disk('s3')->url($path);

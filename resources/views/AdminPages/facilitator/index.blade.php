@@ -45,6 +45,7 @@
                                                         <th><span></span> Name</th>
                                                       <th>Email Address</th>
                                                       <th>Phone Number</th>
+                                                      <th>Job Title</th>
                                                       <th>Contract</th>
                                                       <th>Edit Account</th>
                                                         <th>Created At</th>
@@ -56,6 +57,7 @@
                                                        <th><span></span> Name</th>
                                                       <th>Email Address</th>
                                                       <th>Phone Number</th>
+                                                      <th>Job Title</th>
                                                       <th>Contract</th>
                                                       <th>Edit Account</th>
                                                         <th>Created At</th>
@@ -73,6 +75,7 @@
                                                    
                                                     <td>{{$fac->email}}</td>
                                                     <td>{{$fac->phone_no}} - <button class="btn btn-info btn-sm btn-icon">{{$fac->currency}}</button></td>
+                                                    <td>{{$fac->job_title}}</td>
                                                     <td>@if($fac->contract != '') <a href="{{$fac->contract}}" target="_blank" class="btn btn-success btn-sm btn-icon"><i class="fa fa-eye"></i></a> @else <i>No Contract</i> @endif</td>
                                                  <td><a href="/admin/facilitator/account/edit/{{$fac->id}}" class="btn btn-primary btn-sm">Edit</a></td>
                                                  <td>{{$fac->created_at}}</td>
