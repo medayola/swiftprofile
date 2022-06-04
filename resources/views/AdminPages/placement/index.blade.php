@@ -189,7 +189,7 @@ function List(){
 
           }else{
              if (user_type == 'Admin') {
-          var placement_status = '<a href="/admin/placement/details/'+value.unique_code+'" class="btn btn-primary btn-sm">Details</a>';
+          var placement_status = '<a href="/admin/placement/details/'+value.unique_code+'" class="btn btn-primary btn-sm">Details</a> - <button class="btn btn-danger btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="reject_btn" title="Reject Option"><i class="fa fa-trash"></i></button>';
           }else{
 
             var placement_status = '-';
