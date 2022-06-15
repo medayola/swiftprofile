@@ -40,7 +40,10 @@ class Calender extends Model
     }
 
 
-
+public function fca()
+    {
+        return $this->hasOne('App\FCA', 'cohort_id');
+    }
 
 
 

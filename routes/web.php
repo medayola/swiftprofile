@@ -607,9 +607,12 @@ Route::get('facilitator/account/create', ['as' => 'admin.facilitator.account.cre
 Route::post('facilitator/account/upload', ['as' => 'admin.facilitator.account.upload', 'uses' => 'FacilitatorAccountController@upload']);
 Route::get('facilitator/account/index', ['as' => 'admin.facilitator.account.index', 'uses' => 'FacilitatorAccountController@index']);
 Route::get('facilitator/account/edit/{id}', ['as' => 'admin.facilitator.account.edit', 'uses' => 'FacilitatorAccountController@edit']);
-
 Route::post('facilitator/account/update', ['as' => 'admin.facilitator.account.update', 'uses' => 'FacilitatorAccountController@update']);
 
+Route::get('facilitator/cohort/assign', ['as' => 'admin.facilitator.cohort.assign', 'uses' => 'FacilitatorCohortAssignController@cohortAssign']);
+Route::post('facilitator/fetch/cohort', ['as' => 'admin.facilitator.fetch.cohort', 'uses' => 'FacilitatorCohortAssignController@fetchCohorts']);
+Route::post('facilitator/cohort/assign/upload', ['as' => 'admin.facilitator.cohort.assign.upload', 'uses' => 'FacilitatorCohortAssignController@cohortAssignUpload']);
+Route::get('facilitator/assigned/cohort', ['as' => 'admin.facilitator.assigned.cohort', 'uses' => 'FacilitatorCohortAssignController@assignedCohort']);
 
 
 

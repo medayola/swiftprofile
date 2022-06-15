@@ -102,6 +102,18 @@
 						<a href="{{route('admin.facilitator.account.index')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> Accounts</span></a>
 						<a href="{{route('admin.facilitator.account.index')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> Accounts</span></a>
 					</li>
+
+					<hr>
+
+				<li>
+						<a href="{{route('admin.facilitator.cohort.assign')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Assign a Cohort</span></a>
+						<a href="{{route('admin.facilitator.cohort.assign')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class="">Assign a Cohort</span></a>
+					</li>
+
+					<li>
+						<a href="{{route('admin.facilitator.assigned.cohort')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> Assigned Cohorts</span></a>
+						<a href="{{route('admin.facilitator.assigned.cohort')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> Assigned Cohorts</span></a>
+					</li>		
 				
 				  </ul>
 				</li>
@@ -370,7 +382,7 @@
 				<li class="treeview">
 				  <a href="#">
 					<i data-feather="box"></i>
-					<span class="">Resume Controller <sup style="color: red; font-weight: 700;">new</sup></span>
+					<span class="">Resume Controller <!-- <sup style="color: red; font-weight: 700;">new</sup> --></span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
 					</span>
@@ -407,7 +419,7 @@
 <li class="treeview">
 				  <a href="#">
 					<i data-feather="box"></i>
-					<span class="">Placement Controller <sup style="color: red; font-weight: 700;">new</sup></span>
+					<span class="">Placement Controller <!-- <sup style="color: red; font-weight: 700;">new</sup> --></span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
 					</span>
@@ -475,7 +487,7 @@
 						<li class="treeview">
 				  <a href="#">
 					<i data-feather="credit-card"></i>
-					<span class="">Payment Logs <sup style="color: red; font-weight: 700;">new</sup></span>
+					<span class="">Payment Logs <!-- <sup style="color: red; font-weight: 700;">new</sup> --></span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
 					</span>
@@ -508,7 +520,7 @@
 				<li class="treeview">
 				  <a href="#">
 					<i data-feather="calendar"></i>
-					<span class="">Calender <sup style="color: red; font-weight: 700;">upd</sup></span>
+					<span class="">Calender <!-- <sup style="color: red; font-weight: 700;">upd</sup> --></span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
 					</span>
@@ -537,7 +549,7 @@
 				<li class="treeview">
 				  <a href="#">
 					<i data-feather="calendar"></i>
-					<span class="">Calender <sup style="color: red; font-weight: 700;">upd</sup></span>
+					<span class="">Calender <!-- <sup style="color: red; font-weight: 700;">upd</sup> --></span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
 					</span>
@@ -568,7 +580,7 @@
 				<li class="treeview">
 				  <a href="#">
 					<i data-feather="calendar"></i>
-					<span class="">Calender <sup style="color: red; font-weight: 700;">upd</sup></span>
+					<span class="">Calender <!-- <sup style="color: red; font-weight: 700;">upd</sup> --></span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
 					</span>

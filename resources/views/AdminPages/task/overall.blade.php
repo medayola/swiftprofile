@@ -76,7 +76,7 @@
                                                     <td>{{$no}}</td>
                                                    <td>@foreach($task->detail as $det)
                                                       {{$det->p_name}} @endforeach</td>
-                                                    <td>{{$task->task_unique_code}}</td>
+                                                    <td>{{$task->name}} - {{$task->task_unique_code}}</td>
 
                                                     <td>
                                                         @foreach($task->detail as $det2)
