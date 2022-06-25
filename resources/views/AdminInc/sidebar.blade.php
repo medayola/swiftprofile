@@ -88,7 +88,7 @@
 				</li>
 
 
-					<li class="treeview">
+					<!-- <li class="treeview">
 				  <a href="#">
 					<i data-feather="trello"></i>
 					<span class="">Facilitator</span>
@@ -128,7 +128,7 @@
 					</li>	
 				
 				  </ul>
-				</li>
+				</li> -->
 
 
 				<li class="treeview">
