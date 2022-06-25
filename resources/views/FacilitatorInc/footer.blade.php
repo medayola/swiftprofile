@@ -51,7 +51,7 @@
                         <span class="text-fade">Account settings and more</span>
                     </div>
                 </div>
-                <div class="d-flex align-items-center mb-30">
+           <!--      <div class="d-flex align-items-center mb-30">
                     <div class="me-15 bg-danger-light h-50 w-50 l-h-60 rounded text-center">
                         <span class="icon-Group-chat fs-24"><span class="path1"></span><span class="path2"></span></span>
                     </div>
@@ -59,7 +59,7 @@
                         <a href="javascript:void(0);" class="text-dark hover-danger mb-1 fs-16">My Messages</a>
                         <span class="text-fade">Inbox and tasks</span>
                     </div>
-                </div>
+                </div> -->
                 <div class="d-flex align-items-center mb-30">
                     <div class="me-15 bg-success-light h-50 w-50 l-h-60 rounded text-center">
                         <span class="icon-Write fs-24"><span class="path1"></span><span class="path2"></span></span>

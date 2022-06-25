@@ -3,7 +3,8 @@
 @if($type == 'user')
 #Hello {{$name}},
 
-Facilitator Account was created for you, below is your login details and login url.
+Welcome on board/ Glad to have you here,
+Backend Account has been created for you, below is your login details and login url.
 
 Email Address: {{$email}}
 

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Validator;
 use DB;
 use App\Icons;
 use App\Facilitator;
+use App\FCP;
 
 class FacilitatorDashboardController extends Controller
 {
@@ -22,7 +23,8 @@ public function index(){
 
     	$title = "Dashboard";
 
-    
+        
+
     	return view('FacilitatorPages.index')->with(['title' => $title]);
     }
 
@@ -104,8 +106,11 @@ public function passwordupdate(Request $request){
 public function profile(){
 
 	$title = "Profile";
+
+     $payments = FCP::with(['cohort','assigned_cohort'])->where('facilitator_id',auth()->guard('facilitator')->user()->id)->get();
 	$icons = Icons::where('icon_name','!=',auth()->guard('facilitator')->user()->avatar)->get();
-return view('FacilitatorPages.profile')->with(['title' => $title,'icons'=>$icons]);
+
+return view('FacilitatorPages.profile')->with(['title' => $title,'icons'=>$icons, 'payments'=>$payments]);
 }
 
 

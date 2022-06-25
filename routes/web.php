@@ -613,6 +613,19 @@ Route::get('facilitator/cohort/assign', ['as' => 'admin.facilitator.cohort.assig
 Route::post('facilitator/fetch/cohort', ['as' => 'admin.facilitator.fetch.cohort', 'uses' => 'FacilitatorCohortAssignController@fetchCohorts']);
 Route::post('facilitator/cohort/assign/upload', ['as' => 'admin.facilitator.cohort.assign.upload', 'uses' => 'FacilitatorCohortAssignController@cohortAssignUpload']);
 Route::get('facilitator/assigned/cohort', ['as' => 'admin.facilitator.assigned.cohort', 'uses' => 'FacilitatorCohortAssignController@assignedCohort']);
+Route::get('facilitator/assigned/cohort/settings/{id}', ['as' => 'admin.facilitator.assigned.cohort.settings', 'uses' => 'FacilitatorCohortAssignController@assignedCohortSettings']);
+Route::post('facilitator/assigned/cohort/settings/add_coordinator', ['as' => 'admin.facilitator.assigned.cohort.settings.add_coordinator', 'uses' => 'FacilitatorCohortAssignController@add_coordinator']);
+Route::post('facilitator/assigned/cohort/settings/coordinator_list', ['as' => 'admin.facilitator.assigned.cohort.settings.coordinator_list', 'uses' => 'FacilitatorCohortAssignController@coordinator_list']);
+Route::post('facilitator/assigned/cohort/settings/delete_coordinator', ['as' => 'admin.facilitator.assigned.cohort.settings.delete_coordinator', 'uses' => 'FacilitatorCohortAssignController@delete_coordinator']);
+Route::post('facilitator/assigned/cohort/settings/add_money', ['as' => 'admin.facilitator.assigned.cohort.settings.add_money', 'uses' => 'FacilitatorCohortAssignController@add_money']);
+Route::post('facilitator/assigned/cohort/settings/fetch_money', ['as' => 'admin.facilitator.assigned.cohort.settings.fetch_money', 'uses' => 'FacilitatorCohortAssignController@fetch_money']);
+Route::post('facilitator/assigned/cohort/settings/delete_money', ['as' => 'admin.facilitator.assigned.cohort.settings.delete_money', 'uses' => 'FacilitatorCohortAssignController@delete_money']);
+Route::post('facilitator/assigned/cohort/settings/update_settings', ['as' => 'admin.facilitator.assigned.cohort.settings.update_settings', 'uses' => 'FacilitatorCohortAssignController@update_settings']);
+
+Route::get('cohort/assign', ['as' => 'admin.facilitator.admin.cohort.assign', 'uses' => 'FacilitatorCohortAssignController@adminCohortAssign']);
+
+Route::get('facilitator/cohort/transactions', ['as' => 'admin.facilitator.cohort.transactions', 'uses' => 'FacilitatorCohortAssignController@transactions']);
+
 
 
 
@@ -687,6 +700,17 @@ Route::get('facilitator/assigned/cohort', ['as' => 'admin.facilitator.assigned.c
     Route::post('account/passwordupdate', ['as' => 'facilitator.account.passwordupdate', 'uses' => 'FacilitatorDashboardController@passwordupdate']);
     Route::get('account/profile', ['as' => 'facilitator.account.profile', 'uses' => 'FacilitatorDashboardController@profile']);
     Route::post('account/changeavatar', ['as' => 'facilitator.account.changeavatar', 'uses' => 'FacilitatorDashboardController@changeavatar']);
+
+    Route::get('packages', ['as' => 'facilitator.packages', 'uses' => 'FacilitatorCohortController@index']);
+    Route::get('cohort/students/{id}/{cohort_id}', ['as' => 'facilitator.cohort.students', 'uses' => 'FacilitatorCohortController@Students']);
+
+    Route::get('cohort/video/categories', ['as' => 'facilitator.cohort.video.categories', 'uses' => 'FacilitatorCohortController@videoCategories']);
+    Route::get('cohort/videos/{id}/{cohort_id}', ['as' => 'facilitator.cohort.videos', 'uses' => 'FacilitatorCohortController@videos']);
+    Route::get('cohort/videos/watch/{name}/{id}', ['as' => 'facilitator.cohort.videos.watch', 'uses' => 'FacilitatorCohortController@watchVideo']);
+
+    Route::get('cohort/details/{id}', ['as' => 'facilitator.cohort.details', 'uses' => 'FacilitatorCohortController@details']);
+    Route::get('cohort/transactions', ['as' => 'facilitator.cohort.transactions', 'uses' => 'FacilitatorCohortController@transactions']);
+
 
 
 });

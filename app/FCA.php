@@ -18,10 +18,17 @@ class FCA extends Model
 
 
 
+    public function package()
+    {
+        return $this->hasOne('App\Packages', 'package_id','package_id');
+    }
+
+
     public function facilitator()
     {
         return $this->hasOne('App\Facilitator', 'id','facilitator_id');
     }
+
 
      public function cohort()
     {

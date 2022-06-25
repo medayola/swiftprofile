@@ -30,6 +30,10 @@
 				  <a href="/admin/task/mytask" class="hovers"><i data-feather="bookmark"></i><span class="hovers">My Task</span></a>
 				</li>
 
+				<li>
+				  <a href="/admin/cohort/assign" class="hovers"><i data-feather="list"></i><span class="hovers">Cohort Duty</span></a>
+				</li>
+
 				
 
 				@if(auth()->guard('admin')->user()->type == 'Admin')
@@ -84,7 +88,7 @@
 				</li>
 
 
-					<!-- <li class="treeview">
+					<li class="treeview">
 				  <a href="#">
 					<i data-feather="trello"></i>
 					<span class="">Facilitator</span>
@@ -113,11 +117,19 @@
 					<li>
 						<a href="{{route('admin.facilitator.assigned.cohort')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> Assigned Cohorts</span></a>
 						<a href="{{route('admin.facilitator.assigned.cohort')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> Assigned Cohorts</span></a>
-					</li>		
+					</li>	
+
+					<hr>
+
+
+						<li>
+						<a href="{{route('admin.facilitator.cohort.transactions')}}" class="d-light"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> Transaction History</span></a>
+						<a href="{{route('admin.facilitator.cohort.transactions')}}" class="d-dark"><i class="icon-Commit"><span class="path1"></span><span class="path2"></span></i><span class=""> Transaction History</span></a>
+					</li>	
 				
 				  </ul>
 				</li>
- -->
+
 
 				<li class="treeview">
 				  <a href="#">

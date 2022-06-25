@@ -52,10 +52,10 @@
 			  </a>				
             </li>
 			<li class="dropdown notifications-menu btn-group">
-				<a href="#" class="waves-effect waves-light btn-primary-light svg-bt-icon bg-transparent" data-bs-toggle="dropdown" title="Notifications">
+				<!-- <a href="#" class="waves-effect waves-light btn-primary-light svg-bt-icon bg-transparent" data-bs-toggle="dropdown" title="Notifications">
 					<i data-feather="bell"></i>
 					<div class="pulse-wave"></div>
-			    </a>
+			    </a> -->
 				<ul class="dropdown-menu animated bounceIn">
 				  <li class="header">
 					<div class="p-20">
@@ -114,11 +114,12 @@
 				  </li>
 				</ul>
 			</li>
-			<li class="btn-group nav-item d-xl-inline-flex d-none">
+			
+		<!-- 	<li class="btn-group nav-item d-xl-inline-flex d-none">
 				<a href="#" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" title="" id="live-chat">
 					<i data-feather="message-circle"></i>
 			    </a>
-			</li>
+			</li> -->
 			
 	<!-- 		<li class="btn-group d-xl-inline-flex d-none">
 			    <a href="#" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon dropdown-toggle" data-bs-toggle="dropdown">

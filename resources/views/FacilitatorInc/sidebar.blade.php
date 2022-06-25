@@ -11,9 +11,17 @@
 				</li>
 
 				
+				<li>
+				  <a href="{{route('facilitator.packages')}}" class="hovers"><i data-feather="database"></i><span class="hovers">Cohorts</span></a>
+				</li>
 
+				<li>
+				  <a href="{{route('facilitator.cohort.video.categories')}}" class="hovers"><i data-feather="film"></i><span class="hovers">Videos</span></a>
+				</li>
 
-
+				<li>
+				  <a href="{{route('facilitator.cohort.transactions')}}" class="hovers"><i data-feather="credit-card"></i><span class="hovers">Transaction History</span></a>
+				</li>
 
 
 

@@ -27,6 +27,13 @@ class Admin extends Authenticatable
         'password', 'remember_token',
     ];
 
+
+
+    public function coor()
+    {
+        return $this->hasOne('App\CohortCoordinator', 'admin_id');
+    }
+
     
     public function sendPasswordResetNotification($token)
     {

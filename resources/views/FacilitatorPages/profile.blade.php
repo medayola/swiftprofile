@@ -67,10 +67,10 @@
 
               <ul class="social-list list-inline mt-3 mb-0">
                 <li class="list-inline-item">
-                  <a href="javascript:void(0);" class="waves-effect waves-circle btn btn-social-icon btn-circle btn-facebook-light" title="Packages"><i class="fa fa-gear"></i></a>
+                  <a href="{{route('facilitator.cohort.video.categories')}}" class="waves-effect waves-circle btn btn-social-icon btn-circle btn-facebook-light" title="Cohorts"><i class="fa fa-file"></i></a>
                 </li>
                 <li class="list-inline-item">
-                  <a href="javascript:void(0);" class="waves-effect waves-circle btn btn-social-icon btn-circle btn-twitter-light" title="Cart"><i class="fa fa-shopping-cart"></i></a>
+                  <a href="{{route('facilitator.packages')}}" class="waves-effect waves-circle btn btn-social-icon btn-circle btn-twitter-light" title="Videos"><i class="fa fa-film"></i></a>
                 </li>
                 <li class="list-inline-item">
                   <a href="{{route('facilitator.account.settings')}}" class="waves-effect waves-circle btn btn-social-icon btn-circle btn-google-light" title="Profile Settings"><i class="fa fa-pencil"></i></a>
@@ -135,7 +135,7 @@
                     Transaction History
                   </a>
                 </li>
-                <li class="nav-item">
+          <!--       <li class="nav-item">
                   <a href="#timelinest" data-bs-toggle="tab" aria-expanded="true" class="nav-link rounded-0">
                     Coming soon...
                   </a>
@@ -144,7 +144,7 @@
                   <a href="#settings" data-bs-toggle="tab" aria-expanded="false" class="nav-link rounded-0">
                     Coming soon...
                   </a>
-                </li>
+                </li> -->
               </ul>
             </div>
           </div>
@@ -155,37 +155,56 @@
                 <div class="tab-pane show active" id="aboutme">
 
                   <h5 class="text-uppercase" style="color: #fff; font-weight: 500;"><i class="mdi mdi-briefcase me-1"></i>
-                    Coupon Record</h5>
+                    Transaction Record</h5>
 
                        <div class="card">
             <div class="card-body">
 
                     <div class="table-responsive">
   <table class="table table-centered table-nowrap table-hover table-stripped" id="coupons_datatable">
-    <thead>
-                                                    <tr>
-                                                      <th>#</th>
-                                                        <th>Coupon ID</th>
-                                                      <th>%</th>
-                                                      <th>Order ID</th>
-                                                      <th>Total Amount</th>
-                                                      <th>Amount Paid</th>
-                                                        <th>At</th>
-                                                    </tr>
-                                                </thead>
-                                                <tfoot>
-                                                    <th>#</th>
-                                                      <th>Coupon ID</th>
-                                                      <th>%</th>
-                                                      <th>Order ID</th>
-                                                      <th>Total Amount</th>
-                                                      <th>Amount Paid</th>
-                                                        <th>At</th>
-                                                </tfoot>
+        <thead>
+            <tr style="font-size: 10px;">
+              <th>#</th>
+                                                 
+              <th>Cohort</th>
+                <th>Amount</th>
+              <th>ref ID</th>
+              <th>Status</th>
+              <th>Created at</th>
+                                                    
+                                                   
+                                                       
+            </tr>
+                  </thead>
+                  <tfoot>
+                    <tr style="font-size: 10px;">
+                      <th>#</th>
+                                                    
+                      <th>Cohort</th>
+                                    <th>Amount</th>
+                        <th>ref ID</th>
+                        <th>Status</th>
+                        <th>Created at</th>
+                                                     
+                        </tr>
+                   </tfoot>
                                                 
-                                                <tbody>
-                                                  <?php $no = 1;?>
-                                                  
+                   <tbody>
+                        <?php $no = 1;?>
+                             @foreach($payments as $payment)
+                                      <tr>
+                                        <td>{{$no}}</td>
+                                        
+                                        <td>{{$payment->cohort->batch_name}}</td>
+                                        <td>{{$payment->assigned_cohort->currency}}{{number_format($payment->amount)}}</td>
+                                        <td>{{$payment->ref_id}}</td>
+                                        <td>{{$payment->status}}</td>
+                                      
+                                        <td>{{date('Y-m-d',strtotime($payment->created_at))}}</td>
+                                      </tr>
+
+                                      <?php $no++;?>
+                                      @endforeach                     
                                     
                                                 </tbody>
 
