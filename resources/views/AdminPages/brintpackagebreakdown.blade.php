@@ -95,12 +95,13 @@
    <div class="form-group"> 
     <label>Export by filter</label>
     <a href="javascript:void(0);" class="btn btn-primary btn-sm" id="export_btn">Export Data</a> 
-<!--   <button class="btn btn-sm btn-primary" type="submit">Export Data</button>
- -->
-     <!-- <a href="/admin/csv/brint/package/breakdown/{{$package->package_id}}" class="btn btn-primary btn-sm">Export Data</a>  -->
-    <!-- <button class="btn btn-success btn-sm" id="filter_btn">Filter</button> -->
+
   </div>
-@else - @endif
+@else  <div class="form-group"> 
+    <label>Export by filter</label>
+    <a href="javascript:void(0);" class="btn btn-primary btn-sm" id="export_btn">Export Data</a> 
+
+  </div> @endif
 </div>
               </div>
 <!-- </form> -->
@@ -315,29 +316,30 @@ var total_payment = value.payment_symbol+''+addCommas(parseFloat(value.total_amo
 
 
           if (value.payment_status == 'half') {
-var payment_status = '-';
+var payment_status = '<span class="badge badge-info">Part</span> B=> '+value.payment_symbol+''+addCommas(b);
+;
 var manual = '';
         }else if (value.payment_status == 'first payment') {
         
-var payment_status = '-';
+var payment_status = '<span class="badge badge-info">First Payment</span> B=> '+value.payment_symbol+''+addCommas(b);
 var manual = '';
         }else if (value.payment_status == 'second payment') {
  
-var payment_status = '-';
+var payment_status = '<span class="badge badge-info">Second Payment</span> B=> '+value.payment_symbol+''+addCommas(b);
 var manual = '';
         }else if(value.payment_status == 'placement'){
-          var payment_status = '-';
+          var payment_status = '<span class="badge badge-info">Placement</span> B=> '+value.payment_symbol+''+addCommas(b);
           var manual = '';
         }else if(value.payment_status == 'manual'){
-          var payment_status = '-';
+          var payment_status = '<span class="badge badge-info">Manual</span> B=> '+value.payment_symbol+''+addCommas(b);
           var manual = '';
         }else{
-        var payment_status = '-';
+        var payment_status = '<span class="badge badge-primary">Full Payment</span>';
         var manual = '';
         
         }
 
-var total_payment = '-';
+var total_payment = value.payment_symbol+''+addCommas(parseFloat(value.total_amount) - parseFloat(value.coupon_amount));
         }
 
         

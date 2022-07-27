@@ -175,7 +175,7 @@ function List(){
             var placement_status = '<button class="btn btn-success btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="approval_btn">Approve</button> <button class="btn btn-danger btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="reject_btn" title="Reject Option"><i class="fa fa-trash"></i></button>';
           }else{
 
-            var placement_status = '-';
+            var placement_status = '<span class="badge badge-warning">Pending</span>';
           }
           
         }else if (value.placement_status == 'rejected') {
@@ -184,7 +184,7 @@ function List(){
           var placement_status = '<span class="badge badge-danger">Rejected</span>';
           }else{
 
-            var placement_status = '-';
+            var placement_status = '<span class="badge badge-danger">Rejected</span>';
           } 
 
           }else{
@@ -192,7 +192,7 @@ function List(){
           var placement_status = '<a href="/admin/placement/details/'+value.unique_code+'" class="btn btn-primary btn-sm">Details</a> - <button class="btn btn-danger btn-sm" data-id="'+value.placement_id+'" data-user="'+value.id+'" id="reject_btn" title="Reject Option"><i class="fa fa-trash"></i></button>';
           }else{
 
-            var placement_status = '-';
+            var placement_status = '<span class="badge badge-success">Approved</span>';
           }
         }
 
