@@ -162,4 +162,22 @@ public function fetchUsers(Request $request){
 
 
 
+
+public function noOrderRecordUsers(){
+
+
+    $title = "no Order Record Users";
+
+    $no_order_record_users = User::doesnthave('orders')->get();
+
+    return view('AdminPages.user.noOrderRecordUsers')->with(['no_order_record_users'=>$no_order_record_users,'title'=>$title]);
+}
+
+
+
+
+
+
+
+
 }

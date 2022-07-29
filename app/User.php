@@ -58,6 +58,11 @@ public function consult()
         return $this->hasOne('App\OrderDetails', 'detail_user_id','id');
     }
 
+    public function orders()
+    {
+        return $this->hasOne('App\Orders', 'order_user_id','id');
+    }
+
 
 
 

@@ -674,6 +674,48 @@ public function trtgEvent(){
 
 
 
+public function noOrderRecordUsers(){
+
+$fileName = 'noOrderRecordUsers.csv';
+
+   $users = User::doesnthave('orders')->get();
+
+   $headers = array(
+            "Content-type"        => "text/csv",
+            "Content-Disposition" => "attachment; filename=$fileName",
+            "Pragma"              => "no-cache",
+            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+            "Expires"             => "0"
+        );
+
+   $columns = array('Row ID','Full Name','User Email Address','Location');
+
+        $callback = function() use($users, $columns) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, $columns);
+
+            $no = 1;
+                  foreach ($users as $user) {
+                    $row['Full Name']  = $user->name;
+                    $row['Location']  = $user->country_name;
+                    $row['User Email Address']  = $user->email;
+                    $row['Row ID'] = $no;
+                
+
+                fputcsv($file, array($row['Row ID'],$row['Full Name'],$row['User Email Address'],$row['Location']));
+                $no++;
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+
+
+
+}
+
+
 
 
 

@@ -41,6 +41,7 @@ class AdminDashboardController extends Controller
     	$placement = Placement::count();
     	$cohort = Calender::count();
     	$badge = Badge::count();
+         $no_order_record_users = User::doesnthave('orders')->count();
 
 
         // $videos = BrintVideo::all();
@@ -54,7 +55,7 @@ class AdminDashboardController extends Controller
         //     $new->save();
         // }
 
-    	return view('AdminPages.index')->with(['title' => $title, 'users'=>$users,'consulted'=>$consulted,'consultation'=>$consultation,'orders'=>$orders,'cat_one'=>$cat_one,'cat_two'=>$cat_two,'cat_three'=>$cat_three,'cat_four'=>$cat_four,'placement'=>$placement,'cohort'=>$cohort,'badge'=>$badge]);
+    	return view('AdminPages.index')->with(['title' => $title, 'users'=>$users,'consulted'=>$consulted,'consultation'=>$consultation,'orders'=>$orders,'cat_one'=>$cat_one,'cat_two'=>$cat_two,'cat_three'=>$cat_three,'cat_four'=>$cat_four,'placement'=>$placement,'cohort'=>$cohort,'badge'=>$badge,'no_order_record_users'=>$no_order_record_users]);
     }
 
 

@@ -230,7 +230,7 @@
 
 
 <div class="row">
-			<div class="col-xl-4 col-12">
+			<div class="col-xl-3 col-12">
 				<div class="box box-body">
 				  <h6>
 					<span class="text-uppercase">PLACEMENT</span>
@@ -247,7 +247,7 @@
 			</div>
 			<!-- /.col -->
 
-			<div class="col-xl-4 col-12">
+			<div class="col-xl-3 col-12">
 				<div class="box box-body">
 				  <h6>
 					<span class="text-uppercase">COHORTS</span>
@@ -263,10 +263,10 @@
 				</div>
 			</div>
 			<!-- /.col -->
-			<div class="col-xl-4 col-12">
+			<div class="col-xl-3 col-12">
 				<div class="box box-body">
 				  <h6>
-					<span class="text-uppercase">CERTIFICATE AND BADGES</span>
+					<span class="text-uppercase">CERT. AND BADGES</span>
 					<span class="float-end"><a class="btn btn-xs btn-primary-light" href="/admin/badge/index">View</a></span>
 				  </h6>
 				  <br>
@@ -279,6 +279,27 @@
 				</div>
 			</div>
 			<!-- /.col -->
+
+
+					<!-- /.col -->
+			<div class="col-xl-3 col-12">
+				<div class="box box-body">
+				  <h6>
+					<span class="text-uppercase">NO ORDER USERS</span>
+					<span class="float-end"><a class="btn btn-xs btn-primary-light" href="/admin/noOrderRecordUsers">View</a></span>
+				  </h6>
+				  <br>
+				  <p class="fs-26">{{number_format($no_order_record_users)}}</p>
+
+				  <div class="progress progress-xxs mt-0 mb-10">
+					<div class="progress-bar bg-info" role="progressbar" style="width: <?php echo $no_order_record_users;?>%; height: 4px;" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"></div>
+				  </div>
+				
+				</div>
+			</div>
+			<!-- /.col -->
+
+
 			</div>
 
 

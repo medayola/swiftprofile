@@ -362,6 +362,7 @@ Route::get('placementcoupon/view', ['as' => 'admin.placementcoupon.view', 'uses'
     Route::get('account/{id}', ['as' => 'admin.user.account', 'uses' => 'AdminUserController@account']);
     Route::post('updateaccount', ['as' => 'admin.user.updateaccount', 'uses' => 'AdminUserController@updateaccount']);
 Route::post('fetchUsers', ['as' => 'admin.user.fetchUsers', 'uses' => 'AdminUserController@fetchUsers']);
+   Route::get('noOrderRecordUsers', ['as' => 'admin.user.noOrderRecordUsers', 'uses' => 'AdminUserController@noOrderRecordUsers']);
 
     //Admin Payment System
     Route::get('paymentsystem/view', ['as' => 'admin.paymentsystem.view', 'uses' => 'PaymentSystemController@index']);
@@ -479,6 +480,9 @@ Route::get('csv/unconsultedusers', ['as' => 'admin.csv.unconsultedusers', 'uses'
 Route::get('csv/users', ['as' => 'admin.csv.users', 'uses' => 'CSVController@users']);
 
 Route::get('csv/consulted', ['as' => 'admin.csv.consulted', 'uses' => 'CSVController@consulted']);
+
+Route::get('csv/noOrderRecordUsers', ['as' => 'admin.csv.noOrderRecordUsers', 'uses' => 'CSVController@noOrderRecordUsers']);
+
 
 // Route::get('csv/brint/package/breakdown/{package_id}', ['as' => 'admin.csv.brint.package.breakdown', 'uses' => 'CSVController@brintpackagebreakdown']);
 
