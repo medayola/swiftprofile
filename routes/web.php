@@ -531,6 +531,11 @@ Route::post('placement/upload', ['as' => 'admin.placement.upload', 'uses' => 'Ad
 Route::post('placement/delete', ['as' => 'admin.placement.delete', 'uses' => 'AdminPlacementController@delete']);
 Route::post('placement/assign', ['as' => 'admin.placement.assign', 'uses' => 'AdminPlacementController@assign']);
 Route::post('placement/reject', ['as' => 'admin.placement.reject', 'uses' => 'AdminPlacementController@reject']);
+Route::post('placement/add_to_cart', ['as' => 'admin.placement.add_to_cart', 'uses' => 'AdminPlacementController@add_to_cart']);
+Route::post('placement/list_cart', ['as' => 'admin.placement.list_cart', 'uses' => 'AdminPlacementController@list_cart']);
+Route::post('placement/remove_from_cart', ['as' => 'admin.placement.remove_from_cart', 'uses' => 'AdminPlacementController@remove_from_cart']);
+Route::post('placement/submit_from_cart', ['as' => 'admin.placement.submit_from_cart', 'uses' => 'AdminPlacementController@submit_from_cart']);
+
 
 
 

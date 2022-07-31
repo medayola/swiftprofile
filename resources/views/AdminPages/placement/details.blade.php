@@ -27,6 +27,11 @@
 
 
 
+<input type="hidden" name="code" id="code" value="{{$code}}">
+<input type="hidden" name="rate" id="rate" value="{{$rate}}">
+<input type="hidden" name="symbol" id="symbol" value="{{$symbol}}">
+<input type="hidden" name="cart_user_id" id="cart_user_id" value="{{$user->id}}">
+<input type="hidden" name="cart_placement_code" id="cart_placement_code" value="{{$id}}">
 
 
 
@@ -39,6 +44,46 @@
             <div class="box-body">
               
 
+
+
+
+          @if($order_count == 0)
+<div class="box-body">
+  <h5 class="text-center">Select two(2) packages</h5>
+
+<div class="row">
+  <div class="col-md-3"></div>
+    <div class="col-md-6">
+        <form>
+     {{ csrf_field() }}
+    <div class="form-group">
+                <label class="form-label">Packages <span class="text-danger">*</span></label>
+                <div class="controls">
+                  <div class="input-group">
+                   <select class="form-control" id="cart_package_id" name="cart_package_id">
+                     <option value="">Select</option>
+                     @foreach($packages as $pac)
+                     <option value="{{$pac->package_id}}">{{$pac->p_name}}</option>
+                     @endforeach
+                   </select>
+                    <button class="btn btn-info btn-sm" type="button" id="add_to_cart">Select</button> &nbsp;<button class="btn btn-success btn-sm" type="button" id="submit_packages">Submit</button> 
+                  </div>
+                </div>
+              </div>
+  </form>
+    </div>
+      <div class="col-md-3"></div>
+</div>
+
+
+  <center><div class="row" id="package_body">
+
+  </div></center>
+
+
+</div>
+
+          @else
 
 <ul class="nav nav-pills bg-nav-pills nav-justified mb-3">
   <li class="nav-item">
@@ -93,7 +138,7 @@
                  <th class="bg-success">{{$brint->p_name}}:</th>
                     <td>
                       @if($brint->reg == null)
-                      <button class="btn btn-primary btn-sm" id="open_setup" data-order="{{$brint->order_unique_id}}" data-package="{{$brint->package_id}}" data-category="{{$bring->p_cat_id}}" data-title="{{$brint->p_name}}" data-user="{{$user->id}}">Setup</button>
+                      <button class="btn btn-primary btn-sm" id="open_setup" data-order="{{$brint->order_unique_id}}" data-package="{{$brint->package_id}}" data-category="{{$brint->p_cat_id}}" data-title="{{$brint->p_name}}" data-user="{{$user->id}}">Setup</button>
                     @else
                     {{$brint->reg->batch_name}} <button class="btn btn-warning btn-sm btn-icon" id="open_setup" data-order="{{$brint->order_unique_id}}" data-package="{{$brint->package_id}}" data-category="{{$brint->p_cat_id}}" data-title="{{$brint->p_name}}" data-user="{{$user->id}}"><i class="fa fa-pencil"></i></button>
                   @endif
@@ -375,7 +420,7 @@
 
 
 
-
+@endif
 
 
 
@@ -439,6 +484,19 @@ $('#user_file_datatable').DataTable();
 $('#admin_uploaded_file_datatable').DataTable();
 
 var _tokens = $('input[name=_token]').val();
+
+    function addCommas(nStr){
+
+    nStr +='';
+    x = nStr.split('.');
+    x1 = x[0];
+    x2 = x.length > 1 ? '.' + x[1] : '';
+    var rgx = /(\d+)(\d{3})/;
+    while(rgx.test(x1)){
+      x1 = x1.replace(rgx, '$1' + ',' + '$2');
+    }
+    return x1 + x2;
+  }
 
 
 
@@ -911,6 +969,236 @@ window.location.reload();
 
 
 });
+
+
+
+
+
+
+
+$('#add_to_cart').click(function(event){
+
+  event.preventDefault();
+
+var cart_package_id = $('#cart_package_id').val();
+var cart_user_id = $('#cart_user_id').val();
+
+if (cart_package_id == '') {
+swal("Package!","Field is required", "error");
+}else{
+
+    $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.placement.add_to_cart')}}",
+        method:"POST",
+        data:{cart_package_id:cart_package_id,cart_user_id:cart_user_id,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    if(data == 1){
+//swal("Success!","Added Successfully", "success");
+$('#cart_package_id').val('');
+fetchPackages();
+    }else{
+fetchPackages();
+swal("Error!",data, "error");
+
+    }
+
+          }
+        
+         })
+
+}
+
+
+});
+
+
+
+ var code = $('#code').val();
+    var rate = $('#rate').val();
+    var symbol = $('#symbol').val();
+
+
+
+
+
+
+
+    fetchPackages();
+
+function fetchPackages(){
+
+var cart_user_id = $('#cart_user_id').val();
+
+        $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.placement.list_cart')}}",
+        method:"POST",
+        data:{cart_user_id:cart_user_id,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    $('#package_body').empty();
+    if (data == '') {
+
+    }else{
+
+       $.each(data, function(i, value){
+
+
+
+//                   if (value.usercart == '') {
+
+//     var cart = '<a href="javascript:void(0);" class="btn btn-sm btn-primary-light" id="add_to_cart" data-id="'+value.package_id+'">Add <i class="fa fa-shopping-cart"></i></a> ';      
+// var cart_status = 0;
+//         }else{
+
+var cart = '<a href="javascript:void(0);" class="btn btn-sm btn-danger-light" id="remove_from_cart" data-id="'+value.package_id+'">Remove <i class="fa fa-shopping-cart"></i></a> ';
+  var cart_status = 1;        
+        //}
+
+
+         var price_1 = rate * value.p_price;
+        var price = Math.ceil(price_1);
+
+        if (value.p_old_price == '') {
+          var older = '';
+        }else{
+          var old_price_1 = rate * value.p_old_price;
+        var old_price = Math.ceil(old_price_1);
+          var older = '<p class="fs-16 mb-0 text-fade me-10"><del>'+symbol+''+addCommas(old_price)+'</del></p>';
+          
+        }
+
+        // if (value.p_cat_id == 1) {
+var view = '<a href="/package/'+value.p_name+'" class="btn btn-sm btn-primary me-2" target="_blank">View details</a>';
+        // }else{
+        //   var view = '<a href="javascript:void(0);" class="btn btn-sm btn-primary me-2" id="view_package" data-text="'+value.p_desc+'" data-title="'+value.p_name+'">View details</a>';
+        // }
+
+
+
+var package_body = '<div class="col-xl-3 col-md-6 col-12"><div class="box"><div class="box-body"><div class="overlay position-relative"><center><img src="'+value.p_icon+'" alt="" class="" style="width: 70px;"></center></div><div class="mt-30 pro-dec text-center"><h5 class="fw-500"><a href="#">'+value.p_name+'</a></h5><p>'+value.category_name+'</p><div class="price-dle d-flex justify-content-center align-items-center">'+older+'<p class="fs-16 mb-0 fw-600">'+symbol+''+addCommas(price)+'</p></div> <div class="pt-btn">'+cart+''+view+'</div> </div></div></div></div>';
+      $('#package_body').append(package_body);
+
+ 
+});
+
+
+    }
+
+
+
+
+          }
+        
+         })
+
+}
+
+
+
+
+
+
+
+
+
+$('body').delegate('#remove_from_cart','click', function(event){
+
+  event.preventDefault();
+
+  var id = $(this).data('id');
+  var cart_user_id = $('#cart_user_id').val();
+
+ $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.placement.remove_from_cart')}}",
+        method:"POST",
+        data:{id:id,cart_user_id:cart_user_id,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    if (data == 1) {
+//swal("Success!","Removed Successfully", "success");
+
+fetchPackages();
+    }else{
+fetchPackages();
+swal("Opps!",data, "error");
+
+    }
+
+          }
+        
+         })
+
+
+
+});
+
+
+
+
+
+$('#submit_packages').click(function(event){
+
+  event.preventDefault();
+
+  var cart_placement_code = $('#cart_placement_code').val();
+   var cart_user_id = $('#cart_user_id').val();
+
+  swal({
+      title: "Are you sure?",
+      text:"",
+      icon: "warning",
+      buttons: [
+        'No, cancel it!',
+        'Yes, I am sure!'
+      ],
+      dangerMode: true,
+    }).then(function(isConfirm) {
+      if (isConfirm) {
+
+         
+    $.ajax({
+        headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+        url:"{{route('admin.placement.submit_from_cart')}}",
+        method:"POST",
+        data:{cart_placement_code:cart_placement_code,cart_user_id:cart_user_id,_tokens:_tokens},
+        success:function(data){
+
+    //console.log(data);
+
+    if(data == 1){
+swal("Success!","Submitted Successfully", "success");
+$('#package_id').val('');
+fetchPackages();
+window.location.reload();
+    }else{
+fetchPackages();
+swal("Error!",data, "error");
+
+    }
+
+          }
+        
+         })
+
+
+      
+      } else {
+        swal("Cancelled", "No data was sent to database" ,"info");
+      }
+    })
+
+});
+
 
 
 

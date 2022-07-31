@@ -321,7 +321,7 @@ public function fetch(Request $request){
 
 	if ($request->ajax()) {
 		
-		$carts = PlacementCart::join('packages','package_id','cart_p_id')->join('category','category.category_id','=', 'packages.p_cat_id')->get();
+		$carts = PlacementCart::join('packages','package_id','cart_p_id')->join('category','category.category_id','=', 'packages.p_cat_id')->where('cart_user_id',auth()->user()->id)->get();
 
 
 		return response($carts);

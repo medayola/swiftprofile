@@ -15,6 +15,10 @@ use App\Mail\PlacementFileUploadMail;
 use App\CompanyAssign;
 use App\Company;
 use App\Mail\PlacementRejectMail;
+use App\Packages;
+use App\PaymentSystem;
+use App\PlacementCart;
+use App\OrderDetails;
 
 class AdminPlacementController extends Controller
 {
@@ -76,8 +80,20 @@ class AdminPlacementController extends Controller
 
     $user = User::find($user_id);
 
+     $systems = PaymentSystem::where('abbr',$user->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
    $placement = Placement::find($placement_id);
 
+   $order_count = Orders::where('order_unique_id',$id)->count();
+   $packages = Packages::where('p_cat_id',1)->where('p_status','active')->get();
 
 
       $brints = Orders::join('order_details','order_details.detail_order_id','orders.order_unique_id')->join('packages','packages.package_id','detail_p_id')->where('order_user_id',$user_id)->select('packages.p_name','orders.payment_status','package_id','order_unique_id','p_cat_id')->where('detail_cat_id',1)->with(['reg'=> function ($query) use ($id,$user_id){ 
@@ -93,9 +109,230 @@ class AdminPlacementController extends Controller
 
   $companys = Company::where('company_status',1)->get();
 
-   return view('AdminPages.placement.details')->with(['title'=>$title,'placement'=>$placement,'id'=>$id,'brints'=>$brints,'uploaded_files'=>$uploaded_files,'admin_uploaded_files'=>$admin_uploaded_files,'user'=>$user,'coms'=>$coms,'companys'=>$companys]);
+   return view('AdminPages.placement.details')->with(['title'=>$title,'placement'=>$placement,'id'=>$id,'brints'=>$brints,'uploaded_files'=>$uploaded_files,'admin_uploaded_files'=>$admin_uploaded_files,'user'=>$user,'coms'=>$coms,'companys'=>$companys,'order_count'=>$order_count,'packages'=>$packages, 'symbol'=> $symbol,'code'=>$code,'rate'=>$rate]);
 
 }
+
+
+
+
+
+
+
+
+
+
+public function add_to_cart(Request $request){
+
+   if ($request->ajax()) {
+
+
+
+        $count = PlacementCart::where('cart_user_id', $request->cart_user_id)->count();
+
+         $check = count(PlacementCart::where('cart_p_id', $request->cart_package_id)->where('cart_user_id', $request->cart_user_id)->get());
+
+         $audit = count(PlacementCart::join('packages','package_id','cart_p_id')->join('category','category.category_id','=', 'packages.p_cat_id')->where('cart_user_id', $request->cart_user_id)->where('p_price','>','600')->get());
+
+         $checker = count(Packages::where('package_id', $request->cart_package_id)->where('p_price','>','600')->get());
+
+
+
+         if($count == 2){
+          return response('Sorry, Limit Reached!!!');
+         }elseif ($audit > 0) {
+            return response('Sorry, Limit Reached!!!');
+         }elseif ($audit == 1 AND $checker > 0) {
+            return response('Sorry, Limit Reached!!!');
+         }elseif ($count == 1 AND $checker > 0) {
+            return response('Sorry, Limit Reached!!!');
+         }elseif ($check > 0) {
+           return response(1);
+         }else{
+
+            $new = new PlacementCart;
+            $new->cart_p_id = $request->cart_package_id;
+            $new->cart_user_id = $request->cart_user_id;
+            $save = $new->save();
+
+            if ($save) {
+
+              return response(1);
+
+            }else{
+         
+         return response('Error, Try again later');
+
+            }
+
+
+         }
+
+
+      
+      
+      
+
+   }
+
+}
+
+
+
+
+
+
+
+public function list_cart(Request $request){
+
+  if ($request->ajax()) {
+    
+    $carts = PlacementCart::join('packages','package_id','cart_p_id')->join('category','category.category_id','=', 'packages.p_cat_id')->where('cart_user_id',$request->cart_user_id)->get();
+
+
+    return response($carts);
+
+  }
+}
+
+
+
+
+
+
+
+
+public function remove_from_cart(Request $request){
+
+   if ($request->ajax()) {
+    
+
+         $delete = PlacementCart::where('cart_p_id', $request->id)->where('cart_user_id', $request->cart_user_id)->delete();
+
+         if ($delete) {
+           return response(1);
+         }else{
+            return response('Error, Try again Later');
+
+         }
+
+
+   }
+
+}
+
+
+
+
+
+
+
+
+
+public function submit_from_cart(Request $request){
+
+  if ($request->ajax()) {
+
+  $count = PlacementCart::where('cart_user_id', $request->cart_user_id)->count();
+  $sum = PlacementCart::join('packages','package_id','cart_p_id')->where('cart_user_id', $request->cart_user_id)->sum('p_price');
+  $carts = PlacementCart::join('packages', 'package_id','=','placement_cart.cart_p_id')->join('category','category.category_id','=', 'p_cat_id')->where('cart_user_id', $request->cart_user_id)->get();
+
+  $user = User::find($request->cart_user_id);
+
+    $systems = PaymentSystem::where('abbr',$user->country_name)->get();
+
+    foreach ($systems as $sys) {
+        
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+
+    }
+
+  //   else if ($count == 1) {
+  //   return response('Please add one(1) more package.');
+  // }
+
+
+  if ($count == 0) {
+    return response('Please select a package.');
+  }else if ($count > 2) {
+    return response('Sorry, you can only submit two(2) packages.');
+  }else{
+
+     $order = new Orders;
+          $order->order_user_id = $request->cart_user_id;
+          $order->order_unique_id = $request->cart_placement_code;
+          $order->total_amount = $sum * $rate;
+          $order->charges = '0';
+          $order->order_payment_type = 'paypal';
+          $order->amount_paid = '450';
+          $order->selected = 2;
+          $order->payment_status = 'placement';
+         $order->order_status = 'processing';
+    $order->coupon = '';
+           $order->coupon_percentage = '';
+           $order->coupon_amount = '0';
+          $order->user_notify = 0;
+          $order->admin_notify = 1;
+         $save = $order->save();
+
+
+         if ($save) {
+
+           foreach ($carts as $cart) {
+            
+            $orderDetail = new OrderDetails;
+            $orderDetail->detail_order_id = $request->cart_placement_code;
+            $orderDetail->detail_user_id = $request->cart_user_id;
+            $orderDetail->detail_p_id = $cart->package_id;
+            $orderDetail->detail_price = $cart->p_price * $rate;
+            $orderDetail->detail_cat_id = $cart->p_cat_id;
+            $orderDetail->save();
+            
+            PlacementCart::where('placement_cart_id', $cart->placement_cart_id)->delete();
+
+          }
+
+          return response(1);
+          
+         }else{
+
+
+         }
+
+
+
+
+  }
+
+
+
+
+
+    
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
