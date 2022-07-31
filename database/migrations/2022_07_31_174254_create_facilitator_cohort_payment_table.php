@@ -14,7 +14,8 @@ class CreateFacilitatorCohortPaymentTable extends Migration
     public function up()
     {
         Schema::create('facilitator_cohort_payment', function (Blueprint $table) {
-               $table->increments('f_c_p_id');
+            
+                $table->increments('f_c_p_id');
                $table->integer('f_c_a_id');
             $table->integer('facilitator_id');
             $table->integer('cohort_id');
@@ -24,6 +25,7 @@ class CreateFacilitatorCohortPaymentTable extends Migration
             $table->string('status');
             $table->integer('by');
             $table->timestamps();
+        
         });
     }
 
