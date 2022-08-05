@@ -19,6 +19,10 @@ use App\Packages;
 use App\PaymentSystem;
 use App\PlacementCart;
 use App\OrderDetails;
+use App\PlacementCoupon;
+use App\Transactions;
+use App\Mail\PlacementPaymentMail;
+
 
 class AdminPlacementController extends Controller
 {
@@ -507,6 +511,226 @@ public function assign(Request $request){
    }
 
 
+
+
+
+
+
+
+
+
+
+   public function manualPayment($unique_code,$placement_id,$user_id){
+
+        $title = "Manual Payment";
+        $placement = Placement::find($placement_id);
+        $user = User::find($user_id);
+
+        return view('AdminPages.placement.manualPayment')->with(['title'=>$title,'placement'=>$placement,'user'=>$user]);
+
+
+   }
+
+
+
+
+public function fetchCoupon(Request $request){
+
+  if ($request->ajax()) {
+   
+     $coupon = PlacementCoupon::where('code',$request->coupon_code)->where('user_id',$request->user_id)->where('usage','active')->get();
+
+      return response($coupon);
+
+  }
+}
+
+
+
+
+
+public function makeManualPayment(Request $request){
+  if ($request->ajax()) {
+
+
+
+         $total_count = count(Placement::all());
+
+    if (strlen($total_count) == 1) {
+    $total_count_new =  '000'.$total_count;
+  }elseif (strlen($total_count) == 2) {
+    $total_count_new =  '00'.$total_count;
+  }elseif (strlen($total_count) == 3) {
+    $total_count_new =  '0'.$total_count;
+  }else{
+    $total_count_new =  $total_count;
+  }
+
+   
+   $ref_id = 'SPP_MANUAL_PAYMENT_'.auth()->guard('admin')->user()->id.'_'.$request->user_id.'_'.$total_count_new;
+   
+
+    $update = Placement::find($request->placement_id); 
+    $update->paid = $request->amount;
+    $update->payment_status = 'manual'; 
+
+        if ($request->coupon_code != '') {
+          $update->amount = $request->total_amount;
+          $update->coupon = $request->coupon_code;
+          $update->coupon_percentage = $request->coupon_rate;
+          $update->coupon_amount = $request->coupon_bonus;
+    PlacementCoupon::where('code',$request->coupon_code)->update(['usage'=>'used', 'user_id'=>$request->user_id, 'placement_id' => $request->placement_id]);
+          }
+
+
+
+          if ($update->save()) {
+           
+            $trans = new Transactions;
+          $trans->tran_order_id = $request->unique_code;
+          $trans->tran_user_id = $request->user_id;
+          $trans->amount = $request->amount;
+          $trans->ref_id = $ref_id;
+          $trans->trans_payment_type = 'manual';
+          $trans->save();
+
+          $user = User::find($request->user_id);
+
+  Mail::to($user->email, $user->name)->send(new PlacementPaymentMail($user->name,$request->unique_code,$request->amount,'Manual', 'user'));
+
+  
+    Mail::to('hello@swiftprofile.com', 'Admin')->send(new PlacementPaymentMail($user->name,$request->unique_code,$request->amount,'Manual', 'admin'));
+
+
+          return response()->json(1);
+          }else{
+
+            return response()->json(['Error, Try Again Later !!!']);
+          }
+
+
+
+  }
+}
+
+
+
+
+
+
+
+
+
+
+public function makeManualPaymentTwo(Request $request){
+
+  if ($request->ajax()) {
+    
+
+    $placements = Placement::where('unique_code', $request->manual_order_id)->get();
+
+    foreach ($placements as $place) {
+
+    $id = $place->placement_id;
+
+    }
+
+
+
+     $user = User::find($request->manual_user_id);
+
+      $total_count = count(Transactions::all());
+
+        if (strlen($total_count) == 1) {
+    $total_count_new =  '000'.$total_count;
+  }elseif (strlen($total_count) == 2) {
+    $total_count_new =  '00'.$total_count;
+  }elseif (strlen($total_count) == 3) {
+    $total_count_new =  '0'.$total_count;
+  }else{
+    $total_count_new =  $total_count;
+  }
+
+
+$ref_id = 'SPP_MANUAL_PAYMENT_'.auth()->guard('admin')->user()->id.'_'.$request->user_id.'_'.$total_count_new;
+
+
+         $payment_type = '';
+         $amount = $request->amount;
+
+         $placement = Placement::find($id);
+         $c = $placement->coupon_amount;
+         $p = $placement->paid;
+         $t = $placement->amount + $placement->coupon_amount;
+        // $a = $c + $p;
+         $b = abs($p - $placement->amount);
+
+         $money = abs($p + $amount);
+         
+          if ($p + $amount == $t) {
+          $payment_type = 'manual outstanding payment';
+          $placement->payment_status = 'Full';
+      }else{
+          $payment_type = 'manual part payment';
+          $placement->payment_status = 'manual';
+          }
+
+
+          $placement->paid = $money;
+
+
+          if ($placement->save()) {
+          
+
+          /////////////////////////////
+          $trans = new Transactions;
+          $trans->tran_order_id = $request->manual_order_id;
+          $trans->tran_user_id = $request->manual_user_id;
+          $trans->amount = $amount;
+          $trans->ref_id = $ref_id;
+          $trans->trans_payment_type = 'manual';
+          $trans->save();
+            /////////////////////////////
+
+           $orders = Orders::where('order_unique_id', $request->manual_order_id)->get();
+
+           if (count($orders) != 0) {
+
+
+            foreach ($orders as $key) {
+    $order_id = $key->order_id;
+ }
+
+
+ $order = Orders::find($order_id);
+ $order->amount_paid = $order->total_amount;
+ $order->payment_status = 'full';
+ $order->save();
+
+            
+           }
+
+
+
+  Mail::to($user->email, $user->name)->send(new PlacementPaymentMail($user->name,$request->manual_order_id,$request->amount,$payment_type, 'user'));
+
+  
+    Mail::to('hello@swiftprofile.com', 'Admin')->send(new PlacementPaymentMail($user->name,$request->manual_order_id,$request->amount,$payment_type, 'admin'));
+
+          return response()->json(1);
+
+
+          }else{
+      return response()->json('Error, Please Try Again');
+          }
+
+
+
+
+
+  }
+
+}
 
 
 

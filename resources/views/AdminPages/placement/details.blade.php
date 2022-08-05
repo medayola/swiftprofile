@@ -155,7 +155,7 @@
                @endforeach
                 <tr style="background: #fff;">
                     <th class="bg-success">Payment Status:</th>
-                    <td>@if($placement->payment_status == 'pending' AND $placement->placement_status == 'approved') <span class="badge badge-warning">Pending</span> @elseif($placement->payment_status == 'pending' AND $placement->placement_status == 'pending') <span class="badge badge-warning">Pending</span> @elseif($placement->payment_status == 'FPP' ) <<span class="badge badge-success">First Payment</span> @elseif($placement->payment_status == 'PSP' ) <span class="badge badge-info">Second Payment</span> @elseif($placement->payment_status == 'PTP' )<span class="badge badge-primary">Third Payment</span> @else <span class="badge badge-primary">Full Payment</span> @endif </td>
+                    <td>@if($placement->payment_status == 'pending' AND $placement->placement_status == 'approved') <span class="badge badge-warning">Pending</span> @elseif($placement->payment_status == 'pending' AND $placement->placement_status == 'pending') <span class="badge badge-warning">Pending</span> @elseif($placement->payment_status == 'FPP' ) <<span class="badge badge-success">First Payment</span> @elseif($placement->payment_status == 'PSP' ) <span class="badge badge-info">Second Payment</span> @elseif($placement->payment_status == 'PTP' )<span class="badge badge-primary">Third Payment</span> @elseif($placement->payment_status == 'manual' )<span class="badge badge-primary">Manual Payment</span> @else <span class="badge badge-primary">Full Payment</span> @endif </td>
                     <td>£{{number_format($placement->paid)}}</td>
                   </tr>
               </tbody>

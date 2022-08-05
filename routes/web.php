@@ -535,6 +535,12 @@ Route::post('placement/add_to_cart', ['as' => 'admin.placement.add_to_cart', 'us
 Route::post('placement/list_cart', ['as' => 'admin.placement.list_cart', 'uses' => 'AdminPlacementController@list_cart']);
 Route::post('placement/remove_from_cart', ['as' => 'admin.placement.remove_from_cart', 'uses' => 'AdminPlacementController@remove_from_cart']);
 Route::post('placement/submit_from_cart', ['as' => 'admin.placement.submit_from_cart', 'uses' => 'AdminPlacementController@submit_from_cart']);
+Route::get('placement/manualPayment/{unique_code}/{placement_ic}/{user_id}', ['as' => 'admin.placement.manualPayment', 'uses' => 'AdminPlacementController@manualPayment']);
+Route::post('placement/fetchCoupon', ['as' => 'admin.placement.fetchCoupon', 'uses' => 'AdminPlacementController@fetchCoupon']);
+Route::post('placement/makeManualPayment', ['as' => 'admin.placement.makeManualPayment', 'uses' => 'AdminPlacementController@makeManualPayment']);
+Route::post('placement/makeManualPaymentTwo', ['as' => 'admin.placement.makeManualPaymentTwo', 'uses' => 'AdminPlacementController@makeManualPaymentTwo']);
+
+
 
 
 
