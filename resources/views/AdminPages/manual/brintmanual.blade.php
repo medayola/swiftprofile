@@ -260,21 +260,21 @@ $('#message').html('Calender Field Must not be empty');
 $('#message').addClass('alert-danger');
 
 
-  }else if (p_price == 0) {
+  }else if (parseFloat(p_price) == 0) {
 
 $('#message').css('display', 'block');
 $('#message').html('Package Price Field Must not be Zero (0)');
 $('#message').addClass('alert-danger');
 
 
-  }else if (amount == 0) {
+  }else if (parseFloat(amount) == 0) {
 
 $('#message').css('display', 'block');
 $('#message').html('Amount Field Must not be Zero (0)');
 $('#message').addClass('alert-danger');
 
 
-  }else if (amount > p_price) {
+  }else if (parseFloat(amount) > parseFloat(p_price)) {
 
 $('#message').css('display', 'block');
 $('#message').html('Amount is greater than Total Amount');
