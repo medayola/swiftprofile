@@ -25,7 +25,7 @@ class PaymentLogController extends Controller
 
  // }])->get();
 
-      $logs = Transactions::join('users','tran_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->join('orders','orders.order_unique_id','tran_order_id')->groupBy('tran_order_id')->select(DB::raw('SUM(transactions.amount) As total_amount_paid'),DB::raw('COUNT(transactions.tran_order_id) As payment_count'),'tran_order_id','name','id','payment_status','payment_symbol','order_unique_id','order_payment_type')->orderBy('order_id', 'DESC')->get();
+       $logs = Transactions::join('users','tran_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->join('orders','orders.order_unique_id','tran_order_id')->groupBy('tran_order_id')->select(DB::raw('SUM(transactions.amount) As total_amount_paid'),DB::raw('COUNT(transactions.tran_order_id) As payment_count'),'tran_order_id','name','id','payment_status','payment_symbol','order_unique_id','order_payment_type','ref_id')->orderBy('order_id', 'DESC')->with('comment')->get();
 
     	 return view('AdminPages.paymentlogs')->with(['logs'=>$logs,'title'=>$title]);
     }
@@ -37,7 +37,7 @@ class PaymentLogController extends Controller
 		//return Orders::where('order_unique_id',$order_id)->update(['orders.payment_status'=>'second payment']);
           $order_details = OrderDetails::join('packages', 'packages.package_id','=','order_details.detail_p_id')->join('users','detail_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->join('category','category.category_id','=', 'packages.p_cat_id')->where('detail_order_id', $order_id)->get();
 
-    	$logs = Transactions::join('users','tran_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->where('tran_order_id',$order_id)->get();
+    	$logs = Transactions::join('users','tran_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->where('tran_order_id',$order_id)->with('comment')->get();
 
     	return view('AdminPages.paymentlogsbreakdown')->with(['logs'=>$logs,'title'=>$title,'order_details'=>$order_details]);
 

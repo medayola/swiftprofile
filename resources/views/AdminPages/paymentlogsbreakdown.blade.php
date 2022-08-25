@@ -83,7 +83,9 @@
                 <td><a href="/admin/account/{{$log->id}}" target="_blank">{{$log->name}}</a></td>
                 <td>{{$log->tran_order_id}}</td>
                 <td>{{$log->payment_symbol}}{{number_format($log->amount,1)}}</td>
-                <th>{{$log->trans_payment_type}}</th>
+                <th>{{$log->trans_payment_type}} @if($log->comment != null) 
+                                                      <button class="btn btn-primary btn-sm btn-icon" id="openComment" data-comment="{{$log->comment->comment}}" data-title="{{$log->tran_order_id}}" title="Payment Comment"><i class="fa fa-comment"></i></button>
+                                                      @endif</th>
                 <td>{{$log->ref_id}}</td>
                 <td>{{$log->created_at}}</td>
 
@@ -124,7 +126,7 @@
         <div class="table-responsive">
 
 
-          <table class="table table-centered table-nowrap table-hover table-stripped" id="orders_datatable2">
+          <table class="table table-centered table-nowrap table-hover table-stripped" id="orders_datatables">
             <thead>
               <tr>
                 <th>#</th>
@@ -229,14 +231,28 @@
   	
   	$(document).ready(function(){
 
-      var _tokens = $('input[name=_token]').val();
+      $('body').delegate('#openComment','click',function(){
 
-      $('#orders_datatable').DataTable();
-       $('#orders_datatable2').DataTable();
+  var comment = $(this).data('comment');
+  var title = $(this).data('title');
 
-  // $('#click').click(function(){
-  //   Export();
-  // });
+
+  $('#comment_title').html(title);
+  $('#comment_box').val(comment);
+  $('#openCommentModal').show();
+
+});
+
+$('#close_up_open_comment').click(function(){
+$('#openCommentModal').hide();
+
+});
+
+
+  var _tokens = $('input[name=_token]').val();
+
+    $('#orders_datatable').DataTable();
+    $('#orders_datatables').DataTable();
 
 
 
@@ -249,5 +265,5 @@
 
 
 
-
+@include('AdminInc.comment')
 @endsection

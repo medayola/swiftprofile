@@ -13,4 +13,11 @@ class Transactions extends Model
 
     //TImestamps
     public $timestamps = true;
+
+
+        public function comment()
+    {
+        return $this->hasOne('App\PaymentComment', 'payment_id' ,'ref_id');
+    }
+    
 }

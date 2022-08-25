@@ -98,6 +98,15 @@
         </div>
                                        
         </div>
+
+        <hr>
+
+ <div class="form-group">
+      <label for="control-label" style="font-weight: 500; color: #000;">Payment Comment</label>
+  <textarea cols="" rows="" class="form-control" name="comment" id="comment" placeholder="Say Something....."></textarea>
+  <small style="color: red;">Optional</small>
+  </div>
+  
   
 <input type="hidden" name="manual_user_id" id="manual_user_id">
 <input type="hidden" name="user_symbol" id="user_symbol">

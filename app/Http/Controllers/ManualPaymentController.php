@@ -27,6 +27,7 @@ use App\Mail\BrintRegMail;
 use App\Mail\ManualOrderMail;
 use App\Transactions;
 use App\Coupon;
+use App\PaymentComment;
 
 class ManualPaymentController extends Controller
 {
@@ -187,6 +188,15 @@ public function makeOrder(Request $request){
           $trans->trans_payment_type = 'manual';
           $trans->save();
 
+          if ($request->comment != '') {
+            
+              $comment = new PaymentComment;
+              $comment->order_id = $order_id;
+              $comment->payment_id = $ref_id;
+              $comment->comment = $request->comment;
+              $comment->save();
+          }
+
 
           ///////////////////////////////////////////////////////////////  
 
@@ -320,6 +330,15 @@ foreach ($orders as $key) {
           $trans->ref_id = $ref_id;
           $trans->trans_payment_type = 'manual';
           $trans->save();
+
+             if ($request->comment != '') {
+            
+              $comment = new PaymentComment;
+              $comment->order_id = $request->manual_order_id;
+              $comment->payment_id = $ref_id;
+              $comment->comment = $request->comment;
+              $comment->save();
+          }
          		/////////////////////////////
 
    Mail::to($user->email, $user->name)->send(new ManualPaymentMail($user->name,$amount,$payment_type,$request->manual_order_id,$request->user_symbol,'user'));

@@ -176,6 +176,15 @@
         </div>
   </div>
 
+
+      <div class="col-md-12">
+ <div class="form-group">
+      <label for="control-label" style="font-weight: 500; color: #000;">Payment Comment</label>
+  <textarea cols="" rows="" class="form-control" name="comment" id="comment" placeholder="Say Something....."></textarea>
+  <small style="color: red;">Optional</small>
+  </div>
+  </div>
+
  
 </div>
 
@@ -226,10 +235,10 @@
   <!-- /.content-wrapper -->
   <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
    <script src="{{ asset('vendor/unisharp/laravel-ckeditor/ckeditor.js') }}"></script>
-  <script>
+<!--   <script>
     CKEDITOR.replace('comment');
   
-</script>
+</script> -->
 <script type="text/javascript">
 	
 	$(document).ready(function(){

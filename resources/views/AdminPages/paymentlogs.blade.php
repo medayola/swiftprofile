@@ -101,6 +101,10 @@
 
                                                       <span class="badge badge-primary">Full Payment</span>
                                                       @endif
+
+                                                      @if($log->comment != null) 
+                                                      <button class="btn btn-primary btn-sm btn-icon" id="openComment" data-comment="{{$log->comment->comment}}" data-title="{{$log->tran_order_id}}" title="Payment Comment"><i class="fa fa-comment"></i></button>
+                                                      @endif
                                                         </td>
                                                          <td><a href="/admin/paymentlog/log/breakdown/{{$log->tran_order_id}}" class="btn btn-primary btn-sm" target="_blank">Breakdown</a></td>
 
@@ -181,6 +185,26 @@ $('#orders_datatable').DataTable();
 
 
 
+$('body').delegate('#openComment','click',function(){
+
+  var comment = $(this).data('comment');
+  var title = $(this).data('title');
+
+
+  $('#comment_title').html(title);
+  $('#comment_box').val(comment);
+  $('#openCommentModal').show();
+
+});
+
+$('#close_up_open_comment').click(function(){
+$('#openCommentModal').hide();
+
+});
+
+
+
+
 
 
 
@@ -190,5 +214,5 @@ $('#orders_datatable').DataTable();
 
 
 
-
+@include('AdminInc.comment')
 @endsection

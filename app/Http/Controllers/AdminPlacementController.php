@@ -22,6 +22,7 @@ use App\OrderDetails;
 use App\PlacementCoupon;
 use App\Transactions;
 use App\Mail\PlacementPaymentMail;
+use App\PaymentComment;
 
 
 class AdminPlacementController extends Controller
@@ -594,6 +595,15 @@ public function makeManualPayment(Request $request){
           $trans->trans_payment_type = 'manual';
           $trans->save();
 
+          if ($request->comment != '') {
+            
+              $comment = new PaymentComment;
+              $comment->order_id = $unique_code;
+              $comment->payment_id = $ref_id;
+              $comment->comment = $request->comment;
+              $comment->save();
+          }
+
           $user = User::find($request->user_id);
 
   Mail::to($user->email, $user->name)->send(new PlacementPaymentMail($user->name,$request->unique_code,$request->amount,'Manual', 'user'));
@@ -690,6 +700,15 @@ $ref_id = 'SPP_MANUAL_PAYMENT_'.auth()->guard('admin')->user()->id.'_'.$request-
           $trans->ref_id = $ref_id;
           $trans->trans_payment_type = 'manual';
           $trans->save();
+
+          if ($request->comment != '') {
+            
+              $comment = new PaymentComment;
+              $comment->order_id = $request->manual_order_id;
+              $comment->payment_id = $ref_id;
+              $comment->comment = $request->comment;
+              $comment->save();
+          }
             /////////////////////////////
 
            $orders = Orders::where('order_unique_id', $request->manual_order_id)->get();
