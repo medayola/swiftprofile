@@ -29,7 +29,7 @@
 				<div class="col-12">
 					<div class="box">
 						<div class="box-header with-border bg-twitter">
-						  <h4 class="box-title" style="color: #fff;">Create</h4>
+						  <h4 class="box-title" style="color: #fff;">Edit</h4>
 						</div>
 						<div class="box-body bg-twitter">
 						  

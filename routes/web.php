@@ -643,7 +643,14 @@ Route::get('facilitator/cohort/transactions', ['as' => 'admin.facilitator.cohort
 
 
 
+///////Careers
 
+Route::get('careers/category/create', ['as' => 'admin.careers.category.create', 'uses' => 'AdminCareersCategoryController@create']);
+Route::get('careers/category/view', ['as' => 'admin.careers.category.view', 'uses' => 'AdminCareersCategoryController@index']);
+Route::post('careers/category/upload', ['as' => 'admin.careers.category.upload', 'uses' => 'AdminCareersCategoryController@upload']);
+Route::post('careers/category/Action', ['as' => 'admin.careers.category.Action', 'uses' => 'AdminCareersCategoryController@Action']);
+Route::get('careers/category/edit/{id}', ['as' => 'admin.careers.category.edit', 'uses' => 'AdminCareersCategoryController@edit']);
+Route::post('careers/category/update', ['as' => 'admin.careers.category.update', 'uses' => 'AdminCareersCategoryController@update']);
 
 
 
