@@ -725,7 +725,7 @@
 
 				<li class="treeview">
 				  <a href="#">
-					<i data-feather="mic"></i>
+					<i data-feather="layers"></i>
 					<span class="">Category</span>
 					<span class="pull-right-container">
 					  <i class="fa fa-angle-right pull-right"></i>
