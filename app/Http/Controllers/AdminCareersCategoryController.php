@@ -32,6 +32,7 @@ class AdminCareersCategoryController extends Controller
 
 
 
+
     public function upload(Request $request){
     	if ($request->ajax()) {
 

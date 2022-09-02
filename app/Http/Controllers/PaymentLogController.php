@@ -37,7 +37,7 @@ class PaymentLogController extends Controller
 		//return Orders::where('order_unique_id',$order_id)->update(['orders.payment_status'=>'second payment']);
           $order_details = OrderDetails::join('packages', 'packages.package_id','=','order_details.detail_p_id')->join('users','detail_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->join('category','category.category_id','=', 'packages.p_cat_id')->where('detail_order_id', $order_id)->get();
 
-    	$logs = Transactions::join('users','tran_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->where('tran_order_id',$order_id)->with('comment')->get();
+    	$logs = Transactions::join('users','tran_user_id','users.id')->join('payment_system','payment_system.abbr', '=','users.country_name')->where('tran_order_id',$order_id)->with('comment')->select('*','transactions.created_at As time_created')->get();
 
     	return view('AdminPages.paymentlogsbreakdown')->with(['logs'=>$logs,'title'=>$title,'order_details'=>$order_details]);
 

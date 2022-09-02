@@ -87,7 +87,7 @@
                                                       <button class="btn btn-primary btn-sm btn-icon" id="openComment" data-comment="{{$log->comment->comment}}" data-title="{{$log->tran_order_id}}" title="Payment Comment"><i class="fa fa-comment"></i></button>
                                                       @endif</th>
                 <td>{{$log->ref_id}}</td>
-                <td>{{$log->created_at}}</td>
+                <td>{{$log->time_created}}</td>
 
 
 
