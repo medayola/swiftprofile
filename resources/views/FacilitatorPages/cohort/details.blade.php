@@ -104,9 +104,9 @@
 
 <div class="container">
     <div class="loader"></div>
-      <a href="/facilitator/cohort/videos/{{$fca->package_id}}/{{$fca->cohort_id}}" class="btn btn-info btn-sm" target="_blank">
+      <a href="/facilitator/cohort/videos/{{$fca->f_c_a_id}}/{{$fca->cohort_id}}" class="btn btn-info btn-sm" target="_blank">
               Videos {{$fca->videos->count()}}
-              </a> <a href="/facilitator/cohort/students/{{$fca->package_id}}/{{$fca->cohort_id}}" target="_blank" class="btn btn-primary btn-sm btn-icon" title="Students"> Students {{$fca->reg->count()}}</a>
+              </a> <a href="/facilitator/cohort/students/{{$fca->f_c_a_id}}/{{$fca->cohort_id}}" target="_blank" class="btn btn-primary btn-sm btn-icon" title="Students"> Students {{$fca->reg->count()}}</a>
             </div> 
 
 

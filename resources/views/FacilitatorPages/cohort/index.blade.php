@@ -86,9 +86,9 @@
                                                     <td>{{$fca->currency}}{{number_format($fca->amount)}}</td>
                                                     <td>{{$fca->currency}}{{number_format($fca->paid)}}</td>
                                                     <td><span class="badge badge-info">{{$fca->cohort->status}}</span></td>
-                                                    <td><a href="/facilitator/cohort/students/{{$fca->package_id}}/{{$fca->cohort_id}}" target="_blank" class="btn btn-primary btn-sm btn-icon" title="Students"><i class="fa fa-users"></i> {{$fca->reg->count()}}</a>
+                                                    <td><a href="/facilitator/cohort/students/{{$fca->f_c_a_id}}/{{$fca->cohort_id}}" target="_blank" class="btn btn-primary btn-sm btn-icon" title="Students"><i class="fa fa-users"></i> {{$fca->reg->count()}}</a>
 
-                                                        <a href="/facilitator/cohort/videos/{{$fca->package_id}}/{{$fca->cohort_id}}" class="btn btn-info btn-sm btn-icon" target="_blank" title="Videos"><i class="fa fa-film"></i> {{$fca->videos->count()}}</a>
+                                                        <a href="/facilitator/cohort/videos/{{$fca->f_c_a_id}}/{{$fca->cohort_id}}" class="btn btn-info btn-sm btn-icon" target="_blank" title="Videos"><i class="fa fa-film"></i> {{$fca->videos->count()}}</a>
 
                                                      <a href="/facilitator/cohort/details/{{$fca->f_c_a_id}}" class="btn btn-warning btn-sm btn-icon" target="_blank" title="Details"><i class="fa fa-info-circle"></i> </a> 
                                                     </td>
