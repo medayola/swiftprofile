@@ -42,7 +42,7 @@ class FacilitatorCohortController extends Controller
 public function Students($id,$cohort_id){
 
 	$title = "Students";
-	$fca = FCA::find($id);
+return	$fca = FCA::find($id);
     $students = BrintReg::join('orders','b_order_id','orders.order_unique_id')->join('users','id','orders.order_user_id')->where('b_calender_id',$cohort_id)->select('*', 'brint_reg.created_at As time_created')->orderBy('users.name','ASC')->get();
 
 	return view('FacilitatorPages.cohort.students')->with(['title'=>$title, 'students'=>$students,'fca'=>$fca]);
