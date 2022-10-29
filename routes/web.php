@@ -647,6 +647,14 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('careers/category/Action', ['as' => 'admin.careers.category.Action', 'uses' => 'AdminCareersCategoryController@Action']);
     Route::get('careers/category/edit/{id}', ['as' => 'admin.careers.category.edit', 'uses' => 'AdminCareersCategoryController@edit']);
     Route::post('careers/category/update', ['as' => 'admin.careers.category.update', 'uses' => 'AdminCareersCategoryController@update']);
+
+    //Jobber Controller//
+    Route::post('jobber/upload', ['as' => 'admin.jobber.upload', 'uses' => 'AdminJobberController@upload']);
+    Route::post('jobber/delete', ['as' => 'admin.jobber.delete', 'uses' => 'AdminJobberController@delete']);
+    Route::get('jobber/index', ['as' => 'admin.jobber.index', 'uses' => 'AdminJobberController@index']);
+
+    // Logs Controller//
+    Route::get('logs/index', ['as' => 'admin.logs.index', 'uses' => 'AdminLogController@index']);
 });
 
 
