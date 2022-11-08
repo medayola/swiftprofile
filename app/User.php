@@ -15,7 +15,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name', 'email','phone_no','country_name','account_status','verification_code','sent_number','password',
+        'name', 'email', 'phone_no', 'country_name', 'account_status', 'verification_code', 'sent_number', 'password',
     ];
 
     /**
@@ -28,24 +28,27 @@ class User extends Authenticatable
     ];
 
 
-
-
-public function alt_access()
+    public function jobber()
     {
-        return $this->hasMany('App\AltVideoAccess', 'b_a_a_user_id' ,'id');
+        return $this->hasMany('App\Jobber', 'user_id', 'id');
+    }
+
+    public function alt_access()
+    {
+        return $this->hasMany('App\AltVideoAccess', 'b_a_a_user_id', 'id');
     }
 
 
 
- public function consulted()
+    public function consulted()
     {
-        return $this->hasMany('App\Consultation', 'user_id','id');
+        return $this->hasMany('App\Consultation', 'user_id', 'id');
     }
 
 
 
 
-public function consult()
+    public function consult()
     {
         return $this->hasOne('App\Consultation', 'user_id');
     }
@@ -55,17 +58,11 @@ public function consult()
 
     public function order_no_cohort()
     {
-        return $this->hasOne('App\OrderDetails', 'detail_user_id','id');
+        return $this->hasOne('App\OrderDetails', 'detail_user_id', 'id');
     }
 
     public function orders()
     {
-        return $this->hasOne('App\Orders', 'order_user_id','id');
+        return $this->hasOne('App\Orders', 'order_user_id', 'id');
     }
-
-
-
-
-
-
 }
