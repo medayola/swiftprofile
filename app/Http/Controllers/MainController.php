@@ -35,8 +35,9 @@ class MainController extends Controller
     // foreach ($users as $us) {
     //   Mail::to($us->email, $us->name)->send(new ContactUsMail($us->name, $us->email, 5234234, 'adsfa', 'user'));
     // }
-    //      $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=".getRealIpAddr());
-    //      echo $xml->geoplugin_countryName;
+    //$xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
+    //$xml->geoplugin_countryName
+    //print_r($xml);
     //      echo "<pre>";
     // foreach ($xml as $key => $value)
     // {
@@ -98,7 +99,7 @@ class MainController extends Controller
 
 
 
-    return view('MainPages.index')->with('title')->with('testimonys', $testimonys)->with('category', $category)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
+    //return view('MainPages.index')->with('title')->with('testimonys', $testimonys)->with('category', $category)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
   }
 
 
@@ -796,6 +797,27 @@ class MainController extends Controller
         } else {
           return response()->json('Error, Try Again Later!!');
         }
+      }
+    }
+  }
+
+
+
+
+
+  public function locationChanger(Request $request)
+  {
+    if ($request->ajax()) {
+
+      if (auth()->check()) {
+        $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
+        if ($xml->geoplugin_countryCode != auth()->user()->country_name) {
+          User::where('id', auth()->user()->id)->update(['country_name' => $xml->geoplugin_countryCode]);
+        } else {
+          //
+        }
+      } else {
+        //
       }
     }
   }

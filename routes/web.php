@@ -84,6 +84,8 @@ Route::get('/survey/form/{link}', 'UserSurveyFormController@index')->name('main.
 Route::post('/survey/form/post', 'UserSurveyFormController@post')->name('main.survey.form.post');
 Route::get('/trtg/event', 'MainController@trtgEvent')->name('main.trtg.event');
 Route::post('/trtg/eventForm', 'MainController@eventForm')->name('main.trtg.eventForm');
+Route::post('/locationChanger', 'MainController@locationChanger')->name('main.locationChanger');
+
 
 
 
@@ -655,6 +657,18 @@ Route::group(['prefix' => 'admin'], function () {
 
     // Logs Controller//
     Route::get('logs/index', ['as' => 'admin.logs.index', 'uses' => 'AdminLogController@index']);
+
+
+
+    //AdminPaymentReminderController
+    Route::get('payment/reminder/create', ['as' => 'admin.payment.reminder.create', 'uses' => 'AdminPaymentReminderController@create']);
+    Route::post('payment/reminder/getCohorts', ['as' => 'admin.payment.reminder.getCohorts', 'uses' => 'AdminPaymentReminderController@getCohorts']);
+    Route::post('payment/reminder/upload', ['as' => 'admin.payment.reminder.upload', 'uses' => 'AdminPaymentReminderController@upload']);
+    Route::get('payment/reminder/index', ['as' => 'admin.payment.reminder.index', 'uses' => 'AdminPaymentReminderController@index']);
+    Route::post('payment/reminder/list', ['as' => 'admin.payment.reminder.list', 'uses' => 'AdminPaymentReminderController@list']);
+    Route::post('payment/reminder/actionBtn', ['as' => 'admin.payment.reminder.actionBtn', 'uses' => 'AdminPaymentReminderController@actionBtn']);
+    Route::get('payment/reminder/view/{id}', ['as' => 'admin.payment.reminder.view', 'uses' => 'AdminPaymentReminderController@view']);
+    Route::get('payment/reminder/all', ['as' => 'admin.payment.reminder.all', 'uses' => 'AdminPaymentReminderController@all']);
 });
 
 

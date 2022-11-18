@@ -49,4 +49,10 @@ class Orders extends Model
     {
         return $this->hasOne('App\Jobber', 'order_id', 'order_unique_id');
     }
+
+
+    public function reminder()
+    {
+        return $this->hasOne('App\PaymentReminderDetails', 'order_id', 'order_unique_id');
+    }
 }

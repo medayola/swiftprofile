@@ -593,7 +593,7 @@
                                   <a href="{{route('admin.company.create')}}" class="d-dark"><i
                                           class="icon-Commit"><span class="path1"></span><span
                                               class="path2"></span></i><span class="">
-                                          <Create Company/span></a>
+                                          Create Company </span></a>
 
                               </li>
 
@@ -603,7 +603,7 @@
                                               class="path2"></span></i><span class=""> Company Record</span></a>
                                   <a href="{{route('admin.company.index')}}" class="d-dark"><i class="icon-Commit"><span
                                               class="path1"></span><span class="path2"></span></i><span class="">
-                                          <Company Record/span></a>
+                                          Company Record </span></a>
 
                               </li>
 
@@ -618,6 +618,49 @@
 
 
 
+
+
+
+                      <li class="treeview">
+                          <a href="#">
+                              <i data-feather="credit-card"></i>
+                              <span class="">Payment Reminder</span>
+                              <span class="pull-right-container">
+                                  <i class="fa fa-angle-right pull-right"></i>
+                              </span>
+                          </a>
+                          <ul class="treeview-menu">
+                              <li>
+                                  <a href="{{route('admin.payment.reminder.create')}}" class="d-light"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">Create</span></a>
+                                  <a href="{{route('admin.payment.reminder.create')}}" class="d-dark"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">Create</span></a>
+                              </li>
+
+                              <li>
+                                  <a href="{{route('admin.payment.reminder.index')}}" class="d-light"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">View</span></a>
+                                  <a href="{{route('admin.payment.reminder.index')}}" class="d-dark"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">View</span></a>
+                              </li>
+
+                              @if(auth()->guard('admin')->user()->type == 'Admin')
+                              <li>
+                                  <a href="{{route('admin.payment.reminder.all')}}" class="d-light"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">View all</span></a>
+                                  <a href="{{route('admin.payment.reminder.all')}}" class="d-dark"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">View all </span></a>
+                              </li>
+                              @endif
+
+                          </ul>
+                      </li>
 
 
 
