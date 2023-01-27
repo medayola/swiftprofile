@@ -1,7 +1,6 @@
 @extends('MainLayouts.app')
 @section('content')
 
-
 <main>
     <!-- 
     =======================
@@ -1070,6 +1069,8 @@ $(document).ready(function() {
         var register_country_name = $('#register_country_name').val();
         var register_password_again = $('#register_password_again').val();
         var referred_by = $('#referred_by').val();
+        // var s_key = '6Le0p1oeAAAAALS7C2GS9LVIMjK09Rr-GBDKI00W';
+        // var res = $('#g-recaptcha-response').val();
 
         if (register_name == '') {
             swal("Error!", "Enter Your Full Name", "error");
@@ -1127,11 +1128,12 @@ $(document).ready(function() {
                             register_phone_no: register_phone_no,
                             register_country_name: register_country_name,
                             register_password: register_password,
+                            register_password_again: register_password_again,
                             _tokens: _tokens
                         },
                         success: function(data) {
 
-                            //console.log(data);
+                            console.log(data);
 
                             if (data == 1) {
 

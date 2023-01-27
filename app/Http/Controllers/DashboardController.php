@@ -33,150 +33,131 @@ use App\BrintReg;
 
 class DashboardController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
-
-    /**
-     * Show the application dashboard.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
-    {
-
-        $title = "Dashboard";
-
-        $total_count = count(User::all());
-
-        if (strlen($total_count) == 1) {
-    $total_count_new =  '000'.$total_count;
-  }elseif (strlen($total_count) == 2) {
-    $total_count_new =  '00'.$total_count;
-  }elseif (strlen($total_count) == 3) {
-    $total_count_new =  '0'.$total_count;
-  }else{
-    $total_count_new =  $total_count;
+  /**
+   * Create a new controller instance.
+   *
+   * @return void
+   */
+  public function __construct()
+  {
+    $this->middleware('auth');
   }
 
-    $referral = 'SR'.''.auth()->user()->id.''.$total_count_new;
+  /**
+   * Show the application dashboard.
+   *
+   * @return \Illuminate\Http\Response
+   */
+  public function index()
+  {
 
-        if (auth()->user()->referral_link == '') {
-              $user = User::find(auth()->user()->id);
-            $user->referral_link = $referral;
-            $user->wallet = 0;
-            $user->icon = 'noimage.jpg';
-            $user->save();
-        }else{
+    $title = "Dashboard";
 
-        }
+    $total_count = count(User::all());
 
+    if (strlen($total_count) == 1) {
+      $total_count_new =  '000' . $total_count;
+    } elseif (strlen($total_count) == 2) {
+      $total_count_new =  '00' . $total_count;
+    } elseif (strlen($total_count) == 3) {
+      $total_count_new =  '0' . $total_count;
+    } else {
+      $total_count_new =  $total_count;
+    }
 
-        if (auth()->user()->account_status == 'inactive' AND auth()->user()->sent_number == 0) {
+    $referral = 'SR' . '' . auth()->user()->id . '' . $total_count_new;
 
-        Mail::to(auth()->user()->email, auth()->user()->email)->send(new UserWelcomeMail(auth()->user()->email,auth()->user()->id,auth()->user()->verification_code,'reg_page', 'first'));
-
-            $user = User::find(auth()->user()->id);
-            $user->sent_number = 1;
-            $user->save();
-
-        }else if (auth()->user()->account_status == 'inactive' AND auth()->user()->sent_number > 0) {
-
-
-Mail::to(auth()->user()->email, auth()->user()->email)->send(new UserWelcomeMail(auth()->user()->email,auth()->user()->id,auth()->user()->verification_code,'reg_page', 'more'));            
-            
-        }else{
-
+    if (auth()->user()->referral_link == '') {
+      $user = User::find(auth()->user()->id);
+      $user->referral_link = $referral;
+      $user->wallet = 0;
+      $user->icon = 'noimage.jpg';
+      $user->save();
+    } else {
+    }
 
 
-        }
+    if (auth()->user()->account_status == 'inactive' and auth()->user()->sent_number == 0) {
 
-          $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+      Mail::to(auth()->user()->email, auth()->user()->email)->send(new UserWelcomeMail(auth()->user()->email, auth()->user()->id, auth()->user()->verification_code, 'reg_page', 'first'));
+
+      $user = User::find(auth()->user()->id);
+      $user->sent_number = 1;
+      $user->save();
+    } else if (auth()->user()->account_status == 'inactive' and auth()->user()->sent_number > 0) {
+
+
+      Mail::to(auth()->user()->email, auth()->user()->email)->send(new UserWelcomeMail(auth()->user()->email, auth()->user()->id, auth()->user()->verification_code, 'reg_page', 'more'));
+    } else {
+    }
+
+    $systems = PaymentSystem::where('abbr', auth()->user()->country_name)->get();
 
     foreach ($systems as $sys) {
-        
-        $symbol = $sys->payment_symbol;
-        $code = $sys->payment_code;
-        $rate = $sys->rate;
 
+      $symbol = $sys->payment_symbol;
+      $code = $sys->payment_code;
+      $rate = $sys->rate;
     }
 
     //Mail::to(auth()->user()->email, auth()->user()->name)->send(new PlacementMail('Saheed', 'user'));
 
 
-        $referred = User::where('referred_by', auth()->user()->id)->count();
-        $orders = Orders::where('order_user_id', auth()->user()->id)->count();
-        $coupon = Coupon::where('user_id', auth()->user()->id)->count();
-        $av_coup = Coupon::where('user_id',auth()->user()->id)->where('usage','active')->count();
-        $ads = Ads::all();
-        $ads_one = Ads::orderBy('ads_id', 'ASC')->take(1)->get();
+    $referred = User::where('referred_by', auth()->user()->id)->count();
+    $orders = Orders::where('order_user_id', auth()->user()->id)->count();
+    $coupon = Coupon::where('user_id', auth()->user()->id)->count();
+    $av_coup = Coupon::where('user_id', auth()->user()->id)->where('usage', 'active')->count();
+    $ads = Ads::all();
+    $ads_one = Ads::orderBy('ads_id', 'ASC')->take(1)->get();
 
-        return view('pages.index')->with(['title' => $title, 'referred' => $referred, 'coupon' => $coupon, 'orders' => $orders,'symbol'=> $symbol,'code'=>$code,'rate'=>$rate,'av_coup'=>$av_coup,'ads'=>$ads,'ads_one'=>$ads_one]);
-    }
-
-
-
-
-    public function passwordreset(){
-
-        $title = "Password Reset";
-
-        return view('pages.passwordreset')->with('title', $title);
-    }
+    return view('pages.index')->with(['title' => $title, 'referred' => $referred, 'coupon' => $coupon, 'orders' => $orders, 'symbol' => $symbol, 'code' => $code, 'rate' => $rate, 'av_coup' => $av_coup, 'ads' => $ads, 'ads_one' => $ads_one]);
+  }
 
 
 
 
+  public function passwordreset()
+  {
 
-    public function resetpassword(Request $request){
+    $title = "Password Reset";
 
-        if ($request->ajax()) {
-            
+    return view('pages.passwordreset')->with('title', $title);
+  }
 
 
 
-if (Auth::validate(['email' => auth()->user()->email, 'password' => $request->old_password]))
 
-{
+
+  public function resetpassword(Request $request)
+  {
+
+    if ($request->ajax()) {
+
+
+
+
+      if (Auth::validate(['email' => auth()->user()->email, 'password' => $request->old_password])) {
 
         $update = User::find(auth()->user()->id);
         $update->password = bcrypt($request->password);
         $save = $update->save();
 
         if ($save) {
-         return response()->json('success');
-        }else{
-            return response()->json('Opps, please try again later.');
-
+          return response()->json('success');
+        } else {
+          return response()->json('Opps, please try again later.');
         }
+      } else {
 
-     
-          
-
-                    }else{
-    
-    return response()->json('Incorrect Old Password');
-
-                    }
-
-
-
-
-
-
-        }
-
+        return response()->json('Incorrect Old Password');
+      }
     }
+  }
 
 
 
-    public function verify($code,$id){
+  public function verify($code, $id)
+  {
 
 
     $user = User::find(auth()->user()->id);
@@ -184,201 +165,218 @@ if (Auth::validate(['email' => auth()->user()->email, 'password' => $request->ol
     $user->save();
 
     return redirect('/user/dashboard')->with('success', 'Congratulation, Your account has been verified.');
-
-
-}
+  }
 
 
 
 
 
 
-    public function profilesettings(){
+  public function profilesettings()
+  {
 
-        $title = "Profile Settings";
+    $title = "Profile Settings";
 
-        return view('pages.profilesettings')->with('title', $title);
+    return view('pages.profilesettings')->with('title', $title);
+  }
 
+
+
+
+  public function updateprofile(Request $request)
+  {
+
+    if ($request->ajax()) {
+
+
+      $user = User::find(auth()->user()->id);
+      $user->name = $request->name;
+
+      if ($request->email != $user->email) {
+
+        $user->email = $request->email;
+        $user->account_status = 'inactive';
+      } else if ($request->name == '') {
+        return response()->json('Name field is required!');
+      } else if ($request->email == '') {
+        return response()->json('Email field is required!');
+      } else if ($request->phone_no == '') {
+        return response()->json('Phone Number field is required!');
+      } else if ($request->country_name == '') {
+        return response()->json('Country field is required!');
+      } else if (strpos($request->name, '.') !== false) {
+        return response()->json('You cannot use the sign .');
+      } else if (strpos($request->name, 'http') !== false) {
+        return response()->json('You cannot use http in your name');
+      } else if (strpos($request->name, 'https') !== false) {
+        return response()->json('You cannot use https in your name');
+      } else if (strpos($request->name, '@') !== false) {
+        return response()->json('You cannot use @ in your name');
+      } else if (strpos($request->name, '.ru') !== false) {
+        return response()->json('You cannot use .ru in your name');
+      } else if (strpos($request->email, '.ru') !== false) {
+        return response()->json('You cannot use .ru in your email');
+      } else if (strpos($request->email, 'http') !== false) {
+        return response()->json('You cannot use http in your email');
+      } else if (strpos($request->phone_no, 'http') !== false) {
+        return response()->json('You cannot use http in your phone');
+      } else if (strpos($request->phone_no, '.') !== false) {
+        return response()->json('You cannot use . in your phone');
+      } else if (strpos($request->country_name, '.') !== false) {
+        return response()->json('You cannot use . in your country');
+      } else if (strpos($request->country_name, 'http') !== false) {
+        return response()->json('You cannot use http in your country');
+      } else if ($request->phone_no != true) {
+        return response()->json('Phone number must be integer !');
+      } else {
+      }
+
+      $user->phone_no = $request->phone_no;
+      $user->country_name = $request->country_name;
+      $save =  $user->save();
+
+
+      if ($save) {
+
+        return response()->json('success');
+      } else {
+
+        return response()->json('Error, Please Try Again.');
+      }
     }
-
-
-
-
-    public function updateprofile(Request $request){
-
-        if ($request->ajax()) {
-            
-
-                $user = User::find(auth()->user()->id);
-                $user->name = $request->name; 
-
-                if ($request->email != $user->email) {
-
-                       $user->email = $request->email;
-                $user->account_status = 'inactive';
-                
-                   }else{
-
-
-                   }   
-                
-                $user->phone_no = $request->phone_no;
-                $user->country_name = $request->country_name;
-                $save =  $user->save();
-
-
-               if ($save) {
-
-                return response()->json('success');
-                
-               }else{
-
-                return response()->json('Error, Please Try Again.');
-
-               }
-
-
-
-
-        }
-    }
+  }
 
 
 
 
 
-public function profile(){
+  public function profile()
+  {
 
-  $title = "Profile";
+    $title = "Profile";
 
 
-      $systems = PaymentSystem::where('abbr',auth()->user()->country_name)->get();
+    $systems = PaymentSystem::where('abbr', auth()->user()->country_name)->get();
 
     foreach ($systems as $sys) {
-        
-        $symbol = $sys->payment_symbol;
-        $code = $sys->payment_code;
-        $rate = $sys->rate;
 
+      $symbol = $sys->payment_symbol;
+      $code = $sys->payment_code;
+      $rate = $sys->rate;
     }
 
 
- $coupon = Coupon::join('orders', 'coupon.code', '=', 'orders.coupon')->where('user_id',auth()->user()->id)->select('*', 'orders.created_at As time_created')->get();
+    $coupon = Coupon::join('orders', 'coupon.code', '=', 'orders.coupon')->where('user_id', auth()->user()->id)->select('*', 'orders.created_at As time_created')->get();
 
-  $referral = ReferralBonus::join('users', 'users.id', '=', 'referral_bonus.referral')->where('referral_bonus.referred_by',auth()->user()->id)->select('*', 'referral_bonus.created_at As time_created')->get();
+    $referral = ReferralBonus::join('users', 'users.id', '=', 'referral_bonus.referral')->where('referral_bonus.referred_by', auth()->user()->id)->select('*', 'referral_bonus.created_at As time_created')->get();
 
-  $icons = Icons::where('icon_name','!=',auth()->user()->icon)->get();
+    $icons = Icons::where('icon_name', '!=', auth()->user()->icon)->get();
 
-  return view('pages.profile')->with('title', $title)->with('coupon',$coupon)->with('referral',$referral)->with('icons',$icons)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
-
-}
-
+    return view('pages.profile')->with('title', $title)->with('coupon', $coupon)->with('referral', $referral)->with('icons', $icons)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
+  }
 
 
 
 
 
-public function changeavatar(Request $request){
+
+  public function changeavatar(Request $request)
+  {
 
 
-        if ($request->ajax()) {
+    if ($request->ajax()) {
 
 
-            $update = User::find(auth()->user()->id);
-            
-              $update->icon = $request->icon;
-            $save = $update->save();
+      $update = User::find(auth()->user()->id);
 
-            if ($save) {
+      $update->icon = $request->icon;
+      $save = $update->save();
 
-            return response()->json('success');
+      if ($save) {
 
-            }else{
+        return response()->json('success');
+      } else {
 
-                return response()->json('Error, Try Later');
-
-            }
-        
-            
-
-        }
+        return response()->json('Error, Try Later');
+      }
     }
+  }
 
 
 
 
 
-public function mybrintvideos(){
+  public function mybrintvideos()
+  {
 
-  $title = "My Brint Video";
+    $title = "My Brint Video";
 
-  // $videos = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->orderBy('brint_videos.video_name','ASC')->get();
-
-     
-
-     $count_videos = BrintVideo::count();
-
-      $alt_group = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->orderBy('brint_videos.video_name','ASC')->groupBy('package_id')->select('package_id','p_name','p_icon',DB::raw('count(brint_video_id) As total_count'))->get();
-
-       $reg_group = Orders::where('order_user_id',auth()->user()->id)->join('brint_reg','b_order_id','order_unique_id')->join('calender','calender_id','b_calender_id')->join('brint_videos','b_v_calender_id','calender_id')->join('packages', 'package_id','=','c_p_id')->join('category', 'category_id','=','p_cat_id')->orderBy('brint_reg_id','ASC')->groupBy('package_id')->select('package_id','p_name','p_icon',DB::raw('count(brint_video_id) As total_count'))->get();
-
-   return view('pages.mybrintvideos')->with(['title'=>$title,'count_videos'=>$count_videos,'alt_group'=>$alt_group,'reg_group'=>$reg_group]);
-}
+    // $videos = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->orderBy('brint_videos.video_name','ASC')->get();
 
 
 
-public function BrintbrintVideos($id){
+    $count_videos = BrintVideo::count();
 
-$title = "My Brint Video";
+    $alt_group = BrintVideo::join('alt_video_access', 'brint_video_id', '=', 'b_a_a_b_v_id')->join('packages', 'package_id', '=', 'b_a_a_p_id')->join('category', 'category_id', '=', 'p_cat_id')->where('b_a_a_user_id', auth()->user()->id)->orderBy('brint_videos.video_name', 'ASC')->groupBy('package_id')->select('package_id', 'p_name', 'p_icon', DB::raw('count(brint_video_id) As total_count'))->get();
 
-$count_videos = BrintVideo::count();
+    $reg_group = Orders::where('order_user_id', auth()->user()->id)->join('brint_reg', 'b_order_id', 'order_unique_id')->join('calender', 'calender_id', 'b_calender_id')->join('brint_videos', 'b_v_calender_id', 'calender_id')->join('packages', 'package_id', '=', 'c_p_id')->join('category', 'category_id', '=', 'p_cat_id')->orderBy('brint_reg_id', 'ASC')->groupBy('package_id')->select('package_id', 'p_name', 'p_icon', DB::raw('count(brint_video_id) As total_count'))->get();
 
-$regs = Orders::where('order_user_id',auth()->user()->id)->join('brint_reg','b_order_id','order_unique_id')->join('calender','calender_id','b_calender_id')->join('brint_videos','b_v_calender_id','calender_id')->join('packages', 'package_id','=','c_p_id')->join('category', 'category_id','=','p_cat_id')->orderBy('brint_videos.by_text','ASC')->groupBy('brint_video_id')->where('package_id',$id)->get();
-
-return view('pages.BrintbrintVideos')->with(['regs'=>$regs,'title'=>$title,'count_videos'=>$count_videos]);
-}
-
-
-public function AltbrintVideos($id){
-
-$title = "My Brint Video";
-
-$count_videos = BrintVideo::count();
-
-$videos = BrintVideo::join('alt_video_access', 'brint_video_id','=','b_a_a_b_v_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->orderBy('brint_videos.by_text','ASC')->where('package_id',$id)->get();
-
-return view('pages.AltbrintVideos')->with(['videos'=>$videos,'title'=>$title,'count_videos'=>$count_videos]);
-}
+    return view('pages.mybrintvideos')->with(['title' => $title, 'count_videos' => $count_videos, 'alt_group' => $alt_group, 'reg_group' => $reg_group]);
+  }
 
 
 
+  public function BrintbrintVideos($id)
+  {
+
+    $title = "My Brint Video";
+
+    $count_videos = BrintVideo::count();
+
+    $regs = Orders::where('order_user_id', auth()->user()->id)->join('brint_reg', 'b_order_id', 'order_unique_id')->join('calender', 'calender_id', 'b_calender_id')->join('brint_videos', 'b_v_calender_id', 'calender_id')->join('packages', 'package_id', '=', 'c_p_id')->join('category', 'category_id', '=', 'p_cat_id')->orderBy('brint_videos.by_text', 'ASC')->groupBy('brint_video_id')->where('package_id', $id)->get();
+
+    return view('pages.BrintbrintVideos')->with(['regs' => $regs, 'title' => $title, 'count_videos' => $count_videos]);
+  }
 
 
-public function watch($name, $video_id){
+  public function AltbrintVideos($id)
+  {
 
-  $title = $name;
+    $title = "My Brint Video";
 
-  $view = new VideoView;
-  $view->user_id = auth()->user()->id;
-  $view->video_id = $video_id;
-  $view->save();
+    $count_videos = BrintVideo::count();
 
-     $videos = BrintVideo::join('alt_video_access', 'b_v_p_id','=','b_a_a_p_id')->join('packages', 'package_id','=','b_a_a_p_id')->join('category', 'category_id','=','p_cat_id')->where('b_a_a_user_id',auth()->user()->id)->groupBy('brint_video_id')->where('brint_video_id',$video_id)->get();
-        return view('pages.watch')->with(['videos'=>$videos,'title'=>$title,'name'=>$name]);
-}
+    $videos = BrintVideo::join('alt_video_access', 'brint_video_id', '=', 'b_a_a_b_v_id')->join('packages', 'package_id', '=', 'b_a_a_p_id')->join('category', 'category_id', '=', 'p_cat_id')->where('b_a_a_user_id', auth()->user()->id)->groupBy('brint_video_id')->orderBy('brint_videos.by_text', 'ASC')->where('package_id', $id)->get();
 
-
-
-public function mycoupons(){
-
-  $title = "My Coupons";
-   $coupons = Coupon::where('user_id',auth()->user()->id)->where('usage','active')->get();
-
-   return view('pages.mycoupons')->with(['coupons'=>$coupons,'title'=>$title]);
-}
+    return view('pages.AltbrintVideos')->with(['videos' => $videos, 'title' => $title, 'count_videos' => $count_videos]);
+  }
 
 
 
 
 
+  public function watch($name, $video_id)
+  {
+
+    $title = $name;
+
+    $view = new VideoView;
+    $view->user_id = auth()->user()->id;
+    $view->video_id = $video_id;
+    $view->save();
+
+    $videos = BrintVideo::join('alt_video_access', 'b_v_p_id', '=', 'b_a_a_p_id')->join('packages', 'package_id', '=', 'b_a_a_p_id')->join('category', 'category_id', '=', 'p_cat_id')->where('b_a_a_user_id', auth()->user()->id)->groupBy('brint_video_id')->where('brint_video_id', $video_id)->get();
+    return view('pages.watch')->with(['videos' => $videos, 'title' => $title, 'name' => $name]);
+  }
+
+
+
+  public function mycoupons()
+  {
+
+    $title = "My Coupons";
+    $coupons = Coupon::where('user_id', auth()->user()->id)->where('usage', 'active')->get();
+
+    return view('pages.mycoupons')->with(['coupons' => $coupons, 'title' => $title]);
+  }
 }

@@ -96,10 +96,11 @@ class MainController extends Controller
       }
     }
 
+    $countries = PaymentSystem::orderBy('country_name', 'ASC')->get();
+    $page = 'home';
 
 
-
-    return view('MainPages.index')->with('title')->with('testimonys', $testimonys)->with('category', $category)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
+    return view('MainPages.index')->with('title')->with('testimonys', $testimonys)->with('category', $category)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol)->with('countries', $countries)->with('page', $page);
   }
 
 
@@ -309,12 +310,53 @@ class MainController extends Controller
       $check_email = count(User::where('email', $request->register_email)->get());
       $check_phone = count(User::where('phone_no', $request->register_phone_no)->get());
 
-      if ($check_email > 0) {
-
-        return response('Email Address: has been taken.');
+      // return response($request->register_password_again);
+      if ($request->register_name == '') {
+        return response()->json('Name field is required!');
+      } else if ($request->register_email == '') {
+        return response()->json('Email field is required!');
+      } else if ($request->register_phone_no == '') {
+        return response()->json('Phone Number field is required!');
+      } else if ($request->register_country_name == '') {
+        return response()->json('Country field is required!');
+      } else if ($request->register_password == '') {
+        return response()->json('Password field is required!');
+      } else if ($request->register_password_again == '') {
+        return response()->json('Password Again field is required!');
+      } else if ($request->register_password != $request->register_password_again) {
+        return response()->json('Password do not match !');
+      } else if ($check_email > 0) {
+        return response()->json('Email has been taken !');
       } else if ($check_phone > 0) {
-
-        return response('Phone Number: has been taken.');
+        return response()->json('Phone Number has been taken !');
+      } else if (strpos($request->register_name, '.') !== false) {
+        return response()->json('You cannot use the sign .');
+      } else if (strpos($request->register_name, 'http') !== false) {
+        return response()->json('You cannot use http in your name');
+      } else if (strpos($request->register_name, 'https') !== false) {
+        return response()->json('You cannot use https in your name');
+      } else if (strpos($request->register_name, '@') !== false) {
+        return response()->json('You cannot use @ in your name');
+      } else if (strpos($request->name, '.ru') !== false) {
+        return response()->json('You cannot use .ru in your name');
+      } else if (strpos($request->register_email, '.ru') !== false) {
+        return response()->json('You cannot use .ru in your email');
+      } else if (strpos($request->register_email, 'http') !== false) {
+        return response()->json('You cannot use http in your email');
+      } else if (strpos($request->register_phone_no, 'http') !== false) {
+        return response()->json('You cannot use http in your phone');
+      } else if (strpos($request->register_phone_no, '.') !== false) {
+        return response()->json('You cannot use . in your phone');
+      } else if (strpos($request->register_country_name, '.') !== false) {
+        return response()->json('You cannot use . in your country');
+      } else if (strpos($request->register_country_name, 'http') !== false) {
+        return response()->json('You cannot use http in your country');
+      } else if (strpos($request->referred_by, '.') !== false) {
+        return response()->json('You cannot use . in your referred_by');
+      } else if (strpos($request->referred_by, 'http') !== false) {
+        return response()->json('You cannot use http in your referred_by');
+      } else if ($request->register_phone_no != true) {
+        return response()->json('Phone number must be integer !');
       } else {
 
         $new = new User;
@@ -480,6 +522,7 @@ class MainController extends Controller
   {
 
     $title = "Packages";
+    $page = "packages";
 
     $code = '';
     $rate = '';
@@ -547,8 +590,10 @@ class MainController extends Controller
     //   return $ip;
     // }
 
+
+    $countries = PaymentSystem::orderBy('country_name', 'ASC')->get();
     $category = Category::where('status', 'active')->get();
-    return view('MainPages.packages')->with(['title' => $title, 'category' => $category, 'code' => $code, 'rate' => $rate, 'symbol' => $symbol]);
+    return view('MainPages.packages')->with(['title' => $title, 'category' => $category, 'code' => $code, 'rate' => $rate, 'symbol' => $symbol, 'page' => $page, 'countries' => $countries]);
   }
 
 
@@ -647,6 +692,7 @@ class MainController extends Controller
   {
 
     $title = $name;
+    $page = "packages";
 
     $code = '';
     $rate = '';
@@ -730,8 +776,8 @@ class MainController extends Controller
 
       $query->where('time_status', 'active');
     }])->get();
-
-    return view('MainPages.package')->with(['title' => $title, 'overview' => $overview, 'package' => $package, 'code' => $code, 'rate' => $rate, 'symbol' => $symbol, 'calenders' => $calenders]);
+    $countries = PaymentSystem::orderBy('country_name', 'ASC')->get();
+    return view('MainPages.package')->with(['title' => $title, 'overview' => $overview, 'package' => $package, 'code' => $code, 'rate' => $rate, 'symbol' => $symbol, 'calenders' => $calenders, 'page' => $page, 'countries' => $countries]);
   }
 
 
@@ -811,7 +857,7 @@ class MainController extends Controller
 
       if (auth()->check()) {
         $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
-        if ($xml->geoplugin_countryCode != auth()->user()->country_name) {
+        if ($xml->geoplugin_countryCode != auth()->user()->country_name and $xml->geoplugin_countryCode != '') {
           User::where('id', auth()->user()->id)->update(['country_name' => $xml->geoplugin_countryCode]);
         } else {
           //
@@ -821,4 +867,267 @@ class MainController extends Controller
       }
     }
   }
+
+
+  public function contactus()
+  {
+
+    $title = 'Contact Us';
+    $page = 'contact';
+
+    return view('MainPages.contactus')->with(['title' => $title, 'page' => $page]);
+  }
+
+
+  public function aboutus()
+  {
+
+    $title = 'About Us';
+    $page = 'about';
+
+    return view('MainPages.aboutus')->with(['title' => $title, 'page' => $page]);
+  }
+
+
+
+  public function Career()
+  {
+
+    $title = 'Career Consulting';
+    $page = 'services';
+
+    return view('MainPages.Career')->with(['title' => $title, 'page' => $page]);
+  }
+
+
+
+
+  public function Interview()
+  {
+
+    $title = 'Interview Preparation';
+    $page = 'services';
+
+    return view('MainPages.Interview')->with(['title' => $title, 'page' => $page]);
+  }
+
+
+
+  public function Tech()
+  {
+
+    $title = 'Break into Tech';
+    $page = 'services';
+
+    return view('MainPages.Tech')->with(['title' => $title, 'page' => $page]);
+  }
+
+
+
+
+
+  public function search($name)
+  {
+
+    $title = "Search";
+    $page = "search";
+
+    $code = '';
+    $rate = '';
+    $symbol = '';
+    if (auth()->check()) {
+
+      $systems = PaymentSystem::where('abbr', auth()->user()->country_name)->get();
+
+      foreach ($systems as $sys) {
+
+        $symbol = $sys->payment_symbol;
+        $code = $sys->payment_code;
+        $rate = $sys->rate;
+      }
+    } else {
+
+      $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
+      $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+
+      if (count($systems) > 0) {
+
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+        }
+      } else if ($xml->geoplugin_continentName == 'Africa') {
+
+        $systems = PaymentSystem::where('abbr', 'US')->get();
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+        }
+      } else {
+
+        $systems = PaymentSystem::where('abbr', 'GB')->get();
+        foreach ($systems as $sys) {
+
+          $symbol = $sys->payment_symbol;
+          $code = $sys->payment_code;
+          $rate = $sys->rate;
+        }
+      }
+    }
+
+
+
+    // function getRealIpAddr()
+    // {
+    //   if (!empty($_SERVER['HTTP_CLIENT_IP']))   //check ip from share internet
+    //   {
+    //     $ip=$_SERVER['HTTP_CLIENT_IP'];
+    //   }
+    //   elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']))   //to check ip is pass from proxy
+    //   {
+    //     $ip=$_SERVER['HTTP_X_FORWARDED_FOR'];
+    //   }
+    //   else
+    //   {
+    //     $ip=$_SERVER['REMOTE_ADDR'];
+    //   }
+    //   return $ip;
+    // }
+
+
+    $countries = PaymentSystem::orderBy('country_name', 'ASC')->get();
+    $category = Category::where('status', 'active')->get();
+    return view('MainPages.search')->with(['title' => $title, 'category' => $category, 'code' => $code, 'rate' => $rate, 'symbol' => $symbol, 'page' => $page, 'countries' => $countries, 'name' => $name]);
+  }
+
+
+
+
+
+  public function signup(Request $request)
+  {
+
+    if ($request->ajax()) {
+
+      // $res = 'g-recaptcha-response';
+      // else if ($request->res != '') {
+      //   return response()->json('RECAPTCHA field is required!');
+      // }
+
+      $check_email = User::where('email', $request->email)->count();
+      $check_phone = User::where('phone_no', $request->phone_no)->count();
+
+      //return response()->json($request->res);
+
+      if ($request->name == '') {
+        return response()->json('Name field is required!');
+      } else if ($request->email == '') {
+        return response()->json('Email field is required!');
+      } else if ($request->phone_no == '') {
+        return response()->json('Phone Number field is required!');
+      } else if ($request->country_name == '') {
+        return response()->json('Country field is required!');
+      } else if ($request->password == '') {
+        return response()->json('Password field is required!');
+      } else if ($request->password_confirmation == '') {
+        return response()->json('Password Again field is required!');
+      } else if ($request->password != $request->password_confirmation) {
+        return response()->json('Password do not match !');
+      } else if ($check_email > 0) {
+        return response()->json('Email has been taken !');
+      } else if ($check_phone > 0) {
+        return response()->json('Phone Number has been taken !');
+      } else if (strpos($request->name, '.') !== false) {
+        return response()->json('You cannot use the sign .');
+      } else if (strpos($request->name, 'http') !== false) {
+        return response()->json('You cannot use http in your name');
+      } else if (strpos($request->name, 'https') !== false) {
+        return response()->json('You cannot use https in your name');
+      } else if (strpos($request->name, '@') !== false) {
+        return response()->json('You cannot use @ in your name');
+      } else if (strpos($request->name, '.ru') !== false) {
+        return response()->json('You cannot use .ru in your name');
+      } else if (strpos($request->email, '.ru') !== false) {
+        return response()->json('You cannot use .ru in your email');
+      } else if (strpos($request->email, 'http') !== false) {
+        return response()->json('You cannot use http in your email');
+      } else if (strpos($request->phone_no, 'http') !== false) {
+        return response()->json('You cannot use http in your phone');
+      } else if (strpos($request->phone_no, '.') !== false) {
+        return response()->json('You cannot use . in your phone');
+      } else if (strpos($request->country_name, '.') !== false) {
+        return response()->json('You cannot use . in your country');
+      } else if (strpos($request->country_name, 'http') !== false) {
+        return response()->json('You cannot use http in your country');
+      } else if (strpos($request->referred_by, '.') !== false) {
+        return response()->json('You cannot use . in your referred_by');
+      } else if (strpos($request->referred_by, 'http') !== false) {
+        return response()->json('You cannot use http in your referred_by');
+      } else if ($request->phone_no != true) {
+        return response()->json('Phone number must be integer !');
+      } else {
+
+
+
+        $new = new User;
+        $new->name = $request->name;
+        $new->email = $request->email;
+        $new->icon = 'noimage.jpg';
+        $new->phone_no = $request->phone_no;
+        $new->country_name = $request->country_name;
+        $new->password = bcrypt($request->password);
+        $new->account_status = 'inactive';
+        $new->wallet = 0;
+        $new->referral_link = '';
+        if ($request->referred_by == '') {
+          $new->referred_by = '';
+        } else {
+
+          $new->referred_by = $request->referred_by;
+        }
+
+        $new->verification_code = md5($request->register_email);
+        $new->sent_number = 0;
+        $save = $new->save();
+
+        if ($save) {
+
+          if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
+            // Authentication passed...
+            //return redirect()->intended('dashboard');
+
+            return response()->json(1);
+          } else {
+
+            return response()->json('Error, Try again later');
+          }
+        } else {
+
+
+          return response()->json('Error, Try again later');
+        }
+
+
+        ////
+      }
+
+
+
+      /////
+    }
+  }
+
+
+
+
+
+
+
+
+
+  ///////////End
 }

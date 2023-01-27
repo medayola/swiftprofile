@@ -30,16 +30,27 @@ Route::get('/test', function () {
     //     echo 'due';
     // }
 
-    echo 450 - 360;
+    //echo 450 - 360;
+
+
+    $word = ".";
+    $mystring = "The quick brown fox jumps over the lazy dog..";
+
+    // Test if string contains the word 
+    if (strpos($mystring, $word) !== false) {
+        echo "Word Found!";
+    } else {
+        echo "Word Not Found!";
+    }
 });
 
 
 
 Route::get('/nepa', function () {
 
-    $nepa_amount = 96000;
+    $nepa_amount = 40960;
     $cleaner_amount = 10000;
-    $full_payment_people = 20;
+    $full_payment_people = 19;
     $half_payment_people = 5;
     $additional_people = 5;
 
@@ -87,16 +98,24 @@ function getRealIpAddr()
 
 
 
-
-
-
-
 Route::get('/', 'MainController@index')->name('main.home');
 Route::get('/home', 'MainController@index')->name('main.home');
 Route::get('/packages', 'MainController@packages')->name('main.packages');
 Route::get('/package/{name}', 'MainController@package')->name('main.package');
 Route::post('/fetchPackages_page', 'MainController@fetchPackages_page')->name('main.fetchPackages_page');
 Route::post('/contactuspost', 'MainController@contactuspost')->name('main.contactuspost');
+Route::get('/contactus', 'MainController@contactus')->name('main.contactus');
+Route::get('/aboutus', 'MainController@aboutus')->name('main.aboutus');
+Route::get('/search/{name}', 'MainController@search')->name('main.search');
+
+//Services
+Route::get('/Career Consulting', 'MainController@Career')->name('main.Career');
+Route::get('/Interview Preparation', 'MainController@Interview')->name('main.Interview');
+Route::get('/Break into Tech', 'MainController@Tech')->name('main.Tech');
+
+Route::post('/signup', 'MainController@signup')->name('main.signup');
+
+
 
 Route::get('/under', 'MainController@under')->name('main.under');
 Route::post('/fetchPackages', 'MainController@fetchPackages')->name('main.fetchPackages');

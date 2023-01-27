@@ -66,46 +66,46 @@ class RegisterController extends Controller
     protected function create(array $data)
     {
 
-    
-
-            if ($data['referred_by'] == '') {
 
 
-                return User::create([
-             'name' => $data['name'],
-            'email' => $data['email'],
-            'icon' => 'noimage.jpg',
-            'phone_no' => $data['phone_no'],
-            'country_name' => $data['country_name'],
-            'password' => bcrypt($data['password']),
-            'account_status'=> 'inactive',
-            'wallet'=> 0,
-            'referral_link'=> '',
-            'referred_by'=> '',
-            'verification_code' => md5($data['email']),
-            'sent_number' => 0,
-        ]);
-            }else{
+        //     if ($data['referred_by'] == '') {
+
+
+        //         return User::create([
+        //      'name' => $data['name'],
+        //     'email' => $data['email'],
+        //     'icon' => 'noimage.jpg',
+        //     'phone_no' => $data['phone_no'],
+        //     'country_name' => $data['country_name'],
+        //     'password' => bcrypt($data['password']),
+        //     'account_status'=> 'inactive',
+        //     'wallet'=> 0,
+        //     'referral_link'=> '',
+        //     'referred_by'=> '',
+        //     'verification_code' => md5($data['email']),
+        //     'sent_number' => 0,
+        // ]);
+        //     }else{
 
 
 
-                 return User::create([
-             'name' => $data['name'],
-            'email' => $data['email'],
-            'icon' => 'noimage.jpg',
-            'phone_no' => $data['phone_no'],
-            'country_name' => $data['country_name'],
-            'password' => bcrypt($data['password']),
-            'account_status'=> 'inactive',
-            'wallet'=> 0,
-            'referral_link'=> '',
-            'referred_by'=> $data['referred_by'],
-            'verification_code' => md5($data['email']),
-            'sent_number' => 0,
-        ]);
+        //          return User::create([
+        //      'name' => $data['name'],
+        //     'email' => $data['email'],
+        //     'icon' => 'noimage.jpg',
+        //     'phone_no' => $data['phone_no'],
+        //     'country_name' => $data['country_name'],
+        //     'password' => bcrypt($data['password']),
+        //     'account_status'=> 'inactive',
+        //     'wallet'=> 0,
+        //     'referral_link'=> '',
+        //     'referred_by'=> $data['referred_by'],
+        //     'verification_code' => md5($data['email']),
+        //     'sent_number' => 0,
+        // ]);
 
 
-            }
-       
+        //}
+
     }
 }
