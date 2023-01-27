@@ -172,7 +172,7 @@
 
                                         <div class="col-md-6">
                                             <div class="g-recaptcha"
-                                                data-sitekey="6Le0p1oeAAAAAGPNV77xWfSwywe42sRuJaas6kEv"></div>
+                                                data-sitekey="6LeqoVoeAAAAABjeBBhiuUwF6J7TgnxXOGV9XkHJ"></div>
                                         </div>
 
                                         <div class="row">
@@ -276,7 +276,7 @@
             var country_name = $('#country_name').val();
             var password = $('#password').val();
             var password_confirmation = $('#password_confirmation').val();
-            var s_key = '6Le0p1oeAAAAALS7C2GS9LVIMjK09Rr-GBDKI00W';
+            var s_key = '6LeqoVoeAAAAAM1ASY-3ieS7CnEP129LXL_FWfCW';
             var res = $('#g-recaptcha-response').val();
 
 
