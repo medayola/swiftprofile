@@ -79,15 +79,15 @@ class DashboardController extends Controller
 
     if (auth()->user()->account_status == 'inactive' and auth()->user()->sent_number == 0) {
 
-      // Mail::to(auth()->user()->email, auth()->user()->email)->send(new UserWelcomeMail(auth()->user()->email, auth()->user()->id, auth()->user()->verification_code, 'reg_page', 'first'));
+      Mail::to(auth()->user()->email, auth()->user()->email)->send(new UserWelcomeMail(auth()->user()->email, auth()->user()->id, auth()->user()->verification_code, 'reg_page', 'first'));
 
-      // $user = User::find(auth()->user()->id);
-      // $user->sent_number = 1;
-      // $user->save();
+      $user = User::find(auth()->user()->id);
+      $user->sent_number = 1;
+      $user->save();
     } else if (auth()->user()->account_status == 'inactive' and auth()->user()->sent_number > 0) {
 
 
-      // Mail::to(auth()->user()->email, auth()->user()->email)->send(new UserWelcomeMail(auth()->user()->email, auth()->user()->id, auth()->user()->verification_code, 'reg_page', 'more'));
+      Mail::to(auth()->user()->email, auth()->user()->email)->send(new UserWelcomeMail(auth()->user()->email, auth()->user()->id, auth()->user()->verification_code, 'reg_page', 'more'));
     } else {
     }
 
@@ -100,7 +100,6 @@ class DashboardController extends Controller
       $rate = $sys->rate;
     }
 
-    //Mail::to(auth()->user()->email, auth()->user()->name)->send(new PlacementMail('Saheed', 'user'));
 
 
     $referred = User::where('referred_by', auth()->user()->id)->count();
