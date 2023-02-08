@@ -1139,7 +1139,7 @@ class MainController extends Controller
         $token = str_random(64);
         DB::table('password_resets')->insert([
           'email' => $request->email,
-          'token' => $token,
+          'token' => bcrypt($token),
           'created_at' => Carbon::now()
         ]);
 
