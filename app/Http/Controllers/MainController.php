@@ -1136,9 +1136,10 @@ class MainController extends Controller
         return response()->json('User does not exist');
       } else {
         //Create Password Reset Token
+        $token = str_random(60);
         DB::table('password_resets')->insert([
           'email' => $request->email,
-          'token' => str_random(60),
+          'token' => bcrypt($token),
           'created_at' => Carbon::now()
         ]);
 
