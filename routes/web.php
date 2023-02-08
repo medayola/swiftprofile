@@ -133,6 +133,8 @@ Route::get('/trtg/event', 'MainController@trtgEvent')->name('main.trtg.event');
 Route::post('/trtg/eventForm', 'MainController@eventForm')->name('main.trtg.eventForm');
 Route::post('/locationChanger', 'MainController@locationChanger')->name('main.locationChanger');
 
+Route::post('/resetPassword', 'MainController@resetPassword')->name('main.resetPassword');
+
 
 
 

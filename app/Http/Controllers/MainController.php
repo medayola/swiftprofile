@@ -20,7 +20,8 @@ use App\Calender;
 use App\CalenderTime;
 use App\TrtgEvent;
 use App\Mail\TrgtEventMail;
-
+use App\Mail\resetPasswordMail;
+use Illuminate\Support\Carbon;
 
 class MainController extends Controller
 {
@@ -1123,6 +1124,35 @@ class MainController extends Controller
 
 
 
+
+
+  public function resetPassword(Request $request)
+  {
+    if ($request->ajax()) {
+      $user = DB::table('users')->where('email', '=', $request->email)
+        ->get();
+
+      if (count($user) < 1) {
+        return response()->json('User does not exist');
+      } else {
+        //Create Password Reset Token
+        DB::table('password_resets')->insert([
+          'email' => $request->email,
+          'token' => str_random(60),
+          'created_at' => Carbon::now()
+        ]);
+
+        //Get the token just created above
+        $tokenData = DB::table('password_resets')
+          ->where('email', $request->email)->first();
+        $user2 = DB::table('users')->where('email', '=', $request->email)
+          ->first();
+        Mail::to($request->email, $user2->name)->send(new resetPasswordMail($tokenData->token));
+
+        return response()->json(1);
+      }
+    }
+  }
 
 
 
