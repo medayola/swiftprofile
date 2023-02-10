@@ -22,6 +22,7 @@ use App\TrtgEvent;
 use App\Mail\TrgtEventMail;
 use App\Mail\resetPasswordMail;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 class MainController extends Controller
 {
@@ -1136,10 +1137,10 @@ class MainController extends Controller
         return response()->json('User does not exist');
       } else {
         //Create Password Reset Token
-        $token = str_random(64);
+        $token = Str::random(64);
         DB::table('password_resets')->insert([
           'email' => $request->email,
-          'token' => bcrypt($token),
+          'token' => Hash::make($token),
           'created_at' => Carbon::now()
         ]);
 
@@ -1148,7 +1149,7 @@ class MainController extends Controller
           ->where('email', $request->email)->first();
         $user2 = DB::table('users')->where('email', '=', $request->email)
           ->first();
-        Mail::to($request->email, $user2->name)->send(new resetPasswordMail($tokenData->token));
+        Mail::to($request->email, $user2->name)->send(new resetPasswordMail($token));
 
         return response()->json(1);
       }
@@ -1156,6 +1157,57 @@ class MainController extends Controller
   }
 
 
+  public function resetPasswordGet($token)
+  {
+
+    return view('auth.passwords.reset')->with(['token' => $token]);
+  }
+
+
+  public function passwordPost(Request $request)
+  {
+    if ($request->ajax()) {
+
+      $user = DB::table('users')->where('email', '=', $request->email)
+        ->get();
+
+      if (count($user) < 1) {
+        return response()->json('User does not exist');
+      } else {
+        $check_email = DB::table('password_resets')
+          ->where('email', $request->email)->orderBy('created_at', 'DESC')->take(1)->get();
+        if ($check_email->count() > 0) {
+          foreach ($check_email as $data) {
+
+            if (password_verify($request->token, $data->token)) {
+
+              //change password
+              User::where('email', $request->email)->update(['password' => bcrypt($request->password)]);
+              //delete
+              DB::table('password_resets')
+                ->where('email', $request->email)->delete();
+              //auth
+              if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
+                // Authentication passed...
+                //return redirect()->intended('dashboard');
+
+                return response()->json(1);
+              } else {
+
+                return response()->json('Error, Try again later');
+              }
+            } else {
+              return response()->json('Invalid or expired token');
+            }
+          }
+
+          return response()->json($check_email);
+        } else {
+          return response()->json('No request was made for this email address');
+        }
+      }
+    }
+  }
 
 
 

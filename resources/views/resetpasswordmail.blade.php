@@ -3,7 +3,7 @@
 
 You are receiving this email because we received a password reset request for your account.
 
-@component('mail::button', ['url' => 'https://swiftprofile.com/password/reset/'.$token])
+@component('mail::button', ['url' => 'https://swiftprofile.com/reset/password/'.$token])
 Reset Password
 @endcomponent
 
@@ -15,5 +15,5 @@ SwiftProfile
 <hr />
 
 If you’re having trouble clicking the "Reset Password" button, copy and paste the URL below into your web browser:
-https://swiftprofile.com/password/reset/{{$token}}
+https://swiftprofile.com/reset/password/{{$token}}
 @endcomponent
