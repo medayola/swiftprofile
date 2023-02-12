@@ -194,7 +194,10 @@ class CSVController extends Controller
 
 
 
-        $fileName = $pac->p_name . '.csv';
+        $fileName = str_replace(array(
+            '\'', '"',
+            ',', ';', '<', '>'
+        ), '', $pac->p_name) . '.csv';
 
         if ($cohort == 'e' and $payment == 'e' and $country != 'e') {
             $brints = Orders::join('order_details', 'order_details.detail_order_id', 'orders.order_unique_id')->join('packages', 'packages.package_id', 'detail_p_id')->where('package_id', $package_id)->join('users', 'detail_user_id', 'users.id')->join('payment_system', 'payment_system.abbr', '=', 'users.country_name')->select('packages.p_name', 'orders.payment_status', 'package_id', 'order_unique_id', 'p_cat_id', 'name', 'id', 'payment_system.country_name', 'email', 'total_amount', 'payment_symbol', 'amount_paid', 'coupon_amount', 'phone_no', 'order_payment_type')->where('detail_cat_id', 1)->with(['jobber', 'usercohort' => function ($query) use ($package_id) {
@@ -386,7 +389,10 @@ class CSVController extends Controller
 
 
 
-        $fileName = $pac->p_name . '.csv';
+        $fileName = str_replace(array(
+            '\'', '"',
+            ',', ';', '<', '>'
+        ), '', $pac->p_name) . '.csv';
 
         if ($payment == 'e' and $country != 'e') {
             $brints = Orders::join('order_details', 'order_details.detail_order_id', 'orders.order_unique_id')->join('packages', 'packages.package_id', 'detail_p_id')->where('package_id', $package_id)->join('users', 'detail_user_id', 'users.id')->join('payment_system', 'payment_system.abbr', '=', 'users.country_name')->select('packages.p_name', 'orders.payment_status', 'package_id', 'order_unique_id', 'p_cat_id', 'name', 'id', 'payment_system.country_name', 'email', 'total_amount', 'payment_symbol', 'amount_paid', 'coupon_amount')->where('detail_cat_id', 2)->where('users.country_name', $country)->get();
