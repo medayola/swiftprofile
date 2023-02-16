@@ -66,8 +66,11 @@ class MainController extends Controller
     } else {
 
 
-      $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
-      $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+      // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
+      // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+      $xml = " ";
+
+      $systems = PaymentSystem::where('abbr', 'US')->get();
 
       if (count($systems) > 0) {
 
@@ -461,8 +464,11 @@ class MainController extends Controller
       } else {
 
 
-        $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
-        $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+        // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
+        // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+
+        $xml = " ";
+        $systems = PaymentSystem::where('abbr', 'US')->get();
 
         if (count($systems) > 0) {
 
@@ -541,8 +547,11 @@ class MainController extends Controller
       }
     } else {
 
-      $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
-      $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+      // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
+      // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+
+      $xml = " ";
+      $systems = PaymentSystem::where('abbr', 'US')->get();
 
       if (count($systems) > 0) {
 
@@ -712,8 +721,12 @@ class MainController extends Controller
       }
     } else {
 
-      $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
-      $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+      // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
+      // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+
+      $xml = " ";
+      $systems = PaymentSystem::where('abbr', 'US')->get();
+
 
       if (count($systems) > 0) {
 
@@ -857,16 +870,16 @@ class MainController extends Controller
   {
     if ($request->ajax()) {
 
-      if (auth()->check()) {
-        $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
-        if ($xml->geoplugin_countryCode != auth()->user()->country_name and $xml->geoplugin_countryCode != '') {
-          User::where('id', auth()->user()->id)->update(['country_name' => $xml->geoplugin_countryCode]);
-        } else {
-          //
-        }
-      } else {
-        //
-      }
+      // if (auth()->check()) {
+      //   $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
+      //   if ($xml->geoplugin_countryCode != auth()->user()->country_name and $xml->geoplugin_countryCode != '') {
+      //     User::where('id', auth()->user()->id)->update(['country_name' => $xml->geoplugin_countryCode]);
+      //   } else {
+      //     //
+      //   }
+      // } else {
+      //   //
+      // }
     }
   }
 
@@ -949,8 +962,11 @@ class MainController extends Controller
       }
     } else {
 
-      $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
-      $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+      // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
+      // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
+
+      $xml = " ";
+      $systems = PaymentSystem::where('abbr', 'US')->get();
 
       if (count($systems) > 0) {
 
