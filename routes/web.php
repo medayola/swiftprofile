@@ -33,15 +33,21 @@ Route::get('/test', function () {
     //echo 450 - 360;
 
 
-    $word = ".";
-    $mystring = "The quick brown fox jumps over the lazy dog..";
+    // $word = ".";
+    // $mystring = "The quick brown fox jumps over the lazy dog..";
 
-    // Test if string contains the word 
-    if (strpos($mystring, $word) !== false) {
-        echo "Word Found!";
-    } else {
-        echo "Word Not Found!";
-    }
+    // // Test if string contains the word 
+    // if (strpos($mystring, $word) !== false) {
+    //     echo "Word Found!";
+    // } else {
+    //     echo "Word Not Found!";
+    // }
+
+
+    $ip = $_SERVER['REMOTE_ADDR'];
+    $details = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
+    print_r($details);
+    //echo $details->city; // -> "Mountain View"
 });
 
 
