@@ -43,11 +43,23 @@ Route::get('/test', function () {
     //     echo "Word Not Found!";
     // }
 
+    // $ip = getRealIpAddr();
+    // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
+    // return $xml->ip;
 
-    $ip = $_SERVER['REMOTE_ADDR'];
-    $details = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
-    print_r($details);
-    //echo $details->city; // -> "Mountain View"
+    // // $foo = 10;
+    // // $bar = (bool)$foo;
+    // // echo $bar;
+    // $myString = "Africa/Lagos";
+
+    // $strArray = explode('/', $myString);
+    // echo $strArray[0];
+
+
+    // $ip = getRealIpAddr();
+    // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
+    // $strArray = explode('/', $xml->timezone);
+    // $systems = PaymentSystem::where('abbr', $xml->country)->get();
 });
 
 
