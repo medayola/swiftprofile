@@ -1,215 +1,162 @@
-  <!-- Header -->
-  <header class="header-nav">
-      <nav class="navbar navbar-expand-lg">
-          <div class="container">
-              <!-- Brand -->
-              <a class="navbar-brand" href="#">
-                  <img src="{{asset('static/img/logo.png') }}" title="" alt="">
-              </a>
-              <!-- / -->
+<!-- Start Navbar Area -->
+<div class="navbar-area">
+    <div class="evolta-responsive-nav">
+        <div class="container">
+            <div class="evolta-responsive-menu">
+                <div class="logo">
+                    <a href="/">
+                        <img src="/main/assets/img/white-logo.png" alt="logo">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-              <!-- Mobile Toggle -->
-              <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar"
-                  aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
-                  <span></span>
-              </button>
-              <!-- / -->
+    <div class="evolta-nav">
+        <div class="container-fluid">
+            <nav class="navbar navbar-expand-md navbar-light">
+                <a class="navbar-brand" href="/">
+                    <img src="/main/assets/img/white-logo.png" alt="logo">
+                </a>
 
-              <!-- Top Menu -->
-              <div class="collapse navbar-collapse justify-content-end" id="navbar">
-                  <ul class="navbar-nav ml-auto align-items-lg-center">
-                      <li class="m-dropdown m-dropdown-multilevel">
-                          <a class="nav-link" href="#home" id="homePage">Home</a>
-                      </li>
-                      <li><a class="nav-link" href="#about" id="aboutPage">About Us</a></li>
-                      <li><a class="nav-link" href="#feature" id="featurePage">Services</a></li>
-                      <li><a class="nav-link" href="#packages" id="packagePage">Packages</a></li>
-                      <li><a class="nav-link" href="#contact" id="contactPage">Contact</a></li>
+                <div class="collapse navbar-collapse mean-menu" id="navbarSupportedContent">
+                    <ul class="navbar-nav">
 
-
+                        @if($page == 'home')
+                        <li class="nav-item"><a href="/" class="nav-link active">Home</a>
+                        </li>
+                        @else
+                        <li class="nav-item"><a href="/" class="nav-link">Home</a>
+                        </li>
+                        @endif
 
 
-                      @guest
-                      <li><a class="nav-link-btn btn-primary"
-                              style="color: #fff; border: 1px solid #3d59e8; background: #3d59e8;" href="/login">Log
-                              in</a></li>
-                      <li><a class="nav-link-btn btn-primary"
-                              style="color: #fff; border: 1px solid #3d59e8; background: #3d59e8;" href="/register">Sign
-                              up</a></li>
-                      @else
-                      <li><a class="nav-link" id="userDashboard" href="#">My Dashboard</a></li>
-                      <li><a class="nav-link-btn btn-primary"
-                              style="color: #fff; border: 1px solid #3d59e8; background: #3d59e8;"
-                              href="{{ route('logout') }}" onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();"><i
-                                  class="ti-sign-out"></i> Sign Out
-                              {{csrf_field()}}
-                              <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                  style="display: none;">
-                                  {{csrf_field()}}
-                              </form>
-                          </a></li>
-                      @endguest
-                      <!-- <li><a class="nav-link-btn" href="{{route('user.cart')}}" style="color: #fff; background: blue;"><span id="total_in_cart">0</span> <i class="fa fa-shopping-cart"></i> <span id="total_amount_in_cart">0.00</span></a></li> -->
-                  </ul>
-              </div>
-              <!-- / -->
+                        @if($page == 'about')
+                        <li class="nav-item"><a href="/aboutus" class="nav-link active">About Us</a>
 
-          </div><!-- Container -->
-      </nav> <!-- Navbar -->
-  </header>
-  <!-- Header End -->
-  <script type="text/javascript" src="{{ asset('js/app.js') }}"></script>
-  <script type="text/javascript">
+                        </li>
+
+                        @else
+                        <li class="nav-item"><a href="/aboutus" class="nav-link">About Us</a>
+
+                        </li>
+
+                        @endif
+
+                        @if($page == 'services')
+
+                        <li class="nav-item"><a href="javascript::void(0);" class="nav-link active">Services <i
+                                    class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item"><a href="/Career Consulting" class="nav-link">Career Consulting</a>
+                                </li>
+
+                                <li class="nav-item"><a href="/Interview Preparation" class="nav-link">Interview
+                                        Preparation</a>
+                                </li>
+
+                                <li class="nav-item"><a href="/Break into Tech" class="nav-link">Break into Tech</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        @else
+                        <li class="nav-item"><a href="javascript::void(0);" class="nav-link">Services <i
+                                    class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item"><a href="/Career Consulting" class="nav-link">Career Consulting</a>
+                                </li>
+
+                                <li class="nav-item"><a href="/Interview Preparation" class="nav-link">Interview
+                                        Preparation</a>
+                                </li>
+
+                                <li class="nav-item"><a href="/Break into Tech" class="nav-link">Break into Tech</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        @endif
+
+                        @if($page == 'packages')
+                        <li class="nav-item"><a href="/packages" class="nav-link active">Packages</a>
+
+                        </li>
+
+                        @else
+                        <li class="nav-item"><a href="/packages" class="nav-link">Packages</a>
+
+                        </li>
+
+                        @endif
+
+
+
+                        <li class="nav-item"><a href="/job-search" class="nav-link">Job Search</a></li>
+
+                        @if($page == 'contact')
+                        <li class="nav-item"><a href="/contactus" class="nav-link active">Contact</a></li>
+                        @else
+                        <li class="nav-item"><a href="/contactus" class="nav-link">Contact</a></li>
+                        @endif
+
+                        @guest
+                        <li class="nav-item"><a href="/login" class="nav-link">Sign In</a></li>
+                        @else
+                        <li class="nav-item"><a href="/user/dashboard" class="nav-link">Dashboard</a></li>
+                        @endguest
+
+
+
+
+                    </ul>
+
+                    <div class="others-options">
+                        <a href="/user/cart" class="cart-btn"><i class="flaticon-shopping-basket"></i></a>
+
+                        <div class="option-item"><i class="search-btn flaticon-search"></i>
+                            <i class="close-btn fas fa-times"></i>
+
+                            <div class="search-overlay search-popup">
+                                <div class='search-box'>
+                                    <form class="search-form">
+                                        <input class="search-input" name="websearch_name" id="websearch_name"
+                                            placeholder="Search" type="text">
+
+                                        <button class="search-button" type="submit" id="websearch_btn"><i
+                                                class="fas fa-search"></i></button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 
+                        <a href="contact.html" class="btn btn-primary">Free Quote</a> -->
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- End Navbar Area -->
+
+<script type="text/javascript" src="{{asset('js/app.js')}}"></script>
+<script>
 $(document).ready(function() {
 
-    $('#userDashboard').click(function() {
-
-        window.location.href = '/user/dashboard';
-
-    });
-
-    $('#homePage').click(function() {
-
-        window.location.href = '/#home';
-
-    });
-
-    $('#aboutPage').click(function() {
-
-        window.location.href = '/#about';
-
-    });
-
-    $('#featurePage').click(function() {
-
-        window.location.href = '/#feature';
-
-    });
-
-    $('#packagePage').click(function() {
-
-        window.location.href = '/#packages';
-
-    });
-
-    $('#contactPage').click(function() {
-
-        window.location.href = '/#contact';
-
-    });
-
-    var _tokens = $('input[name=_token]').val();
-
-
-    function validateEmail(email) {
-        var re = /\S+@\S+\.\S+/;
-        return re.test(email);
-    }
-
-
-    // $('#sendBtn').click(function(event){
-    $('#upload_testimony').on('submit', function(event) {
+    $('#websearch_btn').click(function(event) {
 
         event.preventDefault();
 
+        var websearch_name = $('#websearch_name').val();
 
-        var name = $('#name').val();
-        var email = $('#email').val();
-        var phone_no = $('#phone_no').val();
-        var msg = $('#msg').val();
-        var s_key = '6LeqoVoeAAAAAM1ASY-3ieS7CnEP129LXL_FWfCW';
-
-
-
-
-        if (name == '') {
-            $('#alert_danger').show();
-            $('#alert_danger').html('Please, Kindly Enter Your Name.');
-            //alert('oka');
-        } else if (email == '') {
-
-            $('#alert_danger').show();
-            $('#alert_danger').html('Please, Kindly Enter Your Email Address.');
-
-        } else if (validateEmail(email) == false) {
-
-            $('#alert_danger').show();
-            $('#alert_danger').html('Please, Kindly Enter Valid Email Address.');
-
-
-        } else if (phone_no == '') {
-
-            $('#alert_danger').show();
-            $('#alert_danger').html('Please, Kindly Enter Your Phone Number.');
-
-        } else if (msg == '') {
-
-            $('#alert_danger').show();
-            $('#alert_danger').html('Please, Kindly Leave Your Comment.');
+        if (websearch_name == '') {
+            alert('Search field cannot be empty !!!');
         } else {
-            $('#alert_danger').hide();
-            $('#alert_success').show();
-            $('#alert_success').html('<i>Processing......</i>');
-
-            $.ajax({
-                url: "{{ route('main.contactuspost') }}",
-                method: "POST",
-                data: new FormData(this),
-                dataType: 'JSON',
-                contentType: false,
-                cache: false,
-                processData: false,
-                success: function(data) {
-
-                    console.log(data);
-
-                    if (data == 1) {
-
-                        $('#alert_success').show();
-                        $('#alert_success').html(
-                            '<i>Sent, You will get a relpy from us ASAP.</i>');
-                        $('#name').val('');
-                        $('#phone_no').val('');
-                        $('#email').val('');
-                        $('#msg').val('');
-
-
-                    } else {
-
-                        $('#alert_danger').show();
-                        $('#alert_danger').html(data);
-
-                    }
-
-
-                }
-
-            })
-
-
-
+            window.location.href = "/search/" + websearch_name;
         }
-
-
-
-
-
-
-
-
 
 
     });
 
-
-
-
-
-
-
-
-
-
 });
-  </script>
+</script>

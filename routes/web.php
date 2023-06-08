@@ -60,13 +60,19 @@ Route::get('/test', function () {
     // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
     // $strArray = explode('/', $xml->timezone);
     // $systems = PaymentSystem::where('abbr', $xml->country)->get();
+
+
+    // $items = array("https://spbrintvideos.s3.eu-west-1.amazonaws.com/SP_IMAGES/01.png", "https://spbrintvideos.s3.eu-west-1.amazonaws.com/SP_IMAGES/02.png", "https://spbrintvideos.s3.eu-west-1.amazonaws.com/SP_IMAGES/03.png");
+    // echo $items[array_rand($items)];
+
+    return 'h <br> e';
 });
 
 
 
 Route::get('/nepa', function () {
 
-    $nepa_amount = 40960;
+    $nepa_amount = 75414;
     $cleaner_amount = 10000;
     $full_payment_people = 19;
     $half_payment_people = 5;
@@ -154,6 +160,17 @@ Route::post('/locationChanger', 'MainController@locationChanger')->name('main.lo
 Route::post('/resetPassword', 'MainController@resetPassword')->name('main.resetPassword');
 Route::get('/reset/password/{token}', 'MainController@resetPasswordGet')->name('main.resetPasswordGet');
 Route::post('/reset/passwordPost', 'MainController@passwordPost')->name('main.passwordPost');
+
+
+///////////////////////////////////////Careers Sections///////////////////////////////////////////////
+Route::get('/job-search', 'MainCareerController@jobSearch')->name('main.jobSearch');
+Route::post('/job-search-list', 'MainCareerController@jobSearchList')->name('main.jobSearchList');
+Route::get('/job-details/{title}/{id}', 'MainCareerController@jobDetails')->name('main.jobDetails');
+Route::post('/job-apply', 'MainCareerController@jobApply')->name('main.jobApply');
+
+
+
+
 
 
 
@@ -738,6 +755,26 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('payment/reminder/actionBtn', ['as' => 'admin.payment.reminder.actionBtn', 'uses' => 'AdminPaymentReminderController@actionBtn']);
     Route::get('payment/reminder/view/{id}', ['as' => 'admin.payment.reminder.view', 'uses' => 'AdminPaymentReminderController@view']);
     Route::get('payment/reminder/all', ['as' => 'admin.payment.reminder.all', 'uses' => 'AdminPaymentReminderController@all']);
+
+    /////////////////////////////JOB-COMPANY////////////////////////////////////////////////////////////////
+    Route::get('job/company/create', ['as' => 'admin.job.company.create', 'uses' => 'Careers\JobCompanyController@create']);
+    Route::post('job/company/createPost', ['as' => 'admin.job.company.createPost', 'uses' => 'Careers\JobCompanyController@createPost']);
+    Route::get('job/company/view', ['as' => 'admin.job.company.view', 'uses' => 'Careers\JobCompanyController@view']);
+    Route::get('job/company/edit/{id}', ['as' => 'admin.job.company.edit', 'uses' => 'Careers\JobCompanyController@edit']);
+    Route::post('job/company/update', ['as' => 'admin.job.company.update', 'uses' => 'Careers\JobCompanyController@update']);
+
+    ////////////////////////////////JOB-POST/////////////////////////////////////////////////////////////////
+    Route::get('job/post/create', ['as' => 'admin.job.post.create', 'uses' => 'Careers\JobPostController@create']);
+    Route::post('job/post/createPost', ['as' => 'admin.job.post.createPost', 'uses' => 'Careers\JobPostController@createPost']);
+    Route::get('job/post/view', ['as' => 'admin.job.post.view', 'uses' => 'Careers\JobPostController@view']);
+    Route::get('job/post/edit/{id}', ['as' => 'admin.job.post.edit', 'uses' => 'Careers\JobPostController@edit']);
+    Route::post('job/post/update', ['as' => 'admin.job.post.update', 'uses' => 'Careers\JobPostController@update']);
+
+    //////////////////////////////////JOB-POST-APPLYS////////////////////////////////////////////////////////
+    Route::get('job/post/clicks', ['as' => 'admin.job.post.clicks', 'uses' => 'Careers\JobPostController@clicks']);
+
+
+    //////////////////////////END///////////////////////////////
 });
 
 

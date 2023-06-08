@@ -13,90 +13,84 @@
             <div class="modal-body">
 
 
+                <div class="billing-details">
+                    <form>
+                        <div class="form-group">
+                            <label for="control-label" style="font-weight: 500; color: #000;">Name</label>
+                            <input type="text" name="register_name" id="register_name" class="form-control"
+                                placeholder="Enter Full Name">
+                            <small style="color: #fff; font-weight: 500;"></small>
+                        </div>
 
-                <form>
-                    <div class="form-group">
-                        <label for="control-label" style="font-weight: 500; color: #000;">Name</label>
-                        <input type="text" name="register_name" id="register_name" class="form-control"
-                            placeholder="Enter Full Name">
-                        <small style="color: #fff; font-weight: 500;"></small>
-                    </div>
+                        <div class="form-group">
+                            <label for="control-label" style="font-weight: 500; color: #000;">Email Address</label>
+                            <input type="email" name="register_email" id="register_email" class="form-control"
+                                placeholder="Enter Email Address">
+                            <small style="color: #fff; font-weight: 500;"></small>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="control-label" style="font-weight: 500; color: #000;">Email Address</label>
-                        <input type="email" name="register_email" id="register_email" class="form-control"
-                            placeholder="Enter Email Address">
-                        <small style="color: #fff; font-weight: 500;"></small>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="control-label" style="font-weight: 500; color: #000;">Phone Number</label>
-                        <input type="text" name="register_phone_no" id="register_phone_no" class="form-control"
-                            placeholder="Enter Phone Number">
-                        <small style="color: #fff; font-weight: 500;"></small>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="control-label" style="font-weight: 500; color: #000;">Country</label>
-                        <select class="form-control" id="register_country_name" name="register_country_name">
+                        <div class="form-group">
+                            <label for="control-label" style="font-weight: 500; color: #000;">Phone Number</label>
+                            <input type="text" name="register_phone_no" id="register_phone_no" class="form-control"
+                                placeholder="Enter Phone Number">
+                            <small style="color: #fff; font-weight: 500;"></small>
+                        </div>
 
 
-                            <!--      <option value="">Select Your Country</option>
-          <option value="GB">UK</option>
-          <option value="IE">IRELAND</option>
-            <option value="US">US</option>
-            <option value="CA">CANADA</option>
+                        <div class="form-group">
+                            <label for="control-label" style="font-weight: 500; color: #000;">Country</label>
+                            <select class="form-control" id="register_country_name" name="register_country_name">
+                                <option value="">Select Your Country</option>
 
-             <option value="DE">Germany</option>
-            <option value="BE">Belgium</option>
-            <option value="NL ">Netherlands</option>
-            <option value="EMEA Region">Other EMEA Region</option> -->
+                                @foreach($countries as $country)
+                                <option value="$country->abbr">{{$country->country_name}}</option>
+                                @endforeach
 
-                        </select>
-                        <small style="color: #fff; font-weight: 500;"></small>
-                    </div>
+                            </select>
+                            <small style="color: #fff; font-weight: 500;"></small>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="control-label" style="font-weight: 500; color: #000;">Referral Code</label>
-                        <input type="text" name="referred_by" id="referred_by" class="form-control"
-                            placeholder="Enter Referral Code">
-                        <small style="color: red; font-weight: 500;">Optional</small>
-                    </div>
+                        <div class="form-group">
+                            <label for="control-label" style="font-weight: 500; color: #000;">Referral Code</label>
+                            <input type="text" name="referred_by" id="referred_by" class="form-control"
+                                placeholder="Enter Referral Code">
+                            <!-- <small style="color: red; font-weight: 500;">Optional: enter who referred you referral
+                                code</small> -->
+                        </div>
 
-                    <div class="form-group">
-                        <label for="control-label" style="font-weight: 500; color: #000;">Password</label>
-                        <input type="password" name="register_password" id="register_password" class="form-control"
-                            placeholder="Enter Password">
-                        <small style="color: #fff; font-weight: 500;"></small>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="control-label" style="font-weight: 500; color: #000;">Password Again</label>
-                        <input type="password" name="register_password_again" id="register_password_again"
-                            class="form-control" placeholder="Enter Password Confirmation">
-                        <small style="color: #fff; font-weight: 500;"></small>
-                    </div>
-                    <!-- <div class="col-md-6">
-                        <div class="g-recaptcha" data-sitekey="6Le0p1oeAAAAAGPNV77xWfSwywe42sRuJaas6kEv"></div>
-                    </div> -->
-                    {{ csrf_field() }}
-
-                    <div>
-                        <div class="loader"></div>
-                        <button class="btn btn-success" type="submit" id="register_cart">
-                            <i class="fa fa-lock fa-lg"></i> Sign Up
-                        </button>
+                        <div class="form-group">
+                            <label for="control-label" style="font-weight: 500; color: #000;">Password</label>
+                            <input type="password" name="register_password" id="register_password" class="form-control"
+                                placeholder="Enter Password">
+                            <small style="color: #fff; font-weight: 500;"></small>
+                        </div>
 
 
-                    </div>
+                        <div class="form-group">
+                            <label for="control-label" style="font-weight: 500; color: #000;">Password Again</label>
+                            <input type="password" name="register_password_again" id="register_password_again"
+                                class="form-control" placeholder="Enter Password Confirmation">
+                            <small style="color: #fff; font-weight: 500;"></small>
+                        </div>
 
-                </form>
+                        {{ csrf_field() }}
+
+                        <div>
+                            <div class="loader"></div>
+                            <button class="btn btn-success btn-sm" type="submit" id="register_cart">
+                                Sign Up
+                            </button>
+
+
+                        </div>
+
+                    </form>
+
+                </div>
 
                 <div class="text-center">
-                    <p class="mt-15 mb-0 text-fade">Already have an account? <a href="javascript:void(0);"
-                            id="open_login_cart" class="text-primary ms-5">Sign In</a></p>
+                    <p class="text-fade">Already have an account? <a href="javascript:void(0);" id="open_login_cart"
+                            class="text-primary">Sign In</a></p>
                 </div>
 
 
@@ -118,44 +112,6 @@ $(document).ready(function() {
     //alert('okay');
     var _tokens = $('input[name=_token]').val();
 
-    getCountries();
-
-    function getCountries() {
-
-
-        $.ajax({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            url: "{{route('main.fetchcountries')}}",
-            method: "POST",
-            data: {
-                _tokens: _tokens
-            },
-            success: function(data) {
-
-                //console.log(data);
-
-                $('#register_country_name').empty();
-
-                var e_option = '<option value="">Select Country</option>';
-                $('#register_country_name').append(e_option);
-                $.each(data, function(i, value) {
-
-                    var register_country_name = '<option value="' + value.abbr + '">' +
-                        value.country_name + '</option>';
-                    $('#register_country_name').append(register_country_name);
-
-
-                });
-
-
-
-            }
-
-        })
-
-    }
 
 
 

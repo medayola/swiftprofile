@@ -5,205 +5,233 @@
 @endsection
 @section('content')
 
-
-<section class="page-title bg-cover bg-no-repeat" style="background-image: url(/static/img/pg3.jpeg);">
+<!-- Start Page Title Area -->
+<div class="page-title-area">
     <div class="container">
-        <div class="pt-title">
-            <!-- <h1 class="font-alt dark-color" style="color: grey;">Packages</h1> -->
-            <ol class="cs-breadcrumb">
+        <div class="page-title-content">
+            <h2>{{$package->p_name}}</h2>
+            <ul>
                 <li><a href="/">Home</a></li>
-                <li class="active">{{$package->p_name}}</li>
-            </ol>
+                <li>Package Details</li>
+            </ul>
         </div>
     </div>
-</section>
+</div>
+<!-- End Page Title Area -->
+
+
+
 
 <input type="hidden" name="code" id="code" value="{{$code}}">
 <input type="hidden" name="rate" id="rate" value="{{$rate}}">
 <input type="hidden" name="symbol" id="symbol" value="{{$symbol}}">
 
 
-<section id="" class="section gray-bg packaging" style="background: #fff;">
+
+
+
+
+<!-- Start Product Details Area -->
+<section class="product-details-area ptb-110">
     <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 col-md-12">
+                <div class="product-details-desc">
+                    <h3>{{$package->p_name}}</h3>
 
-        <div class="row">
-            <div class="col-md-8">
-                @if($overview->file_type == 'image')
-                <img src="{{asset('images/product_images/'.$overview->file_name)}}">
-                @else
-
-                @endif
-
-
-                <nav>
-                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                        <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab"
-                            data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home"
-                            aria-selected="true">Course Overview</button>
-                        <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile"
-                            type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Course
-                            Format</button>
-                        <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact"
-                            type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Course
-                            Outline</button>
-
-                        <button class="nav-link" id="nav-payment-tab" data-bs-toggle="tab" data-bs-target="#nav-payment"
-                            type="button" role="tab" aria-controls="nav-payment" aria-selected="false">Payment
-                            Options</button>
-                        <button class="nav-link" id="nav-outcome-tab" data-bs-toggle="tab" data-bs-target="#nav-outcome"
-                            type="button" role="tab" aria-controls="nav-outcome" aria-selected="false">Learning
-                            Outcomes</button>
-
-
+                    <div class="price">
+                        <span class="new-price">{{$symbol}}{{number_format(ceil($package->p_price * $rate))}}</span>
+                        @if($package->p_old_price ==
+                        '') @else<span
+                            class="old-price">{{$symbol}}{{number_format(ceil($package->p_old_price * $rate))}}</span>
+                        @endif
                     </div>
-                </nav>
-                <div class="tab-content" id="nav-tabContent">
-                    <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
-                        {!! $overview->course_overview !!}</div>
-                    <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">{!!
-                        $overview->format !!}</div>
-                    <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab">{!!
-                        $overview->course_outline !!}</div>
 
+                    <div class="product-review">
 
-                    <div class="tab-pane fade" id="nav-payment" role="tabpanel" aria-labelledby="nav-payment-tab">{!!
-                        $overview->fee_and_payment !!}</div>
-                    <div class="tab-pane fade" id="nav-outcome" role="tabpanel" aria-labelledby="nav-outcome-tab">{!!
-                        $overview->learning_outcome !!}</div>
-
-
-                </div>
+                        Location (<font color="green">Online</font>)
+                    </div>
+                    <div class="product-review">
+                        <h6>Duration</h6>
+                        <p>{{$overview->duration}}</p>
+                    </div>
 
 
 
 
+                    @if(count($calenders) > 0)
+                    <div style="margin: 0px!important;">
+                        <h6>UPCOMING TRAININGS</h6>
+                        <hr style="border-top: 2px solid red;" />
+                        <h5><b>UPCOMING EVENTS</b></h5>
+                    </div>
+                    <ul class="list-unstyled product-review">
+
+                        @foreach($calenders as $cal)
+                        <li class="media my-4">
+                            <div class="card border-primary text-center date" style="margin-right: 20px !important;">
+                                <div class="card-heading month">
+                                    <span class="card-title strong">
+                                        {{strtoupper(date('M',strtotime($cal->starting_date)))}}
+                                    </span>
+                                </div>
+                                <div class="card-body day text-danger">
+                                    {{strtoupper(date('d',strtotime($cal->starting_date)))}}
+                                </div>
+                            </div>
+                            <div class="media-body">
+                                <h6 class="mt-0 mb-1">{{$cal->p_name}}</h6>
+                                <i class="fa fa-hourglass-start"></i> Start Date:
+                                {{date('M d, Y',strtotime($cal->starting_date))}} <br />
+                                <p><b>Classes:</b></p>
+                                @foreach($cal->times as $time)
+
+                                <tr>
+                                    <td><i class="fa fa-clock"></i> {{$time->day_name}},
+                                        {{date('h:i A',strtotime($time->starting_time))}} -
+                                        {{date('h:i A',strtotime($time->ending_time))}}<br />
+                                    </td>
+                                </tr>
+                                @endforeach
 
 
-            </div>
-            <div class="col-md-4">
-                <div>
-                    <h5>Title</h5>
-                    <p>{{$package->p_name}}</p>
-                </div>
-                <div>
-                    <h5>Location (Online)</h5>
-                </div>
-                <div>
-                    <h5>Duration</h5>
-                    <p>{{$overview->duration}}</p>
-                </div>
-                <!-- 
-            /////////////////////////////////////////// -->
-                <div>
 
-                    <p>Price: {{$symbol}}{{number_format(ceil($package->p_price * $rate))}} @if($package->p_old_price ==
-                        '') @else <sup>{{$symbol}}<s>{{number_format(ceil($package->p_old_price * $rate))}}</s></sup>
-                        @endif</p>
+                            </div>
+                        </li>
+                        @endforeach
 
-                </div>
+                    </ul>
+                    @else
 
+                    @endif
 
-
-
-                @if(count($calenders) > 0)
-                <div style="margin: 0px!important;">
-                    <h6>UPCOMING TRAININGS</h6>
+                    <br />
+                    <br />
+                    <h6>REGISTRATION</h6>
                     <hr style="border-top: 2px solid red;" />
-                    <h5><b>UPCOMING EVENTS</b></h5>
-                </div>
-                <ul class="list-unstyled">
-
-                    @foreach($calenders as $cal)
-                    <li class="media my-4">
-                        <div class="card border-primary text-center date" style="margin-right: 20px !important;">
-                            <div class="card-heading month">
-                                <span class="card-title strong">
-                                    {{strtoupper(date('M',strtotime($cal->starting_date)))}}
-                                </span>
-                            </div>
-                            <div class="card-body day text-danger">
-                                {{strtoupper(date('d',strtotime($cal->starting_date)))}}
-                            </div>
+                    <center>
+                        <div>
+                            <button class="btn btn-success btn-sm" id="registration_form">Register Now</button>
                         </div>
-                        <div class="media-body">
-                            <h6 class="mt-0 mb-1">{{$cal->p_name}}</h6>
-                            <i class="fa fa-hourglass-start"></i> Start Date:
-                            {{date('M d, Y',strtotime($cal->starting_date))}} <br />
-                            <p><b>Classes:</b></p>
-                            @foreach($cal->times as $time)
-
-                            <tr>
-                                <td><i class="fa fa-clock"></i> {{$time->day_name}},
-                                    {{date('h:i A',strtotime($time->starting_time))}} -
-                                    {{date('h:i A',strtotime($time->ending_time))}}<br />
-                                </td>
-                            </tr>
-                            @endforeach
-
-
-
-                        </div>
-                    </li>
-                    @endforeach
-
-                </ul>
-                @else
-
-                @endif
-
-                <br />
-                <br />
-                <h6>REGISTRATION</h6>
-                <hr style="border-top: 2px solid red;" />
-                <center>
-                    <div>
-                        <button class="btn btn-success btn-sm" id="registration_form">Register Now</button>
+                    </center>
+                    @if (Session::has('success'))
+                    <div class="alert alert-success text-center">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
+                        <p>{{ Session::get('success') }}</p>
                     </div>
-                </center>
-                @if (Session::has('success'))
-                <div class="alert alert-success text-center">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
-                    <p>{{ Session::get('success') }}</p>
+                    <?php Session::forget('success'); ?>
+                    @endif
+
+
+                    @if (Session::has('error'))
+                    <div class="alert alert-danger text-center">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
+                        <p>{{ Session::get('error') }}</p>
+                    </div>
+                    <?php Session::forget('error'); ?>
+                    @endif
+                    <br />
+                    <p>Payments confirms your interest and registration for our {{$package->p_name}} courses.</p>
+                    <p>Please see Payments options for our flexible payment methods.</p>
+                    <p>pay 50% of the fees now and pay the rest later.</p>
+
+
+
+
                 </div>
-                <?php Session::forget('success'); ?>
-                @endif
+            </div>
 
+            <div class="col-lg-7 col-md-12">
+                <div class="product-details-image">
+                    <!-- <img src="/main/assets/img/shop/3.jpg" alt="image"> -->
 
-                @if (Session::has('error'))
-                <div class="alert alert-danger text-center">
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
-                    <p>{{ Session::get('error') }}</p>
+                    @if($overview->file_type == 'image')
+                    <img src="{{asset('images/product_images/'.$overview->file_name)}}">
+                    @else
+
+                    @endif
+
                 </div>
-                <?php Session::forget('error'); ?>
-                @endif
-                <br />
-                <p>Payments confirms your interest and registration for our {{$package->p_name}} courses.</p>
-                <p>Please see Payments options for our flexible payment methods.</p>
-                <p>pay 50% of the fees now and pay the rest later.</p>
+            </div>
 
+            <div class="col-lg-12 col-md-12">
+                <div class="tab products-details-tab">
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12">
+                            <ul class="tabs">
+                                <li><a href="#">
+                                        <div class="dot"></div> Course Overview
+                                    </a></li>
 
+                                <li><a href="#">
+                                        <div class="dot"></div> Course
+                                        Format
+                                    </a></li>
 
+                                <li><a href="#">
+                                        <div class="dot"></div> Course
+                                        Outline
+                                    </a></li>
 
+                                <li><a href="#">
+                                        <div class="dot"></div> Payment
+                                        Options
 
+                                    </a></li>
 
+                                <li><a href="#">
+                                        <div class="dot"></div> Learning
+                                        Outcomes
 
+                                    </a></li>
+                            </ul>
+                        </div>
 
+                        <div class="col-lg-12 col-md-12">
+                            <div class="tab_content">
+                                <div class="tabs_item">
+                                    <div class="products-details-tab-content">
+                                        <p>{!! $overview->course_overview !!}</p>
+                                    </div>
+                                </div>
+
+                                <div class="tabs_item">
+                                    <div class="products-details-tab-content">
+                                        {!!
+                                        $overview->format !!}
+                                    </div>
+                                </div>
+
+                                <div class="tabs_item">
+                                    <div class="products-details-tab-content">
+                                        {!!
+                                        $overview->course_outline !!}
+                                    </div>
+                                </div>
+
+                                <div class="tabs_item">
+                                    <div class="products-details-tab-content">
+                                        {!!
+                                        $overview->fee_and_payment !!}
+                                    </div>
+                                </div>
+
+                                <div class="tabs_item">
+                                    <div class="products-details-tab-content">
+                                        {!!
+                                        $overview->learning_outcome !!}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-
-
-
     </div>
 
-
-
 </section>
-
-
-
-
-
-
+<!-- End Product Details Area -->
 
 
 
@@ -729,7 +757,6 @@ $(document).ready(function() {
 
 });
 </script>
-
 @include('MainInc.login')
 @include('MainInc.testify')
 @include('MainInc.register')

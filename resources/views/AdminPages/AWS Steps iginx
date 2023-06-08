@@ -1,3 +1,5 @@
+elysium: ssh ubuntu@13.41.48.231 -i elysium-key-pair.pem
+git config --global credential.helper osxkeychain
 AWS Steps iginx
 
 ssh ubuntu@54.195.27.233 -i CompConnect.pem

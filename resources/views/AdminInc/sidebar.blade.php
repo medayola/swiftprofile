@@ -1030,6 +1030,79 @@
 
 
 
+                      <li class="treeview">
+                          <a href="#">
+                              <i data-feather="briefcase"></i>
+                              <span class="">Company</span>
+                              <span class="pull-right-container">
+                                  <i class="fa fa-angle-right pull-right"></i>
+                              </span>
+                          </a>
+                          <ul class="treeview-menu">
+                              <li>
+                                  <a href="{{route('admin.job.company.create')}}" class="d-light"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">Create</span></a>
+                                  <a href="{{route('admin.job.company.create')}}" class="d-dark"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">Create</span></a>
+                              </li>
+
+                              <li>
+                                  <a href="{{route('admin.job.company.view')}}" class="d-light"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">View</span></a>
+                                  <a href="{{route('admin.job.company.view')}}" class="d-dark"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">View</span></a>
+                              </li>
+
+                          </ul>
+                      </li>
+
+
+
+                      <li class="treeview">
+                          <a href="#">
+                              <i data-feather="briefcase"></i>
+                              <span class="">JOB</span>
+                              <span class="pull-right-container">
+                                  <i class="fa fa-angle-right pull-right"></i>
+                              </span>
+                          </a>
+                          <ul class="treeview-menu">
+                              <li>
+                                  <a href="{{route('admin.job.post.create')}}" class="d-light"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">Create</span></a>
+                                  <a href="{{route('admin.job.post.create')}}" class="d-dark"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">Create</span></a>
+                              </li>
+
+                              <li>
+                                  <a href="{{route('admin.job.post.view')}}" class="d-light"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">View</span></a>
+                                  <a href="{{route('admin.job.post.view')}}" class="d-dark"><i class="icon-Commit"><span
+                                              class="path1"></span><span class="path2"></span></i><span
+                                          class="">View</span></a>
+                              </li>
+
+                              <li>
+                                  <a href="{{route('admin.job.post.clicks')}}" class="d-light"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">Clicks</span></a>
+                                  <a href="{{route('admin.job.post.clicks')}}" class="d-dark"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">Clicks</span></a>
+                              </li>
+
+                          </ul>
+                      </li>
+
+
+
 
                       <li class="header" style="color: #000; font-weight: 700;">Components</li>
 

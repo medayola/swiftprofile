@@ -1,38 +1,36 @@
 <!doctype html>
 <html lang="zxx">
 
-
 <head>
+    <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="SwiftProfile">
-    <meta name="keywords" content="SwiftProfile">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- Links of CSS files -->
+    <link rel="stylesheet" href="/main/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/main/assets/css/animate.min.css">
+    <link rel="stylesheet" href="/main/assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="/main/assets/css/boxicons.min.css">
+    <link rel="stylesheet" href="/main/assets/css/flaticon.css">
+    <link rel="stylesheet" href="/main/assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/main/assets/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="/main/assets/css/magnific-popup.min.css">
+    <link rel="stylesheet" href="/main/assets/css/nice-select.css">
+    <link rel="stylesheet" href="/main/assets/css/meanmenu.css">
+    <link rel="stylesheet" href="/main/assets/css/progresscircle.min.css">
+    <link rel="stylesheet" href="/main/assets/css/odometer.min.css">
+    <link rel="stylesheet" href="/main/assets/css/style.css">
+    <link rel="stylesheet" href="/main/assets/css/responsive.css">
+    <link rel="stylesheet" href="/main/assets/css/dark-style.css">
+
+    <!-- Calendly link widget begin -->
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 
     <title>{{ config('app.name', 'SwiftProfile') }} | Ultimate platform to build strong profile for #Tech jobs in the
         UK, Ireland and Germany.</title>
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="{{asset('images/favicon.png') }}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <!-- Plugin CSS -->
-    <link href="{{asset('static/plugin/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="{{asset('static/plugin/font-awesome/css/all.min.css') }}" rel="stylesheet">
-    <link href="{{asset('static/plugin/et-line/style.css') }}" rel="stylesheet">
-    <link href="{{asset('static/plugin/themify-icons/themify-icons.css') }}" rel="stylesheet">
-    <link href="{{asset('static/plugin/owl-carousel/css/owl.carousel.min.css') }}" rel="stylesheet">
-    <link href="{{asset('static/plugin/magnific/magnific-popup.css') }}" rel="stylesheet">
-    <style type="text/css">
-    .checked {
-        color: orange;
-    }
-    </style>
-    <!-- End -->
-    <!-- JavaScript Bundle with Popper -->
-    <!-- CSS only -->
 
-    <!-- Theme css -->
-    <link href="{{asset('static/style/master.css') }}" rel="stylesheet">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/png" href="{{asset('images/favicon.png') }}">
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-214461273-1">
     </script>
@@ -46,7 +44,6 @@
 
     gtag('config', 'UA-214461273-1');
     </script>
-
     <style type="text/css">
     .scrs {
         height: 400px;
@@ -94,46 +91,57 @@
     }
     </style>
     <!-- End -->
-
 </head>
 
-<!-- ========== Body Starts ========== -->
-<!-- Body Start -->
+<body>
 
-<body data-spy="scroll" data-target="#navbar" data-offset="98">
-
-    <!-- Loading -->
-    <div id="loading">
-        <div class="load-circle"><span class="one"></span></div>
+    <!-- Dark/Light Toggle -->
+    <div class=" dark-version">
+        <label id="switch" class="switch">
+            <input type="checkbox" onchange="toggleTheme()" id="slider">
+            <span class="slider round"></span>
+        </label>
     </div>
-    <!-- / -->
 
 
-
+    <!-- Start Preloader Area -->
+    <div class="preloader">
+        <div class="spinner"></div>
+    </div>
+    <!-- End Preloader Area -->
 
     @include('MainInc.header')
+
     @yield('content')
+
     @include('MainInc.footer')
 
 
-    <!-- Jquery -->
-    <script src="{{asset('static/js/jquery-3.2.1.min.js') }}"></script>
-    <script src="{{asset('static/js/jquery-migrate-3.0.0.min.js') }}"></script>
-    <!-- End -->
+
+
+    <div class="go-top"><i class="fas fa-arrow-up"></i><i class="fas fa-arrow-up"></i></div>
+
+    <!-- Links of JS files -->
+    <script data-cfasync="false" src="/main/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script src="/main/assets/js/jquery.min.js"></script>
+    <script src="/main/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="/main/assets/js/owl.carousel.min.js"></script>
+    <script src="/main/assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="/main/assets/js/jquery.nice-select.min.js"></script>
+    <script src="/main/assets/js/jquery.meanmenu.js"></script>
+    <script src="/main/assets/js/progresscircle.min.js"></script>
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     <!-- Plugin JS -->
-    <script src="{{asset('static/plugin/appear/jquery.appear.js') }}"></script>
-    <!--appear-->
-    <script src="{{asset('static/plugin/bootstrap/js/popper.min.js') }}"></script>
-    <!--popper-->
-    <script src="{{asset('static/plugin/bootstrap/js/bootstrap.js') }}"></script>
-    <!--bootstrap
-   End -->
-    <!-- Custom -->
-    <script src="{{asset('static/js/jquery.parallax-scroll.js') }}"></script>
-    <script src="{{asset('static/js/custom.js') }}"></script>
-    <!-- End -->
+    <script src="/main/assets/js/wow.min.js"></script>
+    <script src="/main/assets/js/jquery.appear.min.js"></script>
+    <script src="/main/assets/js/odometer.min.js"></script>
+    <script src="/main/assets/js/jquery.ajaxchimp.min.js"></script>
+    <script src="/main/assets/js/form-validator.min.js"></script>
+    <script src="/main/assets/js/contact-form-script.js"></script>
 
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <script src="/main/assets/js/main.js"></script>
 </body>
+
 
 </html>

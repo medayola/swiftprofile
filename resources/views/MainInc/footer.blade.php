@@ -1,85 +1,130 @@
-  <!-- 
-  =======================
-  Footer
-  =======================
-  -->
-  <footer class="footer">
-      <!-- <div class="footer-middle">
-      <div class="container">
-        <div class="row"> -->
-      <!--   <div class="col-md-12 md-m-25px-b col-lg-4">
-            <p class="m-25px-b"><a href="#"><img src="static/img/logo-light.svg" title="" alt=""></a></p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor.</p>
-            <div class="newsletter-box">
-                <input name="email" placeholder="Email Address" class="form-control" type="text">
-                <button type="submit" class="m-btn m-btn-theme"><i class="fab fa-telegram-plane"></i></button>
-            </div>
-          </div> -->
+   <!-- Start Subscribe Area -->
+   <section class="subscribe-area">
+       <div class="container">
+           <div class="row align-items-center">
+               <div class="col-lg-5 col-md-12">
+                   <div class="newsletter-content">
+                       <h2>Click the button below to book a free consultation with us.</h2>
+                       <br />
+                       <a class="btn btn-primary btn-sm" href=""
+                           onclick="Calendly.initPopupWidget({url: 'https://calendly.com/resources-10'});return false;">Schedule
+                           a session with us</a>
+                       <!-- Calendly link widget end -->
 
-      <!--   <div class="col-sm-6 col-md-3 col-lg-2 md-m-15px-tb">
-            <h6 class="font-alt">Company</h6>
-            <ul class="nav flex-column">
-              <li class="nav-item"><a href="#">About</a></li>
-              <li class="nav-item"><a href="#">Careers</a></li>
-              <li class="nav-item"><a href="#">Contact</a></li>
-              <li class="nav-item"><a href="#">Privacy Policy</a></li>
-            </ul>
-          </div> -->
+                   </div>
 
-      <!-- <div class="col-sm-6 col-md-3 col-lg-2 md-m-15px-tb">
-            <h6 class="font-alt">Product</h6>
-            <ul class="nav flex-column">
-              <li class="nav-item"><a href="#">Features</a></li>
-              <li class="nav-item"><a href="#">Pricing</a></li>
-              <li class="nav-item"><a href="#">Security</a></li>
-              <li class="nav-item"><a href="#">Roofing</a></li>
-            </ul>
-          </div> -->
-      <!-- 
-          <div class="col-sm-6 col-md-3 col-lg-2 md-m-15px-tb">
-            <h6 class="font-alt">Product</h6>
-            <ul class="nav flex-column">
-              <li class="nav-item"><a href="#">Features</a></li>
-              <li class="nav-item"><a href="#">Pricing</a></li>
-              <li class="nav-item"><a href="#">Security</a></li>
-              <li class="nav-item"><a href="#">Roofing</a></li>
-            </ul>
-          </div>  -->
-      <!--    <div class="col-sm-6 col-md-3 col-lg-2 md-m-15px-tb">
-            <h6 class="font-alt">Information</h6>
-            <ul class="nav flex-column">
-              <li class="nav-item">
-                <p>301 The Greenhouse London, E2 8DY UK</p>
-                <p>support@domain.com<br>+01 440 444 4526</p>
-              </li>
-            </ul>
-          </div> -->
-      <!-- col -->
-      <!--    </div> 
-      </div>
-    </div> -->
-      <!-- footer-middle -->
 
-      <div class="footer-bottom">
-          <div class="container">
-              <div class="row align-items-center">
-                  <div class="col-lg-6 text-center text-lg-left">
-                      <p>All © Copyright Reserved. 2021 - {{date('Y')}} SwiftProfile</p>
-                  </div>
-                  <div class="col-lg-6 text-center text-lg-right">
-                      <ul class="social-icons">
-                          <li><a class="facebook" href="https://www.facebook.com/SwiftProfile-113200657815347"
-                                  target="_blank"><i class="fab fa-facebook-square"></i></a></li>
+               </div>
 
-                          <li><a class="whatsapp" href="https://wa.me/message/PZ7RJR7SN3USO1" target="_blank"><i
-                                      class="fab fa-whatsapp"></i></a></li>
+               <div class="col-lg-7 col-md-12">
+                   <div class="subscribe-contact-info">
+                       <img src="/main/assets/img/woman.png" alt="image">
 
-                          <li><a class="linkedin" href="#" target="_blank"><i class="fab fa-linkedin"></i></a></li>
+                       <div class="content">
+                           <h2>Have any questions?</h2>
+                           <span>Call: <a href="tel:+44 73 7723 2501">+44 73 7723 2501</a></span>
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </section>
+   <!-- End Subscribe Area -->
 
-                          <li><a class="instagram" href="https://www.instagram.com/swift_profile/" target="_blank"><i
-                                      class="fab fa-instagram"></i></a></li>
-                      </ul>
-                  </div>
-              </div> <!-- row -->
-          </div>
-      </div
+   <!-- Start Footer Area -->
+   <footer class="footer-area">
+       <div class="container">
+           <div class="row">
+               <div class="col-lg-3 col-md-6 col-sm-6">
+                   <div class="single-footer-widget">
+                       <div class="logo">
+                           <a href="#"><img src="/main/assets/img/white-logo.png" alt="image"></a>
+                           <p>At SwiftProfile, we will help you with simulated learning, mentoring and a strong profile
+                               with or without previous background in Tech.</p>
+                       </div>
+
+                       <ul class="social">
+                           <li><a href="https://www.facebook.com/SwiftProfile-113200657815347" target="_blank"><i
+                                       class="flaticon-facebook-letter-logo"></i></a></li>
+                           <li><a href="https://wa.me/message/PZ7RJR7SN3USO1" target="_blank"><i
+                                       class="fab fa-whatsapp"></i></a></li>
+                           <li><a href="https://www.instagram.com/swift_profile/" target="_blank"><i
+                                       class="flaticon-instagram-logo"></i></a></li>
+                           <li><a href="https://www.linkedin.com/company/swiftprofile/" target="_blank"><i
+                                       class="fab fa-linkedin"></i></a></li>
+                       </ul>
+                   </div>
+               </div>
+
+               <div class="col-lg-3 col-md-6 col-sm-6">
+                   <div class="single-footer-widget">
+                       <h3>Services</h3>
+
+                       <ul class="footer-services-list">
+                           <li><a href="/Career Consulting">Career Consulting</a></li>
+                           <li><a href="/Interview Preparation">Interview Preparation</a></li>
+                           <li><a href="/Break into Tech">Break into Tech</a></li>
+                       </ul>
+                   </div>
+               </div>
+
+               <div class="col-lg-3 col-md-6 col-sm-6">
+                   <div class="single-footer-widget">
+                       <h3>Quick Links</h3>
+
+                       <ul class="quick-links-list">
+                           <li><a href="/">Home Page</a></li>
+                           <li><a href="/aboutus">About Us</a></li>
+                           <li><a href="/packages">Packages</a></li>
+                           <li><a href="/job-search">Job Search</a></li>
+                           <li><a href="/contactus">Contact Us</a></li>
+                           <li><a href="javascript::void(0);"> <a href=""
+                                       onclick="Calendly.initPopupWidget({url: 'https://calendly.com/resources-10'});return false;">Free
+                                       Consultation</a></a></li>
+                       </ul>
+                   </div>
+               </div>
+
+               <div class="col-lg-3 col-md-6 col-sm-6">
+                   <div class="single-footer-widget">
+                       <h3>Contacts</h3>
+
+                       <ul class="footer-contact-list">
+                           <li><span>Address:</span> Bramley Tadley United kingdom</li>
+                           <li><span>Email:</span> <a
+                                   href="mailto:support@swiftprofile.com">support@swiftprofile.com</a>
+                           </li>
+                           <li><span>Phone:</span> <a href="tel:+44 73 7723 2501 ">+44 73 7723 2501 </a></li>
+                           <li><span>Phone:</span> <a href="tel:+353 851 457 958">+353 851 457 958</a></li>
+                       </ul>
+                   </div>
+               </div>
+           </div>
+       </div>
+
+       <div class="copyright-area">
+           <div class="container">
+               <div class="row align-items-center">
+                   <div class="col-lg-6 col-md-6 col-sm-6">
+                       <p>All © Copyright Reserved. 2021 - {{date('Y')}} SwiftProfile Limited
+                       </p>
+                   </div>
+
+                   <div class="col-lg-6 col-md-6 col-sm-6">
+                       <ul>
+                           <!-- <li><a href="#">Privacy Policy</a></li>
+                           <li><a href="#">Terms & Conditions</a></li> -->
+                       </ul>
+                   </div>
+               </div>
+           </div>
+       </div>
+
+       <div class="circle-map"><img src="/main/assets/img/circle-map.png" alt="image"></div>
+       <div class="lines">
+           <div class="line"></div>
+           <div class="line"></div>
+           <div class="line"></div>
+       </div>
+   </footer>
+   <!-- End Footer Area -->
