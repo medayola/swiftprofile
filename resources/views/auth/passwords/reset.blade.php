@@ -21,7 +21,8 @@
 
 </head>
 
-<body class="hold-transition theme-primary bg-img" style="background-image: url(../../../images/auth-bg/bg-16.jpg)">
+<body class="hold-transition theme-primary bg-img"
+    style="background-image: url(../../../main/assets/img/ai-solution/banner/banner-bg.jpg)">
 
     <div class="container h-p100">
         <div class="row align-items-center justify-content-md-center h-p100">

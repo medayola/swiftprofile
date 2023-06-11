@@ -2761,7 +2761,7 @@ Margin property
   left: inherit; }
 .rtl .timeline__post {
   border-left: none;
-  border-right: 3px solid #019ff8; }
+  border-right: 3px solid #0d6efd; }
 
 @media screen and (max-width: 640px) {
   .rtl .timeline5:before {

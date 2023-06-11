@@ -22,7 +22,7 @@ File: scss
   color: #ffffff; }
 .light-skin .main-header .navbar .nav > li > a:hover, .light-skin .main-header .navbar .nav > li > a:active, .light-skin .main-header .navbar .nav > li > a:focus {
   background-color: rgba(0, 0, 0, 0.03);
-  color: #019ff8; }
+  color: #0d6efd; }
 .light-skin .main-header .navbar .nav .open > a {
   background-color: rgba(0, 0, 0, 0.05); }
   .light-skin .main-header .navbar .nav .open > a:hover, .light-skin .main-header .navbar .nav .open > a:focus {
@@ -1176,15 +1176,15 @@ body.dark-skin {
   .dark-skin .fontawesome-icon-list .fa-hover i, .dark-skin .bs-glyphicons .glyphicon {
     color: #b4b7bc; }
   .dark-skin .fontawesome-icon-list .fa-hover:hover {
-    color: #019ff8; }
+    color: #0d6efd; }
     .dark-skin .fontawesome-icon-list .fa-hover:hover i {
-      color: #019ff8; }
+      color: #0d6efd; }
   .dark-skin .bs-glyphicons li:hover {
-    color: #019ff8; }
+    color: #0d6efd; }
   .dark-skin .icons-list-demo .col-md-4:hover, .dark-skin .icons-list-demo .col-3:hover {
-    color: #019ff8; }
+    color: #0d6efd; }
   .dark-skin .icons-list-demo .col-md-4:hover i, .dark-skin .icons-list-demo .col-3:hover i {
-    color: #019ff8; }
+    color: #0d6efd; }
   .dark-skin .testimonial-widget .testimonial-content {
     background: #171e32; }
     .dark-skin .testimonial-widget .testimonial-content:before {

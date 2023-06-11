@@ -95,7 +95,7 @@
                                    href="mailto:support@swiftprofile.com">support@swiftprofile.com</a>
                            </li>
                            <li><span>Phone:</span> <a href="tel:+44 73 7723 2501 ">+44 73 7723 2501 </a></li>
-                           <li><span>Phone:</span> <a href="tel:+353 851 457 958">+353 851 457 958</a></li>
+                           <li><span>Phone:</span> <a href="tel:+353877118531">+353 8771 18531</a></li>
                        </ul>
                    </div>
                </div>

@@ -20,7 +20,8 @@
 
 </head>
 
-<body class="hold-transition theme-primary bg-img" style="background-image: url(../../../images/auth-bg/bg-16.jpg)">
+<body class="hold-transition theme-primary bg-img"
+    style="background-image: url(../../../main/assets/img/ai-solution/banner/banner-bg.jpg)">
 
     <div class="container h-p100">
         <div class="row align-items-center justify-content-md-center h-p100">
@@ -196,7 +197,8 @@
                                 </form>
                                 <div class="text-center">
                                     <p class="mt-15 mb-0 text-fade">Already have an account? <a href="/login"
-                                            class="text-primary ms-5">Sign In</a></p>
+                                            class="text-primary ms-5">Sign In</a> | Back to <a href="/"
+                                            class="text-primary ms-5">Home Page</a></p>
                                 </div>
 
 

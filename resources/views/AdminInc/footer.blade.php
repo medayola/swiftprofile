@@ -29,8 +29,7 @@
                         <h5 class="mb-0">{{auth()->guard('admin')->user()->name}}</h5>
                         <p class="my-5 text-fade">{{auth()->guard('admin')->user()->type}}</p>
                         <a href="javascript:void(0);"><span class="icon-Mail-notification me-5 text-success"><span class="path1"></span><span class="path2"></span></span> {{auth()->guard('admin')->user()->email}}</a>
-                        <a class="btn btn-success-light btn-sm mt-5" href="{{ route('admin.logout') }}" onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();" ><i class="ti-sign-out"></i> Logout
+                        <a class="btn btn-success-light btn-sm mt-5" href="{{ route('admin.logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" ><i class="ti-sign-out"></i> Logout
                                                 {{csrf_field()}}
                                                         <form id="logout-form" action="{{ route('admin.logout') }}" method="POST" style="display: none;">
                                           {{csrf_field()}}

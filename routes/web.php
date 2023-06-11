@@ -65,7 +65,9 @@ Route::get('/test', function () {
     // $items = array("https://spbrintvideos.s3.eu-west-1.amazonaws.com/SP_IMAGES/01.png", "https://spbrintvideos.s3.eu-west-1.amazonaws.com/SP_IMAGES/02.png", "https://spbrintvideos.s3.eu-west-1.amazonaws.com/SP_IMAGES/03.png");
     // echo $items[array_rand($items)];
 
-    return 'h <br> e';
+    //return 'h <br> e';
+    $char = (2.90 / 100) * 400 + 0.50;
+    return $charge = ceil($char);
 });
 
 
