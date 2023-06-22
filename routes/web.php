@@ -66,7 +66,7 @@ Route::get('/test', function () {
     // echo $items[array_rand($items)];
 
     //return 'h <br> e';
-    $char = (2.90 / 100) * 400 + 0.50;
+    $char = (2.90 / 100) * 1.0 + 0.5;
     return $charge = ceil($char);
 });
 

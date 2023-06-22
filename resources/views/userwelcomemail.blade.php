@@ -16,7 +16,7 @@ Click here: https://swiftprofile.com/user/verification/{{$verification_code}}/{{
 
 @elseif($reg_method == 'reg_page' AND $sent_num == 'more')
 
-Please you have not verify your account, kindly take this moment to click on the link below. 
+Please you have not verified your account, kindly take this moment to click on the link below. 
 
 @component('mail::button', ['url' => 'https://swiftprofile.com/user/verification/'.$verification_code.'/'.$id])
 Verify

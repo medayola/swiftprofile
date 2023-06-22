@@ -15,33 +15,31 @@ use App\Orders;
 class UserSurveyFormController extends Controller
 {
 
-    public function index($link){
+	public function index($link)
+	{
 
-    	$title = $link;
+		$title = $link;
+		$page = "survey Page";
+		$details = SurveyForm::join('calender', 'calender_id', 'cohort_id')->join('brint_reg', 'brint_reg.b_calender_id', 'calender_id')->join('orders', 'orders.order_unique_id', 'brint_reg.b_order_id')->join('users', 'users.id', 'user_id')->join('packages', 'b_p_id', 'package_id')->where('url_link', $link)->take(1)->get();
 
-      $details = SurveyForm::join('calender','calender_id','cohort_id')->join('brint_reg', 'brint_reg.b_calender_id', 'calender_id')->join('orders','orders.order_unique_id', 'brint_reg.b_order_id')->join('users','users.id','user_id')->join('packages','b_p_id','package_id')->where('url_link',$link)->take(1)->get();
+		return view('surveyform.index')->with(['title' => $title, 'details' => $details, 'page' => $page]);
+	}
 
-    	return view('surveyform.index')->with(['title'=>$title, 'details'=>$details]);
+	public function post(Request $request)
+	{
 
-    }
+		if ($request->ajax()) {
 
-    public function post(Request $request){
+			$update = SurveyForm::find($request->id);
+			$update->rate = $request->rate;
+			$update->comment = $request->comment;
+			$update->hear = $request->hear;
 
-    	if ($request->ajax()) {
-    		
-    		$update = SurveyForm::find($request->id);
-    		$update->rate = $request->rate;
-    		$update->comment = $request->comment;
-    		$update->hear = $request->hear;
-
-    		if ($update->save()) {
-    			return response(1);
-    		}else{
-    			return response('Error, Please Try Again Later.');
-
-    		}
-    	}
-    }
-
-
+			if ($update->save()) {
+				return response(1);
+			} else {
+				return response('Error, Please Try Again Later.');
+			}
+		}
+	}
 }

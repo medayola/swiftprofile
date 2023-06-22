@@ -8,7 +8,7 @@ use Illuminate\Foundation\Auth\AuthenticatesUsers;
 
 class LoginController extends Controller
 {
-    /*
+  /*
     |--------------------------------------------------------------------------
     | Login Controller
     |--------------------------------------------------------------------------
@@ -19,46 +19,45 @@ class LoginController extends Controller
     |
     */
 
-    use AuthenticatesUsers;
+  use AuthenticatesUsers;
 
-    /**
-     * Where to redirect users after login.
-     *
-     * @var string
-     */
-    protected $redirectTo = 'admin/dashboard';
+  /**
+   * Where to redirect users after login.
+   *
+   * @var string
+   */
+  protected $redirectTo = 'admin/dashboard';
 
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    // public function __construct()
-    // {
-    //     $this->middleware('guest')->except('logout');
-    // }
+  /**
+   * Create a new controller instance.
+   *
+   * @return void
+   */
+  // public function __construct()
+  // {
+  //     $this->middleware('guest')->except('logout');
+  // }
 
-    protected function guard(){
+  protected function guard()
+  {
 
-      return auth()->guard('admin');
+    return auth()->guard('admin');
+  }
 
-}
-
-  public function showLoginForm(){
+  public function showLoginForm()
+  {
 
     return view('AdminAuth.login');
   }
 
 
 
-   public function logout(Request $request)
-    {
-        auth()->guard('admin')->logout();
+  public function logout(Request $request)
+  {
+    auth()->guard('admin')->logout();
 
-        $request->session()->invalidate();
+    $request->session()->invalidate();
 
-        return redirect('admin/login');
-    }
-
-
+    return redirect('admin/login');
+  }
 }

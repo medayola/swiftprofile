@@ -1233,7 +1233,7 @@ class MainController extends Controller
             }
           }
 
-          return response()->json($check_email);
+          #return response()->json($check_email);
         } else {
           return response()->json('No request was made for this email address');
         }
