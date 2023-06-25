@@ -105,6 +105,12 @@ class TaskController extends Controller
 
 		if ($request->ajax()) {
 
+			if ($request->category_id == 1) {
+				$packages = OrderDetails::doesnthave('task')->where('detail_cat_id', $request->category_id)->join('users', 'detail_user_id', 'id')->join('packages', 'package_id', 'detail_p_id')->join('brint_reg', 'b_order_id', 'detail_order_id')->join('calender', 'calender_id', 'b_calender_id')->where('calender.status', '!=', 'ended')->where('p_status', 'active')->select('*', 'order_details.created_at As date')->get();
+
+				return response($packages);
+			}
+
 			$packages = OrderDetails::doesnthave('task')->where('detail_cat_id', $request->category_id)->join('users', 'detail_user_id', 'id')->join('packages', 'package_id', 'detail_p_id')->where('p_status', 'active')->select('*', 'order_details.created_at As date')->get();
 
 			return response($packages);
