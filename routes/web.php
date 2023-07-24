@@ -74,11 +74,11 @@ Route::get('/test', function () {
 
 Route::get('/nepa', function () {
 
-    $nepa_amount = 75414;
+    $nepa_amount = 108200;
     $cleaner_amount = 10000;
     $full_payment_people = 19;
-    $half_payment_people = 5;
-    $additional_people = 5;
+    $half_payment_people = 4;
+    $additional_people = 4;
 
     $nepa_division = $nepa_amount / $full_payment_people;
     $cleaner_division = ceil($cleaner_amount / ($full_payment_people + $half_payment_people + $additional_people));
@@ -621,10 +621,11 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('placement/list_cart', ['as' => 'admin.placement.list_cart', 'uses' => 'AdminPlacementController@list_cart']);
     Route::post('placement/remove_from_cart', ['as' => 'admin.placement.remove_from_cart', 'uses' => 'AdminPlacementController@remove_from_cart']);
     Route::post('placement/submit_from_cart', ['as' => 'admin.placement.submit_from_cart', 'uses' => 'AdminPlacementController@submit_from_cart']);
-    Route::get('placement/manualPayment/{unique_code}/{placement_ic}/{user_id}', ['as' => 'admin.placement.manualPayment', 'uses' => 'AdminPlacementController@manualPayment']);
+    Route::get('placement/manualPayment/{unique_code}/{placement_id}/{user_id}', ['as' => 'admin.placement.manualPayment', 'uses' => 'AdminPlacementController@manualPayment']);
     Route::post('placement/fetchCoupon', ['as' => 'admin.placement.fetchCoupon', 'uses' => 'AdminPlacementController@fetchCoupon']);
     Route::post('placement/makeManualPayment', ['as' => 'admin.placement.makeManualPayment', 'uses' => 'AdminPlacementController@makeManualPayment']);
     Route::post('placement/makeManualPaymentTwo', ['as' => 'admin.placement.makeManualPaymentTwo', 'uses' => 'AdminPlacementController@makeManualPaymentTwo']);
+    Route::get('placement/invoice/{id}', ['as' => 'admin.placement.invoice', 'uses' => 'AdminPlacementController@invoice']);
 
 
 
