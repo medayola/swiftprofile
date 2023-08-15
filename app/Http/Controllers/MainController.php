@@ -68,13 +68,16 @@ class MainController extends Controller
 
       // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
       // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
-      $xml = "US";
-      // $ip = getRealIpAddr();
+      //$xml = "US";
+      $ip = getRealIpAddr();
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
 
+      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=f5db6cd118f649c0978d737c6c1f4fbe&ip=$ip"));
 
-      $systems = PaymentSystem::where('abbr', $xml)->get();
+
+
+      $systems = PaymentSystem::where('abbr', $xml->country_code2)->get();
 
       if (count($systems) > 0) {
 
@@ -84,7 +87,7 @@ class MainController extends Controller
           $code = $sys->payment_code;
           $rate = $sys->rate;
         }
-      } else if ($strArray[0] == 'Africa') {
+      } else if ($xml->continent_name == 'Africa') {
 
         $systems = PaymentSystem::where('abbr', 'US')->get();
         foreach ($systems as $sys) {
@@ -471,11 +474,13 @@ class MainController extends Controller
         // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
         // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
 
-        $xml = "US";
-        // $ip = getRealIpAddr();
+        //$xml = "US";
+        $ip = getRealIpAddr();
         // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
         // $strArray = explode('/', $xml->timezone);
-        $systems = PaymentSystem::where('abbr', $xml)->get();
+        $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=f5db6cd118f649c0978d737c6c1f4fbe&ip=$ip"));
+
+        $systems = PaymentSystem::where('abbr', $xml->country_code2)->get();
 
         if (count($systems) > 0) {
 
@@ -485,7 +490,7 @@ class MainController extends Controller
             $code = $sys->payment_code;
             $rate = $sys->rate;
           }
-        } else if ($strArray[0] == 'Africa') {
+        } else if ($xml->continent_name == 'Africa') {
 
           $systems = PaymentSystem::where('abbr', 'US')->get();
           foreach ($systems as $sys) {
@@ -557,11 +562,13 @@ class MainController extends Controller
       // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
       // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
 
-      $xml = "US";
-      // $ip = getRealIpAddr();
+      //$xml = "US";
+      $ip = getRealIpAddr();
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
-      $systems = PaymentSystem::where('abbr', $xml)->get();
+      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=f5db6cd118f649c0978d737c6c1f4fbe&ip=$ip"));
+
+      $systems = PaymentSystem::where('abbr', $xml->country_code2)->get();
 
       if (count($systems) > 0) {
 
@@ -571,7 +578,7 @@ class MainController extends Controller
           $code = $sys->payment_code;
           $rate = $sys->rate;
         }
-      } else if ($strArray[0] == 'Africa') {
+      } else if ($xml->continent_name == 'Africa') {
 
         $systems = PaymentSystem::where('abbr', 'US')->get();
         foreach ($systems as $sys) {
@@ -734,12 +741,15 @@ class MainController extends Controller
       // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
       // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
 
-      $xml = "US";
+      //$xml = "US";
       // $systems = PaymentSystem::where('abbr', 'US')->get();
-      // $ip = getRealIpAddr();
+      $ip = getRealIpAddr();
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
-      $systems = PaymentSystem::where('abbr', $xml)->get();
+
+      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=f5db6cd118f649c0978d737c6c1f4fbe&ip=$ip"));
+
+      $systems = PaymentSystem::where('abbr', $xml->country_code2)->get();
 
       if (count($systems) > 0) {
 
@@ -749,7 +759,7 @@ class MainController extends Controller
           $code = $sys->payment_code;
           $rate = $sys->rate;
         }
-      } else if ($strArray[0] == 'Africa') {
+      } else if ($xml->continent_name == 'Africa') {
 
         $systems = PaymentSystem::where('abbr', 'US')->get();
         foreach ($systems as $sys) {
@@ -884,9 +894,11 @@ class MainController extends Controller
     if ($request->ajax()) {
 
       if (auth()->check()) {
-        $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
-        if ($xml->country != auth()->user()->country_name and $xml->country != '') {
-          User::where('id', auth()->user()->id)->update(['country_name' => $xml->country]);
+        $ip = getRealIpAddr();
+        $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=f5db6cd118f649c0978d737c6c1f4fbe&ip=$ip"));
+
+        if ($xml->country_code2 != auth()->user()->country_name and $xml->country_code2 != '') {
+          User::where('id', auth()->user()->id)->update(['country_name' => $xml->country_code2]);
         } else {
           //
         }
@@ -978,12 +990,14 @@ class MainController extends Controller
       // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
       // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
 
-      $xml = "US";
+      //$xml = "US";
       // $systems = PaymentSystem::where('abbr', 'US')->get();
-      // $ip = getRealIpAddr();
+      $ip = getRealIpAddr();
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
-      $systems = PaymentSystem::where('abbr', $xml)->get();
+      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=f5db6cd118f649c0978d737c6c1f4fbe&ip=$ip"));
+
+      $systems = PaymentSystem::where('abbr', $xml->country_code2)->get();
 
       if (count($systems) > 0) {
 
@@ -993,7 +1007,7 @@ class MainController extends Controller
           $code = $sys->payment_code;
           $rate = $sys->rate;
         }
-      } else if ($strArray[0] == 'Africa') {
+      } else if ($xml->continent_name == 'Africa') {
 
         $systems = PaymentSystem::where('abbr', 'US')->get();
         foreach ($systems as $sys) {

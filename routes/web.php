@@ -56,8 +56,11 @@ Route::get('/test', function () {
     // echo $strArray[0];
 
 
-    // $ip = getRealIpAddr();
-    // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
+    $ip = '102.89.47.116';
+    $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=f5db6cd118f649c0978d737c6c1f4fbe&ip=$ip"));
+    //echo $xml->country_code2;
+    print_r($xml);
+
     // $strArray = explode('/', $xml->timezone);
     // $systems = PaymentSystem::where('abbr', $xml->country)->get();
 
@@ -66,8 +69,8 @@ Route::get('/test', function () {
     // echo $items[array_rand($items)];
 
     //return 'h <br> e';
-    $char = (2.90 / 100) * 1.0 + 0.5;
-    return $charge = ceil($char);
+    // $char = (2.90 / 100) * 1.0 + 0.5;
+    // return $charge = ceil($char);
 });
 
 
