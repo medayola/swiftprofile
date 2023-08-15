@@ -68,12 +68,13 @@ class MainController extends Controller
 
       // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
       // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
-      //$xml = " ";
-      $ip = getRealIpAddr();
-      $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
-      $strArray = explode('/', $xml->timezone);
+      $xml = "US";
+      // $ip = getRealIpAddr();
+      // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
+      // $strArray = explode('/', $xml->timezone);
 
-      $systems = PaymentSystem::where('abbr', $xml->country)->get();
+
+      $systems = PaymentSystem::where('abbr', $xml)->get();
 
       if (count($systems) > 0) {
 
@@ -470,11 +471,11 @@ class MainController extends Controller
         // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
         // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
 
-        //$xml = " ";
-        $ip = getRealIpAddr();
-        $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
-        $strArray = explode('/', $xml->timezone);
-        $systems = PaymentSystem::where('abbr', $xml->country)->get();
+        $xml = "US";
+        // $ip = getRealIpAddr();
+        // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
+        // $strArray = explode('/', $xml->timezone);
+        $systems = PaymentSystem::where('abbr', $xml)->get();
 
         if (count($systems) > 0) {
 
@@ -556,11 +557,11 @@ class MainController extends Controller
       // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
       // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
 
-      //$xml = " ";
-      $ip = getRealIpAddr();
-      $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
-      $strArray = explode('/', $xml->timezone);
-      $systems = PaymentSystem::where('abbr', $xml->country)->get();
+      $xml = "US";
+      // $ip = getRealIpAddr();
+      // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
+      // $strArray = explode('/', $xml->timezone);
+      $systems = PaymentSystem::where('abbr', $xml)->get();
 
       if (count($systems) > 0) {
 
@@ -733,12 +734,12 @@ class MainController extends Controller
       // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
       // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
 
-      // $xml = " ";
+      $xml = "US";
       // $systems = PaymentSystem::where('abbr', 'US')->get();
-      $ip = getRealIpAddr();
-      $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
-      $strArray = explode('/', $xml->timezone);
-      $systems = PaymentSystem::where('abbr', $xml->country)->get();
+      // $ip = getRealIpAddr();
+      // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
+      // $strArray = explode('/', $xml->timezone);
+      $systems = PaymentSystem::where('abbr', $xml)->get();
 
       if (count($systems) > 0) {
 
@@ -977,12 +978,12 @@ class MainController extends Controller
       // $xml = simplexml_load_file("http://www.geoplugin.net/xml.gp?ip=" . getRealIpAddr());
       // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
 
-      // $xml = " ";
+      $xml = "US";
       // $systems = PaymentSystem::where('abbr', 'US')->get();
-      $ip = getRealIpAddr();
-      $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
-      $strArray = explode('/', $xml->timezone);
-      $systems = PaymentSystem::where('abbr', $xml->country)->get();
+      // $ip = getRealIpAddr();
+      // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
+      // $strArray = explode('/', $xml->timezone);
+      $systems = PaymentSystem::where('abbr', $xml)->get();
 
       if (count($systems) > 0) {
 
