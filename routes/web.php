@@ -347,6 +347,7 @@ Route::get('/user/placement5/status', ['as' => 'user.placement5.status', 'uses' 
 
 //Badges 
 Route::get('/user/brint/badges', ['as' => 'user.brint.badges', 'uses' => 'UserBrintController@badges']);
+Route::get('/user/brint/badge/generate/{order_id}/{p_id}', ['as' => 'user.brint.badges.generate', 'uses' => 'UserGenerateCertController@generate']);
 
 
 

@@ -10,3 +10,8 @@ to list https
 
 2. sudo certbot delete
 
+
+
+how to clear sessions
+rm -f storage/framework/sessions/*
+
