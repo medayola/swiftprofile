@@ -81,8 +81,8 @@
                                                         class="btn btn-primary btn-sm">Generate
                                                     </a>
                                                     @else
-                                                    <a href="{{asset('/'.$badge->cert->cert_name)}}"
-                                                        class="btn btn-success btn-sm" download>Download</a>
+                                                    <a href="{{$badge->cert->cert_name}}" class="btn btn-success btn-sm"
+                                                        download="sadjk">Download</a>
                                                     @endif
 
                                                     @else <button class="btn btn-danger btn-sm disabled">Not

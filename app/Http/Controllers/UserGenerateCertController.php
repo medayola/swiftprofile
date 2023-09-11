@@ -7,6 +7,7 @@ use App\OrderDetails;
 use App\Cert;
 use Session;
 use Redirect;
+use Storage;
 
 class UserGenerateCertController extends Controller
 {
@@ -198,14 +199,22 @@ class UserGenerateCertController extends Controller
                 imagettftext($image, 88, 0, 4230, 3160, $black, $font3, strtoupper($date));
                 imagettftext($image, 60, 0, 4350, 3800, $black, $font4, strtoupper($spcode));
                 $certname = "badges/certs/" . strtoupper($spcode) . ".png";
-                imagepng($image, $certname);
-                imagedestroy($image);
+                //imagepng($image, $certname);
+                ob_start();
+                imagepng($image);
+                $image_contents = ob_get_clean();
+
+                $path = Storage::disk('s3')->put('CERTS/' . strtoupper($spcode), $image_contents, [
+                    'ContentDisposition' => 'attachment; filename="CERTS/' . strtoupper($spcode) . '"',
+                ]);
+                $path = Storage::disk('s3')->url($path);
+                // imagedestroy($image);
 
                 $insert = new Cert;
                 $insert->order_id = $order_id;
                 $insert->package_id = $p_id;
                 $insert->user_id = auth()->user()->id;
-                $insert->cert_name = $certname;
+                $insert->cert_name = "https://spbrintvideos.s3.eu-west-1.amazonaws.com/CERTS/" . strtoupper($spcode);
                 $insert->spcode = strtoupper($spcode);
                 $insert->save();
 
