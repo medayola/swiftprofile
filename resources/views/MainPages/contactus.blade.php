@@ -161,8 +161,6 @@ $(document).ready(function() {
     $('#contactus_form').on('submit', function(event) {
 
         event.preventDefault();
-
-
         var name = $('#name').val();
         var email = $('#email').val();
         var phone_no = $('#phone_no').val();

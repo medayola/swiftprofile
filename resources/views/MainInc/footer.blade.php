@@ -6,8 +6,11 @@
                    <div class="newsletter-content">
                        <h2>Click the button below to book a free consultation with us.</h2>
                        <br />
-                       <a class="btn btn-primary btn-sm" href=""
+                       <!-- <a class="btn btn-primary btn-sm" href=""
                            onclick="Calendly.initPopupWidget({url: 'https://calendly.com/resources-10'});return false;">Schedule
+                           a session with us</a> -->
+                       <a class="btn btn-primary btn-sm" href=""
+                           onclick="Calendly.initPopupWidget({url: 'https://calendly.com/consultation-l-wswiftprofilecom/free-consultation-with-swiftprofile'});return false;">Schedule
                            a session with us</a>
                        <!-- Calendly link widget end -->
 

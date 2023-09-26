@@ -82,7 +82,7 @@
                                                     </a>
                                                     @else
                                                     <a href="{{$badge->cert->cert_name}}" class="btn btn-success btn-sm"
-                                                        download="sadjk">Download</a>
+                                                        download>Download</a>
                                                     @endif
 
                                                     @else <button class="btn btn-danger btn-sm disabled">Not
