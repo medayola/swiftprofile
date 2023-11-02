@@ -30,7 +30,12 @@ class UserGenerateCertController extends Controller
 
     public function generate($order_id, $p_id)
     {
-        $badge = OrderDetails::join('brint_reg', 'b_order_id', 'order_details.detail_order_id')->join('calender', 'calender.calender_id', 'brint_reg.b_calender_id')->where('detail_user_id', auth()->user()->id)->where('brint_reg.b_order_id', $order_id)->where('order_details.detail_p_id', $p_id)->with(['package', 'cert'])->get()->first();
+        $badge = OrderDetails::join('brint_reg', 'b_order_id', 'order_details.detail_order_id')->join('calender', 'calender.calender_id', 'brint_reg.b_calender_id')->where('detail_user_id', auth()->user()->id)->where('brint_reg.b_order_id', $order_id)->where('order_details.detail_p_id', $p_id)->with(['package'])->with(['cert' => function ($query) {
+
+            $query->where('user_id', auth()->user()->id);
+        }])->get()->first();
+
+        //return $badge->package->p_name;
         $total_count = count(Cert::all()) + 1;
 
         if (strlen($total_count) == 1) {
@@ -204,8 +209,8 @@ class UserGenerateCertController extends Controller
                 imagepng($image);
                 $image_contents = ob_get_clean();
 
-                $path = Storage::disk('s3')->put('CERTS/' . strtoupper($spcode), $image_contents, [
-                    'ContentDisposition' => 'attachment; filename="CERTS/' . strtoupper($spcode) . '"',
+                $path = Storage::disk('s3')->put('LIVECERTS/' . strtoupper($spcode), $image_contents, [
+                    'ContentDisposition' => 'attachment; filename="LIVECERTS/' . strtoupper($spcode) . '"',
                 ]);
                 $path = Storage::disk('s3')->url($path);
                 // imagedestroy($image);
@@ -214,7 +219,7 @@ class UserGenerateCertController extends Controller
                 $insert->order_id = $order_id;
                 $insert->package_id = $p_id;
                 $insert->user_id = auth()->user()->id;
-                $insert->cert_name = "https://spbrintvideos.s3.eu-west-1.amazonaws.com/CERTS/" . strtoupper($spcode);
+                $insert->cert_name = "https://spbrintvideos.s3.eu-west-1.amazonaws.com/LIVECERTS/" . strtoupper($spcode);
                 $insert->spcode = strtoupper($spcode);
                 $insert->save();
 

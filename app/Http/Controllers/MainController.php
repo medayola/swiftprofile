@@ -398,15 +398,15 @@ class MainController extends Controller
             // Authentication passed...
             //return redirect()->intended('dashboard');
 
-            return response(1);
+            return response()->json(1);
           } else {
 
-            return response('Error, Try again later');
+            return response()->json('Error, Try again later');
           }
         } else {
 
 
-          return response('Error, Try again later');
+          return response()->json('Error, Try again later');
         }
       }
     }

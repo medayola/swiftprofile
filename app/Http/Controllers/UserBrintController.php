@@ -205,7 +205,10 @@ class UserBrintController extends Controller
 
     //$badges = Badge::join('packages','package_id','badge_p_id')->join('calender','calender_id','badge_cohort_id')->where('badge_user_id', auth()->user()->id)->where('badge_status',1)->select('*','badge.created_at As date')->get();
 
-    $badges = OrderDetails::join('brint_reg', 'b_order_id', 'order_details.detail_order_id')->join('calender', 'calender.calender_id', 'brint_reg.b_calender_id')->where('detail_user_id', auth()->user()->id)->groupBy('order_details.detail_p_id')->with(['package', 'cert'])->get();
+    $badges = OrderDetails::join('brint_reg', 'b_order_id', 'order_details.detail_order_id')->join('calender', 'calender.calender_id', 'brint_reg.b_calender_id')->where('detail_user_id', auth()->user()->id)->groupBy('order_details.detail_p_id')->with(['package'])->with(['cert' => function ($query) {
+
+      $query->where('user_id', auth()->user()->id);
+    }])->get();
 
     return view('pages.badges.badges')->with(['title' => $title, 'badges' => $badges]);
   }
