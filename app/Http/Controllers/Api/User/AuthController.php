@@ -20,6 +20,23 @@ use App\Otp;
 class AuthController extends Controller
 {
 
+    /**
+     * Create a new AuthController instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        # By default we are using here auth:api middleware
+        $this->middleware('auth:api', ['except' => ['login','register','getcountries','accountActivation','passwordresetrequest','verifyForgetpasswordotp','forgetPassword','changeEmailAddress']]);
+    }
+
+    /**
+     * Get a JWT via given credentials.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+
     public $loginAfterSignUp = true;
 
     public function register(Request $request)
@@ -178,6 +195,7 @@ class AuthController extends Controller
             'success' => true,
             'account_status' => strtoupper($user->account_status),
             'token' => $jwt_token,
+            'token_type' => 'Bearer',
         ]);
 
         // 
@@ -186,37 +204,52 @@ class AuthController extends Controller
 
 
 
-    public function logout(Request $request)
+    // public function logout(Request $request)
+    // {
+    //     $this->validate($request, [
+    //         'token' => 'required'
+    //     ]);
+
+    //     try {
+    //         JWTAuth::invalidate($request->token);
+
+    //         return response()->json([
+    //             'success' => true,
+    //             'message' => 'User logged out successfully'
+    //         ]);
+    //     } catch (JWTException $exception) {
+    //         return response()->json([
+    //             'success' => false,
+    //             'message' => 'Sorry, the user cannot be logged out'
+    //         ], 500);
+    //     }
+    // }
+
+
+
+    /**
+     * Log the user out (Invalidate the token).
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function logout()
     {
-        $this->validate($request, [
-            'token' => 'required'
-        ]);
+        auth()->logout(); # This is just logout function that will destroy access token of current user
 
-        try {
-            JWTAuth::invalidate($request->token);
-
-            return response()->json([
-                'success' => true,
-                'message' => 'User logged out successfully'
-            ]);
-        } catch (JWTException $exception) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Sorry, the user cannot be logged out'
-            ], 500);
-        }
+        return response()->json(['message' => 'Successfully logged out']);
     }
 
+    /**
+     * Refresh a token.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
 
 
-    public function getAuthUser(Request $request)
+
+    public function getAuthUser()
     {
-        $this->validate($request, [
-            'token' => 'required'
-        ]);
-
-        $user = JWTAuth::authenticate($request->token);
-
+        $user = auth()->user();
         return response()->json(['user' => $user]);
     }
 

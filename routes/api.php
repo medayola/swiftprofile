@@ -31,7 +31,7 @@ Route::post('/v1/user/changeemailaddress', 'Api\User\AuthController@changeEmailA
 
 
 Route::group(['middleware' => 'auth.jwt'], function () {
-    Route::get('/v1/user/logout', 'Api\User\AuthController@logout');
+    Route::post('/v1/user/logout', 'Api\User\AuthController@logout');
     Route::get('/v1/user', 'Api\User\AuthController@getAuthUser');
     Route::get('/v1/user/sendverificationcode', 'Api\User\AuthController@sendverificationcode');
 

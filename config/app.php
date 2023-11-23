@@ -153,6 +153,7 @@ return [
 Unisharp\Ckeditor\ServiceProvider::class,
 SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
 Barryvdh\Debugbar\ServiceProvider::class,
+Tymon\JWTAuth\Providers\LaravelServiceProvider::class,
         /*
          * Application Service Providers...
          */

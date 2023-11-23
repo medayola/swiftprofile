@@ -30,10 +30,12 @@ class UserGenerateCertController extends Controller
 
     public function generate($order_id, $p_id)
     {
-        $badge = OrderDetails::join('brint_reg', 'b_order_id', 'order_details.detail_order_id')->join('calender', 'calender.calender_id', 'brint_reg.b_calender_id')->where('detail_user_id', auth()->user()->id)->where('brint_reg.b_order_id', $order_id)->where('order_details.detail_p_id', $p_id)->with(['package'])->with(['cert' => function ($query) {
+         $badge = OrderDetails::join('brint_reg', 'b_order_id', 'order_details.detail_order_id')->join('calender', 'calender.calender_id', 'brint_reg.b_calender_id')->where('detail_user_id', auth()->user()->id)->where('brint_reg.b_order_id', $order_id)->where('order_details.detail_p_id', $p_id)->with(['package'])->with(['cert' => function ($query) {
 
             $query->where('user_id', auth()->user()->id);
         }])->get()->first();
+
+    
 
         //return $badge->package->p_name;
         $total_count = count(Cert::all()) + 1;
