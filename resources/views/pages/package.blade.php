@@ -36,7 +36,8 @@
             <div class="row">
                 <div class="col-md-8">
                     @if($overview->file_type == 'image')
-                    <img src="{{asset('images/product_images/'.$overview->file_name)}}">
+                    <img src="{{$overview->file_name}}">
+                    <!-- <img src="{{asset('images/product_images/'.$overview->file_name)}}"> -->
                     @else
 
                     @endif

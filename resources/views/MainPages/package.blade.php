@@ -42,8 +42,8 @@
                     <div class="price">
                         <span class="new-price">{{$symbol}}{{number_format(ceil($package->p_price * $rate))}}</span>
                         @if($package->p_old_price ==
-                        '') @else<span
-                            class="old-price">{{$symbol}}{{number_format(ceil($package->p_old_price * $rate))}}</span>
+                        '') @else<span class="old-price">{{$symbol}}{{number_format(ceil($package->p_old_price *
+                            $rate))}}</span>
                         @endif
                     </div>
 
@@ -146,7 +146,8 @@
                     <!-- <img src="/main/assets/img/shop/3.jpg" alt="image"> -->
 
                     @if($overview->file_type == 'image')
-                    <img src="{{asset('images/product_images/'.$overview->file_name)}}">
+                    <img src="{{$overview->file_name}}">
+                    <!-- <img src="{{asset('images/product_images/'.$overview->file_name)}}"> -->
                     @else
 
                     @endif
