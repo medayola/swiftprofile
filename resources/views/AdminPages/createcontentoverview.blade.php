@@ -333,7 +333,7 @@ $(document).ready(function() {
 
                             CKEDITOR.instances['course_overview'].setData('');
                             // CKEDITOR.instances['file_type'].setData('');
-                            CKEDITOR.instances['training_format'].setData('');
+                            CKEDITOR.instances['format'].setData('');
                             CKEDITOR.instances['course_outline'].setData('');
                             CKEDITOR.instances['learning_outcome'].setData('');
                             CKEDITOR.instances['fee_and_payment'].setData('');
