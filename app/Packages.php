@@ -47,10 +47,15 @@ class Packages extends Model
     return $this->hasMany('App\BrintVideo', 'b_v_p_id', 'package_id');
   }
 
-
   public function category()
   {
     return $this->hasOne('App\Category', 'category_id', 'p_cat_id');
+  }
+
+
+  public function cart()
+  {
+    return $this->hasOne('App\Cart', 'cart_p_id', 'package_id');
   }
 
 

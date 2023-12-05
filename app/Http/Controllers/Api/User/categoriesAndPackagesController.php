@@ -45,19 +45,19 @@ class categoriesAndPackagesController extends Controller
     public function packagesList(Request $request)
     {
 
+        // ->with(['category' => function ($query) {
+
+        //         $query->where('status', 'active')->select('category_id', 'category_name');
+        //     }
+        // ])
         $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get();
 
-        $packages = Packages::where('p_status', 'active')->select('package_id', 'p_cat_id', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
-            'category' => function ($query) {
+        $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
+            'cart' => function ($query) {
 
-                $query->where('status', 'active')->select('category_id', 'category_name');
+                $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
             }
-        ])->with([
-                    'usercart' => function ($query) {
-
-                        $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
-                    }
-                ])->orderBy('special', 'ASC');
+        ])->orderBy('special', 'ASC');
 
         if ($request->search) {
             $packages->where('p_name', 'LIKE', "%{$request->search}%");
