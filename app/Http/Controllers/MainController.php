@@ -168,16 +168,20 @@ class MainController extends Controller
 
         if (auth()->check()) {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status', 'active')->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status', 'active')->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', auth()->user()->id);
-          }])->orderBy('special', 'ASC')->take(8)->get();
+              $query->where('cart_user_id', auth()->user()->id);
+            }
+          ])->orderBy('special', 'ASC')->take(8)->get();
         } else {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status', 'active')->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status', 'active')->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', 0);
-          }])->orderBy('special', 'ASC')->take(8)->get();
+              $query->where('cart_user_id', 0);
+            }
+          ])->orderBy('special', 'ASC')->take(8)->get();
         }
       } else if ($request->p_name != '' and $request->p_cat_id == '') {
 
@@ -185,16 +189,20 @@ class MainController extends Controller
 
         if (auth()->check()) {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', auth()->user()->id);
-          }])->orderBy('special', 'ASC')->take(8)->get();
+              $query->where('cart_user_id', auth()->user()->id);
+            }
+          ])->orderBy('special', 'ASC')->take(8)->get();
         } else {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', 0);
-          }])->orderBy('special', 'ASC')->take(8)->get();
+              $query->where('cart_user_id', 0);
+            }
+          ])->orderBy('special', 'ASC')->take(8)->get();
         }
       } else if ($request->p_name != '' and $request->p_cat_id != '') {
 
@@ -202,32 +210,40 @@ class MainController extends Controller
 
         if (auth()->check()) {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', auth()->user()->id);
-          }])->orderBy('special', 'ASC')->take(8)->get();
+              $query->where('cart_user_id', auth()->user()->id);
+            }
+          ])->orderBy('special', 'ASC')->take(8)->get();
         } else {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', 0);
-          }])->orderBy('special', 'ASC')->take(8)->get();
+              $query->where('cart_user_id', 0);
+            }
+          ])->orderBy('special', 'ASC')->take(8)->get();
         }
       } else {
 
 
         if (auth()->check()) {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', auth()->user()->id);
-          }])->orderBy('special', 'ASC')->take(8)->get();
+              $query->where('cart_user_id', auth()->user()->id);
+            }
+          ])->orderBy('special', 'ASC')->take(8)->get();
         } else {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', 0);
-          }])->orderBy('special', 'ASC')->take(8)->get();
+              $query->where('cart_user_id', 0);
+            }
+          ])->orderBy('special', 'ASC')->take(8)->get();
         }
       }
 
@@ -640,16 +656,20 @@ class MainController extends Controller
 
         if (auth()->check()) {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status', 'active')->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status', 'active')->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', auth()->user()->id);
-          }])->orderBy('special', 'ASC')->get();
+              $query->where('cart_user_id', auth()->user()->id);
+            }
+          ])->orderBy('special', 'ASC')->get();
         } else {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status', 'active')->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_cat_id', $request->p_cat_id)->where('p_status', 'active')->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', 0);
-          }])->orderBy('special', 'ASC')->get();
+              $query->where('cart_user_id', 0);
+            }
+          ])->orderBy('special', 'ASC')->get();
         }
       } else if ($request->p_name != '' and $request->p_cat_id == '') {
 
@@ -657,16 +677,20 @@ class MainController extends Controller
 
         if (auth()->check()) {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', auth()->user()->id);
-          }])->orderBy('special', 'ASC')->get();
+              $query->where('cart_user_id', auth()->user()->id);
+            }
+          ])->orderBy('special', 'ASC')->get();
         } else {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', 0);
-          }])->orderBy('special', 'ASC')->get();
+              $query->where('cart_user_id', 0);
+            }
+          ])->orderBy('special', 'ASC')->get();
         }
       } else if ($request->p_name != '' and $request->p_cat_id != '') {
 
@@ -674,32 +698,40 @@ class MainController extends Controller
 
         if (auth()->check()) {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', auth()->user()->id);
-          }])->orderBy('special', 'ASC')->get();
+              $query->where('cart_user_id', auth()->user()->id);
+            }
+          ])->orderBy('special', 'ASC')->get();
         } else {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->where('p_name', 'LIKE', "%{$request->p_name}%")->where('p_cat_id', $request->p_cat_id)->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', 0);
-          }])->orderBy('special', 'ASC')->get();
+              $query->where('cart_user_id', 0);
+            }
+          ])->orderBy('special', 'ASC')->get();
         }
       } else {
 
 
         if (auth()->check()) {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', auth()->user()->id);
-          }])->orderBy('special', 'ASC')->get();
+              $query->where('cart_user_id', auth()->user()->id);
+            }
+          ])->orderBy('special', 'ASC')->get();
         } else {
 
-          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->with(['usercart' => function ($query) {
+          $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->with([
+            'usercart' => function ($query) {
 
-            $query->where('cart_user_id', 0);
-          }])->orderBy('special', 'ASC')->get();
+              $query->where('cart_user_id', 0);
+            }
+          ])->orderBy('special', 'ASC')->get();
         }
       }
 
@@ -810,10 +842,12 @@ class MainController extends Controller
     $package = Packages::find($package_id);
     $date = date('Y-m-d');
 
-    $calenders = Calender::join('packages', 'package_id', '=', 'c_p_id')->where('status', 'active')->where('c_p_id', $package->package_id)->where('starting_date', '>', $date)->with(['times' => function ($query) {
+    $calenders = Calender::join('packages', 'package_id', '=', 'c_p_id')->where('status', 'active')->where('c_p_id', $package->package_id)->where('starting_date', '>', $date)->with([
+      'times' => function ($query) {
 
-      $query->where('time_status', 'active');
-    }])->get();
+        $query->where('time_status', 'active');
+      }
+    ])->get();
     $countries = PaymentSystem::orderBy('country_name', 'ASC')->get();
     return view('MainPages.package')->with(['title' => $title, 'overview' => $overview, 'package' => $package, 'code' => $code, 'rate' => $rate, 'symbol' => $symbol, 'calenders' => $calenders, 'page' => $page, 'countries' => $countries]);
   }

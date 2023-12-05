@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use DB;
 use Mail;
 use App\Category;
+use App\PaymentSystem;
+use App\Packages;
 
 class categoriesAndPackagesController extends Controller
 {
@@ -36,6 +38,37 @@ class categoriesAndPackagesController extends Controller
         $categories = Category::where('status', 'active')->select('category_id', 'category_name')->get();
         return response()->json(['success' => true, 'data' => $categories], 200);
         //
+    }
+
+
+
+    public function packagesList(Request $request)
+    {
+
+        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get();
+
+        $packages = Packages::where('p_status', 'active')->select('package_id', 'p_cat_id', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
+            'category' => function ($query) {
+
+                $query->where('status', 'active')->select('category_id', 'category_name');
+            }
+        ])->with([
+                    'usercart' => function ($query) {
+
+                        $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
+                    }
+                ])->orderBy('special', 'ASC');
+
+        if ($request->search) {
+            $packages->where('p_name', 'LIKE', "%{$request->search}%");
+        }
+
+        if ($request->category_id) {
+
+            $packages->where('p_cat_id', $request->category_id);
+        }
+
+        return response()->json(['success' => true, 'data' => $packages->get(), 'rate' => $rate], 200);
     }
 
 

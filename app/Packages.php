@@ -6,49 +6,58 @@ use Illuminate\Database\Eloquent\Model;
 
 class Packages extends Model
 {
-             //Table Name
-    protected $table = 'packages';
+  //Table Name
+  protected $table = 'packages';
 
-    //primary key
-    public $primaryKey = 'package_id';
+  //primary key
+  public $primaryKey = 'package_id';
 
-    //TImestamps
-    public $timestamps = true;
-
-
+  //TImestamps
+  public $timestamps = true;
 
 
- public function badges()
-    {
-        return $this->hasMany('App\Badge', 'badge_p_id');
-    }
+
+
+  public function badges()
+  {
+    return $this->hasMany('App\Badge', 'badge_p_id');
+  }
 
 
 
   public function usercart()
-    {
-        return $this->hasMany('App\Cart', 'cart_p_id');
-    }
+  {
+    return $this->hasMany('App\Cart', 'cart_p_id');
+  }
 
 
-    public function cohort()
-    {
-        return $this->hasMany('App\Calender', 'c_p_id','package_id');
-    }
+  public function cohort()
+  {
+    return $this->hasMany('App\Calender', 'c_p_id', 'package_id');
+  }
 
-      public function orderedby()
-    {
-        return $this->hasMany('App\OrderDetails', 'detail_p_id','package_id');
-    }
-
-
-      public function total_videos()
-    {
-        return $this->hasMany('App\BrintVideo', 'b_v_p_id','package_id');
-    }
+  public function orderedby()
+  {
+    return $this->hasMany('App\OrderDetails', 'detail_p_id', 'package_id');
+  }
 
 
-   
+  public function total_videos()
+  {
+    return $this->hasMany('App\BrintVideo', 'b_v_p_id', 'package_id');
+  }
+
+
+  public function category()
+  {
+    return $this->hasOne('App\Category', 'category_id', 'p_cat_id');
+  }
+
+
+
+
+
+
 
 
 
