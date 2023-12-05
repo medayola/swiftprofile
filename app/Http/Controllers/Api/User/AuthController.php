@@ -28,7 +28,7 @@ class AuthController extends Controller
     public function __construct()
     {
         # By default we are using here auth:api middleware
-        $this->middleware('auth:api', ['except' => ['login','register','getcountries','accountActivation','passwordresetrequest','verifyForgetpasswordotp','forgetPassword','changeEmailAddress']]);
+        $this->middleware('auth:api', ['except' => ['login', 'register', 'getcountries', 'accountActivation', 'passwordresetrequest', 'verifyForgetpasswordotp', 'forgetPassword', 'changeEmailAddress']]);
     }
 
     /**
@@ -45,13 +45,13 @@ class AuthController extends Controller
         $total_count = count(User::all());
 
         if (strlen($total_count) == 1) {
-            $total_count_new =  '000' . $total_count;
+            $total_count_new = '000' . $total_count;
         } elseif (strlen($total_count) == 2) {
-            $total_count_new =  '00' . $total_count;
+            $total_count_new = '00' . $total_count;
         } elseif (strlen($total_count) == 3) {
-            $total_count_new =  '0' . $total_count;
+            $total_count_new = '0' . $total_count;
         } else {
-            $total_count_new =  $total_count;
+            $total_count_new = $total_count;
         }
 
 

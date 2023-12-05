@@ -34,6 +34,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::post('/v1/user/logout', 'Api\User\AuthController@logout');
     Route::get('/v1/user', 'Api\User\AuthController@getAuthUser');
     Route::get('/v1/user/sendverificationcode', 'Api\User\AuthController@sendverificationcode');
+    Route::get('/v1/user/categories/list', 'Api\User\categoriesAndPackagesController@categoriesList');
 
 
     ///
