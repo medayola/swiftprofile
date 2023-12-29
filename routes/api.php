@@ -31,11 +31,24 @@ Route::post('/v1/user/changeemailaddress', 'Api\User\AuthController@changeEmailA
 
 
 Route::group(['middleware' => 'auth.jwt'], function () {
+    //Auth
     Route::post('/v1/user/logout', 'Api\User\AuthController@logout');
     Route::get('/v1/user', 'Api\User\AuthController@getAuthUser');
     Route::get('/v1/user/sendverificationcode', 'Api\User\AuthController@sendverificationcode');
+
+    //Categories
     Route::get('/v1/user/categories/list', 'Api\User\categoriesAndPackagesController@categoriesList');
+    //Packages
     Route::post('/v1/user/packages/list', 'Api\User\categoriesAndPackagesController@packagesList');
+    Route::get('/v1/user/packages/details/{id}', 'Api\User\categoriesAndPackagesController@getPackageDetails');
+    Route::get('/v1/user/packages/category/{id}', 'Api\User\categoriesAndPackagesController@getPackagesByCatID');
+    Route::get('/v1/user/packages/brint/courseoverview/{id}', 'Api\User\categoriesAndPackagesController@courseOverview');
+    Route::get('/v1/user/packages/brint/course/cohorts/{id}', 'Api\User\categoriesAndPackagesController@courseCohorts');
+
+    //Carts
+    Route::post('/v1/user/cart/add', 'Api\User\cartAndPayment@addToCart');
+    Route::post('/v1/user/cart/remove', 'Api\User\cartAndPayment@removeToCart');
+    Route::get('/v1/user/cart/list', 'Api\User\cartAndPayment@cartList');
 
 
     ///

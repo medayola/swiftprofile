@@ -9,6 +9,8 @@ use Mail;
 use App\Category;
 use App\PaymentSystem;
 use App\Packages;
+use App\CourseOverview;
+use App\Calender;
 
 class categoriesAndPackagesController extends Controller
 {
@@ -50,7 +52,7 @@ class categoriesAndPackagesController extends Controller
         //         $query->where('status', 'active')->select('category_id', 'category_name');
         //     }
         // ])
-        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get();
+        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
 
         $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
             'cart' => function ($query) {
@@ -68,7 +70,100 @@ class categoriesAndPackagesController extends Controller
             $packages->where('p_cat_id', $request->category_id);
         }
 
-        return response()->json(['success' => true, 'data' => $packages->get(), 'rate' => $rate], 200);
+        $packages = $packages->paginate(10);
+
+        foreach ($packages as $package) {
+            $package['package_price'] *= $rate->rate;
+            if ($package->p_old_price == '') {
+                $package['package_old_price'] = '';
+            } else {
+                $package['package_old_price'] *= $rate->rate;
+            }
+        }
+
+        return response()->json(['success' => true, 'data' => $packages, 'payment_code' => $rate->payment_code, 'payment_symbol' => $rate->payment_symbol], 200);
+    }
+
+
+
+    public function getPackagesByCatID($id)
+    {
+
+        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
+
+        $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
+            'cart' => function ($query) {
+
+                $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
+            }
+        ])->where('p_cat_id', $id)->orderBy('special', 'ASC')->get();
+
+        foreach ($packages as $package) {
+            $package['package_price'] *= $rate->rate;
+            if ($package->p_old_price == '') {
+                $package['package_old_price'] = '';
+            } else {
+                $package['package_old_price'] *= $rate->rate;
+            }
+        }
+
+
+        return response()->json(['success' => true, 'data' => $packages, 'payment_code' => $rate->payment_code, 'payment_symbol' => $rate->payment_symbol], 200);
+
+
+    }
+
+
+
+    public function getPackageDetails($id)
+    {
+
+        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
+
+        $package = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
+            'cart' => function ($query) {
+
+                $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
+            }
+        ])->where('package_id', $id)->orderBy('special', 'ASC')->get()->first();
+
+        $package['package_price'] *= $rate->rate;
+        if ($package->p_old_price == '') {
+            $package['package_old_price'] = '';
+        } else {
+            $package['package_old_price'] *= $rate->rate;
+        }
+
+
+        return response()->json(['success' => true, 'data' => $package, 'payment_code' => $rate->payment_code, 'payment_symbol' => $rate->payment_symbol], 200);
+
+    }
+
+
+
+
+    public function courseOverview($id)
+    {
+        $date = date('Y-m-d');
+        $course_overview = CourseOverview::where('package_id', $id)->select('file_name As page_file', 'duration', 'course_overview', 'file_type', 'format', 'course_outline', 'learning_outcome', 'fee_and_payment')->get()->first();
+        $up_coming_event = Calender::where('c_p_id', $id)->where('status', 'active')->where('starting_date', '>', $date)->select('calender_id', 'calender_id', 'batch_name', 'starting_date', 'ending_date')->with([
+            'times' => function ($query) {
+
+                $query->where('time_status', 'active')->select('time_c_id', 'starting_time', 'ending_time', 'day_name', 'day_abbr_name');
+            }
+        ])->get();
+        return response()->json(['success' => true, 'course_overview' => $course_overview, 'up_coming_event' => $up_coming_event], 200);
+    }
+
+
+
+    public function courseCohorts($id)
+    {
+
+        $date = date('Y-m-d');
+        $cohorts = Calender::where('c_p_id', $id)->where('status', 'active')->where('starting_date', '>', $date)->select('calender_id', 'calender_id', 'batch_name', 'starting_date', 'ending_date')->get();
+        return response()->json(['success' => true, 'cohorts' => $cohorts], 200);
+
     }
 
 

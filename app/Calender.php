@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Calender extends Model
 {
-                 //Table Name
+    //Table Name
     protected $table = 'calender';
 
     //primary key
@@ -17,30 +17,30 @@ class Calender extends Model
 
 
 
-     public function badges()
+    public function badges()
     {
         return $this->hasMany('App\Badge', 'badge_cohort_id');
     }
 
 
-      public function times()
+    public function times()
     {
-        return $this->hasMany('App\CalenderTime', 'time_c_id' ,'calender_id');
+        return $this->hasMany('App\CalenderTime', 'time_c_id', 'calender_id');
     }
 
-       public function group()
+    public function group()
     {
-        return $this->hasMany('App\BrintReg', 'b_calender_id' ,'calender_id');
-    }
-
-
-  public function videos()
-    {
-        return $this->hasMany('App\BrintVideo', 'b_v_calender_id' ,'calender_id');
+        return $this->hasMany('App\BrintReg', 'b_calender_id', 'calender_id');
     }
 
 
-public function fca()
+    public function videos()
+    {
+        return $this->hasMany('App\BrintVideo', 'b_v_calender_id', 'calender_id');
+    }
+
+
+    public function fca()
     {
         return $this->hasOne('App\FCA', 'cohort_id');
     }
