@@ -51,7 +51,14 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::get('/v1/user/cart/list', 'Api\User\cartAndPayment@cartList');
 
 
-    ///
+    //Record
+    Route::get('/v1/user/order/record', 'Api\User\recordInvoiceTransactionHistoryController@record');
+    Route::get('/v1/user/order/details/{id}', 'Api\User\recordInvoiceTransactionHistoryController@orderDetails');
+
+
+    //Transaction
+    Route::get('/v1/user/transaction/history', 'Api\User\recordInvoiceTransactionHistoryController@transactionHistory');
+    Route::get('/v1/user/transaction/details/{id}', 'Api\User\recordInvoiceTransactionHistoryController@transactionDetails');
 
 
 
