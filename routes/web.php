@@ -190,8 +190,8 @@ Route::get('/user/dashboard', ['as' => 'user.dashboard', 'uses' => 'DashboardCon
 Route::get('/user/mybrintvideos', ['as' => 'user.mybrintvideos', 'uses' => 'DashboardController@mybrintvideos']);
 Route::get('/user/watch/{name}/{video_id}', ['as' => 'user.watch', 'uses' => 'DashboardController@watch']);
 
-Route::get('/user/alt/brintvideos/{id}', ['as' => 'user.alt.brintvideos', 'uses' => 'DashboardController@AltbrintVideos']);
-Route::get('/user/brint/brintvideos/{id}', ['as' => 'user.brint.brintvideos', 'uses' => 'DashboardController@BrintbrintVideos']);
+Route::get('/user/alt/brintvideos/{id}/{calender_id}', ['as' => 'user.alt.brintvideos', 'uses' => 'DashboardController@AltbrintVideos']);
+Route::get('/user/brint/brintvideos/{id}/{calender_id}', ['as' => 'user.brint.brintvideos', 'uses' => 'DashboardController@BrintbrintVideos']);
 
 
 //Verify
@@ -559,8 +559,11 @@ Route::group(['prefix' => 'admin'], function () {
     ///
     Route::post('surveyform/generate', ['as' => 'admin.surveyform.generate', 'uses' => 'AdminSurveyFormController@generate']);
 
-    Route::get('surveyform/view/{id}', ['as' => 'admin.surveyform.view
-    ', 'uses' => 'AdminSurveyFormController@view']);
+    Route::get('surveyform/view/{id}', [
+        'as' => 'admin.surveyform.view
+    ',
+        'uses' => 'AdminSurveyFormController@view'
+    ]);
     Route::post('surveyform/sendlink', ['as' => 'admin.surveyform.sendlink', 'uses' => 'AdminSurveyFormController@sendlink']);
 
 
