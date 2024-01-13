@@ -121,12 +121,13 @@
 
 
                 @if(count($alt_group) > 0)
+                <h4>Alt Videos</h4>
                 <div class="row">
                     @foreach($alt_group as $alt)
                     <div class="col-xl-4 col-12"><a
                             href="/user/alt/brintvideos/{{$alt->package_id}}/{{$alt->calender_id}}">
                             <div class="box box-body bg-primary shadow">
-                                <h6 class="text-uppercase">{{$alt->p_name}} - {{$alt->batch_name}}</h6>
+                                <h6 class="text-uppercase">{{$alt->p_name}} <sup>({{$alt->batch_name}})</sup></h6>
                                 <div class="flexbox mt-2">
                                     <span class="icon-Group-chat fs-40"><img src="{{$alt->p_icon}}" width="50px;"
                                             class="bg-white shadow"></span>
@@ -151,12 +152,13 @@
 
 
                 @if(count($reg_group) > 0)
+                <h4>My Videos</h4>
                 <div class="row">
                     @foreach($reg_group as $reg)
                     <div class="col-xl-4 col-12"><a
                             href="/user/brint/brintvideos/{{$reg->package_id}}/{{$reg->calender_id}}">
                             <div class="box box-body bg-primary shadow">
-                                <h6 class="text-uppercase">{{$reg->p_name}} - {{$reg->batch_name}}</h6>
+                                <h6 class="text-uppercase">{{$reg->p_name}} <sup>({{$reg->batch_name}})</sup></h6>
                                 <div class="flexbox mt-2">
                                     <span class="icon-Group-chat fs-40"><img src="{{$reg->p_icon}}" width="50px;"
                                             class="bg-white shadow"></span>
