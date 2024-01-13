@@ -31,13 +31,17 @@ class TaskController extends Controller
 
 		$title = "View Record";
 
-		$tasks = Task::join('category', 'category_id', 'task_cat_id')->join('admins', 'id', 'task_admin_id')->where('task_assigned_by', auth()->guard('admin')->user()->id)->orderBy('task_id', 'DESC')->with(['detail' => function ($query) {
+		$tasks = Task::join('category', 'category_id', 'task_cat_id')->join('admins', 'id', 'task_admin_id')->where('task_assigned_by', auth()->guard('admin')->user()->id)->orderBy('task_id', 'DESC')->with([
+			'detail' => function ($query) {
 
-			$query->join('users', 'detail_user_id', 'id')->join('packages', 'package_id', 'detail_p_id');
-		}])->with(['cohort' => function ($query) {
+				$query->join('users', 'detail_user_id', 'id')->join('packages', 'package_id', 'detail_p_id');
+			}
+		])->with([
+					'cohort' => function ($query) {
 
-			$query->join('brint_reg', 'b_order_id', 'detail_order_id')->join('calender', 'calender_id', 'b_calender_id');
-		}])->get();
+						$query->join('brint_reg', 'b_order_id', 'detail_order_id')->join('calender', 'calender_id', 'b_calender_id');
+					}
+				])->get();
 
 		//Mail::to('lasisisaheed5@gmail.com', 'Saheed')->send(new TaskAdminFileUploadMail('Irawo','66767-IOF_6','file','user'));
 
@@ -52,13 +56,17 @@ class TaskController extends Controller
 
 		$title = "View Record";
 
-		$tasks = Task::join('category', 'category_id', 'task_cat_id')->join('admins As Admin', 'Admin.id', 'task_admin_id')->join('admins As Assigned', 'Assigned.id', 'task_assigned_by')->orderBy('task_id', 'DESC')->with(['detail' => function ($query) {
+		$tasks = Task::join('category', 'category_id', 'task_cat_id')->join('admins As Admin', 'Admin.id', 'task_admin_id')->join('admins As Assigned', 'Assigned.id', 'task_assigned_by')->orderBy('task_id', 'DESC')->with([
+			'detail' => function ($query) {
 
-			$query->join('users', 'detail_user_id', 'id')->join('packages', 'package_id', 'detail_p_id');
-		}])->with(['cohort' => function ($query) {
+				$query->join('users', 'detail_user_id', 'id')->join('packages', 'package_id', 'detail_p_id');
+			}
+		])->with([
+					'cohort' => function ($query) {
 
-			$query->join('brint_reg', 'b_order_id', 'detail_order_id')->join('calender', 'calender_id', 'b_calender_id');
-		}])->select('*', 'Admin.name As admin_name', 'Assigned.name As assigned_name')->get();
+						$query->join('brint_reg', 'b_order_id', 'detail_order_id')->join('calender', 'calender_id', 'b_calender_id');
+					}
+				])->select('*', 'Admin.name As admin_name', 'Assigned.name As assigned_name')->get();
 
 		//Mail::to('lasisisaheed5@gmail.com', 'Saheed')->send(new TaskAdminFileUploadMail('Irawo','66767-IOF_6','file','user'));
 
@@ -72,13 +80,17 @@ class TaskController extends Controller
 
 		$title = "My Task";
 
-		$tasks = Task::join('category', 'category_id', 'task_cat_id')->join('admins', 'id', 'task_assigned_by')->where('task_admin_id', auth()->guard('admin')->user()->id)->orderBy('task_id', 'DESC')->with(['detail' => function ($query) {
+		$tasks = Task::join('category', 'category_id', 'task_cat_id')->join('admins', 'id', 'task_assigned_by')->where('task_admin_id', auth()->guard('admin')->user()->id)->orderBy('task_id', 'DESC')->with([
+			'detail' => function ($query) {
 
-			$query->join('users', 'detail_user_id', 'id')->join('packages', 'package_id', 'detail_p_id');
-		}])->with(['cohort' => function ($query) {
+				$query->join('users', 'detail_user_id', 'id')->join('packages', 'package_id', 'detail_p_id');
+			}
+		])->with([
+					'cohort' => function ($query) {
 
-			$query->join('brint_reg', 'b_order_id', 'detail_order_id')->join('calender', 'calender_id', 'b_calender_id');
-		}])->get();
+						$query->join('brint_reg', 'b_order_id', 'detail_order_id')->join('calender', 'calender_id', 'b_calender_id');
+					}
+				])->get();
 
 		//Mail::to('lasisisaheed5@gmail.com', 'Saheed')->send(new TaskAdminFileUploadMail('Irawo','66767-IOF_6','file','user'));
 
@@ -130,13 +142,13 @@ class TaskController extends Controller
 			$total_count = count(Task::all());
 
 			if (strlen($total_count) == 1) {
-				$total_count_new =  '000' . $total_count;
+				$total_count_new = '000' . $total_count;
 			} elseif (strlen($total_count) == 2) {
-				$total_count_new =  '00' . $total_count;
+				$total_count_new = '00' . $total_count;
 			} elseif (strlen($total_count) == 3) {
-				$total_count_new =  '0' . $total_count;
+				$total_count_new = '0' . $total_count;
 			} else {
-				$total_count_new =  $total_count;
+				$total_count_new = $total_count;
 			}
 
 			$code = 'SPT' . auth()->guard('admin')->user()->id . '' . $total_count_new . '' . $request->admin_id;

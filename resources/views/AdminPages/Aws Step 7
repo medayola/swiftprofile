@@ -44,7 +44,4 @@ https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmy
 for laravel
 sudo ln -s /usr/share/phpmyadmin /var/www/your_domain/public/phpmyadmin
 
-Elysium phpmyadmin: pdb
-Elysium user: elysium
-Elysium db: elysium
-Elysium password: Elysium@1
+
