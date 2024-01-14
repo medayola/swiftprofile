@@ -72,6 +72,14 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::get('/v1/user/altvideo/{video_id}', 'Api\User\myCourseVideoandCertController@altvideo');
 
 
+    //Cert
+    Route::get('/v1/user/certificateandbadges', 'Api\User\myCourseVideoandCertController@certificateandbadges');
+    Route::get('/v1/user/certificateandbadges/generate/{order_id}/{package_id}', 'Api\User\myCourseVideoandCertController@certificateandbadgesGenerate');
+
+
+    //My Courses
+    Route::get('/v1/user/mycourses', 'Api\User\myCourseVideoandCertController@mycourses');
+
 
 
     ///

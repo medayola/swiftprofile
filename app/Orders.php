@@ -55,4 +55,9 @@ class Orders extends Model
     {
         return $this->hasOne('App\PaymentReminderDetails', 'order_id', 'order_unique_id');
     }
+
+    public function cert()
+    {
+        return $this->hasOne('App\Cert', 'package_id', 'package_id');
+    }
 }
