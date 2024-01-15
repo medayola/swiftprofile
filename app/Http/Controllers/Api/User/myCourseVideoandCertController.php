@@ -5,12 +5,15 @@ namespace App\Http\Controllers\Api\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use DB;
+use Mail;
 use App\Orders;
 use App\VideoView;
 use App\BrintVideo;
 use App\OrderDetails;
 use App\Cert;
 use Storage;
+use App\BrintReg;
+use App\Mail\BrintRegMail;
 
 class myCourseVideoandCertController extends Controller
 {
@@ -340,7 +343,7 @@ class myCourseVideoandCertController extends Controller
 
     public function mycourses()
     {
-        $brints = Orders::join('order_details', 'order_details.detail_order_id', 'orders.order_unique_id')->join('packages', 'packages.package_id', 'detail_p_id')->where('order_user_id', auth()->user()->id)->select('package_id', 'packages.p_name', 'p_icon', 'app_image', 'orders.payment_status', 'package_id', 'order_unique_id', 'p_cat_id')->where('detail_cat_id', 1)->with([
+        $brints = Orders::join('order_details', 'order_details.detail_order_id', 'orders.order_unique_id')->join('packages', 'packages.package_id', 'detail_p_id')->where('order_user_id', auth()->user()->id)->select('package_id', 'packages.p_name', 'p_icon', 'app_image', 'orders.payment_status', 'package_id', 'order_unique_id', 'p_cat_id As category_id')->where('detail_cat_id', 1)->with([
             'reg' => function ($query) {
 
                 $query->join('calender', 'calender_id', 'b_calender_id')->join('order_details', 'detail_p_id', 'b_p_id')->where('detail_user_id', auth()->user()->id);
@@ -356,6 +359,57 @@ class myCourseVideoandCertController extends Controller
         return response()->json(['success' => true, 'data' => $brints], 200);
     }
 
+
+
+
+    public function courseSetup(Request $request)
+    {
+
+        if ($request->package_id == '') {
+            return response()->json(['success' => false, 'message' => 'Package ID is required!'], 400);
+        }
+
+        if ($request->category_id == '') {
+            return response()->json(['success' => false, 'message' => 'Category ID is required!'], 400);
+        }
+
+        if ($request->order_id == '') {
+            return response()->json(['success' => false, 'message' => 'Order ID is required!'], 400);
+        }
+
+        if ($request->calender_id == '') {
+            return response()->json(['success' => false, 'message' => 'Calendar ID is required!'], 400);
+        }
+
+        $check = BrintReg::where('b_p_id', $request->package_id)->where('b_order_id', $request->order_id)->count();
+
+        if ($check > 0) {
+            return response()->json(['success' => true, 'message' => 'Your cohort was setup successfully!'], 200);
+
+        } else {
+
+            $new = new BrintReg;
+            $new->b_p_id = $request->package_id;
+            $new->b_c_id = $request->category_id;
+            $new->b_order_id = $request->order_id;
+            $new->b_calender_id = $request->calender_id;
+            $new->b_time_id = 1;
+            $save = $new->save();
+
+            if ($save) {
+                Mail::to(auth()->user()->email, auth()->user()->name)->send(new BrintRegMail(auth()->user()->id, $request->package_id, $request->category_id, $request->order_id, $request->calender_id, 1, 'user'));
+                Mail::to('hello@swiftprofile.com', 'SwiftProfile')->send(new BrintRegMail(auth()->user()->id, $request->package_id, $request->category_id, $request->order_id, $request->calender_id, 1, 'admin'));
+                return response()->json(['success' => true, 'message' => 'Your cohort has been setup successfully!'], 200);
+
+            } else {
+                return response()->json(['success' => false, 'message' => 'Error, Please try again later !!!'], 400);
+
+            }
+
+        }
+
+
+    }
 
 
 

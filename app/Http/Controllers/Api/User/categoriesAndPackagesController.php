@@ -168,5 +168,64 @@ class categoriesAndPackagesController extends Controller
 
 
 
+
+    public function recommendedforyou()
+    {
+        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
+        //$eleven = Packages::find(11);
+
+        $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
+            'cart' => function ($query) {
+
+                $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
+            }
+        ])->whereIn('package_id', array(11, 2, 1, 3, 15, 8))->orderByRaw('package_id = 11 DESC')->orderBy('package_id')->get();
+
+        foreach ($packages as $package) {
+            $package['package_price'] *= $rate->rate;
+            if ($package->p_old_price == '') {
+                $package['package_old_price'] = '';
+            } else {
+                $package['package_old_price'] *= $rate->rate;
+            }
+        }
+
+
+        return response()->json(['success' => true, 'data' => $packages, 'payment_code' => $rate->payment_code, 'payment_symbol' => $rate->payment_symbol], 200);
+
+    }
+
+
+
+
+    public function popularcourses()
+    {
+        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
+
+        $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
+            'cart' => function ($query) {
+
+                $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
+            }
+        ])->whereIn('package_id', array(11, 13, 10, 8))->where('p_cat_id', 1)->orderByRaw('package_id = 11 DESC')->orderBy('package_id')->limit(6)->get();
+
+        foreach ($packages as $package) {
+            $package['package_price'] *= $rate->rate;
+            if ($package->p_old_price == '') {
+                $package['package_old_price'] = '';
+            } else {
+                $package['package_old_price'] *= $rate->rate;
+            }
+        }
+
+
+        return response()->json(['success' => true, 'data' => $packages, 'payment_code' => $rate->payment_code, 'payment_symbol' => $rate->payment_symbol], 200);
+
+
+
+    }
+
+
+
     //
 }

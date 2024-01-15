@@ -6,7 +6,7 @@
 Your Setup on {{$package->p_name}} was successful.
 
 From: {{$calender->starting_date}} - {{$calender->ending_date}}<br />
-At: {{$time->starting_time}} - {{$time->ending_time}}<br />
+<!-- At: {{$time->starting_time}} - {{$time->ending_time}}<br /> -->
 
 
 
@@ -20,12 +20,12 @@ Please reach out to us via support@swiftprofile.com if you have any queries.
 {{$user->name}} Setup on {{$package->p_name}} was successful.
 
 From: {{$calender->starting_date}} - {{$calender->ending_date}}<br />
-At: {{$time->starting_time}} - {{$time->ending_time}}<br />
+<!-- At: {{$time->starting_time}} - {{$time->ending_time}}<br /> -->
 
 
 
 @endif
-<br/>
+<br />
 Best Regards,<br>
-Olly from SwiftProfile. 
+Olly from SwiftProfile.
 @endcomponent

@@ -44,6 +44,9 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::get('/v1/user/packages/category/{id}', 'Api\User\categoriesAndPackagesController@getPackagesByCatID');
     Route::get('/v1/user/packages/brint/courseoverview/{id}', 'Api\User\categoriesAndPackagesController@courseOverview');
     Route::get('/v1/user/packages/brint/course/cohorts/{id}', 'Api\User\categoriesAndPackagesController@courseCohorts');
+    Route::get('/v1/user/packages/recommendedforyou', 'Api\User\categoriesAndPackagesController@recommendedforyou');
+    Route::get('/v1/user/packages/popularcourses', 'Api\User\categoriesAndPackagesController@popularcourses');
+
 
     //Carts
     Route::post('/v1/user/cart/add', 'Api\User\cartAndPayment@addToCart');
@@ -79,6 +82,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
 
     //My Courses
     Route::get('/v1/user/mycourses', 'Api\User\myCourseVideoandCertController@mycourses');
+    Route::post('/v1/user/mycourses/setup', 'Api\User\myCourseVideoandCertController@courseSetup');
 
 
 
