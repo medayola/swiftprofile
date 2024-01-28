@@ -179,7 +179,16 @@ class categoriesAndPackagesController extends Controller
 
                 $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
             }
-        ])->whereIn('package_id', array(11, 2, 1, 3, 15, 8))->orderByRaw('package_id = 11 DESC')->orderBy('package_id')->get();
+        ])->with([
+                    'authour' => function ($query) {
+
+                        $query->orderBy('f_c_a_id', 'DESC')->join('facilitators', 'facilitators.id', 'facilitator_id')->select('name', 'package_id')->get();
+                    }
+                ])->with([
+                    'subscribers' => function ($query) {
+                        $query->select('detail_p_id');
+                    }
+                ])->whereIn('package_id', array(11, 2, 1, 3, 15, 8))->orderByRaw('package_id = 11 DESC')->orderBy('package_id')->get();
 
         foreach ($packages as $package) {
             $package['package_price'] *= $rate->rate;
@@ -188,6 +197,51 @@ class categoriesAndPackagesController extends Controller
             } else {
                 $package['package_old_price'] *= $rate->rate;
             }
+
+            $total = $package->subscribers->count() + 265;
+            if ($package->subscribers->count() == 0) {
+                $package['engagements'] = $package->subscribers->count();
+            } else {
+                $package['engagements'] = $total;
+            }
+
+
+            if ($total < 100) {
+                $stars = 1.7; // 1 star if total views are less than 100
+            } elseif ($total < 200) {
+                $stars = 2.9; // 2 stars if total views are less than 500
+            } elseif ($total < 300) {
+                $stars = 3.8; // 3 stars if total views are less than 1000
+            } elseif ($total < 400) {
+                $stars = 4.0; // 4 stars if total views are less than 5000
+            } else {
+                $stars = 5.0; // 5 stars for any other case
+            }
+
+            $package['stars'] = $stars;
+
+
+
+
+
+
+
+            unset($package->subscribers);
+
+            // $subscribers = $package->subscribers->count();
+
+            // if ($subscribers == 0) {
+            //     $package['subscribers'] = $subscribers;
+            // } else {
+            //     $package['subscribers'] = $subscribers;
+            // }
+
+            //$package->subscribers = [''];
+            // if ($package->subscribers->isEmpty()) {
+            //     $package->subscribers = ['hello'];
+            // }
+
+
         }
 
 
@@ -207,7 +261,16 @@ class categoriesAndPackagesController extends Controller
 
                 $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
             }
-        ])->whereIn('package_id', array(11, 13, 10, 8))->where('p_cat_id', 1)->orderByRaw('package_id = 11 DESC')->orderBy('package_id')->limit(6)->get();
+        ])->with([
+                    'authour' => function ($query) {
+
+                        $query->orderBy('f_c_a_id', 'DESC')->join('facilitators', 'facilitators.id', 'facilitator_id')->select('name', 'package_id')->get();
+                    }
+                ])->with([
+                    'subscribers' => function ($query) {
+                        $query->select('detail_p_id');
+                    }
+                ])->whereIn('package_id', array(11, 13, 10, 8))->where('p_cat_id', 1)->orderByRaw('package_id = 11 DESC')->orderBy('package_id')->limit(6)->get();
 
         foreach ($packages as $package) {
             $package['package_price'] *= $rate->rate;
@@ -216,6 +279,42 @@ class categoriesAndPackagesController extends Controller
             } else {
                 $package['package_old_price'] *= $rate->rate;
             }
+
+
+            $total = $package->subscribers->count() + 265;
+            if ($package->subscribers->count() == 0) {
+                $package['engagements'] = $package->subscribers->count();
+            } else {
+                $package['engagements'] = $total;
+            }
+
+
+            if ($total < 100) {
+                $stars = 1.7; // 1 star if total views are less than 100
+            } elseif ($total < 200) {
+                $stars = 2.9; // 2 stars if total views are less than 500
+            } elseif ($total < 300) {
+                $stars = 3.8; // 3 stars if total views are less than 1000
+            } elseif ($total < 400) {
+                $stars = 4.0; // 4 stars if total views are less than 5000
+            } else {
+                $stars = 5.0; // 5 stars for any other case
+            }
+
+            $package['stars'] = $stars;
+
+
+
+
+
+
+
+            unset($package->subscribers);
+
+
+
+
+
         }
 
 

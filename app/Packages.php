@@ -58,6 +58,17 @@ class Packages extends Model
     return $this->hasOne('App\Cart', 'cart_p_id', 'package_id');
   }
 
+  public function authour()
+  {
+    return $this->hasOne('App\FCA', 'package_id', 'package_id');
+  }
+
+
+  public function subscribers()
+  {
+    return $this->hasMany('App\OrderDetails', 'detail_p_id', 'package_id');
+  }
+
 
 
 
