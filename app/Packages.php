@@ -58,7 +58,7 @@ class Packages extends Model
     return $this->hasOne('App\Cart', 'cart_p_id', 'package_id');
   }
 
-  public function authour()
+  public function author()
   {
     return $this->hasOne('App\FCA', 'package_id', 'package_id');
   }

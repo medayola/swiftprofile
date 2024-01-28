@@ -180,7 +180,7 @@ class categoriesAndPackagesController extends Controller
                 $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
             }
         ])->with([
-                    'authour' => function ($query) {
+                    'author' => function ($query) {
 
                         $query->orderBy('f_c_a_id', 'DESC')->join('facilitators', 'facilitators.id', 'facilitator_id')->select('name', 'package_id')->get();
                     }
@@ -262,7 +262,7 @@ class categoriesAndPackagesController extends Controller
                 $query->where('cart_user_id', auth()->user()->id)->select('cart_id', 'cart_p_id', 'cart_user_id');
             }
         ])->with([
-                    'authour' => function ($query) {
+                    'author' => function ($query) {
 
                         $query->orderBy('f_c_a_id', 'DESC')->join('facilitators', 'facilitators.id', 'facilitator_id')->select('name', 'package_id')->get();
                     }
