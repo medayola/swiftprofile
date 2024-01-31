@@ -23,7 +23,7 @@
                             <br />
                             @guest
 
-                            <a href="/login" class="btn btn-primary">Sign In</a>
+                            <a href="/register" class="btn btn-primary">Register</a>
 
                             @else
                             <a href="/user/dashboard" class="btn btn-info">Return to Dashboard</a>
