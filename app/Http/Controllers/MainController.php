@@ -338,6 +338,12 @@ class MainController extends Controller
       $check_email = count(User::where('email', $request->register_email)->get());
       $check_phone = count(User::where('phone_no', $request->register_phone_no)->get());
 
+      // else if ($request->register_password_again == '') {
+      //   return response()->json('Password Again field is required!');
+      // } else if ($request->register_password != $request->register_password_again) {
+      //   return response()->json('Password do not match !');
+      // }
+
       // return response($request->register_password_again);
       if ($request->register_name == '') {
         return response()->json('Name field is required!');
@@ -349,10 +355,6 @@ class MainController extends Controller
         return response()->json('Country field is required!');
       } else if ($request->register_password == '') {
         return response()->json('Password field is required!');
-      } else if ($request->register_password_again == '') {
-        return response()->json('Password Again field is required!');
-      } else if ($request->register_password != $request->register_password_again) {
-        return response()->json('Password do not match !');
       } else if ($check_email > 0) {
         return response()->json('Email has been taken !');
       } else if ($check_phone > 0) {
@@ -1101,6 +1103,12 @@ class MainController extends Controller
       //   return response()->json('RECAPTCHA field is required!');
       // }
 
+      // else if ($request->password_confirmation == '') {
+      //   return response()->json('Password Again field is required!');
+      // } else if ($request->password != $request->password_confirmation) {
+      //   return response()->json('Password do not match !');
+      // }
+
       $check_email = User::where('email', $request->email)->count();
       $check_phone = User::where('phone_no', $request->phone_no)->count();
 
@@ -1116,10 +1124,6 @@ class MainController extends Controller
         return response()->json('Country field is required!');
       } else if ($request->password == '') {
         return response()->json('Password field is required!');
-      } else if ($request->password_confirmation == '') {
-        return response()->json('Password Again field is required!');
-      } else if ($request->password != $request->password_confirmation) {
-        return response()->json('Password do not match !');
       } else if ($check_email > 0) {
         return response()->json('Email has been taken !');
       } else if ($check_phone > 0) {

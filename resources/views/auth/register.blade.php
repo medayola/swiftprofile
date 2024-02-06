@@ -159,7 +159,7 @@
 
 
 
-                                        <div class="form-group">
+                                        <!-- <div class="form-group">
                                             <div class="input-group mb-3">
                                                 <span class="input-group-text  bg-transparent"><i
                                                         class="text-fade ti-lock"></i></span>
@@ -169,7 +169,7 @@
 
 
                                             </div>
-                                        </div>
+                                        </div> -->
 
                                         <!-- Online -->
                                         <div class="col-md-6">
@@ -286,11 +286,20 @@
             var phone_no = $('#phone_no').val();
             var country_name = $('#country_name').val();
             var password = $('#password').val();
-            var password_confirmation = $('#password_confirmation').val();
+            // var password_confirmation = $('#password_confirmation').val();
             var s_key = '6LeqoVoeAAAAAM1ASY-3ieS7CnEP129LXL_FWfCW'; //online
             //var s_key = '6Le0p1oeAAAAALS7C2GS9LVIMjK09Rr-GBDKI00W'; //local
             var res = $('#g-recaptcha-response').val();
 
+            // else if (password_confirmation == '') {
+
+            //     $('#alert_danger').show();
+            //     $('#alert_danger').html('Password Again field is required!');
+            // } else if (password != password_confirmation) {
+
+            //     $('#alert_danger').show();
+            //     $('#alert_danger').html('Password do not match!');
+            // }
 
 
 
@@ -323,14 +332,6 @@
 
                 $('#alert_danger').show();
                 $('#alert_danger').html('Password field is required!');
-            } else if (password_confirmation == '') {
-
-                $('#alert_danger').show();
-                $('#alert_danger').html('Password Again field is required!');
-            } else if (password != password_confirmation) {
-
-                $('#alert_danger').show();
-                $('#alert_danger').html('Password do not match!');
             } else if (res == '') {
 
                 $('#alert_danger').show();

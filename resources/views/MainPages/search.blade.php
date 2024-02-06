@@ -578,8 +578,18 @@ $(document).ready(function() {
         var register_email = $('#register_email').val();
         var register_password = $('#register_password').val();
         var register_country_name = $('#register_country_name').val();
-        var register_password_again = $('#register_password_again').val();
+        // var register_password_again = $('#register_password_again').val();
         var referred_by = $('#referred_by').val();
+
+        // else if (register_password_again == '') {
+
+        //     swal("Error!", "Enter Password Again", "error");
+
+        // } else if (register_password_again != register_password) {
+
+        //     swal("Error!", "Password Not Match!!!", "error");
+
+        // }
 
         if (register_name == '') {
             swal("Error!", "Enter Your Full Name", "error");
@@ -598,14 +608,6 @@ $(document).ready(function() {
         } else if (register_password == '') {
 
             swal("Error!", "Enter Password", "error");
-
-        } else if (register_password_again == '') {
-
-            swal("Error!", "Enter Password Again", "error");
-
-        } else if (register_password_again != register_password) {
-
-            swal("Error!", "Password Not Match!!!", "error");
 
         } else {
 
@@ -654,7 +656,7 @@ $(document).ready(function() {
                                 $('#register_email').val('');
                                 $('#register_password').val('');
                                 $('#register_country_name').val('');
-                                $('#register_password_again').val('');
+                                // $('#register_password_again').val('');
                                 $('#referred_by').val('');
                                 $('#RegisterModal').hide();
                                 fetchPackages(p_name, p_cat_id);

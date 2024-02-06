@@ -66,12 +66,12 @@
                         </div>
 
 
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <label for="control-label" style="font-weight: 500; color: #000;">Password Again</label>
                             <input type="password" name="register_password_again" id="register_password_again"
                                 class="form-control" placeholder="Enter Password Confirmation">
                             <small style="color: #fff; font-weight: 500;"></small>
-                        </div>
+                        </div> -->
 
                         {{ csrf_field() }}
 
