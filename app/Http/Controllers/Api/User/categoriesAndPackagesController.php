@@ -52,7 +52,7 @@ class categoriesAndPackagesController extends Controller
         //         $query->where('status', 'active')->select('category_id', 'category_name');
         //     }
         // ])
-        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
+        $rate = PaymentSystem::where('abbr', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
 
         $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
             'cart' => function ($query) {
@@ -89,7 +89,7 @@ class categoriesAndPackagesController extends Controller
     public function getPackagesByCatID($id)
     {
 
-        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
+        $rate = PaymentSystem::where('abbr', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
 
         $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
             'cart' => function ($query) {
@@ -118,7 +118,7 @@ class categoriesAndPackagesController extends Controller
     public function getPackageDetails($id)
     {
 
-        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
+        $rate = PaymentSystem::where('abbr', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
 
         $package = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
             'cart' => function ($query) {
@@ -171,7 +171,7 @@ class categoriesAndPackagesController extends Controller
 
     public function recommendedforyou()
     {
-        return $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
+        return $rate = PaymentSystem::where('abbr', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
         //$eleven = Packages::find(11);
 
         $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
@@ -248,7 +248,7 @@ class categoriesAndPackagesController extends Controller
 
     public function popularcourses()
     {
-        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
+        $rate = PaymentSystem::where('abbr', auth()->user()->country_name)->select('payment_system_id', 'country_name', 'abbr', 'rate', 'payment_code', 'payment_symbol')->get()->first();
 
         $packages = Packages::join('category', 'category.category_id', '=', 'p_cat_id')->where('p_status', 'active')->select('package_id', 'category_id', 'category_name', 'p_name As package_name', 'p_icon As icon', 'app_image As package_image', 'p_price As package_price', 'p_old_price As package_old_price', 'p_desc As package_desc', 'p_instruction As package_instruction')->with([
             'cart' => function ($query) {

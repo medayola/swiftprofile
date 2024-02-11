@@ -262,7 +262,7 @@ class AuthController extends Controller
     public function getcountries()
     {
 
-        $countries = PaymentSystem::select('country_name')->get();
+        $countries = PaymentSystem::select('country_name', 'abbr')->get();
 
         if ($countries) {
             return response()->json(['success' => true, 'message' => $countries], 200);

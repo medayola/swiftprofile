@@ -109,7 +109,7 @@ class cartAndPayment extends Controller
     {
         $user_id = auth()->user()->id;
 
-        $rate = PaymentSystem::where('country_name', auth()->user()->country_name)->select('rate', 'payment_code', 'payment_symbol')->get()->first();
+        $rate = PaymentSystem::where('abbr', auth()->user()->country_name)->select('rate', 'payment_code', 'payment_symbol')->get()->first();
 
         $carts = Cart::join('packages', 'packages.package_id', 'cart.cart_p_id')->join('category', 'p_cat_id', 'category_id')->where('cart_user_id', $user_id)->select('cart_id', 'cart.created_at As added_at', 'package_id', 'p_name', 'p_icon', 'app_image', 'p_price', 'p_old_price', 'category_id', 'category_name')->get();
 
