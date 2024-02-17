@@ -58,6 +58,9 @@
                                 <p class="text-muted mb-2 "><strong class="text-dark">Full Name :</strong> <span
                                         class="ms-2">{{auth()->user()->name}}</span></p>
 
+                                <p class="text-muted mb-2 "><strong class="text-dark">Other Names :</strong> <span
+                                        class="ms-2">{{auth()->user()->other_names}}</span></p>
+
                                 <p class="text-muted mb-2 "><strong class="text-dark">Mobile :</strong><span
                                         class="ms-2">{{auth()->user()->phone_no}}</span></p>
 
@@ -65,10 +68,24 @@
                                         class="ms-2 ">{{auth()->user()->email}}</span></p>
 
                                 <p class="text-muted mb-2 "><strong class="text-dark">Location :</strong> <span
-                                        class="ms-2">{{auth()->user()->country_name}}</span></p>
+                                        class="ms-2">{{auth()->user()->city}}, {{auth()->user()->country_name}}</span>
+                                </p>
 
                                 <p class="text-muted mb-1 "><strong class="text-dark">Referral Code :</strong> <span
                                         class="ms-2">{{auth()->user()->referral_link}}</span></p>
+
+                                <p class="text-muted mb-1 "><strong class="text-dark">Portfolio :</strong> <span
+                                        class="ms-2">{{auth()->user()->portfolio}}</span></p>
+                                <p class="text-muted mb-1 "><strong class="text-dark">LinkedIn :</strong> <span
+                                        class="ms-2">{{auth()->user()->linkedin}}</span></p>
+                                <p class="text-muted mb-1 "><strong class="text-dark">Twitter :</strong> <span
+                                        class="ms-2">{{auth()->user()->twitter}}</span></p>
+                                <p class="text-muted mb-1 "><strong class="text-dark">Instagram :</strong> <span
+                                        class="ms-2">{{auth()->user()->instagram}}</span></p>
+
+                                <p class="text-muted mb-1 "><strong class="text-dark">Bio :</strong> <span
+                                        class="ms-2">{{auth()->user()->bio}}</span></p>
+
                             </div>
 
                             <ul class="social-list list-inline mt-3 mb-0">

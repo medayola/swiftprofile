@@ -90,6 +90,77 @@
                                             <small style="color: #fff; font-weight: 700;"></small>
                                         </div>
                                     </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="control-label" style="font-weight: 700; color: #fff;">Other
+                                                Names</label>
+                                            <input type="text" name="other_names" id="other_names" class="form-control"
+                                                value="{{auth()->user()->other_names}}">
+                                            <small style="color: #fff; font-weight: 700;"></small>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="control-label"
+                                                style="font-weight: 700; color: #fff;">City</label>
+                                            <input type="text" name="city" id="city" class="form-control"
+                                                value="{{auth()->user()->city}}">
+                                            <small style="color: #fff; font-weight: 700;"></small>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="control-label"
+                                                style="font-weight: 700; color: #fff;">Portfolio</label>
+                                            <input type="text" name="portfolio" id="portfolio" class="form-control"
+                                                value="{{auth()->user()->portfolio}}">
+                                            <small style="color: #fff; font-weight: 700;"></small>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="control-label"
+                                                style="font-weight: 700; color: #fff;">LinkedIn</label>
+                                            <input type="text" name="linkedin" id="linkedin" class="form-control"
+                                                value="{{auth()->user()->linkedin}}">
+                                            <small style="color: #fff; font-weight: 700;"></small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="control-label"
+                                                style="font-weight: 700; color: #fff;">Twitter</label>
+                                            <input type="text" name="twitter" id="twitter" class="form-control"
+                                                value="{{auth()->user()->twitter}}">
+                                            <small style="color: #fff; font-weight: 700;"></small>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="control-label"
+                                                style="font-weight: 700; color: #fff;">Instagram</label>
+                                            <input type="text" name="instagram" id="instagram" class="form-control"
+                                                value="{{auth()->user()->instagram}}">
+                                            <small style="color: #fff; font-weight: 700;"></small>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="control-label" style="font-weight: 700; color: #fff;">About
+                                                Yourself</label>
+                                            <textarea class="form-control" name="bio" id="bio"
+                                                placeholder="Say Something..."
+                                                rows="9">{{auth()->user()->bio}}</textarea>
+                                            <small style="color: #fff; font-weight: 700;"></small>
+                                        </div>
+                                    </div>
+
                                 </div>
                                 <input type="hidden" name="my_country" id="my_country"
                                     value="{{auth()->user()->country_name}}">

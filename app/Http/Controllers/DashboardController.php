@@ -197,6 +197,7 @@ class DashboardController extends Controller
 
         $user->email = $request->email;
         $user->account_status = 'inactive';
+
       } else if ($request->name == '') {
         return response()->json('Name field is required!');
       } else if ($request->email == '') {
@@ -234,6 +235,37 @@ class DashboardController extends Controller
 
       $user->phone_no = $request->phone_no;
       $user->country_name = $request->country_name;
+
+      if ($request->other_names != '') {
+        $user->other_names = $request->other_names;
+      }
+
+
+      if ($request->city != '') {
+        $user->city = $request->city;
+      }
+
+
+      if ($request->bio != '') {
+        $user->bio = $request->bio;
+      }
+
+      if ($request->portfolio != '') {
+        $user->portfolio = $request->portfolio;
+      }
+
+      if ($request->linkedin != '') {
+        $user->linkedin = $request->linkedin;
+      }
+
+      if ($request->twitter != '') {
+        $user->twitter = $request->twitter;
+      }
+
+      if ($request->instagram != '') {
+        $user->instagram = $request->instagram;
+      }
+
       $save = $user->save();
 
 
