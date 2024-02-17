@@ -46,6 +46,37 @@ class AccountController extends Controller
             $update->country_name = $request->country_name;
         }
 
+
+        if ($request->other_names != '') {
+            $update->other_names = $request->other_names;
+        }
+
+
+        if ($request->city != '') {
+            $update->city = $request->city;
+        }
+
+
+        if ($request->bio != '') {
+            $update->bio = $request->bio;
+        }
+
+        if ($request->portfolio != '') {
+            $update->portfolio = $request->portfolio;
+        }
+
+        if ($request->linkedin != '') {
+            $update->linkedin = $request->linkedin;
+        }
+
+        if ($request->twitter != '') {
+            $update->twitter = $request->twitter;
+        }
+
+        if ($request->instagram != '') {
+            $update->instagram = $request->instagram;
+        }
+
         if ($update->save()) {
             return response()->json(['success' => true, 'message' => 'Updated Successfully'], 200);
         } else {
@@ -98,7 +129,7 @@ class AccountController extends Controller
     {
 
         $request->validate([
-            'file' => 'required', // Validate file type and size
+            'file' => 'required|max:2048', // Validate file type and size
         ]);
 
         $file = $request->file('file');
