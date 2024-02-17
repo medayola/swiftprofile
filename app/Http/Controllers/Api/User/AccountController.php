@@ -9,6 +9,9 @@ use Mail;
 use App\User;
 use App\AwsAvatar;
 use Storage;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 
 class AccountController extends Controller
 {
@@ -160,6 +163,52 @@ class AccountController extends Controller
 
         //return response()->json('okay');
     }
+
+
+
+
+    public function changePassword(Request $request)
+    {
+
+        if ($request->old_password == '') {
+            return response()->json(['success' => false, 'message' => 'Old password field is required'], 400);
+        }
+
+        if ($request->new_password == '') {
+            return response()->json(['success' => false, 'message' => 'New password field is required'], 400);
+        }
+
+
+        if ($request->confirm_password == '') {
+            return response()->json(['success' => false, 'message' => 'Confirm password field is required'], 400);
+        }
+
+        if ($request->confirm_password != $request->new_password) {
+            return response()->json(['success' => false, 'message' => 'Password not match!'], 400);
+        }
+
+        if (Auth::validate(['email' => auth()->user()->email, 'password' => $request->old_password])) {
+
+            $update = User::find(auth()->user()->id);
+            $update->password = bcrypt($request->new_password);
+            $save = $update->save();
+            if ($save) {
+
+                return response()->json(['success' => true, 'message' => 'Changed Successfully'], 200);
+            } else {
+
+                return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+            }
+        } else {
+            return response()->json(['success' => false, 'message' => 'Incorrect Old Password'], 400);
+        }
+
+
+
+        //return response()->json('oaky');
+
+    }
+
 
 
 
