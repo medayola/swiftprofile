@@ -40,7 +40,7 @@
                 <div class="col-xl-4 col-lg-5">
                     <div class="card text-center">
                         <div class="card-body">
-                            <img src="../../../images/avatar/{{auth()->user()->icon}}"
+                            <img src="{{auth()->user()->icon}}"
                                 class="bg-light w-100 h-100 rounded-circle avatar-lg img-thumbnail" alt="profile-image">
 
                             <h4 class="mb-0 mt-2">{{auth()->user()->name}}</h4>
@@ -119,12 +119,10 @@
                             <div id="avatars">
                                 <div class="row">
                                     @foreach($icons as $icon)
-                                    <div class="col-md-3 col-sm-3"><img
-                                            src="{{asset('images/avatar/'.$icon->icon_name) }}"
-                                            alt="{{$icon->icon_name}}" class="rounded bg-danger-light w-150"
-                                            width="100">
+                                    <div class="col-md-3 col-sm-3"><img src="{{$icon->url}}" alt="Avatar"
+                                            class="rounded bg-danger-light w-150" width="100">
                                         <button class="btn btn-primary btn-sm" id="use_this"
-                                            data-icon="{{$icon->icon_name}}">use</button>
+                                            data-icon="{{$icon->url}}">use</button>
                                     </div>
 
 

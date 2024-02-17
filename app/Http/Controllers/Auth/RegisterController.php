@@ -75,7 +75,7 @@ class RegisterController extends Controller
         //         return User::create([
         //      'name' => $data['name'],
         //     'email' => $data['email'],
-        //     'icon' => 'noimage.jpg',
+        //     'icon' => 'https://spbrintvideos.s3.eu-west-1.amazonaws.com/Avatars/noimage.jpg',
         //     'phone_no' => $data['phone_no'],
         //     'country_name' => $data['country_name'],
         //     'password' => bcrypt($data['password']),
@@ -93,7 +93,7 @@ class RegisterController extends Controller
         //          return User::create([
         //      'name' => $data['name'],
         //     'email' => $data['email'],
-        //     'icon' => 'noimage.jpg',
+        //     'icon' => 'https://spbrintvideos.s3.eu-west-1.amazonaws.com/Avatars/noimage.jpg',
         //     'phone_no' => $data['phone_no'],
         //     'country_name' => $data['country_name'],
         //     'password' => bcrypt($data['password']),

@@ -1,0 +1,140 @@
+<?php
+
+namespace App\Http\Controllers\Api\User;
+
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use DB;
+use Mail;
+use App\User;
+use App\AwsAvatar;
+use Storage;
+
+class AccountController extends Controller
+{
+    /**
+     * Create a new AuthController instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        # By default we are using here auth:api middleware
+        $this->middleware('auth:api');
+    }
+
+    /**
+     * Get a JWT via given credentials.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+
+
+    public function update(Request $request)
+    {
+        $update = User::find(auth()->user()->id);
+
+        if ($request->name != '') {
+            $update->name = $request->name;
+        }
+
+        if ($request->phone_no != '') {
+            $update->phone_no = $request->phone_no;
+        }
+
+        if ($request->country_name != '') {
+            $update->country_name = $request->country_name;
+        }
+
+        if ($update->save()) {
+            return response()->json(['success' => true, 'message' => 'Updated Successfully'], 200);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+        //return response()->json();
+    }
+
+
+
+
+
+    public function avatars()
+    {
+        $icons = AwsAvatar::where('url', '!=', auth()->user()->icon)->select('url')->get();
+        return response()->json(['success' => true, 'data' => $icons], 200);
+    }
+
+
+
+
+    public function avatarChange(Request $request)
+    {
+
+        $update = User::find(auth()->user()->id);
+        if ($request->url == '') {
+            return response()->json(['success' => false, 'message' => 'Url is required'], 400);
+        } else {
+
+            $update->icon = $request->url;
+            $save = $update->save();
+
+            if ($save) {
+
+                return response()->json(['success' => true, 'message' => 'Updated Successfully'], 200);
+            } else {
+
+                return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+            }
+
+        }
+
+        // return response()->json('okay');
+    }
+
+
+
+    public function uploadPicture(Request $request)
+    {
+
+        $request->validate([
+            'file' => 'required', // Validate file type and size
+        ]);
+
+        $file = $request->file('file');
+        $extension = $file->getClientOriginalExtension();
+
+
+        if ($extension === 'jpg' || $extension === 'jpeg' || $extension === 'png') {
+            $path = Storage::disk('s3')->put('SP_PROFILE_PICS', $request->file('file'));
+            $path = Storage::disk('s3')->url($path);
+
+            $update = User::find(auth()->user()->id);
+
+            $update->icon = $path;
+            $save = $update->save();
+
+            if ($save) {
+
+                return response()->json(['success' => true, 'message' => 'Uploaded Successfully'], 200);
+            } else {
+
+                return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+            }
+        } else {
+            return response()->json(['success' => false, 'message' => 'This endpoint only supports jpeg,png,jpg'], 400);
+        }
+
+
+
+        //return response()->json('okay');
+    }
+
+
+
+
+
+
+
+    ///
+}

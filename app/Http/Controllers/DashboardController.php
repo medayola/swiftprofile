@@ -29,6 +29,7 @@ use App\BrintVideo;
 use App\VideoView;
 use App\Ads;
 use App\BrintReg;
+use App\AwsAvatar;
 
 //use App\Mail\PlacementMail;
 
@@ -270,7 +271,7 @@ class DashboardController extends Controller
 
     $referral = ReferralBonus::join('users', 'users.id', '=', 'referral_bonus.referral')->where('referral_bonus.referred_by', auth()->user()->id)->select('*', 'referral_bonus.created_at As time_created')->get();
 
-    $icons = Icons::where('icon_name', '!=', auth()->user()->icon)->get();
+    $icons = AwsAvatar::where('url', '!=', auth()->user()->icon)->get();
 
     return view('pages.profile')->with('title', $title)->with('coupon', $coupon)->with('referral', $referral)->with('icons', $icons)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
   }

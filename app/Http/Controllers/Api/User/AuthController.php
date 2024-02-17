@@ -111,7 +111,7 @@ class AuthController extends Controller
             $new = new User;
             $new->name = $request->name;
             $new->email = $request->email;
-            $new->icon = 'noimage.jpg';
+            $new->icon = 'https://spbrintvideos.s3.eu-west-1.amazonaws.com/Avatars/noimage.jpg';
             $new->phone_no = $request->phone_no;
             $new->country_name = $request->country_name;
             $new->password = bcrypt($request->password);

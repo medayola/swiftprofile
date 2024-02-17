@@ -86,5 +86,14 @@ Route::group(['middleware' => 'auth.jwt'], function () {
 
 
 
+    //Account
+    Route::post('/v1/user/account/update', 'Api\User\AccountController@update');
+    Route::get('/v1/user/account/avatars', 'Api\User\AccountController@avatars');
+    Route::post('/v1/user/account/profile/avatar/change', 'Api\User\AccountController@avatarChange');
+    Route::post('/v1/user/account/profile/upload/picture', 'Api\User\AccountController@uploadPicture');
+
+
+
+
     ///
 });

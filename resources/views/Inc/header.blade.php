@@ -1,52 +1,55 @@
- <header class="main-header shadow" style="background: #0828B9;">
-	<div class="d-flex align-items-center logo-box justify-content-start" style="background: #0828B9;">	
-		<!-- Logo -->
-		<a href="{{route('user.dashboard')}}" class="logo hold-transition light-skin sidebar-mini theme-primary fixed">
-		  <!-- logo-->
-		  <div class="logo-mini w-30">
-			  <span class="light-logo"><img src="{{asset('images/favicon-white.png')}}" alt="logo"></span>
-			  <span class="dark-logo"><img src="{{asset('images/favicon-white.png')}}" alt="logo"></span>
-		  </div>
-		  <div class="logo-lg">
-			  <span class="light-logo"><img src="{{asset('images/logo-light-text.png')}}" alt="logo"></span>
-			  <span class="dark-logo"><img src="{{asset('images/logo-light-text.png')}}" alt="logo"></span>
-		  </div>
-		</a>	
-	</div>   
+<header class="main-header shadow" style="background: #0828B9;">
+    <div class="d-flex align-items-center logo-box justify-content-start" style="background: #0828B9;">
+        <!-- Logo -->
+        <a href="{{route('user.dashboard')}}" class="logo hold-transition light-skin sidebar-mini theme-primary fixed">
+            <!-- logo-->
+            <div class="logo-mini w-30">
+                <span class="light-logo"><img src="{{asset('images/favicon-white.png')}}" alt="logo"></span>
+                <span class="dark-logo"><img src="{{asset('images/favicon-white.png')}}" alt="logo"></span>
+            </div>
+            <div class="logo-lg">
+                <span class="light-logo"><img src="{{asset('images/logo-light-text.png')}}" alt="logo"></span>
+                <span class="dark-logo"><img src="{{asset('images/logo-light-text.png')}}" alt="logo"></span>
+            </div>
+        </a>
+    </div>
     <!-- Header Navbar -->
     <nav class="navbar navbar-static-top">
-      <!-- Sidebar toggle button-->
-	  <div class="app-menu">
-		<ul class="header-megamenu nav">
-			<li class="btn-group nav-item">
-				<a href="#" class="waves-effect waves-light nav-link push-btn btn-primary-light ms-0" data-toggle="push-menu" role="button">
-					<i data-feather="menu" style="color: #0828B9;"></i>
-			    </a>
-			</li>
-			<li class="btn-group d-lg-inline-flex d-none">
-				<div class="app-menu">
-					<div class="search-bx mx-5">
-						<form>
-							<div class="input-group">
-							  <input type="search" class="form-control" placeholder="Search">
-							  <div class="input-group-append">
-								<button class="btn" type="submit" id="button-addon3"><i class="icon-Search"><span class="path1"></span><span class="path2"></span></i></button>
-							  </div>
-							</div>
-						</form>
-					</div>
-				</div>
-			</li>
-		</ul> 
-	  </div>
-<!-- <ul style="list-style-type: none; margin-top: 12px;">
+        <!-- Sidebar toggle button-->
+        <div class="app-menu">
+            <ul class="header-megamenu nav">
+                <li class="btn-group nav-item">
+                    <a href="#" class="waves-effect waves-light nav-link push-btn btn-primary-light ms-0"
+                        data-toggle="push-menu" role="button">
+                        <i data-feather="menu" style="color: #0828B9;"></i>
+                    </a>
+                </li>
+                <li class="btn-group d-lg-inline-flex d-none">
+                    <div class="app-menu">
+                        <div class="search-bx mx-5">
+                            <form>
+                                <div class="input-group">
+                                    <input type="search" class="form-control" placeholder="Search">
+                                    <div class="input-group-append">
+                                        <button class="btn" type="submit" id="button-addon3"><i
+                                                class="icon-Search"><span class="path1"></span><span
+                                                    class="path2"></span></i></button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <!-- <ul style="list-style-type: none; margin-top: 12px;">
 	  <li style="text-decoration: none;">
 	  	<a href="{{route('user.cart')}}" class="btn-primary-light svg-bt-icon" style="font-size: 14px; color: #0828B9;"><span id="total_in_cart" style="color: #0828B9;">0</span> <i class="fa fa-shopping-cart" style="color: #0828B9;"></i> <span id="total_amount_in_cart" style="font-size: 14px; color: #0828B9;">0.00</span></a>
 	  </li>
 
 	</ul> -->
 
-	   <!-- <li class="btn-group">
+        <!-- <li class="btn-group">
 				<a href="#" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" title="Notificationss">
 					<i class="fa fa-shopping-cart" style="font-size: 14px;"></i><span style="font-size: 12px;">14sdfssfdgsdfgsdgsdgsg</span>
 				
@@ -55,11 +58,11 @@
 
 			</li> -->
 
-		
-      <div class="navbar-custom-menu r-side">
-        <ul class="nav navbar-nav">
 
-		<!-- 	<li class="btn-group d-md-inline-flex d-none">
+        <div class="navbar-custom-menu r-side">
+            <ul class="nav navbar-nav">
+
+                <!-- 	<li class="btn-group d-md-inline-flex d-none">
               <a href="javascript:void(0)" title="skin Change" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon">
 			  	<label class="switch">
 					<input type="checkbox" data-mainsidebarskin="toggle" id="toggle_left_sidebar_skin">
@@ -68,7 +71,7 @@
 				</label>
 			  </a>				
             </li> -->
-			<!-- <li class="dropdown notifications-menu btn-group">
+                <!-- <li class="dropdown notifications-menu btn-group">
 				<a href="#" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" data-bs-toggle="dropdown" title="Notifications">
 					<i data-feather="bell"></i>
 					<div class="pulse-wave"></div>
@@ -87,8 +90,8 @@
 					</div>
 				  </li>
 				  <li> -->
-					<!-- inner menu: contains the actual data -->
-					<!-- <ul class="menu sm-scrol">
+                <!-- inner menu: contains the actual data -->
+                <!-- <ul class="menu sm-scrol">
 					  <li>
 						<a href="#">
 						  <i class="fa fa-users text-info"></i> Curabitur id eros quis nunc suscipit blandit.
@@ -131,13 +134,13 @@
 				  </li>
 				</ul>
 			</li> -->
-			<!-- <li class="btn-group nav-item d-xl-inline-flex d-none">
+                <!-- <li class="btn-group nav-item d-xl-inline-flex d-none">
 				<a href="#" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" title="" id="live-chat">
 					<i data-feather="message-circle"></i>
 			    </a>
 			</li> -->
-			
-	<!-- 		<li class="btn-group d-xl-inline-flex d-none">
+
+                <!-- 		<li class="btn-group d-xl-inline-flex d-none">
 			    <a href="#" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon dropdown-toggle" data-bs-toggle="dropdown">
 					<img class="rounded-circle" src="http://edulearn-lms-admin-template.multipurposethemes.com/images/svg-icon/usa.svg" alt="">
 				</a>
@@ -149,83 +152,85 @@
 					<a class="dropdown-item my-5" href="#"><img class="w-20 rounded me-10" src="http://edulearn-lms-admin-template.multipurposethemes.com/images/svg-icon/fra.svg" alt=""> French</a>
 			    </div>
 			</li> -->
-			
-			<li class="btn-group nav-item d-xl-inline-flex d-none">
-				<a href="#" data-provide="fullscreen" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" title="Full Screen">
-					<i data-feather="maximize" style="color: #0828B9;"></i>
-			    </a>
-			</li>
-			
-			<!-- User Account-->
-			<li class="dropdown user user-menu">
-				<a href="#" class="waves-effect waves-light dropdown-toggle w-auto l-h-12 bg-transparent p-0 no-shadow" title="User" data-bs-toggle="modal" data-bs-target="#quick_user_toggle">
-					<div class="d-flex pt-1 align-items-center">
-						<div class="text-end me-10">
-							<p class="pt-5 fs-14 mb-0 fw-700" style="color: #fff;">{{auth()->user()->name}}</p>
-							<small class="fs-10 mb-0 text-uppercase text-mute" style="color: #fff !important;">User</small>
-						</div>
 
-						@if(auth()->user()->icon == '')
-						 	<img src="/../../../images/avatar/noimage.jpg" class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
-					  	@else
-					  	<img src="/../../../images/avatar/{{auth()->user()->icon}}" class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
-					  	@endif
-						
-					</div>
-				</a>
-			</li>		  
-          <!-- Control Sidebar Toggle Button -->
-        <!--   <li class="btn-group nav-item d-xl-inline-flex d-none">
+                <li class="btn-group nav-item d-xl-inline-flex d-none">
+                    <a href="#" data-provide="fullscreen"
+                        class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon" title="Full Screen">
+                        <i data-feather="maximize" style="color: #0828B9;"></i>
+                    </a>
+                </li>
+
+                <!-- User Account-->
+                <li class="dropdown user user-menu">
+                    <a href="#"
+                        class="waves-effect waves-light dropdown-toggle w-auto l-h-12 bg-transparent p-0 no-shadow"
+                        title="User" data-bs-toggle="modal" data-bs-target="#quick_user_toggle">
+                        <div class="d-flex pt-1 align-items-center">
+                            <div class="text-end me-10">
+                                <p class="pt-5 fs-14 mb-0 fw-700" style="color: #fff;">{{auth()->user()->name}}</p>
+                                <small class="fs-10 mb-0 text-uppercase text-mute"
+                                    style="color: #fff !important;">User</small>
+                            </div>
+
+                            @if(auth()->user()->icon == '')
+                            <img src="https://spbrintvideos.s3.eu-west-1.amazonaws.com/Avatars/noimage.jpg"
+                                class="avatar rounded-circle bg-primary-light h-40 w-40" alt="" />
+                            @else
+                            <img src="{{auth()->user()->icon}}" class="avatar rounded-circle bg-primary-light h-40 w-40"
+                                alt="" />
+                            @endif
+
+                        </div>
+                    </a>
+                </li>
+                <!-- Control Sidebar Toggle Button -->
+                <!--   <li class="btn-group nav-item d-xl-inline-flex d-none">
               <a href="#" data-toggle="control-sidebar" title="Setting" class="waves-effect waves-light nav-link btn-primary-light svg-bt-icon me-0">
 			  	<i data-feather="sliders"></i>
 			  </a>
           </li> -->
-			
-        </ul>
-      </div>
+
+            </ul>
+        </div>
     </nav>
-  </header>
+</header>
 
-    <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
+<script type="text/javascript" src="{{asset('js/app.js')}}"></script>
 <script type="text/javascript">
-	
-	$(document).ready(function(){
+$(document).ready(function() {
 
-    function validateEmail(email) 
-    {
+    function validateEmail(email) {
         var re = /\S+@\S+\.\S+/;
         return re.test(email);
     }
 
 
-var _tokens = $('input[name=_token]').val();
+    var _tokens = $('input[name=_token]').val();
 
-// Calculate();
-// function Calculate(){
-
-
-//    $.ajax({
-//         headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
-//         url:"{{route('user.Calculate')}}",
-//         method:"POST",
-//         data:{_tokens:_tokens},
-//         success:function(data){
-
-//     //console.log(data);
-
-//     $('#total_amount_in_cart').empty();
-//     $('#total_in_cart').empty();
-
-//     $('#total_amount_in_cart').html(data.symbol+''+data.total_amount);
-//     $('#total_in_cart').html(data.total_num);
-
-//           }
-        
-//          })
-
-// }
+    // Calculate();
+    // function Calculate(){
 
 
+    //    $.ajax({
+    //         headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},        
+    //         url:"{{route('user.Calculate')}}",
+    //         method:"POST",
+    //         data:{_tokens:_tokens},
+    //         success:function(data){
+
+    //     //console.log(data);
+
+    //     $('#total_amount_in_cart').empty();
+    //     $('#total_in_cart').empty();
+
+    //     $('#total_amount_in_cart').html(data.symbol+''+data.total_amount);
+    //     $('#total_in_cart').html(data.total_num);
+
+    //           }
+
+    //          })
+
+    // }
 
 
 
@@ -237,5 +242,7 @@ var _tokens = $('input[name=_token]').val();
 
 
 
-	});
+
+
+});
 </script>

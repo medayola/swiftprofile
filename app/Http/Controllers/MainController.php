@@ -392,7 +392,7 @@ class MainController extends Controller
         $new = new User;
         $new->name = $request->register_name;
         $new->email = $request->register_email;
-        $new->icon = 'noimage.jpg';
+        $new->icon = 'https://spbrintvideos.s3.eu-west-1.amazonaws.com/Avatars/noimage.jpg';
         $new->phone_no = $request->register_phone_no;
         $new->country_name = $request->register_country_name;
         $new->password = bcrypt($request->register_password);
@@ -1163,7 +1163,7 @@ class MainController extends Controller
         $new = new User;
         $new->name = $request->name;
         $new->email = $request->email;
-        $new->icon = 'noimage.jpg';
+        $new->icon = 'https://spbrintvideos.s3.eu-west-1.amazonaws.com/Avatars/noimage.jpg';
         $new->phone_no = $request->phone_no;
         $new->country_name = $request->country_name;
         $new->password = bcrypt($request->password);
