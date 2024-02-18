@@ -12,6 +12,7 @@ use Storage;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Aws\S3\S3Client;
 
 class AccountController extends Controller
 {
@@ -110,6 +111,15 @@ class AccountController extends Controller
             return response()->json(['success' => false, 'message' => 'Url is required'], 400);
         } else {
 
+            $get_avatar = AwsAvatar::where('url', auth()->user()->icon)->count();
+            if ($get_avatar == 0) {
+                //Delete from aws
+                $delete_path = str_replace('https://spbrintvideos.s3.eu-west-1.amazonaws.com/', '', auth()->user()->icon);
+                //return response()->json($delete_path);
+                Storage::disk('s3')->delete($delete_path);
+
+            }
+
             $update->icon = $request->url;
             $save = $update->save();
 
@@ -137,16 +147,32 @@ class AccountController extends Controller
 
         $file = $request->file('file');
         $extension = $file->getClientOriginalExtension();
+        $originalName = $file->getClientOriginalName();
+        $fileNameWithoutExtension = pathinfo($originalName, PATHINFO_FILENAME);
+
+        $newFileName = auth()->user()->name . '_' . auth()->user()->id . '.' . $extension;
 
 
         if ($extension === 'jpg' || $extension === 'jpeg' || $extension === 'png') {
-            $path = Storage::disk('s3')->put('SP_PROFILE_PICS', $request->file('file'));
+
+            $get_avatar = AwsAvatar::where('url', auth()->user()->icon)->count();
+            if ($get_avatar == 0) {
+                //Delete from aws
+                $delete_path = str_replace('https://spbrintvideos.s3.eu-west-1.amazonaws.com/', '', auth()->user()->icon);
+                //return response()->json($delete_path);
+                Storage::disk('s3')->delete($delete_path);
+
+            }
+            //$path = Storage::disk('s3')->put('SP_PROFILE_PICS', $request->file('file'));
+            $path = Storage::disk('s3')->putFileAs('SP_PROFILE_PICS', $request->file('file'), str_replace(' ', '', $newFileName));
             $path = Storage::disk('s3')->url($path);
 
             $update = User::find(auth()->user()->id);
 
             $update->icon = $path;
             $save = $update->save();
+
+
 
             if ($save) {
 
