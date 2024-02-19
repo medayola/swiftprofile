@@ -143,6 +143,7 @@ class AccountController extends Controller
 
         $request->validate([
             'file' => 'required|max:2048', // Validate file type and size
+            //'file' => 'required|max:10240',
         ]);
 
         $file = $request->file('file');
@@ -182,7 +183,7 @@ class AccountController extends Controller
                 return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
             }
         } else {
-            return response()->json(['success' => false, 'message' => 'This endpoint only supports jpeg,png,jpg'], 400);
+            return response()->json(['success' => false, 'message' => 'This app only supports jpeg,png,jpg'], 400);
         }
 
 

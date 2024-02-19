@@ -95,6 +95,14 @@ Route::group(['middleware' => 'auth.jwt'], function () {
 
 
 
+    //Resume
+    Route::post('/v1/user/resume/upload', 'Api\User\ResumeController@uploadResume');
+    Route::get('/v1/user/resume/uploaded/list', 'Api\User\ResumeController@listuploadedResume');
+    Route::get('/v1/user/resume/downloadable/list', 'Api\User\ResumeController@listdownloadableResume');
+    Route::post('/v1/user/resume/feedback/update', 'Api\User\ResumeController@feedbackUpdate');
+    Route::post('/v1/user/resume/delete/uploded/resume', 'Api\User\ResumeController@deleteUploadedResume');
+
+
 
 
     ///
