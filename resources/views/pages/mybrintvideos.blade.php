@@ -42,7 +42,7 @@
                     <!--  style="background-position: right bottom; background-size: auto 100%; background-image: url(http://edulearn-lms-admin-template.multipurposethemes.com/images/svg-icon/color-svg/custom-30.svg)" -->
                     <!-- <div class="col-12 col-xl-7"> -->
 
-                    <img src="/images/brint.jpeg" class="img-fluid" style="margin-bottom: 20px;" />
+                    <img src="/images/1300+ student.png" class="img-fluid" style="margin-bottom: 20px;" />
                     <!--             <h1 class="mb-0 fw-600">Learn With Effectively With Us!</h1>
                     <p class="my-10 fs-16 text-white-70">Get 30% off every course on january.</p>
                     <div class="mt-45 d-md-flex align-items-center">

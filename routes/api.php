@@ -101,6 +101,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::get('/v1/user/resume/downloadable/list', 'Api\User\ResumeController@listdownloadableResume');
     Route::post('/v1/user/resume/feedback/update', 'Api\User\ResumeController@feedbackUpdate');
     Route::post('/v1/user/resume/delete/uploded/resume', 'Api\User\ResumeController@deleteUploadedResume');
+    //Manual resume
 
 
 

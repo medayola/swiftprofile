@@ -73,7 +73,7 @@ class DashboardController extends Controller
       $user = User::find(auth()->user()->id);
       $user->referral_link = $referral;
       $user->wallet = 0;
-      $user->icon = 'noimage.jpg';
+      $user->icon = 'https://spbrintvideos.s3.eu-west-1.amazonaws.com/Avatars/noimage.jpg';
       $user->save();
     } else {
     }

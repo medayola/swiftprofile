@@ -106,7 +106,7 @@ class ResumeController extends Controller
     public function listuploadedResume()
     {
 
-        $list = Resume::where('user_id', auth()->user()->id)->where('upload_user_type', 'user')->select('id', 'file_name', 'url', 'file_size', 'file_type', 'deleteable', 'created_at')->get();
+        $list = Resume::where('user_id', auth()->user()->id)->where('upload_user_type', 'user')->where('status', 1)->select('id', 'file_name', 'url', 'file_size', 'file_type', 'deleteable', 'created_at')->get();
 
         return response()->json(['success' => true, 'data' => $list], 200);
     }
@@ -117,7 +117,7 @@ class ResumeController extends Controller
     public function listdownloadableResume()
     {
 
-        $list = Resume::where('user_id', auth()->user()->id)->where('upload_user_type', 'admin')->select('id', 'file_name', 'url', 'file_size', 'file_type', 'feedback', 'rate', 'deleteable', 'created_at')->get();
+        $list = Resume::where('user_id', auth()->user()->id)->where('upload_user_type', 'admin')->where('status', 1)->select('id', 'file_name', 'url', 'file_size', 'file_type', 'feedback', 'rate', 'deleteable', 'created_at')->get();
 
         return response()->json(['success' => true, 'data' => $list], 200);
     }
