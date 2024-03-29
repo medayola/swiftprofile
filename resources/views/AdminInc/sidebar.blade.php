@@ -995,6 +995,43 @@
                       </li>
 
 
+
+
+
+                      <li class="treeview">
+                          <a href="#">
+                              <i data-feather="mic"></i>
+                              <span class="">Events</span>
+                              <span class="pull-right-container">
+                                  <i class="fa fa-angle-right pull-right"></i>
+                              </span>
+                          </a>
+                          <ul class="treeview-menu">
+                              <li>
+                                  <a href="{{route('admin.events.create')}}" class="d-light"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">Create</span></a>
+                                  <a href="{{route('admin.events.create')}}" class="d-dark"><i class="icon-Commit"><span
+                                              class="path1"></span><span class="path2"></span></i><span
+                                          class="">Create</span></a>
+                              </li>
+
+                              <li>
+                                  <a href="{{route('admin.events.view')}}" class="d-light"><i class="icon-Commit"><span
+                                              class="path1"></span><span class="path2"></span></i><span
+                                          class="">View</span></a>
+                                  <a href="{{route('admin.events.view')}}" class="d-dark"><i class="icon-Commit"><span
+                                              class="path1"></span><span class="path2"></span></i><span
+                                          class="">View</span></a>
+                              </li>
+
+                          </ul>
+                      </li>
+
+
+
+
+
                       <li class="header">Careers</li>
 
 

@@ -174,7 +174,13 @@ Route::get('/job-details/{title}/{id}', 'MainCareerController@jobDetails')->name
 Route::post('/job-apply', 'MainCareerController@jobApply')->name('main.jobApply');
 
 
+////////////////////////Main Event///////////////////////////////////////////////////////////////////////////////////////////////////
 
+Route::get('/event', 'MainEventController@event')->name('main.event');
+Route::get('/event/{name}', 'MainEventController@events')->name('main.event.details');
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 
@@ -782,6 +788,30 @@ Route::group(['prefix' => 'admin'], function () {
 
     //////////////////////////////////JOB-POST-APPLYS////////////////////////////////////////////////////////
     Route::get('job/post/clicks', ['as' => 'admin.job.post.clicks', 'uses' => 'Careers\JobPostController@clicks']);
+
+
+
+
+
+
+    /////////////////////////////////////////Event Controller////////////////////////////////////////
+
+    Route::get('events/create', ['as' => 'admin.events.create', 'uses' => 'EventsController@create']);
+    Route::get('events/view', ['as' => 'admin.events.view', 'uses' => 'EventsController@view']);
+    Route::post('events/store', ['as' => 'admin.events.store', 'uses' => 'EventsController@store']);
+
+
+    //Speakers
+    Route::get('events/speakers/{id}', ['as' => 'admin.events.speakers', 'uses' => 'EventsController@speakers']);
+    Route::post('events/speakers/store', ['as' => 'admin.events.speakers.store', 'uses' => 'EventsController@speakerStore']);
+
+
+
+    /////////////////////////////////////////Event Controller////////////////////////////////////////
+
+
+
+
 
 
     //////////////////////////END///////////////////////////////
