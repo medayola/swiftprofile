@@ -610,6 +610,49 @@ $('document').ready(function() {
 
             if (confirm("Are you sure ?")) {
 
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('main.event.registration')}}",
+                    method: "POST",
+                    data: {
+                        register_name: register_name,
+                        register_email: register_email,
+                        register_phone_number: register_phone_number,
+                        register_school: register_school,
+                        register_country: register_country,
+                        register_event_id: register_event_id,
+                        captcha: captcha,
+                        _tokens: _tokens
+                    },
+                    success: function(data) {
+
+                        //console.log(data);
+
+                        if (data == 1) {
+
+                            swal("Success!",
+                                "Registered successfully!",
+                                "success");
+                            $('#register_name').val('');
+                            $('#register_email').val('');
+                            $('#register_phone_number').val('');
+                            $('#register_school').val('');
+                            $('#register_country').val('');
+
+
+                            $('.g-recaptcha-response').val('');
+
+
+                        } else {
+
+                            swal("Error!", data, "error");
+                        }
+
+                    }
+
+                })
 
 
                 //

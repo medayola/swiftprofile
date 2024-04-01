@@ -178,7 +178,7 @@ Route::post('/job-apply', 'MainCareerController@jobApply')->name('main.jobApply'
 
 Route::get('/event', 'MainEventController@event')->name('main.event');
 Route::get('/event/{name}', 'MainEventController@events')->name('main.event.details');
-
+Route::post('/event/registration', 'MainEventController@registration')->name('main.event.registration');
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
