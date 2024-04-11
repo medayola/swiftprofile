@@ -10,6 +10,9 @@ use Storage;
 use File;
 use App\EventSpeaker;
 use Aws\S3\S3Client;
+use App\EventComments;
+use App\EventUsers;
+
 
 
 class EventsController extends Controller
@@ -64,7 +67,7 @@ class EventsController extends Controller
                 }
                 $create->status = 'ACTIVE';
                 $create->created_by = auth()->guard('admin')->user()->id;
-                Events::where('status', 'ACTIVE')->update(['status' => 'DISABLED']);
+                Events::where('status', 'ACTIVE')->update(['status' => 'INACTIVE']);
 
                 if ($create->save()) {
 
@@ -80,6 +83,72 @@ class EventsController extends Controller
 
             //
         }
+    }
+
+
+
+    public function view()
+    {
+
+        $title = "Events | View";
+
+        $events = Events::orderBy('id', 'DESC')->with(['views', 'comments', 'regs', 'speakers'])->get();
+
+        return view('AdminPages.events.event.view')->with(['title' => $title, 'events' => $events]);
+    }
+
+
+
+    public function edit($id)
+    {
+
+        $title = "Events | Edit";
+        $event = Events::find($id);
+        return view('AdminPages.events.event.edit')->with(['title' => $title, 'event' => $event]);
+    }
+
+
+
+    public function update(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $update = Events::find($request->id);
+            $update->image = $request->image;
+            $update->title = $request->title;
+            $update->headings = $request->headings;
+            $update->date = $request->date;
+            $update->time = $request->time;
+            $update->desc = $request->desc;
+            $update->tags = $request->tags;
+            $update->location = $request->location;
+            $update->duration = $request->duration;
+            $update->webinar_link = $request->webinar_link;
+            if ($request->access_code == '') {
+                $update->access_code = '';
+            } else {
+                $update->access_code = $request->access_code;
+            }
+            $update->status = $request->event_status;
+            $update->created_by = auth()->guard('admin')->user()->id;
+
+            if ($update->save()) {
+
+                return response()->json(1);
+            } else {
+                return response()->json(['Error, Please try again']);
+            }
+
+            //
+        }
+    }
+
+
+    public function details($id)
+    {
+        $title = "Event | Details";
+        $event = Events::find($id);
+        return view('AdminPages.events.event.details')->with(['title' => $title, 'event' => $event]);
     }
 
 
@@ -129,10 +198,10 @@ class EventsController extends Controller
                 $create->position = $request->position;
                 $create->company = $request->company;
 
-                if ($request->linkendin == '') {
-                    $create->linkendin = '';
+                if ($request->linkedin == '') {
+                    $create->linkedin = '';
                 } else {
-                    $create->linkendin = $request->linkendin;
+                    $create->linkedin = $request->linkedin;
                 }
 
 
@@ -164,6 +233,135 @@ class EventsController extends Controller
 
                 //
 
+            }
+
+
+            //
+        }
+    }
+
+
+
+
+
+    public function speakersEdit($id)
+    {
+
+        $title = "Event | Speakers | Edit";
+
+        $speaker = EventSpeaker::find($id);
+
+        return view('AdminPages.events.speaker.edit')->with(['title' => $title, 'speaker' => $speaker]);
+
+    }
+
+
+
+    public function updateSpeaker(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $update = EventSpeaker::find($request->id);
+            if ($request->file('image') != '') {
+
+                $delete_path = str_replace('https://spbrintvideos.s3.eu-west-1.amazonaws.com/', '', $update->image);
+                //return response()->json($delete_path);
+                Storage::disk('s3')->delete($delete_path);
+
+
+                $file = $request->file('image');
+                $extension = $file->getClientOriginalExtension();
+                $originalName = $file->getClientOriginalName();
+                $fileNameWithoutExtension = pathinfo($originalName, PATHINFO_FILENAME);
+
+                $newFileName = $request->name . '-' . $request->position . '_' . $request->role . '_' . $update->event_id . '.' . $extension;
+
+
+                $path = Storage::disk('s3')->putFileAs('EVENT_SPEAKERS', $request->file('image'), str_replace(' ', '', $newFileName));
+                $path = Storage::disk('s3')->url($path);
+
+                $update->image = $path;
+
+            }
+
+
+
+            $update->name = $request->name;
+            $update->position = $request->position;
+            $update->company = $request->company;
+
+            if ($request->linkedin != '') {
+                $update->linkedin = $request->linkedin;
+            }
+
+            if ($request->instagram != '') {
+                $update->instagram = $request->instagram;
+            }
+
+
+            if ($request->twitter != '') {
+                $update->twitter = $request->twitter;
+            }
+
+            $update->status = $request->speaker_status;
+
+            if ($update->save()) {
+                return response()->json(1);
+            } else {
+                return response()->json('Error, Please try again');
+            }
+
+
+            //
+        }
+
+
+    }
+
+
+
+
+
+    //Registration
+
+    public function registration($id)
+    {
+        $title = "Events | Registration";
+
+        $registrations = EventUsers::orderBy('id', 'DESC')->where('event_id', $id)->get();
+        $event = Events::find($id);
+        return view('AdminPages.events.reg.view')->with(['event' => $event, 'title' => $title, 'registrations' => $registrations]);
+    }
+
+
+
+
+
+    //Comment
+
+    public function comments($id)
+    {
+        $title = "Event | Comments";
+        $comments = EventComments::orderBy('id', 'DESC')->where('event_id', $id)->get();
+        $event = Events::find($id);
+        return view('AdminPages.events.comments.view')->with(['event' => $event, 'title' => $title, 'comments' => $comments]);
+
+    }
+
+
+
+    public function commentStatus(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $update = EventComments::find($request->id);
+            $update->status = $request->type;
+
+            //return response($request->type);
+            if ($update->save()) {
+                return response(1);
+            } else {
+                return response('Error, Please try again');
             }
 
 

@@ -20,7 +20,7 @@ class CreateEventSpeakersTable extends Migration
             $table->string('name');
             $table->string('position');
             $table->string('company');
-            $table->text('linkendin');
+            $table->text('linkedin');
             $table->text('instagram');
             $table->text('twitter');
             $table->string('status');

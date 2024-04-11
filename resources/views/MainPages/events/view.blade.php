@@ -45,11 +45,21 @@
 
                                 <li><i class="far fa-clock"></i> {{date('H:i A', strtotime($event->time))}}</li>
 
-                                <li><i class="fa fa-users"></i> <a href="#Registration">Register</a></li>
+                                <li><i class="fa fa-clock"></i> <span>{{$event->duration}}</span></li>
 
-                                <li><i class="fas fa-eye"></i> 521 Views</li>
+                                @if($event->date >= date('Y-m-d')) <li><i class="fa fa-users"></i> <a
+                                        href="#Registration">Register</a></li>
+                                @endif
+                                <li><i class="fas fa-eye"></i> {{$get_views}} Views</li>
 
-                                <li><i class="far fa-comment-dots"></i> <a href="#">3 Comments</a></li>
+                                @if($event->date <= date('Y-m-d')) <li><i class="far fa-comment-dots"></i> <a
+                                        href="#CommentSection"><span id="total_comment_count_1"> {{$get_comments}}
+                                            @if($get_comments > 1)
+                                            Comments
+                                            @else Comment
+                                            @endif </span> </a></li>
+
+                                    @endif
                             </ul>
                         </div>
 
@@ -72,7 +82,7 @@
 
 
 
-
+                    @if($speakers->count() != 0)
                     <!-- Start Team Area -->
                     <section class="team-area bg-fafafa ptb-110 pb-0">
                         <div class="container">
@@ -81,26 +91,40 @@
                             </div>
 
                             <div class="row">
+
+                                @foreach($speakers as $speaker)
+
                                 <div class="col-lg-4 col-md-6 col-sm-6">
                                     <div class="single-team-box">
                                         <div class="image">
-                                            <img src="/main/assets/img/team/1.jpg" alt="team">
+                                            <img src="{{$speaker->image}}" alt="Swiftprofile Speakers">
 
                                             <div class="social">
-                                                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
-                                                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
-                                                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                                                @if($speaker->linkedin != '')
+                                                <a href="{{$speaker->linkedin}}" target="_blank"><i
+                                                        class="fab fa-linkedin"></i></a>
+                                                @endif
+
+                                                @if($speaker->twitter != '')
+                                                <a href="{{$speaker->twitter}}" target="_blank"><i
+                                                        class="fab fa-twitter"></i></a>
+                                                @endif
+
+                                                @if($speaker->instagram != '')
+                                                <a href="{{$speaker->instagram}}" target="_blank"><i
+                                                        class="fab fa-instagram"></i></a>
+                                                @endif
                                             </div>
                                         </div>
 
                                         <div class="content">
-                                            <h3>John Smith</h3>
-                                            <span>Web Developer</span>
+                                            <h3>{{$speaker->name}}</h3>
+                                            <span>{{$speaker->position}}, {{$speaker->company}}</span>
                                         </div>
                                     </div>
                                 </div>
 
-
+                                @endforeach
 
 
 
@@ -108,7 +132,7 @@
                         </div>
                     </section>
                     <!-- End Team Area -->
-
+                    @endif
 
 
 
@@ -122,10 +146,14 @@
 
                         <div class="article-share">
                             <ul class="social">
-                                <li><a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
-                                <li><a href="#" target="_blank"><i class="fab fa-twitter"></i></a></li>
-                                <li><a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
-                                <li><a href="#" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="{{$shareLink['facebook']}}" target="_blank"><i
+                                            class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="{{$shareLink['twitter']}}" target="_blank"><i
+                                            class="fab fa-twitter"></i></a></li>
+                                <li><a href="{{$shareLink['linkedin']}}" target="_blank"><i
+                                            class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="{{$shareLink['whatsapp']}}" target="_blank"><i
+                                            class="fab fa-whatsapp"></i></a></li>
                             </ul>
                         </div>
                     </div>
@@ -229,11 +257,11 @@
                 </section>
                 <!-- End Contact Area -->
 
-                <div class="comments-area">
-                    <h3 class="comments-title">2 Comments:</h3>
+                @if($event->date <= date('Y-m-d')) <div class="comments-area" id="CommentSection">
+                    <h3 class="comments-title"><span id="total_comment_count_2"></span></h3>
 
-                    <ol class="comment-list">
-                        <li class="comment">
+                    <ol class="comment-list" id="listComments">
+                        <!-- <li class="comment">
                             <article class="comment-body">
                                 <footer class="comment-meta">
                                     <div class="comment-author vcard">
@@ -319,9 +347,9 @@
                                     </li>
                                 </ol>
                             </ol>
-                        </li>
+                        </li> -->
 
-                        <li class="comment">
+                        <!-- <li class="comment">
                             <article class="comment-body">
                                 <footer class="comment-meta">
                                     <div class="comment-author vcard">
@@ -346,9 +374,9 @@
                                 <div class="reply">
                                     <a href="#" class="comment-reply-link">Reply</a>
                                 </div>
-                            </article>
+                            </article> -->
 
-                            <ol class="children">
+                        <!-- <ol class="children">
                                 <li class="comment">
                                     <article class="comment-body">
                                         <footer class="comment-meta">
@@ -376,12 +404,12 @@
                                         </div>
                                     </article>
                                 </li>
-                            </ol>
-                        </li>
+                            </ol> -->
+                        <!-- </li> -->
                     </ol>
 
                     <div class="comment-respond">
-                        <h3 class="comment-reply-title">Leave a Reply</h3>
+                        <h3 class="comment-reply-title">Leave a Comment</h3>
 
                         <form class="comment-form">
                             <p class="comment-notes">
@@ -391,40 +419,43 @@
                             </p>
                             <p class="comment-form-comment">
                                 <label>Comment</label>
-                                <textarea name="comment" id="comment" cols="45" rows="5" maxlength="65525"
-                                    required="required"></textarea>
+                                <textarea name="comment_comment" id="comment_comment" cols="45" rows="5"
+                                    maxlength="65525" required="required"></textarea>
                             </p>
                             <p class="comment-form-author">
                                 <label>Name <span class="required">*</span></label>
-                                <input type="text" id="author" name="author" required="required">
+                                <input type="text" id="comment_name" name="comment_name" required="required">
                             </p>
                             <p class="comment-form-email">
                                 <label>Email <span class="required">*</span></label>
-                                <input type="email" id="email" name="email" required="required">
+                                <input type="email" id="comment_email" name="comment_email" required="required">
                             </p>
-                            <p class="comment-form-url">
+                            <input type="hidden" id="comment_event_id" name="comment_event_id" value="{{$event->id}}" />
+                            <!-- <p class="comment-form-url">
                                 <label>Website</label>
                                 <input type="url" id="url" name="url">
-                            </p>
-                            <p class="comment-form-cookies-consent">
+                            </p> -->
+                            <!-- <p class="comment-form-cookies-consent">
                                 <input type="checkbox" value="yes" name="wp-comment-cookies-consent"
                                     id="wp-comment-cookies-consent">
                                 <label for="wp-comment-cookies-consent">Save my name, email, and website in this browser
                                     for the next time I comment.</label>
-                            </p>
+                            </p> -->
                             <p class="form-submit">
-                                <input type="submit" name="submit" id="submit" class="submit" value="Post Comment">
+                                <input type="submit" name="submit" id="commentBtn" class="submit" value="Post Comment">
                             </p>
                         </form>
                     </div>
-                </div>
             </div>
+            @endif
+        </div>
 
-            <div class="col-lg-4 col-md-12">
-                <aside class="widget-area" id="secondary">
+
+        <div class="col-lg-4 col-md-12">
+            <aside class="widget-area" id="secondary">
 
 
-                    <!-- <section class="widget widget_search">
+                <!-- <section class="widget widget_search">
                         <form class="search-form">
                             <label>
                                 <span class="screen-reader-text">Search for:</span>
@@ -434,105 +465,61 @@
                         </form>
                     </section> -->
 
+                @if($recent_events->count() != 0)
+                <section class="widget widget_evolta_posts_thumb">
+                    <h3 class="widget-title">Recent Events</h3>
 
-                    <section class="widget widget_evolta_posts_thumb">
-                        <h3 class="widget-title">Recent Events</h3>
+                    @foreach($recent_events as $recent)
+                    <article class="item">
+                        <a href="/event/{{$recent->title}}" class="thumb">
+                            <!-- <span class="fullimage cover bg1" role="img"></span> -->
+                            <img src="{{$recent->image}}" class="fullimage cover" alt="" />
+                        </a>
+                        <div class="info">
+                            <time datetime="2021-06-30">
+                                {{date('M d, Y', strtotime($recent->date))}}</time>
+                            <h4 class="title usmall"><a href="/event/{{$recent->title}}">{{$recent->title}}:
+                                    {{$recent->headings}}</a></h4>
+                        </div>
 
-                        <article class="item">
-                            <a href="#" class="thumb">
-                                <span class="fullimage cover bg1" role="img"></span>
-                            </a>
-                            <div class="info">
-                                <time datetime="2021-06-30">June 10, 2021</time>
-                                <h4 class="title usmall"><a href="#">Making Peace With The Feast Or Famine Of
-                                        Freelancing</a></h4>
-                            </div>
+                        <div class="clear"></div>
+                    </article>
+                    @endforeach
 
-                            <div class="clear"></div>
-                        </article>
+                </section>
+                @endif
 
-                        <article class="item">
-                            <a href="#" class="thumb">
-                                <span class="fullimage cover bg2" role="img"></span>
-                            </a>
-                            <div class="info">
-                                <time datetime="2021-06-30">June 21, 2021</time>
-                                <h4 class="title usmall"><a href="#">I Used The Web For A Day On A 50 MB Budget</a></h4>
-                            </div>
+                @if($recent_comments->count() != 0)
+                <section class="widget widget_recent_comments">
+                    <h3 class="widget-title">Recent Comments</h3>
 
-                            <div class="clear"></div>
-                        </article>
+                    <ul>
+                        @foreach($recent_comments as $comment)
+                        <li>
+                            <span class="comment-author-link">
+                                <a href="#">{{$comment->comment}}</a>
+                            </span>
+                            on
 
-                        <article class="item">
-                            <a href="#" class="thumb">
-                                <span class="fullimage cover bg3" role="img"></span>
-                            </a>
-                            <div class="info">
-                                <time datetime="2021-06-30">June 30, 2021</time>
-                                <h4 class="title usmall"><a href="#">How To Create A Responsive Popup Gallery?</a></h4>
-                            </div>
+                        </li>
 
-                            <div class="clear"></div>
-                        </article>
-                    </section>
+                        @endforeach
+                    </ul>
+                </section>
 
-                    <section class="widget widget_recent_comments">
-                        <h3 class="widget-title">Recent Comments</h3>
+                @endif
 
-                        <ul>
-                            <li>
-                                <span class="comment-author-link">
-                                    <a href="#">A WordPress Commenter</a>
-                                </span>
-                                on
-                                <a href="#">Hello world!</a>
-                            </li>
-                            <li>
-                                <span class="comment-author-link">
-                                    <a href="#">Evolta</a>
-                                </span>
-                                on
-                                <a href="#">Hello world!</a>
-                            </li>
-                            <li>
-                                <span class="comment-author-link">
-                                    <a href="#">Wordpress</a>
-                                </span>
-                                on
-                                <a href="#">Hello world!</a>
-                            </li>
-                            <li>
-                                <span class="comment-author-link">
-                                    <a href="#">A WordPress Commenter</a>
-                                </span>
-                                on
-                                <a href="#">Hello world!</a>
-                            </li>
-                            <li>
-                                <span class="comment-author-link">
-                                    <a href="#">Evolta</a>
-                                </span>
-                                on
-                                <a href="#">Hello world!</a>
-                            </li>
-                        </ul>
-                    </section>
+                <section class="widget widget_categories">
+                    <h3 class="widget-title">Services</h3>
 
+                    <ul>
+                        <li><a href="/Career Consulting">Career Consulting</a></li>
+                        <li><a href="/Interview Preparation">Interview Preparation</a></li>
+                        <li><a href="/Break into Tech">Break into Tech</a></li>
+                    </ul>
+                </section>
 
-
-                    <section class="widget widget_categories">
-                        <h3 class="widget-title">Categories</h3>
-
-                        <ul>
-                            <li><a href="#">Business</a></li>
-                            <li><a href="#">Privacy</a></li>
-                            <li><a href="#">Technology</a></li>
-                            <li><a href="#">Tips</a></li>
-                            <li><a href="#">Uncategorized</a></li>
-                        </ul>
-                    </section>
-
-                    <section class="widget widget_meta">
+                <!-- <section class="widget widget_meta">
                         <h3 class="widget-title">Meta</h3>
 
                         <ul>
@@ -541,29 +528,25 @@
                             <li><a href="#">Comments <abbr title="Really Simple Syndication">RSS</abbr></a></li>
                             <li><a href="#">WordPress.org</a></li>
                         </ul>
-                    </section>
+                    </section> -->
 
-                    <section class="widget widget_tag_cloud">
-                        <h3 class="widget-title">Tags</h3>
+                <section class="widget widget_tag_cloud">
+                    <h3 class="widget-title">Brint - Packages</h3>
 
-                        <div class="tagcloud">
-                            <a href="#">IT <span class="tag-link-count"> (3)</span></a>
-                            <a href="#">Evolta <span class="tag-link-count"> (3)</span></a>
-                            <a href="#">Games <span class="tag-link-count"> (2)</span></a>
-                            <a href="#">Fashion <span class="tag-link-count"> (2)</span></a>
-                            <a href="#">Travel <span class="tag-link-count"> (1)</span></a>
-                            <a href="#">Smart <span class="tag-link-count"> (1)</span></a>
-                            <a href="#">Marketing <span class="tag-link-count"> (1)</span></a>
-                            <a href="#">Tips <span class="tag-link-count"> (2)</span></a>
-                        </div>
-                    </section>
-                </aside>
-            </div>
+                    <div class="tagcloud">
+                        @foreach($packages as $package)
+                        <a href="/package/{{$package->p_name}}">{{$package->p_name}} </a>
+                        @endforeach
+                    </div>
+                </section>
+            </aside>
         </div>
+    </div>
     </div>
 </section>
 <!-- End Blog Details Area -->
 
+<input type="hidden" id="get_event_id" name="get_event_id" value="{{$event->id}}" />
 
 
 <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
@@ -571,6 +554,7 @@
 <script>
 $('document').ready(function() {
     var _tokens = $('input[name=_token]').val();
+    getComments();
 
     function validateEmail(email) {
         var re = /\S+@\S+\.\S+/;
@@ -665,6 +649,161 @@ $('document').ready(function() {
 
 
     });
+
+
+
+
+
+
+    $('#commentBtn').click(function(event) {
+
+        event.preventDefault();
+
+        var comment_email = $('#comment_email').val();
+        var comment_name = $('#comment_name').val();
+        var comment_comment = $('#comment_comment').val();
+        var comment_event_id = $('#comment_event_id').val();
+
+
+        if (comment_comment == '') {
+            swal("Error!", "Comment field is required", "error");
+        } else if (comment_name == '') {
+            swal("Error!", "Name is required", "error");
+        } else if (comment_email == '') {
+            swal("Error!", "Email address is required,", "error");
+        } else if (validateEmail(comment_email) == false) {
+            swal("Error!", "Enter Valid Email Address", "error");
+        } else {
+            if (confirm("Are you sure ?")) {
+
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('main.event.makeComment')}}",
+                    method: "POST",
+                    data: {
+                        comment_comment: comment_comment,
+                        comment_email: comment_email,
+                        comment_name: comment_name,
+                        comment_event_id: comment_event_id,
+                        _tokens: _tokens
+                    },
+                    success: function(data) {
+
+                        //console.log(data);
+
+                        if (data == 1) {
+
+                            swal("Success!",
+                                "Comment Delivered Successfully!",
+                                "success");
+                            $('#comment_comment').val('');
+                            $('#comment_email').val('');
+                            $('#comment_name').val('');
+
+                            getComments();
+                        } else {
+
+                            swal("Error!", data, "error");
+                        }
+
+                    }
+
+                });
+
+            }
+        }
+
+
+    });
+
+
+
+
+
+    function getComments() {
+        var get_event_id = $('#get_event_id').val();
+
+        $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            url: "{{route('main.event.getComments')}}",
+            method: "POST",
+            data: {
+                get_event_id: get_event_id,
+                _tokens: _tokens
+            },
+            success: function(data) {
+
+                // console.log(data);
+                var count = data.length;
+                // $('#total_comment_count_1').html(count);
+                if (count > 1) {
+                    $('#total_comment_count_2').html(count + ' Comments:');
+                    $('#total_comment_count_1').html(count + ' Comments');
+                } else {
+                    $('#total_comment_count_2').html(count + ' Comment:');
+                    $('#total_comment_count_1').html(count + ' Comment');
+                }
+                $('#listComments').empty();
+
+                if (data == '') {
+                    //$('#listComments').html('<center>N</center>');
+                } else {
+                    $('#listComments').empty();
+                    $.each(data, function(i, value) {
+
+
+                        // var d = new Date(value.created_at); //timestamp
+                        // var da = d.getDate(); //day
+                        // var mon = d.getMonth(); //month
+                        // var yr = d.getFullYear(); //year
+                        // let hour = d.getUTCHours();
+                        // let minutes = d.getUTCMinutes();
+                        // let seconds = d.getUTCSeconds();
+                        // var thisDay = da + " " + mon + "," + yr + " AT " + hour + ":" +
+                        //     minutes;
+                        // //document.body.innerHTML = thisDay;
+
+                        let d = new Date(value.created_at);
+                        var thisDay = d.toLocaleString('en-us', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric',
+                            hour: 'numeric',
+                            minute: 'numeric',
+                            // second: 'numeric'
+                            //timeZoneName: 'short'
+                        });
+
+
+                        var listComments =
+                            '<li class="comment"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img src="/images/avatar/noimage.jpg" class="avatar" alt="image"><b class="fn">' +
+                            value.name +
+                            '</b><span class="says">says:</span></div><div class="comment-metadata"><a href="#"><time> ' +
+                            thisDay +
+                            '</time></a></div></footer><div class="comment-content"><p>' +
+                            value.comment +
+                            '</p></div></article></li>';
+
+                        $('#listComments').append(listComments);
+
+                    });
+                }
+
+
+            }
+
+        });
+
+    }
+
+
+
+
+
 
 
 });

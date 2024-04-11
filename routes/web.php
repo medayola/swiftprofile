@@ -179,6 +179,8 @@ Route::post('/job-apply', 'MainCareerController@jobApply')->name('main.jobApply'
 Route::get('/event', 'MainEventController@event')->name('main.event');
 Route::get('/event/{name}', 'MainEventController@events')->name('main.event.details');
 Route::post('/event/registration', 'MainEventController@registration')->name('main.event.registration');
+Route::post('/event/makeComment', 'MainEventController@makeComment')->name('main.event.makeComment');
+Route::post('/event/getComments', 'MainEventController@getComments')->name('main.event.getComments');
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -799,12 +801,27 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('events/create', ['as' => 'admin.events.create', 'uses' => 'EventsController@create']);
     Route::get('events/view', ['as' => 'admin.events.view', 'uses' => 'EventsController@view']);
     Route::post('events/store', ['as' => 'admin.events.store', 'uses' => 'EventsController@store']);
+    Route::get('events/edit/{id}', ['as' => 'admin.events.edit', 'uses' => 'EventsController@edit']);
+    Route::post('events/update', ['as' => 'admin.events.update', 'uses' => 'EventsController@update']);
+    Route::get('events/details/{id}', ['as' => 'admin.events.details', 'uses' => 'EventsController@details']);
+
 
 
     //Speakers
     Route::get('events/speakers/{id}', ['as' => 'admin.events.speakers', 'uses' => 'EventsController@speakers']);
     Route::post('events/speakers/store', ['as' => 'admin.events.speakers.store', 'uses' => 'EventsController@speakerStore']);
+    Route::get('events/speakers/edit/{id}', ['as' => 'admin.events.speakers.edit', 'uses' => 'EventsController@speakersEdit']);
+    Route::post('events/speakers/update', ['as' => 'admin.events.speakers.update', 'uses' => 'EventsController@updateSpeaker']);
 
+
+
+    //Event Registration
+    Route::get('events/registration/{id}', ['as' => 'admin.events.registration', 'uses' => 'EventsController@registration']);
+
+
+    //Event Comment
+    Route::get('events/comments/{id}', ['as' => 'admin.events.comments', 'uses' => 'EventsController@comments']);
+    Route::post('events/comments/status', ['as' => 'admin.events.comments.status', 'uses' => 'EventsController@commentStatus']);
 
 
     /////////////////////////////////////////Event Controller////////////////////////////////////////

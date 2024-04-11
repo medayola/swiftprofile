@@ -91,6 +91,7 @@
                                         </div>
                                     </div>
 
+                                    <input type="hidden" id="event_id" name="event_id" value="{{$event->id}}" />
 
                                     <!-- <div class="row"> -->
                                     <div class="col-md-6">
@@ -177,6 +178,147 @@
     </section>
     <!-- /.content -->
 
+
+
+
+
+
+
+
+
+
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-12">
+                <div class="box">
+                    <!-- <div class="box-header with-border">
+						  <h4 class="box-title" style="color: #fff;">Record</h4>
+						</div> -->
+                    <div class="box-body">
+
+
+
+
+
+                        <div class="table-responsive">
+                            <table class="table table-centered table-nowrap table-hover table-stripped"
+                                id="comments_datatable">
+                                <thead>
+                                    <tr style="font-size: 11px;">
+                                        <th>#</th>
+                                        <th>Image</th>
+                                        <th>Name</th>
+                                        <th>Position & Company</th>
+
+                                        <th>LinkedIn</th>
+                                        <th>Instagram</th>
+                                        <th>Twitter</th>
+                                        <th>Status</th>
+
+
+                                        <th>Created_AT </th>
+
+
+                                        <th>Action</th>
+                                        <th>#</th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr style="font-size: 11px;">
+                                        <th>#</th>
+                                        <th>Image</th>
+                                        <th>Name</th>
+                                        <th>Position & Company</th>
+
+                                        <th>LinkedIn</th>
+                                        <th>Instagram</th>
+                                        <th>Twitter</th>
+                                        <th>Status</th>
+
+
+                                        <th>Created_AT</th>
+
+
+                                        <th>Action</th>
+                                        <th>#</th>
+                                    </tr>
+                                </tfoot>
+
+                                <tbody>
+                                    <?php $no = 1;?>
+                                    @foreach($speakers as $speaker)
+
+                                    <tr style="font-size: 11px;">
+
+                                        <td>{{$no}}</td>
+                                        <td><a href="{{$speaker->image}}" target="_blank"><img src="{{$speaker->image}}"
+                                                    width="200"> </a></td>
+                                        <td>{{$speaker->name}}</a>
+                                        </td>
+                                        <td>{{$speaker->position}}, {{$speaker->company}}</td>
+                                        <td><a target="_blank" href="{{$speaker->linkedin}}">{{$speaker->linkedin}}</a>
+                                        </td>
+                                        <td><a target="_blank"
+                                                href="{{$speaker->instagram}}">{{$speaker->instagram}}</a> </td>
+                                        <td><a target="_blank" href="{{$speaker->twitter}}">{{$speaker->twitter}} </a>
+                                        </td>
+                                        <td>
+                                            @if($speaker->status == 'ACTIVE')
+                                            <span class="badge badge-success">ACTIVE</span>
+                                            @else
+                                            <span class="badge badge-dark">{{$speaker->status}}</span>
+                                            @endif
+                                        </td>
+
+                                        <td>
+                                            {{$speaker->created_at}}
+                                        </td>
+
+                                        <td>
+                                            <a href="/admin/events/speakers/edit/{{$speaker->id}}"
+                                                class="btn btn-info btn-sm" target="_blank">Edit</a>
+                                        </td>
+
+                                        <td>{{$no}}</td>
+                                    </tr>
+
+                                    <?php    $no++;?>
+                                    @endforeach
+
+                                </tbody>
+
+                            </table>
+                        </div>
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- /.content -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </div>
 </div>
 <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
@@ -203,7 +345,28 @@ $(document).ready(function() {
         var twitter = $('#twitter').val();
 
 
+        // else if (linkedin == '') {
 
+        //             $('#message').css('display', 'block');
+        //             $('#message').html('LinkedIn Field Must not be empty');
+        //             $('#message').addClass('alert-danger');
+
+
+        //         } else if (instagram == '') {
+
+        //             $('#message').css('display', 'block');
+        //             $('#message').html('Instagram Field Must not be empty');
+        //             $('#message').addClass('alert-danger');
+
+
+        //         } else if (twitter == '') {
+
+        //             $('#message').css('display', 'block');
+        //             $('#message').html('Twitter Field Must not be empty');
+        //             $('#message').addClass('alert-danger');
+
+
+        //         }
 
 
         if (image == '') {
@@ -231,27 +394,6 @@ $(document).ready(function() {
 
             $('#message').css('display', 'block');
             $('#message').html('Company Field Must not be empty');
-            $('#message').addClass('alert-danger');
-
-
-        } else if (linkedin == '') {
-
-            $('#message').css('display', 'block');
-            $('#message').html('LinkedIn Field Must not be empty');
-            $('#message').addClass('alert-danger');
-
-
-        } else if (instagram == '') {
-
-            $('#message').css('display', 'block');
-            $('#message').html('Instagram Field Must not be empty');
-            $('#message').addClass('alert-danger');
-
-
-        } else if (twitter == '') {
-
-            $('#message').css('display', 'block');
-            $('#message').html('Twitter Field Must not be empty');
             $('#message').addClass('alert-danger');
 
 
