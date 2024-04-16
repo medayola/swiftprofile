@@ -20,7 +20,7 @@ class CreateCommunityFeedCommentsTable extends Migration
             $table->integer('comment_by_id');
             $table->text('comment');
             $table->integer('comment_parent_id')->nullable();
-            $table->string('ACTIVE');
+            $table->string('status');
             $table->timestamps();
         });
     }

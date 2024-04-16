@@ -216,7 +216,42 @@ class CommunityController extends Controller
     public function reply(Request $request)
     {
 
-        return response()->json('okay');
+
+        if ($request->feed_id == '') {
+
+            return response()->json(['success' => false, 'message' => 'Feed ID is required!'], 400);
+        }
+
+
+        if ($request->comment == '') {
+
+            return response()->json(['success' => false, 'message' => 'Comment is required!'], 400);
+        }
+
+        $feed = CommunityFeeds::find($request->feed_id);
+
+        $create = new CommunityFeedComment;
+        $create->feed_id = $request->feed_id;
+        $create->feed_creator_id = $feed->user_id;
+        $create->comment_by_id = auth()->user()->id;
+        $create->comment = $request->comment;
+        if ($request->comment_parent_id != '') {
+            $create->comment_parent_id = $request->comment_parent_id;
+        }
+
+        $create->status = 'ACTIVE';
+
+
+        if ($create->save()) {
+
+            return response()->json(['success' => true, 'message' => 'Created Successfully'], 200);
+        } else {
+
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+
+        //
     }
 
 
