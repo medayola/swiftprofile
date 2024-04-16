@@ -256,5 +256,82 @@ class CommunityController extends Controller
 
 
 
+
+    public function editReply(Request $request)
+    {
+
+        if ($request->comment_id == '') {
+
+            return response()->json(['success' => false, 'message' => 'Comment ID is required!'], 400);
+        }
+
+
+
+        if ($request->comment == '') {
+
+            return response()->json(['success' => false, 'message' => 'Comment is required!'], 400);
+        }
+
+
+        $update = CommunityFeedComment::find($request->comment_id);
+
+        if ($update->comment_by_id != auth()->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Access denied!!'], 400);
+        }
+
+        $update->comment = $request->comment;
+
+        if ($update->save()) {
+
+            return response()->json(['success' => true, 'message' => 'Updated Successfully!'], 200);
+        } else {
+
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+
+
+
+
+        //
+    }
+
+
+
+
+
+    public function deleteReply(Request $request)
+    {
+
+        $parent_check = CommunityFeedComment::where('comment_parent_id', $request->comment_id)->where('comment_parent_id', '!=', NULL)->count();
+
+        if ($parent_check > 0) {
+            CommunityFeedComment::where('comment_parent_id', $request->comment_id)->where('comment_parent_id', '!=', NULL)->delete();
+        }
+
+        $delete = CommunityFeedComment::find($request->comment_id);
+
+
+        if ($delete->delete()) {
+
+            return response()->json(['success' => true, 'message' => 'Deleted Successfully!'], 200);
+        } else {
+
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+    }
+
+
+
+
+    public function fetchComments($id)
+    {
+        $comments = CommunityFeedComment::orderBy('id', 'DESC')->where('status', 'ACTIVE')->where('feed_id', $id)->with(['comment_by'])->paginate(10);
+        return response()->json(['success' => true, 'data' => $comments], 200);
+    }
+
+
+
     ///
 }

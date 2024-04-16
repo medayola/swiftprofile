@@ -14,4 +14,10 @@ class CommunityFeedComment extends Model
     //TImestamps
     public $timestamps = true;
 
+
+    public function comment_by()
+    {
+        return $this->hasOne('App\User', 'id', 'comment_by_id');
+    }
+
 }
