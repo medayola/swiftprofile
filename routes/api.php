@@ -105,6 +105,18 @@ Route::group(['middleware' => 'auth.jwt'], function () {
 
 
 
+    //Community
+    //Space
 
+    Route::post('/v1/user/community/space/create', 'Api\User\CommunityController@create');
+
+    //Feeds
+    Route::post('/v1/user/community/feed/create', 'Api\User\CommunityController@feedCreate');
+    Route::get('/v1/user/community/feed/{id}', 'Api\User\CommunityController@feed');
+    Route::post('/v1/user/community/feed/myfeeds', 'Api\User\CommunityController@myFeeds');
+    Route::post('/v1/user/community/feeds', 'Api\User\CommunityController@feeds');
+    Route::post('/v1/user/community/feed/edit', 'Api\User\CommunityController@editFeed');
+    //feed Comment
+    Route::post('/v1/user/community/feed/comment/reply', 'Api\User\CommunityController@reply');
     ///
 });

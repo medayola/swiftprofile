@@ -1,0 +1,225 @@
+<?php
+
+namespace App\Http\Controllers\Api\User;
+
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use File;
+use Mail;
+use DB;
+use Storage;
+use App\CommunitySpace;
+use App\CommunityFeeds;
+use App\CommunityFeedComment;
+
+class CommunityController extends Controller
+{
+    /**
+     * Create a new AuthController instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        # By default we are using here auth:api middleware
+        $this->middleware('auth:api');
+    }
+
+    /**
+     * Get a JWT via given credentials.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+
+    //Space
+
+    public function create(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|max:2048', // Validate file type and size
+            //'file' => 'required|max:10240',
+        ]);
+
+        $check_name = CommunitySpace::where('user_id', auth()->user()->id)->where('name', $request->name)->count();
+
+        if ($check_name > 0) {
+
+            return response()->json(['success' => false, 'message' => 'Space name has been taken'], 400);
+        }
+
+        $file = $request->file('file');
+        $extension = $file->getClientOriginalExtension();
+        $originalName = $file->getClientOriginalName();
+        $fileNameWithoutExtension = pathinfo($originalName, PATHINFO_FILENAME);
+
+        $newFileName = $request->name . '_' . auth()->user()->id . '.' . $extension;
+
+
+        if ($extension === 'jpg' || $extension === 'jpeg' || $extension === 'png') {
+
+            $path = Storage::disk('s3')->putFileAs('COMMUNITY_SPACE', $request->file('file'), str_replace(' ', '', $newFileName));
+            $path = Storage::disk('s3')->url($path);
+
+            $create = new CommunitySpace;
+            $create->user_id = auth()->user()->id;
+            $create->image = $path;
+            $create->name = $request->name;
+            $create->desc = $request->desc;
+            $create->code = md5($newFileName);
+            $create->status = 'ACTIVE';
+
+
+            if ($create->save()) {
+
+                return response()->json(['success' => true, 'message' => 'Created Successfully'], 200);
+            } else {
+
+                return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+            }
+
+
+        } else {
+            return response()->json(['success' => false, 'message' => 'This app only supports jpeg,png,jpg'], 400);
+        }
+
+
+
+
+
+
+
+        ///
+    }
+
+
+
+
+
+    //Feeds
+
+    public function feedCreate(Request $request)
+    {
+
+        $code = $request->post . '' . auth()->user()->id . '' . rand(10, 100);
+
+        $create = new CommunityFeeds;
+        $create->user_id = auth()->user()->id;
+        $create->post = $request->post;
+        $create->code = md5($code);
+        $create->status = 'ACTIVE';
+
+        if ($create->save()) {
+
+            return response()->json(['success' => true, 'message' => 'Created Successfully'], 200);
+        } else {
+
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+    }
+
+
+
+    public function feed($id)
+    {
+
+        $feed = CommunityFeeds::where('id', $id)->with(['creator'])->get()->first();
+
+        return response()->json(['success' => true, 'data' => $feed], 200);
+    }
+
+
+
+    public function myFeeds(Request $request)
+    {
+
+        $myfeeds = CommunityFeeds::orderBy('id', 'DESC')->where('user_id', auth()->user()->id)->where('status', 'ACTIVE')->with(['creator']);
+
+        if ($request->search) {
+            $myfeeds->where('post', 'LIKE', "%{$request->search}%");
+        }
+
+        $myfeeds = $myfeeds->paginate(10);
+
+        return response()->json(['success' => true, 'data' => $myfeeds], 200);
+
+        //
+
+    }
+
+
+
+    public function feeds(Request $request)
+    {
+
+        $myfeeds = CommunityFeeds::orderBy('id', 'DESC')->where('status', 'ACTIVE')->with(['creator']);
+
+        if ($request->search) {
+            $myfeeds->where('post', 'LIKE', "%{$request->search}%");
+        }
+
+        $myfeeds = $myfeeds->paginate(10);
+
+        return response()->json(['success' => true, 'data' => $myfeeds], 200);
+
+        //
+
+    }
+
+
+
+
+    public function editFeed(Request $request)
+    {
+
+        if ($request->feed_id == '') {
+
+            return response()->json(['success' => false, 'message' => 'Feed ID is required!'], 400);
+        }
+
+
+
+        if ($request->post == '') {
+
+            return response()->json(['success' => false, 'message' => 'Post is required!'], 400);
+        }
+
+
+        $update = CommunityFeeds::find($request->feed_id);
+
+        if ($update->user_id != auth()->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Access denied!!'], 400);
+        }
+
+        $update->post = $request->post;
+
+
+        if ($update->save()) {
+
+            return response()->json(['success' => true, 'message' => 'Updated Successfully!'], 200);
+        } else {
+
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+
+
+
+        //
+    }
+
+
+
+
+    //Feed comment
+
+
+    public function reply(Request $request)
+    {
+
+        return response()->json('okay');
+    }
+
+
+
+    ///
+}
