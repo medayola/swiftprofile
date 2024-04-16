@@ -121,6 +121,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::post('/v1/user/community/feed/comment/edit', 'Api\User\CommunityController@editReply');
     Route::post('/v1/user/community/feed/comment/delete', 'Api\User\CommunityController@deleteReply');
     Route::get('/v1/user/community/feed/comments/{id}', 'Api\User\CommunityController@fetchComments');
+    Route::get('/v1/user/community/feed/nestedcomments/{id}', 'Api\User\CommunityController@fetchnestedComments');
 
 
 

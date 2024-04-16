@@ -20,4 +20,10 @@ class CommunityFeedComment extends Model
         return $this->hasOne('App\User', 'id', 'comment_by_id');
     }
 
+
+    public function nestedcomments()
+    {
+        return $this->hasMany('App\CommunityFeedComment', 'comment_parent_id', 'id');
+    }
+
 }

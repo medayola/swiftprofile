@@ -132,13 +132,21 @@ class CommunityController extends Controller
     public function myFeeds(Request $request)
     {
 
-        $myfeeds = CommunityFeeds::orderBy('id', 'DESC')->where('user_id', auth()->user()->id)->where('status', 'ACTIVE')->with(['creator']);
+        $myfeeds = CommunityFeeds::orderBy('id', 'DESC')->where('user_id', auth()->user()->id)->where('status', 'ACTIVE')->with(['creator', 'comments']);
 
         if ($request->search) {
             $myfeeds->where('post', 'LIKE', "%{$request->search}%");
         }
 
         $myfeeds = $myfeeds->paginate(10);
+
+        foreach ($myfeeds as $feed) {
+
+            $feed['comment_count'] = $feed->comments->count();
+
+            unset($feed->comments);
+
+        }
 
         return response()->json(['success' => true, 'data' => $myfeeds], 200);
 
@@ -151,15 +159,23 @@ class CommunityController extends Controller
     public function feeds(Request $request)
     {
 
-        $myfeeds = CommunityFeeds::orderBy('id', 'DESC')->where('status', 'ACTIVE')->with(['creator']);
+        $feeds = CommunityFeeds::orderBy('id', 'DESC')->where('status', 'ACTIVE')->with(['creator', 'comments']);
 
         if ($request->search) {
-            $myfeeds->where('post', 'LIKE', "%{$request->search}%");
+            $feeds->where('post', 'LIKE', "%{$request->search}%");
         }
 
-        $myfeeds = $myfeeds->paginate(10);
+        $feeds = $feeds->paginate(10);
 
-        return response()->json(['success' => true, 'data' => $myfeeds], 200);
+        foreach ($feeds as $feed) {
+
+            $feed['comment_count'] = $feed->comments->count();
+
+            unset($feed->comments);
+
+        }
+
+        return response()->json(['success' => true, 'data' => $feeds], 200);
 
         //
 
@@ -327,10 +343,24 @@ class CommunityController extends Controller
 
     public function fetchComments($id)
     {
-        $comments = CommunityFeedComment::orderBy('id', 'DESC')->where('status', 'ACTIVE')->where('feed_id', $id)->with(['comment_by'])->paginate(10);
+        $comments = CommunityFeedComment::orderBy('id', 'DESC')->where('status', 'ACTIVE')->where('feed_id', $id)->with(['comment_by', 'nestedcomments'])->paginate(10);
+
+        foreach ($comments as $comment) {
+
+            $comment['nested_comment_count'] = $comment->nestedcomments->count();
+
+            unset($comment->nestedcomments);
+
+        }
         return response()->json(['success' => true, 'data' => $comments], 200);
     }
 
+
+    public function fetchnestedComments($id)
+    {
+        $comments = CommunityFeedComment::orderBy('id', 'DESC')->where('status', 'ACTIVE')->where('comment_parent_id', $id)->with(['comment_by'])->paginate(10);
+        return response()->json(['success' => true, 'data' => $comments], 200);
+    }
 
 
     ///
