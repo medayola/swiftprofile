@@ -95,6 +95,32 @@ class CommunityController extends Controller
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     //Feeds
 
     public function feedCreate(Request $request)
@@ -225,6 +251,44 @@ class CommunityController extends Controller
 
 
 
+    public function deleteFeed(Request $request)
+    {
+
+        if ($request->feed_id == '') {
+
+            return response()->json(['success' => false, 'message' => 'Feed ID is required!'], 400);
+        }
+
+
+        $delete = CommunityFeeds::find($request->feed_id);
+
+        if ($delete->user_id != auth()->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Access denied!!'], 400);
+        }
+
+
+        $check_comments = CommunityFeedComment::where('feed_id', $request->feed_id)->count();
+
+        if ($check_comments > 0) {
+            CommunityFeedComment::where('feed_id', $request->feed_id)->delete();
+        }
+
+
+        if ($delete->delete()) {
+
+            return response()->json(['success' => true, 'message' => 'Deleted Successfully!'], 200);
+        } else {
+
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+
+
+        //
+    }
+
+
+
 
     //Feed comment
 
@@ -319,13 +383,20 @@ class CommunityController extends Controller
     public function deleteReply(Request $request)
     {
 
+        $delete = CommunityFeedComment::find($request->comment_id);
+
+        if ($delete->comment_by_id != auth()->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Access denied!!'], 400);
+        }
+
+
         $parent_check = CommunityFeedComment::where('comment_parent_id', $request->comment_id)->where('comment_parent_id', '!=', NULL)->count();
 
         if ($parent_check > 0) {
             CommunityFeedComment::where('comment_parent_id', $request->comment_id)->where('comment_parent_id', '!=', NULL)->delete();
         }
 
-        $delete = CommunityFeedComment::find($request->comment_id);
+
 
 
         if ($delete->delete()) {

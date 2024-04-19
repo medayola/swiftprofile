@@ -116,6 +116,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::post('/v1/user/community/feed/myfeeds', 'Api\User\CommunityController@myFeeds');
     Route::post('/v1/user/community/feeds', 'Api\User\CommunityController@feeds');
     Route::post('/v1/user/community/feed/edit', 'Api\User\CommunityController@editFeed');
+    Route::post('/v1/user/community/feed/delete', 'Api\User\CommunityController@deleteFeed');
     //feed Comment
     Route::post('/v1/user/community/feed/comment/reply', 'Api\User\CommunityController@reply');
     Route::post('/v1/user/community/feed/comment/edit', 'Api\User\CommunityController@editReply');
