@@ -109,6 +109,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     //Space
 
     Route::post('/v1/user/community/space/create', 'Api\User\CommunityController@create');
+    Route::post('/v1/user/community/space/join', 'Api\User\CommunityController@join');
 
     //Feeds
     Route::post('/v1/user/community/feed/create', 'Api\User\CommunityController@feedCreate');

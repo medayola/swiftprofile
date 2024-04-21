@@ -11,6 +11,7 @@ use Storage;
 use App\CommunitySpace;
 use App\CommunityFeeds;
 use App\CommunityFeedComment;
+use App\SpaceMember;
 
 class CommunityController extends Controller
 {
@@ -71,6 +72,13 @@ class CommunityController extends Controller
 
             if ($create->save()) {
 
+                $space = new SpaceMember;
+                $space->space_id = $create->id;
+                $space->space_creator_id = auth()->user()->id;
+                $space->space_member_id = auth()->user()->id;
+                $space->status = 'ACTIVE';
+                $space->save();
+
                 return response()->json(['success' => true, 'message' => 'Created Successfully'], 200);
             } else {
 
@@ -83,18 +91,40 @@ class CommunityController extends Controller
         }
 
 
-
-
-
-
-
         ///
     }
 
 
 
 
+    public function join(Request $request)
+    {
+        $check = SpaceMember::where('space_id', $request->space_id)->where('space_member_id', auth()->user()->id)->count();
 
+        if ($check > 0) {
+            return response()->json(['success' => false, 'message' => 'Space membership already exists!!!'], 400);
+        }
+
+        $space = CommunitySpace::find($request->space_id);
+
+        if ($space == null) {
+            return response()->json(['success' => false, 'message' => 'Space doesnot exists!!'], 400);
+        }
+        //return response()->json($space);
+        $create = new SpaceMember;
+        $create->space_id = $request->space_id;
+        $create->space_creator_id = $space->user_id;
+        $create->space_member_id = auth()->user()->id;
+        $create->status = 'ACTIVE';
+
+        if ($create->save()) {
+            return response()->json(['success' => true, 'message' => 'Joined Successfully'], 200);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+        //
+    }
 
 
 
