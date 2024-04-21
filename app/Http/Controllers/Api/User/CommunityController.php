@@ -12,6 +12,7 @@ use App\CommunitySpace;
 use App\CommunityFeeds;
 use App\CommunityFeedComment;
 use App\SpaceMember;
+use App\SpaceChat;
 
 class CommunityController extends Controller
 {
@@ -99,17 +100,19 @@ class CommunityController extends Controller
 
     public function join(Request $request)
     {
-        $check = SpaceMember::where('space_id', $request->space_id)->where('space_member_id', auth()->user()->id)->count();
-
-        if ($check > 0) {
-            return response()->json(['success' => false, 'message' => 'Space membership already exists!!!'], 400);
-        }
 
         $space = CommunitySpace::find($request->space_id);
 
         if ($space == null) {
             return response()->json(['success' => false, 'message' => 'Space doesnot exists!!'], 400);
         }
+
+        $check = SpaceMember::where('space_id', $request->space_id)->where('space_member_id', auth()->user()->id)->count();
+
+        if ($check > 0) {
+            return response()->json(['success' => false, 'message' => 'Space membership already exists!!!'], 400);
+        }
+
         //return response()->json($space);
         $create = new SpaceMember;
         $create->space_id = $request->space_id;
@@ -129,6 +132,85 @@ class CommunityController extends Controller
 
 
 
+
+
+    public function send(Request $request)
+    {
+
+        $space = CommunitySpace::find($request->space_id);
+
+        if ($space == null) {
+            return response()->json(['success' => false, 'message' => 'Space doesnot exists!!'], 400);
+        }
+
+        $check = SpaceMember::where('space_id', $request->space_id)->where('space_member_id', auth()->user()->id)->count();
+
+        if ($check < 1) {
+            return response()->json(['success' => false, 'message' => 'You are not a member of this community space!'], 400);
+        }
+
+        if ($request->message == '') {
+            return response()->json(['success' => false, 'message' => 'Message field cannot be empty!'], 400);
+        }
+
+
+        $create = new SpaceChat;
+        $create->space_id = $request->space_id;
+        $create->space_creator_id = $space->user_id;
+        $create->sender_id = auth()->user()->id;
+        $create->message = $request->message;
+        $create->status = 'ACTIVE';
+
+        if ($create->save()) {
+            return response()->json(['success' => true, 'message' => 'Sent Successfully'], 200);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+    }
+
+
+
+
+
+
+
+
+    public function fetchMessages($id)
+    {
+        $messages = SpaceChat::orderBy('id', 'DESC')->where('space_id', $id)->with(['sender'])->get();
+        return response()->json(['success' => true, 'data' => $messages], 200);
+    }
+
+
+
+
+    public function editMessage(Request $request)
+    {
+        $update = SpaceChat::find($request->message_id);
+
+        if ($update == null) {
+            return response()->json(['success' => false, 'message' => 'Message doesnot exists!!'], 400);
+        }
+
+        if ($update->sender_id != auth()->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Access denied!!'], 400);
+        }
+
+        if ($request->message == '') {
+            return response()->json(['success' => false, 'message' => 'Message field cannot be empty!'], 400);
+        }
+
+        $update->message = $request->message;
+
+        if ($update->save()) {
+
+            return response()->json(['success' => true, 'message' => 'Updated Successfully!'], 200);
+        } else {
+
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+    }
 
 
 

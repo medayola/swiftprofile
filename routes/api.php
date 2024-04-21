@@ -110,6 +110,10 @@ Route::group(['middleware' => 'auth.jwt'], function () {
 
     Route::post('/v1/user/community/space/create', 'Api\User\CommunityController@create');
     Route::post('/v1/user/community/space/join', 'Api\User\CommunityController@join');
+    Route::post('/v1/user/community/space/chat/send', 'Api\User\CommunityController@send');
+    Route::get('/v1/user/community/space/chat/fetch/{id}', 'Api\User\CommunityController@fetchMessages');
+    Route::post('/v1/user/community/space/chat/edit', 'Api\User\CommunityController@editMessage');
+    Route::post('/v1/user/community/space/chat/delete', 'Api\User\CommunityController@deleteMessage');
 
     //Feeds
     Route::post('/v1/user/community/feed/create', 'Api\User\CommunityController@feedCreate');
