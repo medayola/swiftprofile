@@ -113,7 +113,17 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::post('/v1/user/community/space/chat/send', 'Api\User\CommunityController@send');
     Route::get('/v1/user/community/space/chat/fetch/{id}', 'Api\User\CommunityController@fetchMessages');
     Route::post('/v1/user/community/space/chat/edit', 'Api\User\CommunityController@editMessage');
-    Route::post('/v1/user/community/space/chat/delete', 'Api\User\CommunityController@deleteMessage');
+    Route::get('/v1/user/community/space/chat/delete/{id}', 'Api\User\CommunityController@deleteMessage');
+    Route::get('/v1/user/community/space/members/{id}', 'Api\User\CommunityController@members');
+    Route::get('/v1/user/community/space/single/{id}', 'Api\User\CommunityController@spaceSingle');
+    Route::post('/v1/user/community/space/myspaces', 'Api\User\CommunityController@myspaces');
+    Route::post('/v1/user/community/space/spaces', 'Api\User\CommunityController@spaces');
+
+
+
+
+
+
 
     //Feeds
     Route::post('/v1/user/community/feed/create', 'Api\User\CommunityController@feedCreate');

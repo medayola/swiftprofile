@@ -14,4 +14,9 @@ class SpaceMember extends Model
 
     //TImestamps
     public $timestamps = true;
+
+    public function member()
+    {
+        return $this->hasOne('App\User', 'id', 'space_member_id');
+    }
 }

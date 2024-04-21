@@ -143,7 +143,7 @@ class CommunityController extends Controller
             return response()->json(['success' => false, 'message' => 'Space doesnot exists!!'], 400);
         }
 
-        $check = SpaceMember::where('space_id', $request->space_id)->where('space_member_id', auth()->user()->id)->count();
+        $check = SpaceMember::where('space_id', $request->space_id)->where('status', 'ACTIVE')->where('space_member_id', auth()->user()->id)->count();
 
         if ($check < 1) {
             return response()->json(['success' => false, 'message' => 'You are not a member of this community space!'], 400);
@@ -177,7 +177,7 @@ class CommunityController extends Controller
 
     public function fetchMessages($id)
     {
-        $messages = SpaceChat::orderBy('id', 'DESC')->where('space_id', $id)->with(['sender'])->get();
+        $messages = SpaceChat::orderBy('id', 'DESC')->where('space_id', $id)->where('status', 'ACTIVE')->with(['sender'])->get();
         return response()->json(['success' => true, 'data' => $messages], 200);
     }
 
@@ -211,6 +211,129 @@ class CommunityController extends Controller
         }
 
     }
+
+
+
+
+
+
+    public function deleteMessage($id)
+    {
+        $delete = SpaceChat::find($id);
+
+        if ($delete == null) {
+            return response()->json(['success' => false, 'message' => 'Message doesnot exists!!'], 400);
+        }
+
+        if ($delete->sender_id != auth()->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Access denied!!'], 400);
+        }
+
+
+        if ($delete->delete()) {
+            return response()->json(['success' => true, 'message' => 'Deleted Successfully!'], 200);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+
+    }
+
+
+
+
+    public function members($id)
+    {
+        $members = SpaceMember::orderBy('id', 'ASC')->where('space_id', $id)->where('status', 'ACTIVE')->with(['member'])->get();
+        return response()->json(['success' => true, 'data' => $members], 200);
+
+    }
+
+
+
+
+    public function spaceSingle($id)
+    {
+
+        $space = CommunitySpace::orderBy('id', 'ASC')->where('id', $id)->with([
+            'members' => function ($query) {
+
+                $query->with(['member']);
+            }
+        ])->with([
+                    'membershipType' => function ($query) {
+
+                        $query->where('space_member_id', auth()->user()->id);
+                    }
+                ])->get()->first();
+
+        if ($space->membershipType == null) {
+            $space['is_member'] = 0;
+        } else {
+            if ($space->membershipType->space_member_id == auth()->user()->id) {
+                $space['is_member'] = 'CREATOR';
+            } else {
+                $space['is_member'] = 'MEMBER';
+            }
+        }
+
+        unset($space->membershipType);
+
+        // $space['members_count'] = $space->members->count();
+        // unset($space->members);
+        return response()->json(['success' => true, 'data' => $space], 200);
+
+    }
+
+
+
+
+
+    public function myspaces(Request $request)
+    {
+        $myspaces = CommunitySpace::orderBy('id', 'DESC')->where('user_id', auth()->user()->id)->where('status', 'ACTIVE')->with(['members']);
+
+        if ($request->search) {
+            $myspaces->where('name', 'LIKE', "%{$request->search}%");
+        }
+
+        $myspaces = $myspaces->paginate(10);
+
+        foreach ($myspaces as $space) {
+
+            $space['members_count'] = $space->members->count();
+
+            unset($space->members);
+
+        }
+
+        return response()->json(['success' => true, 'data' => $myspaces], 200);
+    }
+
+
+
+    public function spaces(Request $request)
+    {
+        $myspaces = CommunitySpace::orderBy('id', 'DESC')->where('status', 'ACTIVE')->with(['members']);
+
+        if ($request->search) {
+            $myspaces->where('name', 'LIKE', "%{$request->search}%");
+        }
+
+        $myspaces = $myspaces->paginate(10);
+
+        foreach ($myspaces as $space) {
+
+            $space['members_count'] = $space->members->count();
+
+            unset($space->members);
+
+        }
+
+        return response()->json(['success' => true, 'data' => $myspaces], 200);
+    }
+
+
 
 
 
