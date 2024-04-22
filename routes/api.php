@@ -121,6 +121,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::post('/v1/user/community/space/edit', 'Api\User\CommunityController@editSpace');
     Route::post('/v1/user/community/space/delete', 'Api\User\CommunityController@deleteSpace');
     Route::post('/v1/user/community/space/leave', 'Api\User\CommunityController@leaveSpace');
+    Route::post('/v1/user/community/space/removemember', 'Api\User\CommunityController@removeMemberSpace');
 
 
 

@@ -449,6 +449,47 @@ class CommunityController extends Controller
 
 
 
+    public function leaveSpace(Request $request)
+    {
+        $member = SpaceMember::where('space_id', $request->space_id)->where('space_member_id', auth()->user()->id)->where('space_creator_id', '!=', auth()->user()->id)->get()->first();
+        if ($member == null) {
+            return response()->json(['success' => false, 'message' => 'Membership not found!!'], 400);
+        }
+
+        if ($member->delete()) {
+            return response()->json(['success' => true, 'message' => 'Left Successfully!'], 200);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+
+        //
+    }
+
+
+
+
+
+
+    public function removeMemberSpace(Request $request)
+    {
+
+        $member = SpaceMember::where('space_id', $request->space_id)->where('space_member_id', $request->space_member_id)->where('space_creator_id', auth()->user()->id)->where('space_member_id', '!=', auth()->user()->id)->get()->first();
+        if ($member == null) {
+            return response()->json(['success' => false, 'message' => 'Membership not found!!'], 400);
+        }
+
+        if ($member->delete()) {
+            return response()->json(['success' => true, 'message' => 'Removed Successfully!'], 200);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+    }
+
+
+
+
+
 
 
 
