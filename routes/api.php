@@ -118,6 +118,9 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::get('/v1/user/community/space/single/{id}', 'Api\User\CommunityController@spaceSingle');
     Route::post('/v1/user/community/space/myspaces', 'Api\User\CommunityController@myspaces');
     Route::post('/v1/user/community/space/spaces', 'Api\User\CommunityController@spaces');
+    Route::post('/v1/user/community/space/edit', 'Api\User\CommunityController@editSpace');
+    Route::post('/v1/user/community/space/delete', 'Api\User\CommunityController@deleteSpace');
+    Route::post('/v1/user/community/space/leave', 'Api\User\CommunityController@leaveSpace');
 
 
 

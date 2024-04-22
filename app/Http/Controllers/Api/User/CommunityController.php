@@ -244,7 +244,7 @@ class CommunityController extends Controller
 
     public function members($id)
     {
-        $members = SpaceMember::orderBy('id', 'ASC')->where('space_id', $id)->where('status', 'ACTIVE')->with(['member'])->get();
+        $members = SpaceMember::orderBy('id', 'ASC')->where('space_id', $id)->where('status', 'ACTIVE')->orWhere('status', 'PENDING')->with(['member'])->get();
         return response()->json(['success' => true, 'data' => $members], 200);
 
     }
@@ -258,7 +258,7 @@ class CommunityController extends Controller
         $space = CommunitySpace::orderBy('id', 'ASC')->where('id', $id)->with([
             'members' => function ($query) {
 
-                $query->with(['member']);
+                $query->where('status', 'ACTIVE')->orWhere('status', 'PENDING')->with(['member']);
             }
         ])->with([
                     'membershipType' => function ($query) {
@@ -338,12 +338,112 @@ class CommunityController extends Controller
 
 
 
+    public function editSpace(Request $request)
+    {
+
+        if ($request->space_id == '') {
+            return response()->json(['success' => false, 'message' => 'Space ID field cannot be empty!'], 400);
+        }
+        $space = CommunitySpace::find($request->space_id);
+
+        if ($space == null) {
+            return response()->json(['success' => false, 'message' => 'Space doesnot exists!!'], 400);
+        }
+
+        if ($space->user_id != auth()->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Access denied!!'], 400);
+        }
+
+
+        if ($request->file('file') != '') {
+
+            $delete_path = str_replace('https://spbrintvideos.s3.eu-west-1.amazonaws.com/', '', $space->image);
+            Storage::disk('s3')->delete($delete_path);
+            //
+
+
+            $file = $request->file('file');
+            $extension = $file->getClientOriginalExtension();
+            $originalName = $file->getClientOriginalName();
+            $fileNameWithoutExtension = pathinfo($originalName, PATHINFO_FILENAME);
+
+            $newFileName = $request->name . '_' . auth()->user()->id . '.' . $extension;
+
+
+            if ($extension === 'jpg' || $extension === 'jpeg' || $extension === 'png') {
+
+                $path = Storage::disk('s3')->putFileAs('COMMUNITY_SPACE', $request->file('file'), str_replace(' ', '', $newFileName));
+                $path = Storage::disk('s3')->url($path);
+
+                $space->image = $path;
+
+            } else {
+                return response()->json(['success' => false, 'message' => 'This app only supports jpeg,png,jpg'], 400);
+            }
+
+        }
+
+        if ($request->name != '') {
+            $space->name = $request->name;
+        }
+
+        if ($request->desc != '') {
+            $space->desc = $request->desc;
+        }
+
+        if ($space->save()) {
+            return response()->json(['success' => true, 'message' => 'Updated Successfully!'], 200);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+
+        //
+    }
 
 
 
 
+    public function deleteSpace(Request $request)
+    {
+        if ($request->space_id == '') {
+            return response()->json(['success' => false, 'message' => 'Space ID field cannot be empty!'], 400);
+        }
+        $space = CommunitySpace::find($request->space_id);
+
+        if ($space == null) {
+            return response()->json(['success' => false, 'message' => 'Space doesnot exists!!'], 400);
+        }
+
+        if ($space->user_id != auth()->user()->id) {
+            return response()->json(['success' => false, 'message' => 'Access denied!!'], 400);
+        }
 
 
+
+        //chats
+//members
+        $check_chats = SpaceChat::where('space_id', $request->space_id)->count();
+        $check_members = SpaceMember::where('space_id', $request->space_id)->count();
+
+        if ($check_chats > 0) {
+            SpaceChat::where('space_id', $request->space_id)->delete();
+        }
+
+        if ($check_members > 0) {
+            SpaceMember::where('space_id', $request->space_id)->delete();
+        }
+
+
+
+
+        if ($space->delete()) {
+            return response()->json(['success' => true, 'message' => 'Deleted Successfully!'], 200);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Error, try again'], 400);
+        }
+
+    }
 
 
 
