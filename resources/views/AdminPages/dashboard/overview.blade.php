@@ -30,7 +30,7 @@
         <input type="hidden" value="{{$ireland}}" id="ireland_users" name="ireland_users" />
         <input type="hidden" value="{{$canada}}" id="canada_users" name="canada_users" />
         <input type="hidden" value="{{$germany}}" id="germany_users" name="germany_users" />
-        <input type="" value="{{$belgium}}" id="belgium_users" name="belgium_users" />
+        <input type="hidden" value="{{$belgium}}" id="belgium_users" name="belgium_users" />
         <input type="hidden" value="{{$netherlands}}" id="netherlands_users" name="netherlands_users" />
         <input type="hidden" value="{{$overall}}" id="overall" name="overall" />
         <input type="hidden" value="{{$netherlands + $ng + $us + $uk + $ireland + $canada + $germany + $belgium}}"
