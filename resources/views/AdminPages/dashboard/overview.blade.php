@@ -52,9 +52,7 @@
         <input type="hidden" value="{{$germany_orders}}" id="germany_orders" name="germany_orders" />
         <input type="hidden" value="{{$canada_orders}}" id="canada_orders" name="canada_orders" />
         <input type="hidden" value="{{$netherlands_orders}}" id="netherlands_orders" name="netherlands_orders" />
-        <input type=""
-            value="{{$netherlands_orders + $ng_orders + $uk_orders + $us_orders + $ireland_orders + $belgium_orders + $germany_orders + $canada_orders}}"
-            id="total_orders" name="total_orders" />
+        <input type="hidden" value="{{$orders}}" id="total_orders" name="total_orders" />
 
 
         <!-- Main content -->
