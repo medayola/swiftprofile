@@ -30,7 +30,7 @@
         <input type="hidden" value="{{$ireland}}" id="ireland_users" name="ireland_users" />
         <input type="hidden" value="{{$canada}}" id="canada_users" name="canada_users" />
         <input type="hidden" value="{{$germany}}" id="germany_users" name="germany_users" />
-        <input type="hidden" value="{{$belgium}}" id="belgium_users" name="belgium_users" />
+        <input type="" value="{{$belgium}}" id="belgium_users" name="belgium_users" />
         <input type="hidden" value="{{$netherlands}}" id="netherlands_users" name="netherlands_users" />
         <input type="hidden" value="{{$overall}}" id="overall" name="overall" />
         <input type="hidden" value="{{$netherlands + $ng + $us + $uk + $ireland + $canada + $germany + $belgium}}"
@@ -262,7 +262,7 @@
                     "Belgium", "Netherlands"
                 ];
                 const yValues = [uk_users, us_users, ng_users, ireland_users, canada_users, germany_users,
-                    test, netherlands_users
+                    belgium_users, netherlands_users
                 ];
                 const barColors = ["#00308F", "#AA0000", "#32de84", "#FFBF00", "#D80621", "#000000", "#FFCD00",
                     "#003DA5"
