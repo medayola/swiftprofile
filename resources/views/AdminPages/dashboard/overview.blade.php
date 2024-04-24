@@ -306,7 +306,7 @@
             options: {
                 title: {
                     display: true,
-                    text: "Orders/Sales Overview - " + overall
+                    text: "Revenue Overview - " + overall
                 }
             }
         });
