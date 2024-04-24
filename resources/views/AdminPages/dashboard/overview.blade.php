@@ -37,10 +37,10 @@
             id="total_users" name="total_users" />
 
 
-        <input type="" value="{{$gbp}}" id="gbp" name="gbp" />
-        <input type="" value="{{$usd}}" id="usd" name="usd" />
-        <input type="" value="{{$eur}}" id="eur" name="eur" />
-        <input type="" value="{{$cad}}" id="cad" name="cad" />
+        <input type="hidden" value="{{$gbp}}" id="gbp" name="gbp" />
+        <input type="hidden" value="{{$usd}}" id="usd" name="usd" />
+        <input type="hidden" value="{{$eur}}" id="eur" name="eur" />
+        <input type="hidden" value="{{$cad}}" id="cad" name="cad" />
 
 
         <!-- Main content -->
@@ -279,10 +279,14 @@
 
         ////////////////
 
-
+        var gbp = $('#gbp').val();
+        var usd = $('#usd').val();
+        var eur = $('#eur').val();
+        var cad = $('#cad').val();
+        //var test = '6,000';
 
         const xValuesorder = ["GBP", "USD", "EUR", "CAD"];
-        const yValuesorder = [55, 49, 44, 24];
+        const yValuesorder = [gbp, usd, eur, cad];
         const barColorsorder = [
             "#00308F",
             "#AA0000",
@@ -302,7 +306,7 @@
             options: {
                 title: {
                     display: true,
-                    text: "Orders/Sales Overview"
+                    text: "Orders/Sales Overview - " + overall
                 }
             }
         });

@@ -190,14 +190,24 @@ class AdminDashboardController extends Controller
             //Orders
             $orders = OrderDetails::whereBetween('created_at', array($from_date, $to_date))->count();
 
+            // //GBP
+            // $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'GBP')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
+            // //USD
+            // $usd = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'USD')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
+            // //EUR
+            // $eur = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
+            // //CAD
+            // $cad = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
+
             //GBP
-            $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'GBP')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
+            $gbp = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'GBP')->whereBetween('orders.created_at', array($from_date, $to_date))->sum('orders.amount_paid');
             //USD
-            $usd = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'USD')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
+            $usd = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'USD')->whereBetween('orders.created_at', array($from_date, $to_date))->sum('orders.amount_paid');
             //EUR
-            $eur = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
+            $eur = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->whereBetween('orders.created_at', array($from_date, $to_date))->sum('orders.amount_paid');
             //CAD
-            $cad = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
+            $cad = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->whereBetween('orders.created_at', array($from_date, $to_date))->sum('orders.amount_paid');
+
 
         } else {
             //users overview
@@ -232,14 +242,23 @@ class AdminDashboardController extends Controller
             $orders = OrderDetails::count();
 
 
+            // //GBP
+            // $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'GBP')->sum('order_details.detail_price');
+            // //USD
+            // $usd = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'USD')->sum('order_details.detail_price');
+            // //EUR
+            // $eur = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->sum('order_details.detail_price');
+            // //CAD
+            // $cad = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->sum('order_details.detail_price');
+
             //GBP
-            $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'GBP')->sum('order_details.detail_price');
+            $gbp = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'GBP')->sum('orders.amount_paid');
             //USD
-            $usd = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'USD')->sum('order_details.detail_price');
+            $usd = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'USD')->sum('orders.amount_paid');
             //EUR
-            $eur = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->sum('order_details.detail_price');
+            $eur = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->sum('orders.amount_paid');
             //CAD
-            $cad = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->sum('order_details.detail_price');
+            $cad = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->sum('orders.amount_paid');
 
             //return OrderDetails::sum('detail_price');
 
