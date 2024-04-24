@@ -231,15 +231,13 @@
 
 
 
-
             <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
 
             <!-- <script type="text/javascript"
                 src="{{asset('assets/vendor_components/apexcharts-bundle/dist/apexcharts.js')}}"></script>
 
             <script type="text/javascript" src="{{asset('src/js/pages/chart-widgets.js')}}"></script> -->
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js">
-            </script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
             <script>
             $('document').ready(function() {
 
@@ -257,14 +255,14 @@
                 var netherlands_users = $('#netherlands_users').val();
                 var overall = $('#overall').val();
                 var germany_users = $('#germany_users').val();
-
+                var test = 8;
 
 
                 const xValues = ["United Kingdom", "United State", "Nigeria", "Ireland", "Canada", "Germany",
                     "Belgium", "Netherlands"
                 ];
                 const yValues = [uk_users, us_users, ng_users, ireland_users, canada_users, germany_users,
-                    belgium_users, netherlands_users
+                    test, netherlands_users
                 ];
                 const barColors = ["#00308F", "#AA0000", "#32de84", "#FFBF00", "#D80621", "#000000", "#FFCD00",
                     "#003DA5"
