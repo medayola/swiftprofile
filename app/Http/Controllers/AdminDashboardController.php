@@ -191,14 +191,13 @@ class AdminDashboardController extends Controller
             $orders = OrderDetails::whereBetween('created_at', array($from_date, $to_date))->count();
 
             //GBP
-            $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'GBP')->groupBy('order_details.order_detail_id')->sum('order_details.detail_price');
+            $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'GBP')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
             //USD
-            $usd = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'USD')->groupBy('order_details.order_detail_id')->sum('order_details.detail_price');
+            $usd = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'USD')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
             //EUR
-            $eur = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->groupBy('order_details.order_detail_id')->sum('order_details.detail_price');
+            $eur = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
             //CAD
-            $cad = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->groupBy('order_details.order_detail_id')->sum('order_details.detail_price');
-
+            $cad = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->whereBetween('order_details.created_at', array($from_date, $to_date))->sum('order_details.detail_price');
 
         } else {
             //users overview
@@ -232,21 +231,21 @@ class AdminDashboardController extends Controller
             //Orders
             $orders = OrderDetails::count();
 
+
             //GBP
-            $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'GBP')->whereBetween('order_details.created_at', array($from_date, $to_date))->groupBy('order_details.order_detail_id')->sum('order_details.detail_price');
+            $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'GBP')->sum('order_details.detail_price');
             //USD
-            $usd = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'USD')->whereBetween('order_details.created_at', array($from_date, $to_date))->groupBy('order_details.order_detail_id')->sum('order_details.detail_price');
+            $usd = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'USD')->sum('order_details.detail_price');
             //EUR
-            $eur = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->whereBetween('order_details.created_at', array($from_date, $to_date))->groupBy('order_details.order_detail_id')->sum('order_details.detail_price');
+            $eur = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->sum('order_details.detail_price');
             //CAD
-            $cad = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->whereBetween('order_details.created_at', array($from_date, $to_date))->groupBy('order_details.order_detail_id')->sum('order_details.detail_price');
+            $cad = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->sum('order_details.detail_price');
 
-
-
+            //return OrderDetails::sum('detail_price');
 
         }
 
-        $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_code', 'GBP')->groupBy('order_details.order_detail_id')->sum('order_details.detail_price');
+        //return $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_code', 'EUR')->sum('order_details.detail_price');
 
         return view('AdminPages.dashboard.overview')->with(['cad' => $cad, 'eur' => $eur, 'usd' => $usd, 'gbp' => $gbp, 'orders' => $orders, 'cert' => $cert, 'videos' => $videos, 'calendar' => $calendar, 'packages' => $packages, 'category' => $category, 'overall' => $overall, 'ng' => $ng, 'netherlands' => $netherlands, 'belgium' => $belgium, 'germany' => $germany, 'canada' => $canada, 'ireland' => $ireland, 'uk' => $uk, 'us' => $us, 'title' => $title]);
     }
