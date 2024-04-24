@@ -388,6 +388,8 @@ Route::group(['prefix' => 'admin'], function () {
 
     //Dashboard
     Route::get('dashboard', ['as' => 'admin.dashboard', 'uses' => 'AdminDashboardController@index']);
+    Route::get('overview', ['as' => 'admin.overview', 'uses' => 'AdminDashboardController@overview']);
+
 
     Route::get('account/passwordsettings', ['as' => 'admin.account.passwordsettings', 'uses' => 'AdminDashboardController@passwordsettings']);
     Route::post('account/passwordupdate', ['as' => 'admin.account.passwordupdate', 'uses' => 'AdminDashboardController@passwordupdate']);

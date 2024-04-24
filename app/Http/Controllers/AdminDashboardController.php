@@ -14,40 +14,42 @@ use App\Badge;
 use App\BrintVideo;
 use App\AltVideoAccess;
 use App\Admin;
+use App\PaymentSystem;
 
 class AdminDashboardController extends Controller
 {
-     public function __construct()
+    public function __construct()
     {
         $this->middleware('admin');
     }
 
 
 
-    public function index(){
+    public function index()
+    {
 
-    	$title = "Dashboard";
+        $title = "Dashboard";
 
         //Orders::where('coupon_amount','')->update(['coupon_amount'=>'0']);
-    	$users = User::count();
-    	$consulted = Consultation::join('users', 'users.id','user_id')->select('*','users.created_at As time_created')->count();
-    	$consultation = User::doesnthave('consult')->with('consulted')->count();
-    	$orders = Orders::count();
+        $users = User::count();
+        $consulted = Consultation::join('users', 'users.id', 'user_id')->select('*', 'users.created_at As time_created')->count();
+        $consultation = User::doesnthave('consult')->with('consulted')->count();
+        $orders = Orders::count();
 
-    	$cat_one = Category::where('category_id',1)->withCount('cat_details')->get();
-        $cat_two = Category::where('category_id',2)->withCount('cat_details')->get();
-    	$cat_three = Category::where('category_id',3)->withCount('cat_details')->get();
-    	$cat_four = Category::where('category_id',4)->withCount('cat_details')->get();
-    	$placement = Placement::count();
-    	$cohort = Calender::count();
-    	$badge = Badge::count();
-         $no_order_record_users = User::doesnthave('orders')->count();
+        $cat_one = Category::where('category_id', 1)->withCount('cat_details')->get();
+        $cat_two = Category::where('category_id', 2)->withCount('cat_details')->get();
+        $cat_three = Category::where('category_id', 3)->withCount('cat_details')->get();
+        $cat_four = Category::where('category_id', 4)->withCount('cat_details')->get();
+        $placement = Placement::count();
+        $cohort = Calender::count();
+        $badge = Badge::count();
+        $no_order_record_users = User::doesnthave('orders')->count();
 
 
         // $videos = BrintVideo::all();
 
         // foreach ($videos as $video) {
-            
+
         //     $new = new AltVideoAccess;
         //     $new->b_a_a_user_id = 1;
         //     $new->b_a_a_p_id = $video->b_v_p_id;
@@ -55,51 +57,51 @@ class AdminDashboardController extends Controller
         //     $new->save();
         // }
 
-    	return view('AdminPages.index')->with(['title' => $title, 'users'=>$users,'consulted'=>$consulted,'consultation'=>$consultation,'orders'=>$orders,'cat_one'=>$cat_one,'cat_two'=>$cat_two,'cat_three'=>$cat_three,'cat_four'=>$cat_four,'placement'=>$placement,'cohort'=>$cohort,'badge'=>$badge,'no_order_record_users'=>$no_order_record_users]);
+        return view('AdminPages.index')->with(['title' => $title, 'users' => $users, 'consulted' => $consulted, 'consultation' => $consultation, 'orders' => $orders, 'cat_one' => $cat_one, 'cat_two' => $cat_two, 'cat_three' => $cat_three, 'cat_four' => $cat_four, 'placement' => $placement, 'cohort' => $cohort, 'badge' => $badge, 'no_order_record_users' => $no_order_record_users]);
     }
 
 
 
 
 
-    public function passwordsettings(){
+    public function passwordsettings()
+    {
 
         $title = "Password Reset";
         return view('AdminPages.passwordsettings')->with(['title' => $title]);
     }
 
 
-public function passwordupdate(Request $request){
-    if ($request->ajax()) {
+    public function passwordupdate(Request $request)
+    {
+        if ($request->ajax()) {
 
-        if (auth()->guard('admin')->validate(['email' => auth()->guard('admin')->user()->email, 'password' => $request->old_password]))
+            if (auth()->guard('admin')->validate(['email' => auth()->guard('admin')->user()->email, 'password' => $request->old_password])) {
 
-{
+                $update = Admin::find(auth()->guard('admin')->user()->id);
+                $update->password = bcrypt($request->password);
+                $save = $update->save();
 
-        $update = Admin::find(auth()->guard('admin')->user()->id);
-        $update->password = bcrypt($request->password);
-        $save = $update->save();
+                if ($save) {
+                    return response()->json('success');
+                } else {
+                    return response()->json('Opps, please try again later.');
 
-        if ($save) {
-         return response()->json('success');
-        }else{
-            return response()->json('Opps, please try again later.');
+                }
+
+
+
+
+            } else {
+
+                return response()->json('Incorrect Old Password');
+
+            }
+
+
 
         }
-
-     
-          
-
-                    }else{
-    
-    return response()->json('Incorrect Old Password');
-
-                    }
-
-
-
     }
-}
 
 
 
@@ -107,37 +109,78 @@ public function passwordupdate(Request $request){
 
 
 
-public function accountsettings(){
+    public function accountsettings()
+    {
 
         $title = "Account Settings";
         return view('AdminPages.accountsettings')->with(['title' => $title]);
     }
 
 
-    public function accountupdate(Request $request){
+    public function accountupdate(Request $request)
+    {
         if ($request->ajax()) {
 
-                $update = Admin::find(auth()->guard('admin')->user()->id);
-                $update->name = $request->name; 
-                $update->email = $request->email;
-                $update->phone_no = $request->phone_no;
-                $save =  $update->save();
+            $update = Admin::find(auth()->guard('admin')->user()->id);
+            $update->name = $request->name;
+            $update->email = $request->email;
+            $update->phone_no = $request->phone_no;
+            $save = $update->save();
 
 
-               if ($save) {
+            if ($save) {
 
                 return response()->json('success');
-                
-               }else{
+
+            } else {
 
                 return response()->json('Error, Please Try Again.');
 
-               }
+            }
         }
     }
 
 
 
+
+    public function overview(Request $request)
+    {
+
+        $title = "Overview";
+        $to_date = $request->query('to_date');
+        $from_date = $request->query('from_date');
+
+
+        $countries = PaymentSystem::select('country_name')->get();
+
+
+        if ($from_date != "" and $to_date != "") {
+
+            $uk = User::where('country_name', 'GB')->whereBetween('created_at', array($from_date, $to_date))->count();
+            $us = User::where('country_name', 'US')->whereBetween('created_at', array($from_date, $to_date))->count();
+            $ireland = User::where('country_name', 'IE')->whereBetween('created_at', array($from_date, $to_date))->count();
+            $canada = User::where('country_name', 'CA')->whereBetween('created_at', array($from_date, $to_date))->count();
+            $germany = User::where('country_name', 'DE')->whereBetween('created_at', array($from_date, $to_date))->count();
+            $belgium = User::where('country_name', 'BE')->whereBetween('created_at', array($from_date, $to_date))->count();
+            $netherlands = User::where('country_name', 'NL')->whereBetween('created_at', array($from_date, $to_date))->count();
+            $ng = User::where('country_name', 'NG')->whereBetween('created_at', array($from_date, $to_date))->count();
+
+            $overall = "From: " . $from_date . ", To: " . $to_date;
+        } else {
+            $uk = User::where('country_name', 'GB')->count();
+            $us = User::where('country_name', 'US')->count();
+            $ireland = User::where('country_name', 'IE')->count();
+            $canada = User::where('country_name', 'CA')->count();
+            $germany = User::where('country_name', 'DE')->count();
+            $belgium = User::where('country_name', 'BE')->count();
+            $netherlands = User::where('country_name', 'NL')->count();
+            $ng = User::where('country_name', 'NG')->count();
+
+            $overall = "Overall";
+        }
+
+        return view('AdminPages.dashboard.overview')->with(['overall' => $overall, 'ng' => $ng, 'netherlands' => $netherlands, 'belgium' => $belgium, 'germany' => $germany, 'canada' => $canada, 'ireland' => $ireland, 'uk' => $uk, 'us' => $us, 'title' => $title]);
+    }
 
 
 
