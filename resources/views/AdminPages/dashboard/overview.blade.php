@@ -37,6 +37,12 @@
             id="total_users" name="total_users" />
 
 
+        <input type="" value="{{$gbp}}" id="gbp" name="gbp" />
+        <input type="" value="{{$usd}}" id="usd" name="usd" />
+        <input type="" value="{{$eur}}" id="eur" name="eur" />
+        <input type="" value="{{$cad}}" id="cad" name="cad" />
+
+
         <!-- Main content -->
         <section class="content">
 
@@ -142,11 +148,11 @@
                                                         class="path2"></span></span><br>
                                                 <a href="javascript:void(0);">Certificates</a>
                                             </span>
-                                            <span class="text-danger fs-20"><a
+                                            <span class="text-dark fs-20"><a
                                                     href="javascript:void(0);">{{number_format($cert)}}</a></span>
                                         </div>
                                         <div class="progress progress-xxs mt-10 mb-0">
-                                            <div class="progress-bar bg-danger" role="progressbar"
+                                            <div class="progress-bar bg-dark" role="progressbar"
                                                 style="width: <?php echo $cert;?>%; height: 4px;" aria-valuenow="40"
                                                 aria-valuemin="0" aria-valuemax="100"></div>
                                         </div>
@@ -163,11 +169,11 @@
                                                         class="path2"></span></span><br>
                                                 <a href="/admin/packages/record">Orders</a>
                                             </span>
-                                            <span class="text-danger fs-20"><a
+                                            <span class="text-success fs-20"><a
                                                     href="/admin/packages/record">{{number_format($orders)}}</a></span>
                                         </div>
                                         <div class="progress progress-xxs mt-10 mb-0">
-                                            <div class="progress-bar bg-danger" role="progressbar"
+                                            <div class="progress-bar bg-success" role="progressbar"
                                                 style="width: <?php echo $orders;?>%; height: 4px;" aria-valuenow="40"
                                                 aria-valuemin="0" aria-valuemax="100"></div>
                                         </div>
@@ -221,6 +227,10 @@
     <script>
     $('document').ready(function() {
 
+        function numberWithCommas(x) {
+            return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
         var ng_users = $('#ng_users').val();
         var uk_users = $('#uk_users').val();
         var us_users = $('#us_users').val();
@@ -259,7 +269,7 @@
                 },
                 title: {
                     display: true,
-                    text: "Users Overview - " + overall + " (" + total_users + ")"
+                    text: "Users Overview - " + overall + " (" + numberWithCommas(total_users) + ")"
                 }
             }
         });
