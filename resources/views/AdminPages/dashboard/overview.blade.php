@@ -14,6 +14,9 @@
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><a href="#"><i class="mdi mdi-home-outline"></i></a></li>
                                 <li class="breadcrumb-item" aria-current="page">Overview</li>
+                                <li class="breadcrumb-item" aria-current="page"><button ctype="button"
+                                        class="btn btn-success btn-sm" data-bs-toggle="modal"
+                                        data-bs-target="#bs-example-modal-sm">Filter</button></li>
 
                             </ol>
                         </nav>
@@ -381,7 +384,65 @@
 
 
 
+                /////////////
+
+
+                $('#filterBtn').click(function(event) {
+
+                    event.preventDefault();
+
+                    var from_date = $('#from_date').val();
+                    var to_date = $('#to_date').val();
+
+                    window.location.href = "/admin/overview?from_date=" + from_date + "&to_date=" +
+                        to_date;
+
+
+                });
+
+
+
 
             });
             </script>
+
+
+            <!-- <button >Small Modal</button> -->
+            <!-- Full width modal -->
+
+            <div class="modal fade" id="bs-example-modal-sm" tabindex="-1" role="dialog"
+                aria-labelledby="mySmallModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title" id="mySmallModalLabel">Filter</h4>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <div class="form-group">
+                                    <label for="control-label" style="font-weight: 700; color: #000;">From Date</label>
+                                    <input type="date" name="from_date" id="from_date" class="form-control">
+                                    <small style="color: #000; font-weight: 700;"></small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="control-label" style="font-weight: 700; color: #000;">To Date</label>
+                                    <input type="date" name="to_date" id="to_date" class="form-control">
+                                    <small style="color: #000; font-weight: 700;"></small>
+                                </div>
+
+
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-primary-light" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-primary" id="filterBtn">Submit</button>
+                        </div>
+                    </div><!-- /.modal-content -->
+                </div><!-- /.modal-dialog -->
+            </div><!-- /.modal -->
+
+
+
             @endsection
