@@ -15,6 +15,10 @@ use App\BrintVideo;
 use App\AltVideoAccess;
 use App\Admin;
 use App\PaymentSystem;
+use App\Packages;
+use App\Cert;
+use App\OrderDetails;
+
 
 class AdminDashboardController extends Controller
 {
@@ -156,6 +160,7 @@ class AdminDashboardController extends Controller
 
         if ($from_date != "" and $to_date != "") {
 
+            //users overview
             $uk = User::where('country_name', 'GB')->whereBetween('created_at', array($from_date, $to_date))->count();
             $us = User::where('country_name', 'US')->whereBetween('created_at', array($from_date, $to_date))->count();
             $ireland = User::where('country_name', 'IE')->whereBetween('created_at', array($from_date, $to_date))->count();
@@ -166,7 +171,27 @@ class AdminDashboardController extends Controller
             $ng = User::where('country_name', 'NG')->whereBetween('created_at', array($from_date, $to_date))->count();
 
             $overall = "From: " . $from_date . ", To: " . $to_date;
+
+            //Category
+            $category = Category::whereBetween('created_at', array($from_date, $to_date))->count();
+
+            //Package
+            $packages = Packages::whereBetween('created_at', array($from_date, $to_date))->count();
+
+            //Calendar
+            $calendar = Calender::whereBetween('created_at', array($from_date, $to_date))->count();
+
+            //Video
+            $videos = BrintVideo::whereBetween('created_at', array($from_date, $to_date))->count();
+
+            //Cert
+            $cert = Cert::whereBetween('created_at', array($from_date, $to_date))->count();
+
+            //Orders
+            $orders = OrderDetails::whereBetween('created_at', array($from_date, $to_date))->count();
+
         } else {
+            //users overview
             $uk = User::where('country_name', 'GB')->count();
             $us = User::where('country_name', 'US')->count();
             $ireland = User::where('country_name', 'IE')->count();
@@ -177,9 +202,28 @@ class AdminDashboardController extends Controller
             $ng = User::where('country_name', 'NG')->count();
 
             $overall = "Overall";
+
+
+            //Category
+            $category = Category::count();
+
+            //Package
+            $packages = Packages::count();
+
+            //Calender
+            $calendar = Calender::count();
+
+            //Video
+            $videos = BrintVideo::count();
+
+            //Cert
+            $cert = Cert::count();
+
+            //Orders
+            $orders = OrderDetails::count();
         }
 
-        return view('AdminPages.dashboard.overview')->with(['overall' => $overall, 'ng' => $ng, 'netherlands' => $netherlands, 'belgium' => $belgium, 'germany' => $germany, 'canada' => $canada, 'ireland' => $ireland, 'uk' => $uk, 'us' => $us, 'title' => $title]);
+        return view('AdminPages.dashboard.overview')->with(['orders' => $orders, 'cert' => $cert, 'videos' => $videos, 'calendar' => $calendar, 'packages' => $packages, 'category' => $category, 'overall' => $overall, 'ng' => $ng, 'netherlands' => $netherlands, 'belgium' => $belgium, 'germany' => $germany, 'canada' => $canada, 'ireland' => $ireland, 'uk' => $uk, 'us' => $us, 'title' => $title]);
     }
 
 

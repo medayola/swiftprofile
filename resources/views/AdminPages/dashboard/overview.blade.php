@@ -49,6 +49,152 @@
 
 
 
+                <div class="row" style="margin-top:50px; margin-bottom:50px;">
+                    <div class="col-12">
+                        <div class="box">
+                            <div class="row g-0 py-2">
+
+                                <div class="col-12 col-lg-2">
+                                    <div class="box-body be-1 border-primary">
+                                        <div class="flexbox mb-1">
+                                            <span>
+                                                <span class="icon-Tools fs-40"><span class="path1"></span><span
+                                                        class="path2"></span></span><br>
+                                                <a href="/admin/category/view">Categories</a>
+                                            </span>
+                                            <span class="text-primary fs-20"><a
+                                                    href="/admin/category/view">{{number_format($category)}}</a></span>
+                                        </div>
+                                        <div class="progress progress-xxs mt-10 mb-0">
+                                            <div class="progress-bar" role="progressbar"
+                                                style="width: <?php echo $category;?>%; height: 4px;" aria-valuenow="50"
+                                                aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-12 col-lg-2 hidden-down">
+                                    <div class="box-body be-1 border-info">
+                                        <div class="flexbox mb-1">
+                                            <span>
+                                                <span class="icon-Pantone fs-40"><span class="path1"></span><span
+                                                        class="path2"></span></span><br>
+                                                <a href="/admin/package/view">Packages</a>
+                                            </span>
+                                            <span class="text-info fs-20"> <a href="/admin/package/view">
+                                                    {{number_format($packages)}}</a></span>
+                                        </div>
+                                        <div class="progress progress-xxs mt-10 mb-0">
+                                            <div class="progress-bar bg-info" role="progressbar"
+                                                style="width: <?php echo $packages;?>%; height: 4px;" aria-valuenow="10"
+                                                aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-12 col-lg-2 d-none d-lg-block">
+                                    <div class="box-body be-1 border-warning">
+                                        <div class="flexbox mb-1">
+                                            <span>
+                                                <span class="icon-Timer fs-40"><span class="path1"></span><span
+                                                        class="path2"></span><span class="path3"></span></span><br>
+                                                <a href="/admin/calender/view">Cohorts</a>
+                                            </span>
+                                            <span class="text-warning fs-20"><a
+                                                    href="/admin/calender/view">{{number_format($calendar)}}</a></span>
+                                        </div>
+                                        <div class="progress progress-xxs mt-10 mb-0">
+                                            <div class="progress-bar bg-warning" role="progressbar"
+                                                style="width: <?php echo $calendar;?>%; height: 4px;" aria-valuenow="65"
+                                                aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-12 col-lg-2 d-none d-lg-block">
+                                    <div class="box-body be-1 border-danger">
+                                        <div class="flexbox mb-1">
+                                            <span>
+                                                <span class="icon-Airplay-video fs-40"><span class="path1"></span><span
+                                                        class="path2"></span></span><br>
+                                                <a href="javascript:void(0);">Videos</a>
+                                            </span>
+                                            <span class="text-danger fs-20"><a
+                                                    href="javascript:void(0);">{{number_format($videos)}}</a></span>
+                                        </div>
+                                        <div class="progress progress-xxs mt-10 mb-0">
+                                            <div class="progress-bar bg-danger" role="progressbar"
+                                                style="width: <?php echo $videos;?>%; height: 4px;" aria-valuenow="40"
+                                                aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-12 col-lg-2 d-none d-lg-block">
+                                    <div class="box-body be-1 border-dark">
+                                        <div class="flexbox mb-1">
+                                            <span>
+                                                <span class="icon-Ticket fs-40"><span class="path1"></span><span
+                                                        class="path2"></span></span><br>
+                                                <a href="javascript:void(0);">Certificates</a>
+                                            </span>
+                                            <span class="text-danger fs-20"><a
+                                                    href="javascript:void(0);">{{number_format($cert)}}</a></span>
+                                        </div>
+                                        <div class="progress progress-xxs mt-10 mb-0">
+                                            <div class="progress-bar bg-danger" role="progressbar"
+                                                style="width: <?php echo $cert;?>%; height: 4px;" aria-valuenow="40"
+                                                aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-12 col-lg-2 d-none d-lg-block">
+                                    <div class="box-body">
+                                        <div class="flexbox mb-1">
+                                            <span>
+                                                <span class="icon-Sale fs-40"><span class="path1"></span><span
+                                                        class="path2"></span></span><br>
+                                                <a href="/admin/packages/record">Orders</a>
+                                            </span>
+                                            <span class="text-danger fs-20"><a
+                                                    href="/admin/packages/record">{{number_format($orders)}}</a></span>
+                                        </div>
+                                        <div class="progress progress-xxs mt-10 mb-0">
+                                            <div class="progress-bar bg-danger" role="progressbar"
+                                                style="width: <?php echo $orders;?>%; height: 4px;" aria-valuenow="40"
+                                                aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /.col -->
+
+                </div>
+                <!-- /.row -->
+
+
+
+
+
+                <div class="col-md-12">
+                    <canvas id="myorderChart" style="width:100%;max-width:90%"></canvas>
+                </div>
+
+
+
+
+
 
 
 
@@ -121,8 +267,35 @@
 
 
 
+        ////////////////
 
 
+
+        const xValuesorder = ["GBP", "USD", "EUR", "CAD"];
+        const yValuesorder = [55, 49, 44, 24];
+        const barColorsorder = [
+            "#00308F",
+            "#AA0000",
+            "#000000",
+            "#D80621"
+        ];
+
+        new Chart("myorderChart", {
+            type: "pie",
+            data: {
+                labels: xValuesorder,
+                datasets: [{
+                    backgroundColor: barColorsorder,
+                    data: yValuesorder
+                }]
+            },
+            options: {
+                title: {
+                    display: true,
+                    text: "Orders/Sales Overview"
+                }
+            }
+        });
 
 
 
