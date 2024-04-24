@@ -209,6 +209,16 @@ class AdminDashboardController extends Controller
             $cad = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->whereBetween('orders.created_at', array($from_date, $to_date))->sum('orders.amount_paid');
 
 
+            //
+            $ng_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'NG')->whereBetween('order_details.created_at', array($from_date, $to_date))->count();
+            $uk_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'GB')->whereBetween('order_details.created_at', array($from_date, $to_date))->count();
+            $us_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'US')->whereBetween('order_details.created_at', array($from_date, $to_date))->count();
+            $ireland_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'IE')->whereBetween('order_details.created_at', array($from_date, $to_date))->count();
+            $belgium_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'BE')->whereBetween('order_details.created_at', array($from_date, $to_date))->count();
+            $germany_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'DE')->whereBetween('order_details.created_at', array($from_date, $to_date))->count();
+            $canada_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'CA')->whereBetween('order_details.created_at', array($from_date, $to_date))->count();
+            $netherlands_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'NL')->whereBetween('order_details.created_at', array($from_date, $to_date))->count();
+
         } else {
             //users overview
             $uk = User::where('country_name', 'GB')->count();
@@ -259,14 +269,22 @@ class AdminDashboardController extends Controller
             $eur = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'EUR')->sum('orders.amount_paid');
             //CAD
             $cad = Orders::join('users', 'users.id', 'orders.order_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_system.payment_code', 'CAD')->sum('orders.amount_paid');
+            //
+            $ng_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'NG')->count();
+            $uk_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'GB')->count();
+            $us_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'US')->count();
+            $ireland_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'IE')->count();
+            $belgium_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'BE')->count();
+            $germany_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'DE')->count();
+            $canada_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'CA')->count();
+            $netherlands_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'NL')->count();
 
-            //return OrderDetails::sum('detail_price');
 
         }
 
         //return $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_code', 'EUR')->sum('order_details.detail_price');
 
-        return view('AdminPages.dashboard.overview')->with(['cad' => $cad, 'eur' => $eur, 'usd' => $usd, 'gbp' => $gbp, 'orders' => $orders, 'cert' => $cert, 'videos' => $videos, 'calendar' => $calendar, 'packages' => $packages, 'category' => $category, 'overall' => $overall, 'ng' => $ng, 'netherlands' => $netherlands, 'belgium' => $belgium, 'germany' => $germany, 'canada' => $canada, 'ireland' => $ireland, 'uk' => $uk, 'us' => $us, 'title' => $title]);
+        return view('AdminPages.dashboard.overview')->with(['netherlands_orders' => $netherlands_orders, 'canada_orders' => $canada_orders, 'germany_orders' => $germany_orders, 'belgium_orders' => $belgium_orders, 'ireland_orders' => $ireland_orders, 'us_orders' => $us_orders, 'uk_orders' => $uk_orders, 'ng_orders' => $ng_orders, 'cad' => $cad, 'eur' => $eur, 'usd' => $usd, 'gbp' => $gbp, 'orders' => $orders, 'cert' => $cert, 'videos' => $videos, 'calendar' => $calendar, 'packages' => $packages, 'category' => $category, 'overall' => $overall, 'ng' => $ng, 'netherlands' => $netherlands, 'belgium' => $belgium, 'germany' => $germany, 'canada' => $canada, 'ireland' => $ireland, 'uk' => $uk, 'us' => $us, 'title' => $title]);
     }
 
 

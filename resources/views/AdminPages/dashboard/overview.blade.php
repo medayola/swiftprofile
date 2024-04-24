@@ -43,6 +43,21 @@
         <input type="hidden" value="{{$cad}}" id="cad" name="cad" />
 
 
+
+        <input type="hidden" value="{{$ng_orders}}" id="ng_orders" name="ng_orders" />
+        <input type="hidden" value="{{$uk_orders}}" id="uk_orders" name="uk_orders" />
+        <input type="hidden" value="{{$us_orders}}" id="us_orders" name="us_orders" />
+        <input type="hidden" value="{{$ireland_orders}}" id="ireland_orders" name="ireland_orders" />
+        <input type="hidden" value="{{$belgium_orders}}" id="belgium_orders" name="belgium_orders" />
+        <input type="hidden" value="{{$germany_orders}}" id="germany_orders" name="germany_orders" />
+        <input type="hidden" value="{{$canada_orders}}" id="canada_orders" name="canada_orders" />
+        <input type="hidden" value="{{$netherlands_orders}}" id="netherlands_orders" name="netherlands_orders" />
+        <input type="hidden" value="{{$overall}}" id="overall" name="overall" />
+        <input type="hidden"
+            value="{{$netherlands_orders + $ng_orders + $uk_orders + $us_orders + $ireland_orders + $belgium_orders + $germany_orders + $canada_orders}}"
+            id="total_orders" name="total_orders" />
+
+
         <!-- Main content -->
         <section class="content">
 
@@ -190,12 +205,19 @@
                 <!-- /.row -->
 
 
+                <div class="row">
+                    <div class="col-md-12">
+                        <canvas id="myChartorders" style="width:100%;max-width:90%"></canvas>
+                    </div>
+
+                    <div style="margin-bottom:50px;"></div>
+
+                    <div class="col-md-12">
+                        <canvas id="myorderChart" style="width:100%;max-width:90%"></canvas>
+                    </div>
 
 
 
-                <div class="col-md-12">
-                    <canvas id="myorderChart" style="width:100%;max-width:90%"></canvas>
-                </div>
 
 
 
@@ -204,116 +226,167 @@
 
 
 
-
-
-
-                <!-- 
+                    <!-- 
                 Ending -->
+                </div>
             </div>
-    </div>
 
 
 
 
 
-    <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
+            <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
 
-    <!-- <script type="text/javascript"
+            <!-- <script type="text/javascript"
                 src="{{asset('assets/vendor_components/apexcharts-bundle/dist/apexcharts.js')}}"></script>
 
             <script type="text/javascript" src="{{asset('src/js/pages/chart-widgets.js')}}"></script> -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js">
-    </script>
-    <script>
-    $('document').ready(function() {
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js">
+            </script>
+            <script>
+            $('document').ready(function() {
 
-        function numberWithCommas(x) {
-            return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        }
-
-        var ng_users = $('#ng_users').val();
-        var uk_users = $('#uk_users').val();
-        var us_users = $('#us_users').val();
-        var ireland_users = $('#ireland_users').val();
-        var canada_users = $('#canada_users').val();
-        var total_users = $('#total_users').val();
-        var belgium_users = $('#belgium_users').val();
-        var netherlands_users = $('#netherlands_users').val();
-        var overall = $('#overall').val();
-        var germany_users = $('#germany_users').val();
-
-
-
-        const xValues = ["United Kingdom", "United State", "Nigeria", "Ireland", "Canada", "Germany",
-            "Belgium", "Netherlands"
-        ];
-        const yValues = [uk_users, us_users, ng_users, ireland_users, canada_users, germany_users,
-            germany_users, belgium_users
-        ];
-        const barColors = ["#00308F", "#AA0000", "#32de84", "#FFBF00", "#D80621", "#000000", "#FFCD00",
-            "#003DA5"
-        ];
-
-        new Chart("myChart", {
-            type: "bar",
-            data: {
-                labels: xValues,
-                datasets: [{
-                    backgroundColor: barColors,
-                    data: yValues
-                }]
-            },
-            options: {
-                legend: {
-                    display: false
-                },
-                title: {
-                    display: true,
-                    text: "Users Overview - " + overall + " (" + numberWithCommas(total_users) + ")"
+                function numberWithCommas(x) {
+                    return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
                 }
-            }
-        });
+
+                var ng_users = $('#ng_users').val();
+                var uk_users = $('#uk_users').val();
+                var us_users = $('#us_users').val();
+                var ireland_users = $('#ireland_users').val();
+                var canada_users = $('#canada_users').val();
+                var total_users = $('#total_users').val();
+                var belgium_users = $('#belgium_users').val();
+                var netherlands_users = $('#netherlands_users').val();
+                var overall = $('#overall').val();
+                var germany_users = $('#germany_users').val();
+
+
+
+                const xValues = ["United Kingdom", "United State", "Nigeria", "Ireland", "Canada", "Germany",
+                    "Belgium", "Netherlands"
+                ];
+                const yValues = [uk_users, us_users, ng_users, ireland_users, canada_users, germany_users,
+                    germany_users, belgium_users
+                ];
+                const barColors = ["#00308F", "#AA0000", "#32de84", "#FFBF00", "#D80621", "#000000", "#FFCD00",
+                    "#003DA5"
+                ];
+
+                new Chart("myChart", {
+                    type: "bar",
+                    data: {
+                        labels: xValues,
+                        datasets: [{
+                            backgroundColor: barColors,
+                            data: yValues
+                        }]
+                    },
+                    options: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: "Users Overview - " + overall + " (" + numberWithCommas(total_users) +
+                                ")"
+                        }
+                    }
+                });
+
+                ///////////////////
+
+
+
+                var ng_orders = $('#ng_orders').val();
+                var uk_orders = $('#uk_orders').val();
+                var us_orders = $('#us_orders').val();
+                var ireland_orders = $('#ireland_orders').val();
+                var canada_orders = $('#canada_orders').val();
+                var total_orders = $('#total_orders').val();
+                var belgium_orders = $('#belgium_orders').val();
+                var netherlands_orders = $('#netherlands_orders').val();
+                var overall = $('#overall').val();
+                var germany_orders = $('#germany_orders').val();
+
+
+
+                const xordersValues = ["United Kingdom", "United State", "Nigeria", "Ireland", "Canada",
+                    "Germany",
+                    "Belgium", "Netherlands"
+                ];
+                const yordersValues = [uk_orders, us_orders, ng_orders, ireland_orders, canada_orders,
+                    germany_orders,
+                    germany_orders, belgium_orders
+                ];
+                const barordersColors = ["#00308F", "#AA0000", "#32de84", "#FFBF00", "#D80621", "#000000",
+                    "#FFCD00",
+                    "#003DA5"
+                ];
+
+                new Chart("myChartorders", {
+                    type: "bar",
+                    data: {
+                        labels: xordersValues,
+                        datasets: [{
+                            backgroundColor: barordersColors,
+                            data: yordersValues
+                        }]
+                    },
+                    options: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: "Orders/Sales Overview - " + overall + " (" + numberWithCommas(
+                                    total_orders) +
+                                ")"
+                        }
+                    }
+                });
 
 
 
 
-        ////////////////
 
-        var gbp = $('#gbp').val();
-        var usd = $('#usd').val();
-        var eur = $('#eur').val();
-        var cad = $('#cad').val();
-        //var test = '6,000';
+                ////////////////
 
-        const xValuesorder = ["GBP", "USD", "EUR", "CAD"];
-        const yValuesorder = [gbp, usd, eur, cad];
-        const barColorsorder = [
-            "#00308F",
-            "#AA0000",
-            "#000000",
-            "#D80621"
-        ];
+                var gbp = $('#gbp').val();
+                var usd = $('#usd').val();
+                var eur = $('#eur').val();
+                var cad = $('#cad').val();
+                //var test = '6,000';
 
-        new Chart("myorderChart", {
-            type: "pie",
-            data: {
-                labels: xValuesorder,
-                datasets: [{
-                    backgroundColor: barColorsorder,
-                    data: yValuesorder
-                }]
-            },
-            options: {
-                title: {
-                    display: true,
-                    text: "Revenue Overview - " + overall
-                }
-            }
-        });
+                const xValuesorder = ["GBP", "USD", "EUR", "CAD"];
+                const yValuesorder = [gbp, usd, eur, cad];
+                const barColorsorder = [
+                    "#00308F",
+                    "#AA0000",
+                    "#000000",
+                    "#D80621"
+                ];
+
+                new Chart("myorderChart", {
+                    type: "pie",
+                    data: {
+                        labels: xValuesorder,
+                        datasets: [{
+                            backgroundColor: barColorsorder,
+                            data: yValuesorder
+                        }]
+                    },
+                    options: {
+                        title: {
+                            display: true,
+                            text: "Revenue Overview - " + overall
+                        }
+                    }
+                });
 
 
 
 
-    });
-    </script>
-    @endsection
+            });
+            </script>
+            @endsection
