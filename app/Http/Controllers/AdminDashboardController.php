@@ -249,7 +249,7 @@ class AdminDashboardController extends Controller
             $cert = Cert::count();
 
             //Orders
-            $orders = OrderDetails::count();
+            $orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->count();
 
 
             // //GBP
