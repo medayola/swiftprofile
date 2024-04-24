@@ -264,7 +264,7 @@
                     "Belgium", "Netherlands"
                 ];
                 const yValues = [uk_users, us_users, ng_users, ireland_users, canada_users, germany_users,
-                    germany_users, belgium_users
+                    belgium_users, netherlands_users
                 ];
                 const barColors = ["#00308F", "#AA0000", "#32de84", "#FFBF00", "#D80621", "#000000", "#FFCD00",
                     "#003DA5"
