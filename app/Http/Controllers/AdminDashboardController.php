@@ -232,6 +232,23 @@ class AdminDashboardController extends Controller
             $two = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2022)->count();
             $three = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2023)->count();
             $four = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2024)->count();
+
+            $alt_overall = date('Y', strtotime($from_date));
+
+            $jan = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '01')->whereYear('users.created_at', $alt_overall)->count();
+            $feb = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '02')->whereYear('users.created_at', $alt_overall)->count();
+            $mar = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '03')->whereYear('users.created_at', $alt_overall)->count();
+            $apr = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '04')->whereYear('users.created_at', $alt_overall)->count();
+            $may = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '05')->whereYear('users.created_at', $alt_overall)->count();
+            $jun = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '06')->whereYear('users.created_at', $alt_overall)->count();
+            $jul = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '07')->whereYear('users.created_at', $alt_overall)->count();
+            $aug = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '08')->whereYear('users.created_at', $alt_overall)->count();
+            $sep = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '09')->whereYear('users.created_at', $alt_overall)->count();
+            $oct = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '10')->whereYear('users.created_at', $alt_overall)->count();
+            $nov = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '11')->whereYear('users.created_at', $alt_overall)->count();
+            $dec = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '12')->whereYear('users.created_at', $alt_overall)->count();
+
+
         } else {
             //users overview
             $uk = User::where('country_name', 'GB')->count();
@@ -306,11 +323,26 @@ class AdminDashboardController extends Controller
             $three = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2023)->count();
             $four = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2024)->count();
 
+
+            $jan = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '01')->whereYear('users.created_at', date('Y'))->count();
+            $feb = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '02')->whereYear('users.created_at', date('Y'))->count();
+            $mar = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '03')->whereYear('users.created_at', date('Y'))->count();
+            $apr = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '04')->whereYear('users.created_at', date('Y'))->count();
+            $may = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '05')->whereYear('users.created_at', date('Y'))->count();
+            $jun = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '06')->whereYear('users.created_at', date('Y'))->count();
+            $jul = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '07')->whereYear('users.created_at', date('Y'))->count();
+            $aug = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '08')->whereYear('users.created_at', date('Y'))->count();
+            $sep = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '09')->whereYear('users.created_at', date('Y'))->count();
+            $oct = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '10')->whereYear('users.created_at', date('Y'))->count();
+            $nov = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '11')->whereYear('users.created_at', date('Y'))->count();
+            $dec = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereMonth('users.created_at', '12')->whereYear('users.created_at', date('Y'))->count();
+
+
             //return $formattedString = '"' . implode('", "', $years) . '"';
 
             // $years = implode(', ', $years);
             // $years_total = implode(', ', $years_total);
-
+            $alt_overall = date('Y');
         }
 
         // $records = User::all();
@@ -323,12 +355,59 @@ class AdminDashboardController extends Controller
         //     ->orderBy('year', 'asc')->pluck('year');
         //return $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_code', 'EUR')->sum('order_details.detail_price');
 
-        return view('AdminPages.dashboard.overview')->with(['one' => $one, 'two' => $two, 'three' => $three, 'four' => $four, 'years_total' => $years_total, 'years' => $years, 'netherlands_orders' => $netherlands_orders, 'canada_orders' => $canada_orders, 'germany_orders' => $germany_orders, 'belgium_orders' => $belgium_orders, 'ireland_orders' => $ireland_orders, 'us_orders' => $us_orders, 'uk_orders' => $uk_orders, 'ng_orders' => $ng_orders, 'cad' => $cad, 'eur' => $eur, 'usd' => $usd, 'gbp' => $gbp, 'orders' => $orders, 'cert' => $cert, 'videos' => $videos, 'calendar' => $calendar, 'packages' => $packages, 'category' => $category, 'overall' => $overall, 'ng' => $ng, 'netherlands' => $netherlands, 'belgium' => $belgium, 'germany' => $germany, 'canada' => $canada, 'ireland' => $ireland, 'uk' => $uk, 'us' => $us, 'title' => $title]);
+        return view('AdminPages.dashboard.overview')->with([
+            'alt_overall' => $alt_overall,
+            'dec' => $dec,
+            'nov' => $nov,
+            'oct' => $oct,
+            'sep' => $sep,
+            'aug' => $aug,
+            'jul' => $jul,
+            'jun' => $jun,
+            'may' => $may,
+            'apr' => $apr,
+            'mar' => $mar,
+            'feb' => $feb,
+            'jan' => $jan,
+            'one' => $one,
+            'two' => $two,
+            'three' => $three,
+            'four' => $four,
+            'years_total' => $years_total,
+            'years' => $years,
+            'netherlands_orders' => $netherlands_orders,
+            'canada_orders' => $canada_orders,
+            'germany_orders' => $germany_orders,
+            'belgium_orders' => $belgium_orders,
+            'ireland_orders' => $ireland_orders,
+            'us_orders' => $us_orders,
+            'uk_orders' => $uk_orders,
+            'ng_orders' => $ng_orders,
+            'cad' => $cad,
+            'eur' => $eur,
+            'usd' => $usd,
+            'gbp' => $gbp,
+            'orders' => $orders,
+            'cert' => $cert,
+            'videos' => $videos,
+            'calendar' => $calendar,
+            'packages' => $packages,
+            'category' => $category,
+            'overall' => $overall,
+            'ng' => $ng,
+            'netherlands' => $netherlands,
+            'belgium' => $belgium,
+            'germany' => $germany,
+            'canada' => $canada,
+            'ireland' => $ireland,
+            'uk' => $uk,
+            'us' => $us,
+            'title' => $title
+        ]);
     }
 
 
-
-
+    //
 
 
 }

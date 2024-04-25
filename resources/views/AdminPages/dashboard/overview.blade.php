@@ -63,8 +63,23 @@
 
         <input type="hidden" value="{{$one}}" id="one" name="one" />
         <input type="hidden" value="{{$two}}" id="two" name="two" />
-        <input type="hidden" value="{{$three}}" id="three" name="years" />
+        <input type="hidden" value="{{$three}}" id="three" name="three" />
         <input type="hidden" value="{{$four}}" id="four" name="four" />
+
+
+        <input type="hidden" value="{{$jan}}" id="jan" name="jan" />
+        <input type="hidden" value="{{$feb}}" id="feb" name="feb" />
+        <input type="hidden" value="{{$mar}}" id="mar" name="mar" />
+        <input type="hidden" value="{{$apr}}" id="apr" name="apr" />
+        <input type="hidden" value="{{$may}}" id="may" name="may" />
+        <input type="hidden" value="{{$jun}}" id="jun" name="jun" />
+        <input type="hidden" value="{{$jul}}" id="jul" name="jul" />
+        <input type="hidden" value="{{$aug}}" id="aug" name="aug" />
+        <input type="hidden" value="{{$sep}}" id="sep" name="sep" />
+        <input type="hidden" value="{{$oct}}" id="oct" name="oct" />
+        <input type="hidden" value="{{$nov}}" id="nov" name="nov" />
+        <input type="hidden" value="{{$dec}}" id="dec" name="dec" />
+        <input type="hidden" value="{{$alt_overall}}" id="alt_overall" name="alt_overall" />
 
 
         <!-- Main content -->
@@ -220,9 +235,9 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="row">
-                                <div class=" col-md-3">
-                                </div>
-                                <div class="col-md-6">
+                                <!-- <div class=" col-md-3">
+                                </div> -->
+                                <div class="col-md-5">
                                     <div id="myPlot" style="width:100%;max-width:100%"></div>
 
                                     <!-- <div class="col-xl-6 col-12">
@@ -238,7 +253,9 @@
 
                                     <!-- <canvas id="myChartyears" style="width:100%;max-width:90%"></canvas> -->
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-7">
+                                    <div id="myPlotmonthly" style="width:100%;max-width:100%"></div>
+
                                 </div>
                             </div>
                         </div>
@@ -482,11 +499,55 @@
                 }];
 
                 const layout = {
-                    title: "Users Overview (" + numberWithCommas(total_users) +
+                    title: "Users Overview - Yearly (" + numberWithCommas(total_users) +
                         ")"
                 };
 
                 Plotly.newPlot("myPlot", data, layout);
+
+
+                ////////////////////
+
+                let jan = $('#jan').val();
+                let feb = $('#feb').val();
+                let mar = $('#mar').val();
+                let apr = $('#apr').val();
+                let may = $('#may').val();
+                let jun = $('#jun').val();
+                let jul = $('#jul').val();
+                let aug = $('#aug').val();
+                let sep = $('#sep').val();
+                let oct = $('#oct').val();
+                let nov = $('#nov').val();
+                let dec = $('#dec').val();
+                let alt_overall = $('#alt_overall').val();
+
+                const xArraymonthly = [jan, feb, mar, apr, may, jun, jul, aug,
+                    sep,
+                    oct, nov, dec
+                ];
+                const yArraymnthly = ["January ", "Febuary ", "March", "April", "May", "June", "July", "August",
+                    "September",
+                    "October", "November", "December"
+                ];
+
+                const datamonthly = [{
+                    x: xArraymonthly,
+                    y: yArraymnthly,
+                    type: "bar",
+                    orientation: "h",
+                    marker: {
+                        color: "rgba(255,0,0,0.6)"
+                    }
+                }];
+
+                const layoutmonthly = {
+                    title: "Users Overview for Year " + alt_overall
+                };
+
+                Plotly.newPlot("myPlotmonthly", datamonthly, layoutmonthly);
+
+
 
 
 
