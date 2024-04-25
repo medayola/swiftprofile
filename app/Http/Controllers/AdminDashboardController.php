@@ -219,6 +219,19 @@ class AdminDashboardController extends Controller
             $canada_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'CA')->whereBetween('order_details.created_at', array($from_date, $to_date))->count();
             $netherlands_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'NL')->whereBetween('order_details.created_at', array($from_date, $to_date))->count();
 
+            //Years
+            $years = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->selectRaw('YEAR(users.created_at) as year, COUNT(*) as total')
+                ->groupBy('year')
+                ->orderBy('year', 'asc')->whereBetween('users.created_at', array($from_date, $to_date))->pluck('year');
+
+            $years_total = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->selectRaw('YEAR(users.created_at) as year, COUNT(*) as total')
+                ->groupBy('year')
+                ->orderBy('year', 'asc')->whereBetween('users.created_at', array($from_date, $to_date))->pluck('total');
+
+            $one = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2021)->count();
+            $two = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2022)->count();
+            $three = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2023)->count();
+            $four = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2024)->count();
         } else {
             //users overview
             $uk = User::where('country_name', 'GB')->count();
@@ -279,12 +292,38 @@ class AdminDashboardController extends Controller
             $canada_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'CA')->count();
             $netherlands_orders = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('users.country_name', 'NL')->count();
 
+            //Years
+            $years = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->selectRaw('YEAR(users.created_at) as year, COUNT(*) as total')
+                ->groupBy('year')
+                ->orderBy('year', 'asc')->pluck('year');
+
+            $years_total = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->selectRaw('YEAR(users.created_at) as year, COUNT(*) as total')
+                ->groupBy('year')
+                ->orderBy('year', 'asc')->pluck('total');
+
+            $one = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2021)->count();
+            $two = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2022)->count();
+            $three = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2023)->count();
+            $four = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->whereYear('users.created_at', 2024)->count();
+
+            //return $formattedString = '"' . implode('", "', $years) . '"';
+
+            // $years = implode(', ', $years);
+            // $years_total = implode(', ', $years_total);
 
         }
 
+        // $records = User::all();
+        // return $years = $records->map(function ($record) {
+        //     return $record->created_at->format('Y');
+        // });
+
+        // return $years = User::join('payment_system', 'payment_system.abbr', 'users.country_name')->selectRaw('YEAR(users.created_at) as year, COUNT(*) as total')
+        //     ->groupBy('year')
+        //     ->orderBy('year', 'asc')->pluck('year');
         //return $gbp = OrderDetails::join('users', 'users.id', 'order_details.detail_user_id')->join('payment_system', 'payment_system.abbr', 'users.country_name')->where('payment_code', 'EUR')->sum('order_details.detail_price');
 
-        return view('AdminPages.dashboard.overview')->with(['netherlands_orders' => $netherlands_orders, 'canada_orders' => $canada_orders, 'germany_orders' => $germany_orders, 'belgium_orders' => $belgium_orders, 'ireland_orders' => $ireland_orders, 'us_orders' => $us_orders, 'uk_orders' => $uk_orders, 'ng_orders' => $ng_orders, 'cad' => $cad, 'eur' => $eur, 'usd' => $usd, 'gbp' => $gbp, 'orders' => $orders, 'cert' => $cert, 'videos' => $videos, 'calendar' => $calendar, 'packages' => $packages, 'category' => $category, 'overall' => $overall, 'ng' => $ng, 'netherlands' => $netherlands, 'belgium' => $belgium, 'germany' => $germany, 'canada' => $canada, 'ireland' => $ireland, 'uk' => $uk, 'us' => $us, 'title' => $title]);
+        return view('AdminPages.dashboard.overview')->with(['one' => $one, 'two' => $two, 'three' => $three, 'four' => $four, 'years_total' => $years_total, 'years' => $years, 'netherlands_orders' => $netherlands_orders, 'canada_orders' => $canada_orders, 'germany_orders' => $germany_orders, 'belgium_orders' => $belgium_orders, 'ireland_orders' => $ireland_orders, 'us_orders' => $us_orders, 'uk_orders' => $uk_orders, 'ng_orders' => $ng_orders, 'cad' => $cad, 'eur' => $eur, 'usd' => $usd, 'gbp' => $gbp, 'orders' => $orders, 'cert' => $cert, 'videos' => $videos, 'calendar' => $calendar, 'packages' => $packages, 'category' => $category, 'overall' => $overall, 'ng' => $ng, 'netherlands' => $netherlands, 'belgium' => $belgium, 'germany' => $germany, 'canada' => $canada, 'ireland' => $ireland, 'uk' => $uk, 'us' => $us, 'title' => $title]);
     }
 
 

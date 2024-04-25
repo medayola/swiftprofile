@@ -58,6 +58,15 @@
         <input type="hidden" value="{{$orders}}" id="total_orders" name="total_orders" />
 
 
+        <input type="hidden" value="{{$years}}" id="years" name="years" />
+        <input type="hidden" value="{{$years_total}}" id="years_total" name="years_total" />
+
+        <input type="hidden" value="{{$one}}" id="one" name="one" />
+        <input type="hidden" value="{{$two}}" id="two" name="two" />
+        <input type="hidden" value="{{$three}}" id="three" name="years" />
+        <input type="hidden" value="{{$four}}" id="four" name="four" />
+
+
         <!-- Main content -->
         <section class="content">
 
@@ -205,7 +214,40 @@
                 <!-- /.row -->
 
 
+
+
                 <div class="row">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class=" col-md-3">
+                                </div>
+                                <div class="col-md-6">
+                                    <div id="myPlot" style="width:100%;max-width:100%"></div>
+
+                                    <!-- <div class="col-xl-6 col-12">
+                            <div class="box">
+                                <div class="box-header with-border">
+                                    <h4 class="box-title">Bar Chart</h4>
+                                </div>
+                                <div class="box-body">
+                                    <div id="bar-chart" style="height: 300px;"></div>
+                                </div>
+                            </div>
+                        </div> -->
+
+                                    <!-- <canvas id="myChartyears" style="width:100%;max-width:90%"></canvas> -->
+                                </div>
+                                <div class="col-md-3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p></p>
+                    <p></p>
+                    <p></p>
+                    <p></p>
+
                     <div class="col-md-12">
                         <canvas id="myChartorders" style="width:100%;max-width:90%"></canvas>
                     </div>
@@ -239,8 +281,13 @@
             <!-- <script type="text/javascript"
                 src="{{asset('assets/vendor_components/apexcharts-bundle/dist/apexcharts.js')}}"></script>
 
-            <script type="text/javascript" src="{{asset('src/js/pages/chart-widgets.js')}}"></script> -->
+            <script type="text/javascript" src="{{asset('src/js/pages/chart-widgets.js')}}"></script>
+            <script type="text/javascript" src="{{asset('src/js/pages/widget-flot-charts.js')}}"></script> -->
+
+            <!-- <script type="text/javascript" src="{{asset('assets/vendor_components/Flot/jquery.flot.js')}}"></script> -->
+
             <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+            <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
             <script>
             $('document').ready(function() {
 
@@ -399,6 +446,50 @@
 
 
                 });
+
+
+
+
+
+                //////////////////////
+                // let years = $('#years').val();
+                // let years_total = $('#years_total').val();
+
+                let one = $('#one').val();
+                let two = $('#two').val();
+                let three = $('#three').val();
+                let four = $('#four').val();
+                //let $years = $(years);
+                //alert(years)
+                // if (Array.isArray(years)) {
+                //     let formattedYears = years.map(year => '"' + year + '"');
+                //     console.log(formattedYears); // Output: ["2021", "2022", "2023", "2024"]
+                // } else {
+                //     console.error('years is not an array');
+                // }
+
+                const xArray = ["2021", "2022", "2023", "2024"];
+                const yArray = [one, two, three, four];
+
+                const data = [{
+                    x: xArray,
+                    y: yArray,
+                    type: "bar",
+                    orientation: "v",
+                    marker: {
+                        color: "rgba(0,0,255,0.6)"
+                    }
+                }];
+
+                const layout = {
+                    title: "Users Overview (" + numberWithCommas(total_users) +
+                        ")"
+                };
+
+                Plotly.newPlot("myPlot", data, layout);
+
+
+
 
 
 
