@@ -227,20 +227,19 @@
 
                 </div>
                 <!-- /.row -->
+            </div>
 
 
-
-
-                <div class="row">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="row">
-                                <!-- <div class=" col-md-3">
+            <div class="row">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- <div class=" col-md-3">
                                 </div> -->
-                                <div class="col-md-5">
-                                    <div id="myPlot" style="width:100%;max-width:100%"></div>
+                            <div class="col-md-5">
+                                <div id="myPlot" style="width:100%;max-width:100%"></div>
 
-                                    <!-- <div class="col-xl-6 col-12">
+                                <!-- <div class="col-xl-6 col-12">
                             <div class="box">
                                 <div class="box-header with-border">
                                     <h4 class="box-title">Bar Chart</h4>
@@ -251,43 +250,42 @@
                             </div>
                         </div> -->
 
-                                    <!-- <canvas id="myChartyears" style="width:100%;max-width:90%"></canvas> -->
-                                </div>
-                                <div class="col-md-7">
-                                    <div id="myPlotmonthly" style="width:100%;max-width:100%"></div>
+                                <!-- <canvas id="myChartyears" style="width:100%;max-width:90%"></canvas> -->
+                            </div>
+                            <div class="col-md-7">
+                                <div id="myPlotmonthly" style="width:100%;max-width:100%"></div>
 
-                                </div>
                             </div>
                         </div>
                     </div>
-                    <p></p>
-                    <p></p>
-                    <p></p>
-                    <p></p>
-
-                    <div class="col-md-12">
-                        <canvas id="myChartorders" style="width:100%;max-width:90%"></canvas>
-                    </div>
-
-                    <div style="margin-bottom:50px;"></div>
-
-                    <div class="col-md-12">
-                        <canvas id="myorderChart" style="width:100%;max-width:90%"></canvas>
-                    </div>
-
-
-
-
-
-
-
-
-
-
-
-                    <!-- 
-                Ending -->
                 </div>
+                <p></p>
+                <p></p>
+                <p></p>
+                <p></p>
+
+                <div class="col-md-12">
+                    <canvas id="myChartorders" style="width:100%;max-width:90%"></canvas>
+                </div>
+
+                <div style="margin-bottom:50px;"></div>
+
+                <div class="col-md-12">
+                    <canvas id="myorderChart" style="width:100%;max-width:90%"></canvas>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+                <!-- 
+                Ending -->
             </div>
 
 
