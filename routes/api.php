@@ -145,5 +145,21 @@ Route::group(['middleware' => 'auth.jwt'], function () {
 
 
 
+
+    //Placement
+    Route::post('/v1/user/placement/create', 'Api\User\PlacementController@create');
+    Route::get('/v1/user/placement/record', 'Api\User\PlacementController@record');
+    Route::get('/v1/user/placement/details/{id}', 'Api\User\PlacementController@details');
+    Route::get('/v1/user/placement/courseselection/addablecourses', 'Api\User\PlacementController@addablecourses');
+    Route::post('/v1/user/placement/courseselection/add', 'Api\User\PlacementController@add');
+    Route::post('/v1/user/placement/courseselection/remove', 'Api\User\PlacementController@remove');
+    Route::get('/v1/user/placement/courseselection/list', 'Api\User\PlacementController@list');
+    Route::post('/v1/user/placement/courseselection/store', 'Api\User\PlacementController@store');
+
+
+
+
+
+
     ///
 });
