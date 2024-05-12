@@ -286,6 +286,17 @@ class PlacementController extends Controller
     public function store(Request $request)
     {
 
+        $placements = Placement::where('user_id', auth()->user()->id)->where('unique_code', $request->placement_code)->get()->first();
+
+        if ($placements->placement_status != 'approved') {
+            return response()->json(['success' => false, 'message' => 'Your request needs to be approved!'], 400);
+        }
+
+
+        if ($placements->payment_status == 'pending') {
+            return response()->json(['success' => false, 'message' => 'You are yet to make your first payment!'], 400);
+        }
+
         if ($request->placement_code == '') {
             return response()->json(['success' => false, 'message' => 'Placement Code field is reqiured'], 400);
         }
