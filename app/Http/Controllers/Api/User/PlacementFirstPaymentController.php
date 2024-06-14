@@ -260,6 +260,54 @@ class PlacementFirstPaymentController extends Controller
     }
 
 
+    public function checkout($id)
+    {
+        $placement = Placement::find($id);
+        $amount = (25 / 100) * $placement->amount;
+        $desc = "25% of £" . number_format($placement->amount);
+        $sub_total = "£" . $amount;
+        $total = "£" . $amount;
+        return response()->json(['success' => true, 'desc' => $desc, 'sub_total' => $sub_total, 'total' => $total, 'data' => $placement], 200);
+    }
+
+
+
+    public function coupon(Request $request)
+    {
+
+        $placement = Placement::find($request->placement_id);
+        $coupon = PlacementCoupon::where('code', $request->coupon_code)->where('usage', 'active')->get()->first();
+
+        if ($coupon) {
+
+
+            $code = $coupon->percentage;
+
+
+            $code_cal = ($code / 100) * $placement->amount;
+            $code_cal_new = ceil($code_cal);
+
+            $pay = (25 / 100) * $placement->amount;
+
+            $new_pay = $placement->amount - $code_cal_new;
+
+            //$amount = ceil($pay - $code_cal_new);
+            $amount = (25 / 100) * $new_pay;
+
+            $desc = "You are paying 25% of £" . number_format($new_pay);
+
+            return response()->json(['success' => true, 'percentage' => $code, 'total_amount' => "£" . number_format($placement->amount), 'amount' => "£" . $amount, 'new_total_amount' => "£" . number_format($new_pay), 'discount' => "£" . $code_cal_new, 'desc' => $desc]);
+        } else {
+
+            return response()->json(['success' => false, 'message' => 'Invalid or Used Code']);
+        }
+
+
+
+
+    }
+
+
 
 
     //

@@ -164,6 +164,8 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::post('/v1/user/payment/placement/execute-first-payment', 'Api\User\PlacementFirstPaymentController@execute')->name('api.user.payment.placement.execute-first-payment');
     Route::get('/v1/user/payment/placement/success-first-payment', 'Api\User\PlacementFirstPaymentController@success')->name('api.user.payment.placement.success-first-payment');
     Route::get('/v1/user/payment/placement/error-first-payment', 'Api\User\PlacementFirstPaymentController@error')->name('api.user.payment.placement.error-first-payment');
+    Route::get('/v1/user/payment/placement/first-payment-checkout/{id}', 'Api\User\PlacementFirstPaymentController@checkout')->name('api.user.payment.placement.first-payment-checkout');
+    Route::post('/v1/user/payment/placement/coupon', 'Api\User\PlacementFirstPaymentController@coupon')->name('api.user.payment.placement.coupon');
 
 
     //Second
@@ -172,6 +174,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::post('/v1/user/payment/placement/execute-second-payment', 'Api\User\PlacementSecondPaymentController@execute')->name('api.user.payment.placement.execute-second-payment');
     Route::get('/v1/user/payment/placement/success-second-payment', 'Api\User\PlacementSecondPaymentController@success')->name('api.user.payment.placement.success-second-payment');
     Route::get('/v1/user/payment/placement/error-second-payment', 'Api\User\PlacementSecondPaymentController@error')->name('api.user.payment.placement.error-second-payment');
+    Route::get('/v1/user/payment/placement/second-payment-checkout/{id}', 'Api\User\PlacementSecondPaymentController@checkout')->name('api.user.payment.placement.second-payment-checkout');
 
 
     //Third
@@ -180,6 +183,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::post('/v1/user/payment/placement/execute-third-payment', 'Api\User\PlacementThirdPaymentController@execute')->name('api.user.payment.placement.execute-third-payment');
     Route::get('/v1/user/payment/placement/success-third-payment', 'Api\User\PlacementThirdPaymentController@success')->name('api.user.payment.placement.success-third-payment');
     Route::get('/v1/user/payment/placement/error-third-payment', 'Api\User\PlacementThirdPaymentController@error')->name('api.user.payment.placement.error-third-payment');
+    Route::get('/v1/user/payment/placement/third-payment-checkout/{id}', 'Api\User\PlacementThirdPaymentController@checkout')->name('api.user.payment.placement.third-payment-checkout');
 
     //Fourth
     Route::post('/v1/user/payment/placement/create-fourth-payment', 'Api\User\PlacementFourthPaymentController@create')->name('api.user.payment.placement.create-fourth-payment');
@@ -187,6 +191,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::post('/v1/user/payment/placement/execute-fourth-payment', 'Api\User\PlacementFourthPaymentController@execute')->name('api.user.payment.placement.execute-fourth-payment');
     Route::get('/v1/user/payment/placement/success-fourth-payment', 'Api\User\PlacementFourthPaymentController@success')->name('api.user.payment.placement.success-fourth-payment');
     Route::get('/v1/user/payment/placement/error-fourth-payment', 'Api\User\PlacementFourthPaymentController@error')->name('api.user.payment.placement.error-fourth-payment');
+    Route::get('/v1/user/payment/placement/fourth-payment-checkout/{id}', 'Api\User\PlacementFourthPaymentController@checkout')->name('api.user.payment.placement.fourth-payment-checkout');
 
 
 

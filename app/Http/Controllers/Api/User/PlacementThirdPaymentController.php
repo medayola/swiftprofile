@@ -190,5 +190,16 @@ class PlacementThirdPaymentController extends Controller
     }
 
 
+    public function checkout($id)
+    {
+        $placement = Placement::find($id);
+        $amount = (25 / 100) * $placement->amount;
+        $desc = "50% of £" . number_format((50 / 100) * $placement->amount);
+        $sub_total = "£" . $amount;
+        $total = "£" . $amount;
+        return response()->json(['success' => true, 'desc' => $desc, 'sub_total' => $sub_total, 'total' => $total, 'data' => $placement], 200);
+    }
+
+
     //
 }

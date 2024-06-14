@@ -125,6 +125,7 @@ class PlacementSecondPaymentController extends Controller
 
 
 
+
         try {
             $result = $payment->execute($execution, $this->payPal->getApiContext());
             // dd(str_replace('.00', '', $payment->transactions[0]->amount->total));
@@ -188,6 +189,16 @@ class PlacementSecondPaymentController extends Controller
         return response()->json(['success' => false, 'message' => 'Payment error occurred.'], 500);
     }
 
+
+    public function checkout($id)
+    {
+        $placement = Placement::find($id);
+        $amount = (25 / 100) * $placement->amount;
+        $desc = "33.3% of £" . number_format((75 / 100) * $placement->amount);
+        $sub_total = "£" . round($amount);
+        $total = "£" . round($amount);
+        return response()->json(['success' => true, 'desc' => $desc, 'sub_total' => $sub_total, 'total' => $total, 'data' => $placement], 200);
+    }
 
 
 
