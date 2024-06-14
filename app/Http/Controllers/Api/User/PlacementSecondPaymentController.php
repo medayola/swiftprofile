@@ -57,6 +57,111 @@ class PlacementSecondPaymentController extends Controller
 
     public function create(Request $request)
     {
+        $system = PaymentSystem::where('abbr', auth()->user()->country_name)->get()->first();
+
+        $symbol = $system->payment_symbol;
+        $code = $system->payment_code;
+        $rate = $system->rate;
+
+
+        $placement = Placement::find($request->placement_id);
+        $amount = (25 / 100) * $placement->amount;
+
+        $char = (2.90 / 100) * $amount + 0.50;
+        $charge = ceil($char);
+
+
+        $payer = new Payer();
+        $payer->setPaymentMethod('paypal');
+        $item_1 = new Item();
+        $item_1->setName($placement->unique_code) /** item name **/
+            ->setCurrency('GBP')
+            ->setQuantity(1)
+            ->setPrice($amount); /** unit price **/
+        $item_list = new ItemList();
+        $item_list->setItems(array($item_1));
+        $paypal_amount = new Amount();
+        $paypal_amount->setCurrency('GBP')
+            ->setTotal($amount);
+        $transaction = new Transaction();
+        $transaction->setAmount($paypal_amount)
+            ->setItemList($item_list)
+            ->setDescription('Second Placement Payment');
+        $redirect_urls = new RedirectUrls();
+
+        $redirect_urls->setReturnUrl(route('api.user.payment.placement.execute-second-payment'))
+            ->setCancelUrl(route('api.user.payment.placement.cancel-second-payment'));
+
+        $payment = new Payment();
+        $payment->setIntent('Sale')
+            ->setPayer($payer)
+            ->setRedirectUrls($redirect_urls)
+            ->setTransactions(array($transaction));
+
+
+        try {
+            $payment->create($this->payPal->getApiContext());
+
+            return response()->json(['success' => true, 'approval_url' => $payment->getApprovalLink()], 200);
+        } catch (\Exception $ex) {
+            return response()->json(['success' => true, 'error' => 'Payment creation failed.'], 500);
+        }
+
+
+    }
+
+
+
+    public function execute(Request $request)
+    {
+        $paymentId = $request->input('paymentId');
+        $payerId = $request->input('PayerID');
+        $placement_id = $request->input('placement_id');
+
+        $payment = Payment::get($paymentId, $this->payPal->getApiContext());
+
+        $execution = new PaymentExecution();
+        $execution->setPayerId($payerId);
+
+
+
+        try {
+            $result = $payment->execute($execution, $this->payPal->getApiContext());
+            // dd(str_replace('.00', '', $payment->transactions[0]->amount->total));
+            //dd($result);
+            $amount = str_replace('.00', '', $payment->transactions[0]->amount->total);
+            $placement = Placement::find($placement_id);
+            $new_amount = $placement->paid + $amount;
+
+
+            $placement->paid = $new_amount;
+            $placement->payment_status = 'PSP';
+            $save = $placement->save();
+
+            if ($save) {
+                //----------------------------------------------------//
+                $trans = new Transactions;
+                $trans->tran_order_id = $placement->unique_code;
+                $trans->tran_user_id = auth()->user()->id;
+                $trans->amount = $amount;
+                $trans->ref_id = $paymentId;
+                $trans->trans_payment_type = 'paypal';
+                $trans->save();
+
+                //----------------------------------------------------//
+
+                Mail::to(auth()->user()->email, auth()->user()->name)->send(new PlacementPaymentMail(auth()->user()->name, $placement->unique_code, $amount, 'second payment', 'user'));
+                Mail::to('hello@swiftprofile.com', 'Admin')->send(new PlacementPaymentMail(auth()->user()->name, $placement->unique_code, $amount, 'second payment', 'admin'));
+
+                //----------------------------------------------------//
+
+            }
+
+            return response()->json(['message' => 'Payment executed successfully.'], 200);
+            //return response()->json($result);
+        } catch (\Exception $ex) {
+            return response()->json(['error' => 'Payment execution failed.'], 500);
+        }
 
 
 
