@@ -157,6 +157,21 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::post('/v1/user/placement/courseselection/store', 'Api\User\PlacementController@store');
 
 
+    //Placement Payments
+    //First
+    Route::post('/v1/user/payment/placement/create-first-payment', 'Api\User\PlacementFirstPaymentController@create')->name('api.user.payment.placement.create-first-payment');
+    Route::get('/v1/user/payment/placement/cancel-first-payment', 'Api\User\PlacementFirstPaymentController@cancel')->name('api.user.payment.placement.cancel-first-payment');
+    Route::post('/v1/user/payment/placement/execute-first-payment', 'Api\User\PlacementFirstPaymentController@execute')->name('api.user.payment.placement.execute-first-payment');
+    Route::get('/v1/user/payment/placement/success-first-payment', 'Api\User\PlacementFirstPaymentController@success')->name('api.user.payment.placement.success-first-payment');
+    Route::get('/v1/user/payment/placement/error-first-payment', 'Api\User\PlacementFirstPaymentController@error')->name('api.user.payment.placement.error-first-payment');
+
+
+    //Second
+    Route::post('/v1/user/payment/placement/create-second-payment', 'Api\User\PlacementSecondPaymentController@create')->name('api.user.payment.placement.create-second-payment');
+    Route::get('/v1/user/payment/placement/cancel-second-payment', 'Api\User\PlacementSecondPaymentController@cancel')->name('api.user.payment.placement.cancel-second-payment');
+    Route::post('/v1/user/payment/placement/execute-second-payment', 'Api\User\PlacementSecondPaymentController@execute')->name('api.user.payment.placement.execute-second-payment');
+    Route::get('/v1/user/payment/placement/success-second-payment', 'Api\User\PlacementSecondPaymentController@success')->name('api.user.payment.placement.success-second-payment');
+    Route::get('/v1/user/payment/placement/error-second-payment', 'Api\User\PlacementSecondPaymentController@error')->name('api.user.payment.placement.error-second-payment');
 
 
 
