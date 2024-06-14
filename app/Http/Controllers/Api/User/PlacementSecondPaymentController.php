@@ -169,5 +169,27 @@ class PlacementSecondPaymentController extends Controller
 
 
 
+
+
+
+
+    public function cancel()
+    {
+        return response()->json(['success' => true, 'message' => 'Payment cancelled.'], 200);
+    }
+
+    public function success()
+    {
+        return response()->json(['success' => true, 'message' => 'Payment successful.'], 200);
+    }
+
+    public function error()
+    {
+        return response()->json(['success' => false, 'message' => 'Payment error occurred.'], 500);
+    }
+
+
+
+
     //
 }
