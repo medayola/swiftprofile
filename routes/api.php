@@ -193,6 +193,18 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::get('/v1/user/payment/placement/error-fourth-payment', 'Api\User\PlacementFourthPaymentController@error')->name('api.user.payment.placement.error-fourth-payment');
     Route::get('/v1/user/payment/placement/fourth-payment-checkout/{id}', 'Api\User\PlacementFourthPaymentController@checkout')->name('api.user.payment.placement.fourth-payment-checkout');
 
+    //Order pyamnets
+    //First Payment
+
+    Route::post('/v1/user/payment/order/create-first-payment', 'Api\User\OrderFirstPaymentController@create')->name('api.user.payment.order.create-first-payment');
+    Route::get('/v1/user/payment/order/cancel-first-payment', 'Api\User\OrderFirstPaymentController@cancel')->name('api.user.payment.order.cancel-first-payment');
+    Route::post('/v1/user/payment/order/execute-first-payment', 'Api\User\OrderFirstPaymentController@execute')->name('api.user.payment.order.execute-first-payment');
+    Route::get('/v1/user/payment/order/success-first-payment', 'Api\User\OrderFirstPaymentController@success')->name('api.user.payment.order.success-first-payment');
+    Route::get('/v1/user/payment/order/error-first-payment', 'Api\User\OrderFirstPaymentController@error')->name('api.user.payment.order.error-first-payment');
+    Route::get('/v1/user/payment/order/first-payment-checkout/{id}', 'Api\User\OrderFirstPaymentController@checkout')->name('api.user.payment.order.first-payment-checkout');
+
+
+
 
 
 
