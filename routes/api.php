@@ -204,6 +204,33 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::get('/v1/user/payment/order/first-payment-checkout/{id}', 'Api\User\OrderFirstPaymentController@checkout')->name('api.user.payment.order.first-payment-checkout');
 
 
+    //Balance
+    Route::post('/v1/user/payment/order/create-balance-payment', 'Api\User\OrderBalancePaymentController@create')->name('api.user.payment.order.create-balance-payment');
+    Route::get('/v1/user/payment/order/cancel-balance-payment', 'Api\User\OrderBalancePaymentController@cancel')->name('api.user.payment.order.cancel-balance-payment');
+    Route::post('/v1/user/payment/order/execute-balance-payment', 'Api\User\OrderBalancePaymentController@execute')->name('api.user.payment.order.execute-balance-payment');
+    Route::get('/v1/user/payment/order/success-balance-payment', 'Api\User\OrderBalancePaymentController@success')->name('api.user.payment.order.success-balance-payment');
+    Route::get('/v1/user/payment/order/error-balance-payment', 'Api\User\OrderBalancePaymentController@error')->name('api.user.payment.order.error-balance-payment');
+    Route::get('/v1/user/payment/order/balance-payment-checkout/{id}', 'Api\User\OrderBalancePaymentController@checkout')->name('api.user.payment.order.balance-payment-checkout');
+
+
+
+    //Second Payment
+    Route::post('/v1/user/payment/order/create-second-payment', 'Api\User\OrderSecondPaymentController@create')->name('api.user.payment.order.create-second-payment');
+    Route::get('/v1/user/payment/order/cancel-second-payment', 'Api\User\OrderSecondPaymentController@cancel')->name('api.user.payment.order.cancel-second-payment');
+    Route::post('/v1/user/payment/order/execute-second-payment', 'Api\User\OrderSecondPaymentController@execute')->name('api.user.payment.order.execute-second-payment');
+    Route::get('/v1/user/payment/order/success-second-payment', 'Api\User\OrderSecondPaymentController@success')->name('api.user.payment.order.success-second-payment');
+    Route::get('/v1/user/payment/order/error-second-payment', 'Api\User\OrderSecondPaymentController@error')->name('api.user.payment.order.error-second-payment');
+    Route::get('/v1/user/payment/order/second-payment-checkout/{id}', 'Api\User\OrderSecondPaymentController@checkout')->name('api.user.payment.order.second-payment-checkout');
+
+
+
+    //Third Payment
+    Route::post('/v1/user/payment/order/create-third-payment', 'Api\User\OrderThirdPaymentController@create')->name('api.user.payment.order.create-third-payment');
+    Route::get('/v1/user/payment/order/cancel-third-payment', 'Api\User\OrderThirdPaymentController@cancel')->name('api.user.payment.order.cancel-third-payment');
+    Route::post('/v1/user/payment/order/execute-third-payment', 'Api\User\OrderThirdPaymentController@execute')->name('api.user.payment.order.execute-third-payment');
+    Route::get('/v1/user/payment/order/success-third-payment', 'Api\User\OrderThirdPaymentController@success')->name('api.user.payment.order.success-third-payment');
+    Route::get('/v1/user/payment/order/error-third-payment', 'Api\User\OrderThirdPaymentController@error')->name('api.user.payment.order.error-third-payment');
+    Route::get('/v1/user/payment/order/third-payment-checkout/{id}', 'Api\User\OrderThirdPaymentController@checkout')->name('api.user.payment.order.third-payment-checkout');
 
 
 
