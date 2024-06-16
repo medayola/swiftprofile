@@ -202,6 +202,7 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::get('/v1/user/payment/order/success-first-payment', 'Api\User\OrderFirstPaymentController@success')->name('api.user.payment.order.success-first-payment');
     Route::get('/v1/user/payment/order/error-first-payment', 'Api\User\OrderFirstPaymentController@error')->name('api.user.payment.order.error-first-payment');
     Route::get('/v1/user/payment/order/first-payment-checkout/{id}', 'Api\User\OrderFirstPaymentController@checkout')->name('api.user.payment.order.first-payment-checkout');
+    Route::post('/v1/user/payment/order/coupon', 'Api\User\OrderFirstPaymentController@coupon')->name('api.user.payment.order.coupon');
 
 
     //Balance
@@ -231,6 +232,16 @@ Route::group(['middleware' => 'auth.jwt'], function () {
     Route::get('/v1/user/payment/order/success-third-payment', 'Api\User\OrderThirdPaymentController@success')->name('api.user.payment.order.success-third-payment');
     Route::get('/v1/user/payment/order/error-third-payment', 'Api\User\OrderThirdPaymentController@error')->name('api.user.payment.order.error-third-payment');
     Route::get('/v1/user/payment/order/third-payment-checkout/{id}', 'Api\User\OrderThirdPaymentController@checkout')->name('api.user.payment.order.third-payment-checkout');
+
+
+
+    //Brint Payment
+    Route::post('/v1/user/payment/brint/create-payment', 'Api\User\BrintPaymentController@create')->name('api.user.payment.brint.create-payment');
+    Route::get('/v1/user/payment/brint/cancel-payment', 'Api\User\BrintPaymentController@cancel')->name('api.user.payment.brint.cancel-payment');
+    Route::post('/v1/user/payment/brint/execute-payment', 'Api\User\BrintPaymentController@execute')->name('api.user.payment.brint.execute-payment');
+    Route::get('/v1/user/payment/brint/success-payment', 'Api\User\BrintPaymentController@success')->name('api.user.payment.brint.success-payment');
+    Route::get('/v1/user/payment/brint/error-payment', 'Api\User\BrintPaymentController@error')->name('api.user.payment.brint.error-payment');
+    Route::get('/v1/user/payment/brint-payment-checkout/{id}', 'Api\User\BrintPaymentController@checkout')->name('api.user.payment.brint-payment-checkout');
 
 
 

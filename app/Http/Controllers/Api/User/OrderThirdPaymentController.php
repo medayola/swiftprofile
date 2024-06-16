@@ -223,6 +223,31 @@ class OrderThirdPaymentController extends Controller
 
 
 
+    public function checkout($id)
+    {
+        $system = PaymentSystem::where('abbr', auth()->user()->country_name)->get()->first();
+
+        $symbol = $system->payment_symbol;
+        $code = $system->payment_code;
+        $rate = $system->rate;
+
+        $order = Orders::find($id);
+
+        $fifty = (50 / 100) * $order->total_amount;
+        $three = (50 / 100) * $fifty;
+
+        $half = $three;
+        $char = (2.90 / 100) * $half + 0.50;
+        $charge = ceil($char);
+
+        $desc = "Balance";
+        $sub_total = $symbol . "" . round($half);
+        $total = $symbol . "" . round($half);
+        return response()->json(['success' => true, 'desc' => $desc, 'sub_total' => $sub_total, 'total' => $total, 'data' => $order], 200);
+    }
+
+
+
 
     //
 }
