@@ -59,7 +59,9 @@ Route::get('/test', function () {
     $ip = '102.89.47.116';
     $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=f5db6cd118f649c0978d737c6c1f4fbe&ip=$ip"));
     //echo $xml->country_code2;
-    print_r($xml);
+    //print_r($xml);
+
+    echo $base_url = config('app.url');
 
     // $strArray = explode('/', $xml->timezone);
     // $systems = PaymentSystem::where('abbr', $xml->country)->get();

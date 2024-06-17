@@ -30,24 +30,27 @@ class UserGenerateCertController extends Controller
 
     public function generate($order_id, $p_id)
     {
-         $badge = OrderDetails::join('brint_reg', 'b_order_id', 'order_details.detail_order_id')->join('calender', 'calender.calender_id', 'brint_reg.b_calender_id')->where('detail_user_id', auth()->user()->id)->where('brint_reg.b_order_id', $order_id)->where('order_details.detail_p_id', $p_id)->with(['package'])->with(['cert' => function ($query) {
+        $base_url = url('/');
+        $badge = OrderDetails::join('brint_reg', 'b_order_id', 'order_details.detail_order_id')->join('calender', 'calender.calender_id', 'brint_reg.b_calender_id')->where('detail_user_id', auth()->user()->id)->where('brint_reg.b_order_id', $order_id)->where('order_details.detail_p_id', $p_id)->with(['package'])->with([
+            'cert' => function ($query) {
 
-            $query->where('user_id', auth()->user()->id);
-        }])->get()->first();
+                $query->where('user_id', auth()->user()->id);
+            }
+        ])->get()->first();
 
-    
+
 
         //return $badge->package->p_name;
         $total_count = count(Cert::all()) + 1;
 
         if (strlen($total_count) == 1) {
-            $total_count_new =  '000' . $total_count;
+            $total_count_new = '000' . $total_count;
         } elseif (strlen($total_count) == 2) {
-            $total_count_new =  '00' . $total_count;
+            $total_count_new = '00' . $total_count;
         } elseif (strlen($total_count) == 3) {
-            $total_count_new =  '0' . $total_count;
+            $total_count_new = '0' . $total_count;
         } else {
-            $total_count_new =  $total_count;
+            $total_count_new = $total_count;
         }
         if ($badge) {
 
@@ -211,9 +214,16 @@ class UserGenerateCertController extends Controller
                 imagepng($image);
                 $image_contents = ob_get_clean();
 
-                $path = Storage::disk('s3')->put('LIVECERTS/' . strtoupper($spcode), $image_contents, [
-                    'ContentDisposition' => 'attachment; filename="LIVECERTS/' . strtoupper($spcode) . '"',
-                ]);
+                if ($base_url == 'http://localhost' || $base_url == 'http://swiftprofile.test' || $base_url == 'https://dev.swiftprofile.com' || $base_url == 'http://dev.swiftprofile.com') {
+                    $path = Storage::disk('s3')->put('CERTS/' . strtoupper($spcode), $image_contents, [
+                        'ContentDisposition' => 'attachment; filename="LIVECERTS/' . strtoupper($spcode) . '"',
+                    ]);
+                } else {
+                    $path = Storage::disk('s3')->put('LIVECERTS/' . strtoupper($spcode), $image_contents, [
+                        'ContentDisposition' => 'attachment; filename="LIVECERTS/' . strtoupper($spcode) . '"',
+                    ]);
+                }
+
                 $path = Storage::disk('s3')->url($path);
                 // imagedestroy($image);
 
@@ -221,7 +231,11 @@ class UserGenerateCertController extends Controller
                 $insert->order_id = $order_id;
                 $insert->package_id = $p_id;
                 $insert->user_id = auth()->user()->id;
-                $insert->cert_name = "https://spbrintvideos.s3.eu-west-1.amazonaws.com/LIVECERTS/" . strtoupper($spcode);
+                if ($base_url == 'http://localhost' || $base_url == 'http://swiftprofile.test' || $base_url == 'https://dev.swiftprofile.com' || $base_url == 'http://dev.swiftprofile.com') {
+                    $insert->cert_name = "https://spbrintvideos.s3.eu-west-1.amazonaws.com/CERTS/" . strtoupper($spcode);
+                } else {
+                    $insert->cert_name = "https://spbrintvideos.s3.eu-west-1.amazonaws.com/LIVECERTS/" . strtoupper($spcode);
+                }
                 $insert->spcode = strtoupper($spcode);
                 $insert->save();
 
