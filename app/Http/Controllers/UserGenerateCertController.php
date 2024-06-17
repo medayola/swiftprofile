@@ -215,8 +215,8 @@ class UserGenerateCertController extends Controller
                 $image_contents = ob_get_clean();
 
                 if ($base_url == 'http://localhost' || $base_url == 'http://swiftprofile.test' || $base_url == 'https://dev.swiftprofile.com' || $base_url == 'http://dev.swiftprofile.com') {
-                    $path = Storage::disk('s3')->put('CERTS/' . strtoupper($spcode), $image_contents, [
-                        'ContentDisposition' => 'attachment; filename="LIVECERTS/' . strtoupper($spcode) . '"',
+                    $path = Storage::disk('s3')->put('TESTCERTS/' . strtoupper($spcode), $image_contents, [
+                        'ContentDisposition' => 'attachment; filename="TESTCERTS/' . strtoupper($spcode) . '"',
                     ]);
                 } else {
                     $path = Storage::disk('s3')->put('LIVECERTS/' . strtoupper($spcode), $image_contents, [
@@ -232,7 +232,7 @@ class UserGenerateCertController extends Controller
                 $insert->package_id = $p_id;
                 $insert->user_id = auth()->user()->id;
                 if ($base_url == 'http://localhost' || $base_url == 'http://swiftprofile.test' || $base_url == 'https://dev.swiftprofile.com' || $base_url == 'http://dev.swiftprofile.com') {
-                    $insert->cert_name = "https://spbrintvideos.s3.eu-west-1.amazonaws.com/CERTS/" . strtoupper($spcode);
+                    $insert->cert_name = "https://spbrintvideos.s3.eu-west-1.amazonaws.com/TESTCERTS/" . strtoupper($spcode);
                 } else {
                     $insert->cert_name = "https://spbrintvideos.s3.eu-west-1.amazonaws.com/LIVECERTS/" . strtoupper($spcode);
                 }
