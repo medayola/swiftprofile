@@ -26,4 +26,10 @@ class CommunitySpace extends Model
     }
 
 
+    // public function pre_assign()
+    // {
+    //     return $this->hasOne('App\presentationAssign', 'admin_id', 'id');
+    // }
+
+
 }

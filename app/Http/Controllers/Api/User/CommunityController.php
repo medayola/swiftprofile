@@ -270,7 +270,7 @@ class CommunityController extends Controller
         if ($space->membershipType == null) {
             $space['is_member'] = 0;
         } else {
-            if ($space->membershipType->space_member_id == auth()->user()->id) {
+            if ($space->user_id == auth()->user()->id) {
                 $space['is_member'] = 'CREATOR';
             } else {
                 $space['is_member'] = 'MEMBER';
@@ -291,7 +291,10 @@ class CommunityController extends Controller
 
     public function myspaces(Request $request)
     {
-        $myspaces = CommunitySpace::orderBy('id', 'DESC')->where('user_id', auth()->user()->id)->where('status', 'ACTIVE')->with(['members']);
+        $id = auth()->user()->id;
+        $myspaces = CommunitySpace::whereHas('membershipType', function ($query) use ($id) {
+            $query->where('space_member_id', $id);
+        })->orderBy('id', 'DESC')->where('status', 'ACTIVE')->with(['members']);
 
         if ($request->search) {
             $myspaces->where('name', 'LIKE', "%{$request->search}%");
@@ -314,7 +317,10 @@ class CommunityController extends Controller
 
     public function spaces(Request $request)
     {
-        $myspaces = CommunitySpace::orderBy('id', 'DESC')->where('status', 'ACTIVE')->with(['members']);
+        $id = auth()->user()->id;
+        $myspaces = CommunitySpace::whereDoesntHave('membershipType', function ($query) use ($id) {
+            $query->where('space_member_id', $id);
+        })->orderBy('id', 'DESC')->where('status', 'ACTIVE')->with(['members']);
 
         if ($request->search) {
             $myspaces->where('name', 'LIKE', "%{$request->search}%");
