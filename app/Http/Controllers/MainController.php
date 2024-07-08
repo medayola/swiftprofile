@@ -931,13 +931,13 @@ class MainController extends Controller
 
       if (auth()->check()) {
         $ip = getRealIpAddr();
-        $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=f5db6cd118f649c0978d737c6c1f4fbe&ip=$ip"));
+        // $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=f5db6cd118f649c0978d737c6c1f4fbe&ip=$ip"));
 
-        if ($xml->country_code2 != auth()->user()->country_name and $xml->country_code2 != '') {
-          User::where('id', auth()->user()->id)->update(['country_name' => $xml->country_code2]);
-        } else {
-          //
-        }
+        // if ($xml->country_code2 != auth()->user()->country_name and $xml->country_code2 != '') {
+        //   //User::where('id', auth()->user()->id)->update(['country_name' => $xml->country_code2]);
+        // } else {
+        //   //
+        // }
       } else {
         //
       }
