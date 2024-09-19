@@ -43,7 +43,7 @@
                                 <option value="">Select Your Country</option>
 
                                 @foreach($countries as $country)
-                                <option value="$country->abbr">{{$country->country_name}}</option>
+                                <option value="{{$country->abbr}}">{{$country->country_name}}</option>
                                 @endforeach
 
                             </select>

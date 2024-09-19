@@ -204,13 +204,13 @@ class FacilitatorCohortAssignController extends Controller
 			$total_count = count(FCP::all());
 
 			if (strlen($total_count) == 1) {
-				$total_count_new =  '000' . $total_count;
+				$total_count_new = '000' . $total_count;
 			} elseif (strlen($total_count) == 2) {
-				$total_count_new =  '00' . $total_count;
+				$total_count_new = '00' . $total_count;
 			} elseif (strlen($total_count) == 3) {
-				$total_count_new =  '0' . $total_count;
+				$total_count_new = '0' . $total_count;
 			} else {
-				$total_count_new =  $total_count;
+				$total_count_new = $total_count;
 			}
 
 
@@ -354,7 +354,7 @@ class FacilitatorCohortAssignController extends Controller
 			} else {
 				return response()->json('Error, Please Try Again!!!');
 			}
-		}
+		}	
 	}
 
 
@@ -370,10 +370,12 @@ class FacilitatorCohortAssignController extends Controller
 
 		$title = "Cohort Duty";
 
-		$asscohorts = CohortCoordinator::where('admin_id', auth()->guard('admin')->user()->id)->with(['cohort'])->with(['others' => function ($query) {
+		$asscohorts = CohortCoordinator::where('admin_id', auth()->guard('admin')->user()->id)->with(['cohort'])->with([
+			'others' => function ($query) {
 
-			$query->join('admins', 'id', 'admin_id')->where('admin_id', '!=', auth()->guard('admin')->user()->id);
-		}])->get();
+				$query->join('admins', 'id', 'admin_id')->where('admin_id', '!=', auth()->guard('admin')->user()->id);
+			}
+		])->get();
 
 		return view('AdminPages.facilitator.adminCohortAssign')->with(['asscohorts' => $asscohorts, 'title' => $title]);
 	}

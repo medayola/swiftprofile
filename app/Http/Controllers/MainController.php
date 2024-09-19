@@ -930,7 +930,7 @@ class MainController extends Controller
     if ($request->ajax()) {
 
       if (auth()->check()) {
-        $ip = getRealIpAddr();
+        //$ip = getRealIpAddr();
         // $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=af780861ac8743fc945b8dce1ca20978&ip=$ip"));
 
         // if ($xml->country_code2 != auth()->user()->country_name and $xml->country_code2 != '') {
