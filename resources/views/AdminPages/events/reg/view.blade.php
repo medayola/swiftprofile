@@ -55,8 +55,15 @@
                                             <th>Email</th>
                                             <th>Phone Number</th>
 
-                                            <th>School</th>
+                                            <!-- <th>School</th> -->
                                             <th>Country</th>
+                                            <th>Tech Experience</th>
+                                            <th>Take Through</th>
+                                            <th>Brint Interest</th>
+                                            <th>Training Interest</th>
+                                            <th>Previous Webinar</th>
+                                            <th>Receive Recording Link</th>
+                                            <th>About Us</th>
                                             <!-- <th>Comments</th> -->
                                             <th>Created_AT </th>
                                             <!-- <th>Status</th> -->
@@ -71,14 +78,18 @@
                                             <th>Name</th>
                                             <th>Email</th>
                                             <th>Phone Number</th>
-
-                                            <th>School</th>
                                             <th>Country</th>
-                                            <!-- <th>Comments</th> -->
-                                            <th>Created_AT</th>
-                                            <!-- <th>Status</th> -->
 
-                                            <!-- <th>Action</th> -->
+                                            <th>Tech Experience</th>
+                                            <th>Take Through</th>
+                                            <th>Brint Interest</th>
+                                            <th>Training Interest</th>
+                                            <th>Previous Webinar</th>
+                                            <th>Receive Recording Link</th>
+                                            <th>About Us</th>
+                            
+
+                                            <th>Created_AT</th>
                                             <th>#</th>
                                         </tr>
                                     </tfoot>
@@ -94,10 +105,15 @@
                                             </td>
                                             <td>{{$reg->email}}</td>
                                             <td>{{$reg->phone_no}} </td>
-                                            <td>
-                                                {{$reg->school}}
-                                            </td>
-                                            <td> {{$reg->country}} </td>
+                               <td> {{$reg->country}} </td>
+                                            <td> {{$reg->tech_experience}} </td>
+                                            <td> {{$reg->take_through}} </td>
+                                            <td> {{$reg->brint_interest}} </td>
+                                            <td> {{$reg->training_interest}} </td>
+                                            <td> {{$reg->attended_previous_webinar}} </td>
+                                            <td> {{$reg->receive_webinar_recording_link}} </td>
+                                            <td> {{$reg->hear_about_us}} </td>
+
                                             <td>
                                                 {{$reg->created_at}}
                                             </td>

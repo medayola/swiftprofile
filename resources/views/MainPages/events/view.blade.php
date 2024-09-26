@@ -208,7 +208,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-lg-6 col-md-12">
+                                            <div class="col-lg-6 col-md-12" style="display:none;">
                                                 <div class="form-group">
                                                     <input type="text" name="register_school" id="register_school"
                                                         class="form-control" required
@@ -217,23 +217,166 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-lg-6 col-md-12">
+
+                                            <div class="col-lg-12 col-md-12">
+                                                <div class="form-group">
+                                        
+
+                                                       <input type="text" name="register_country" id="register_country"
+                                                        class="form-control" required
+                                                        data-error="Location" placeholder="Location">
+
+                                                  
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-12 col-md-12" id="E">
                                                 <div class="form-group">
                                                     <div class="select-box">
-                                                        <select name="register_country" id="register_country"
-                                                            class="form-control" data-error="Please select a country "
-                                                            required>
-                                                            <option value="">Select a Country</option>
-                                                            @foreach($countries as $country)
-                                                            <option value="{{$country->abbr}}">
-                                                                {{$country->country_name}}</option>
-                                                            @endforeach
+                                                        <select name="tech_experience" id="tech_experience"
+                                                            class="form-control" data-error=""
+                                                            required >
+                                                            <option value="">Do you have any tech experience</option>
+                                                         <option value="Yes">Yes</option>
+                                                         <option value="No">No</option>
                                                         </select>
+
+
 
                                                     </div>
                                                     <div class="help-block with-errors"></div>
                                                 </div>
                                             </div>
+
+
+                                            <div class="col-lg-12 col-md-12" id="F">
+                                                <div class="form-group">
+                                                    <div class="select-box">
+                                                        <select name="take_through" id="take_through"
+                                                            class="form-control" data-error=""
+                                                            required >
+                                                            <option value="">Would you like SwiftProfile to take you through your Break into Tech journey?</option>
+                                                         <option value="Yes">Yes</option>
+                                                         <option value="No">No</option>
+                                                        </select>
+
+
+
+                                                    </div>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+
+
+
+                                             <div class="col-lg-12 col-md-12" id="G">
+                                                <div class="form-group">
+                                                    <div class="select-box">
+                                                        <select name="brint_interest" id="brint_interest"
+                                                            class="form-control" data-error=""
+                                                            >
+                                                            <option value="">Which of the Break into Tech cohorts are you interested in ?</option>
+                                                         <option value="IT Project Management and Business Analysis">IT Project Management and Business Analysis</option>
+                                                         <option value="Data Analysis and Business Intelligence">Data Analysis and Business Intelligence</option>
+                                                          <option value="IT Support and Service Management">IT Support and Service Management</option>
+                                                           <option value="Information and Cybersecurity">Information and Cybersecurity</option>
+                                                            <option value="IT Audit, Tech Risk and Cyber GRC">IT Audit, Tech Risk and Cyber GRC</option>
+                                                             <option value="I have not decided yet, I would like a free consultation with SwiftProfile">I have not decided yet, I would like a free consultation with SwiftProfile </option>
+                                                        </select>
+
+
+
+                                                    </div>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-lg-12 col-md-12" id="H">
+                                                <div class="form-group">
+                                                    <div class="select-box">
+                                                        <select name="training_interest" id="training_interest"
+                                                            class="form-control" data-error=""
+                                                            >
+                                                            <option value="">Which of the SwiftProfile training are you interested in</option>
+                                                         <option value="IT Project Management and Business Analysis">IT Project Management and Business Analysis</option>
+                                                         <option value="Data Analysis and Business Intelligence">Data Analysis and Business Intelligence</option>
+                                                          <option value="IT Support and Service Management">IT Support and Service Management</option>
+                                                           <option value="Information and Cybersecurity">Information and Cybersecurity</option>
+                                                            <option value="IT Audit, Tech Risk and Cyber GRC">IT Audit, Tech Risk and Cyber GRC</option>
+                                                             <option value="I have not decided yet, I would like a free consultation with SwiftProfile">I have not decided yet, I would like a free consultation with SwiftProfile </option>
+                                                        </select>
+
+
+
+                                                    </div>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+
+
+                                             <div class="col-lg-12 col-md-12" id="I">
+                                                <div class="form-group">
+                                                    <div class="select-box">
+                                                        <select name="attended_previous_webinar" id="attended_previous_webinar"
+                                                            class="form-control" data-error=""
+                                                            required >
+                                                            <option value="">Have you attended any of our previous webinars</option>
+                                                         <option value="Yes">Yes</option>
+                                                         <option value="No">No</option>
+                                                        </select>
+
+
+
+                                                    </div>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+
+
+                                             <div class="col-lg-12 col-md-12" id="J">
+                                                <div class="form-group">
+                                                    <div class="select-box">
+                                                        <select name="receive_webinar_recording_link" id="receive_webinar_recording_link"
+                                                            class="form-control" data-error=""
+                                                            required >
+                                                            <option value="">Would you like to receive a recording of the webinar</option>
+                                                         <option value="Yes">Yes</option>
+                                                         <option value="No">No</option>
+                                                        </select>
+
+
+
+                                                    </div>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-lg-12 col-md-12" id="K">
+                                                <div class="form-group">
+                                                    <div class="select-box">
+                                                        <select name="hear_about_us" id="hear_about_us"
+                                                            class="form-control" data-error=""
+                                                            required >
+                                                            <option value="">How did you hear about this webinar</option>
+                                                         <option value="Social media">Social media</option>
+                                                         <option value="SwiftProfile website">SwiftProfile website</option>
+                                                           <option value="Referral">Referral</option>
+                                                         <option value="Others">Others</option>
+                                                        </select>
+
+
+
+                                                    </div>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+
+
 
                                             <div class="col-md-6">
                                                 <div class="g-recaptcha"
@@ -515,7 +658,7 @@
                     <ul>
                         <li><a href="/Career Consulting">Career Consulting</a></li>
                         <li><a href="/Interview Preparation">Interview Preparation</a></li>
-                        <li><a href="/Break into Tech">Break into Tech</a></li>
+                        <li><a href="/Break into Tech">Break into Tech (BRINT)</a></li>
                     </ul>
                 </section>
 
@@ -567,9 +710,18 @@ $('document').ready(function() {
         var register_name = $('#register_name').val();
         var register_email = $('#register_email').val();
         var register_phone_number = $('#register_phone_number').val();
-        var register_school = $('#register_school').val();
+        //var register_school = $('#register_school').val();
         var register_country = $('#register_country').val();
         var register_event_id = $('#register_event_id').val();
+
+        var attended_previous_webinar = $('#attended_previous_webinar').val();
+        var receive_webinar_recording_link = $('#receive_webinar_recording_link').val();
+        var hear_about_us = $('#hear_about_us').val();
+
+        var tech_experience = $('#tech_experience').val();
+        var take_through = $('#take_through').val();
+        var brint_interest = $('#brint_interest').val();
+        var training_interest = $('#training_interest').val();
 
         var captcha = $('.g-recaptcha-response').val();
 
@@ -584,10 +736,18 @@ $('document').ready(function() {
             swal("Error!", "Enter Valid Email Address", "error");
         } else if (register_phone_number == '') {
             swal("Error!", "Enter Phone Number", "error");
-        } else if (register_school == '') {
-            swal("Error!", "Enter School Name", "error");
-        } else if (register_country == '') {
+        }  else if (register_country == '') {
             swal("Error!", "Select a country", "error");
+        } else if (tech_experience == '') {
+            swal("Error!", "Do you have any tech experience is required", "error");
+        } else if (take_through == '') {
+            swal("Error!", "Would you like SwiftProfile to take you through your Break into Tech journey field is required", "error");
+        } else if (attended_previous_webinar == '') {
+            swal("Error!", "Have you attended any of our previous webinars field is required", "error");
+        } else if (receive_webinar_recording_link == '') {
+            swal("Error!", "Would you like to receive a recording of the webinar field is required", "error");
+        } else if (hear_about_us == '') {
+            swal("Error!", "How did you hear about this webinar field is required ", "error");
         } else if (captcha == '') {
             swal("Error!", "reCaptcha is required", "error");
         } else {
@@ -604,9 +764,10 @@ $('document').ready(function() {
                         register_name: register_name,
                         register_email: register_email,
                         register_phone_number: register_phone_number,
-                        register_school: register_school,
-                        register_country: register_country,
-                        register_event_id: register_event_id,
+                        register_country: register_country,tech_experience:tech_experience,
+                        take_through:take_through,brint_interest:brint_interest,
+                        training_interest:training_interest,attended_previous_webinar:attended_previous_webinar,receive_webinar_recording_link:receive_webinar_recording_link,
+                        register_event_id: register_event_id,hear_about_us:hear_about_us,
                         captcha: captcha,
                         _tokens: _tokens
                     },
@@ -622,7 +783,7 @@ $('document').ready(function() {
                             $('#register_name').val('');
                             $('#register_email').val('');
                             $('#register_phone_number').val('');
-                            $('#register_school').val('');
+                           // $('#register_school').val('');
                             $('#register_country').val('');
 
 
@@ -799,6 +960,73 @@ $('document').ready(function() {
         });
 
     }
+
+
+
+
+
+$("#tech_experience").on("change keyup", function(event) {
+
+    var tech_experience = $('#tech_experience').val();
+        if(tech_experience == ''){
+
+            swal("Error!", 'Do you have any tech experience field is required', "error");
+        }else{
+
+
+
+
+            if(tech_experience == 'YES'){
+
+                $('#F').hide();
+                $('#G').hide();
+                $('#H').show();
+            }else{
+                $('#G').hide();
+                $('#H').hide();
+                $('#F').show();
+            }
+
+
+
+        }
+
+    });
+
+
+
+$("#take_through").on("change keyup", function(event) {
+
+    var take_through = $('#take_through').val();
+        if(take_through == ''){
+
+            swal("Error!", 'Do you have any tech experience field is required', "error");
+        }else{
+
+
+
+
+            if(take_through == 'YES'){
+
+                $('#G').show();
+                $('#H').show();
+            }else{
+                $('#G').hide();
+                $('#H').hide();
+           
+            }
+
+
+
+        }
+
+    });
+
+
+
+
+
+
 
 
 

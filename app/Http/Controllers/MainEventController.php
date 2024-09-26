@@ -74,9 +74,32 @@ class MainEventController extends Controller
             $create->name = $request->register_name;
             $create->email = $request->register_email;
             $create->phone_no = $request->register_phone_number;
-            $create->school = $request->register_school;
+            $create->school = '';
             $create->country = $request->register_country;
             $create->status = 'ACTIVE';
+
+            if($request->tech_experience != ''){
+                $create->tech_experience = $request->tech_experience;
+            }
+             if($request->take_through != ''){
+                $create->take_through = $request->take_through;
+            }
+             if($request->brint_interest != ''){
+                $create->brint_interest = $request->brint_interest;
+            }
+             if($request->training_interest != ''){
+                $create->training_interest = $request->training_interest;
+            }
+             if($request->attended_previous_webinar != ''){
+                $create->attended_previous_webinar = $request->attended_previous_webinar;
+            }
+             if($request->receive_webinar_recording_link != ''){
+                $create->receive_webinar_recording_link = $request->receive_webinar_recording_link;
+            }
+             if($request->hear_about_us != ''){
+                $create->hear_about_us = $request->hear_about_us;
+            }
+            
 
             if ($create->save()) {
                 Mail::to($request->register_email, $request->register_name)->send(new EventRegistrationMail($request->register_name, $request->register_event_id, 'user'));
