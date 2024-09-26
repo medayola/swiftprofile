@@ -275,7 +275,7 @@ Route::post('/user/deleteuploadcvfile', ['as' => 'user.deleteuploadcvfile', 'use
 
 
 
-//Payment
+//Payment paypal
 Route::post('/user/paypal', ['as' => 'user.paypal', 'uses' => 'PaymentController@paypal']);
 Route::get('/user/status', ['as' => 'user.status', 'uses' => 'PaymentController@getPaymentStatus']);
 

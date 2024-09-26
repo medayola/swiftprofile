@@ -181,6 +181,20 @@
                                         </div>
                                     </div>
 
+
+                                     <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="control-label" style="font-weight: 500; color: #000;">
+                                                Video Link
+                                            </label>
+
+                                            <input type="text" name="video_link" id="video_link" class="form-control"
+                                                placeholder="Enter Video Link" value="{{$event->video_link}}">
+
+                                            <small style="color: #000; font-weight: 500;">Optional</small>
+                                        </div>
+                                    </div>
+
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label for="control-label"

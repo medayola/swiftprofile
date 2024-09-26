@@ -55,6 +55,7 @@
                                             <th>Date & Time</th>
 
                                             <th>Speakers</th>
+                                            <th>Video</th>
                                             <th>Regs</th>
                                             <th>Comments</th>
                                             <th>Views </th>
@@ -71,6 +72,7 @@
                                             <th>Title & Headings</th>
                                             <th>Date & Time</th>
 
+                                            <th>Video</th>
                                             <th>Speakers</th>
                                             <th>Regs</th>
                                             <th>Comments</th>
@@ -97,6 +99,9 @@
                                             <td><a href="/admin/events/speakers/{{$event->id}}" target="_blank"><span
                                                         class="text-primary">{{$event->speakers->count()}}</span></a>
                                             </td>
+                                            <td>@if($event->video_link != null) 
+                                                <a href="{{$event->video_link}}" class="btn btn-primary btn-icon btn-sm" target="_blank"><i class="fa fa-film"></i></a>
+                                            @endif</td>
                                             <td><a href="/admin/events/registration/{{$event->id}}"
                                                     target="_blank"><span
                                                         class="text-primary">{{$event->regs->count()}}</span></a></td>

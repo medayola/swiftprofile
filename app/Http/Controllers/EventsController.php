@@ -129,6 +129,12 @@ class EventsController extends Controller
             } else {
                 $update->access_code = $request->access_code;
             }
+
+            if($request->video_link){
+
+                $update->video_link = $request->video_link;
+            }
+
             $update->status = $request->event_status;
             $update->created_by = auth()->guard('admin')->user()->id;
 
