@@ -256,7 +256,7 @@
                                                         <select name="take_through" id="take_through"
                                                             class="form-control" data-error=""
                                                             required >
-                                                            <option value="">Would you like SwiftProfile to take you through your Break into Tech journey?</option>
+                                                            <option value="">Would you like SwiftProfile to take you through your <br />Break into Tech journey?</option>
                                                          <option value="Yes">Yes</option>
                                                          <option value="No">No</option>
                                                         </select>
@@ -965,9 +965,10 @@ $('document').ready(function() {
 
 
 
-$("#tech_experience").on("change keyup", function(event) {
 
-    var tech_experience = $('#tech_experience').val();
+    $("#tech_experience").keyup(function() {
+        var tech_experience = $(this).val();
+
         if(tech_experience == ''){
 
             swal("Error!", 'Do you have any tech experience field is required', "error");
@@ -976,7 +977,7 @@ $("#tech_experience").on("change keyup", function(event) {
 
 
 
-            if(tech_experience == 'YES'){
+            if(tech_experience == 'Yes'){
 
                 $('#F').hide();
                 $('#G').hide();
@@ -995,9 +996,42 @@ $("#tech_experience").on("change keyup", function(event) {
 
 
 
-$("#take_through").on("change keyup", function(event) {
 
-    var take_through = $('#take_through').val();
+
+$("#tech_experience").on("change keyup", function(event) {
+
+    //var tech_experience = $('#tech_experience').val();
+    var tech_experience = $(this).val();
+
+        if(tech_experience == ''){
+
+            swal("Error!", 'Do you have any tech experience field is required', "error");
+        }else{
+
+
+
+
+            if(tech_experience == 'Yes'){
+
+                $('#F').hide();
+                $('#G').hide();
+                $('#H').show();
+            }else{
+                $('#G').hide();
+                $('#H').hide();
+                $('#F').show();
+            }
+
+
+
+        }
+
+    });
+
+
+$("#take_through").keyup(function() {
+        var take_through = $(this).val();
+
         if(take_through == ''){
 
             swal("Error!", 'Do you have any tech experience field is required', "error");
@@ -1006,7 +1040,37 @@ $("#take_through").on("change keyup", function(event) {
 
 
 
-            if(take_through == 'YES'){
+            if(take_through == 'Yes'){
+
+                $('#G').show();
+                $('#H').show();
+            }else{
+                $('#G').hide();
+                $('#H').hide();
+           
+            }
+
+
+
+        }
+
+    });
+
+
+
+$("#take_through").on("change keyup", function(event) {
+
+    //var take_through = $('#take_through').val();
+    var take_through = $(this).val();
+        if(take_through == ''){
+
+            swal("Error!", 'Do you have any tech experience field is required', "error");
+        }else{
+
+
+
+
+            if(take_through == 'Yes'){
 
                 $('#G').show();
                 $('#H').show();
