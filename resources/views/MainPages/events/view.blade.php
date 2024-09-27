@@ -253,10 +253,11 @@
                                             <div class="col-lg-12 col-md-12" id="F">
                                                 <div class="form-group">
                                                     <div class="select-box">
+                                                        <label>Would you like SwiftProfile to take you through your Break into Tech journey?</label>
                                                         <select name="take_through" id="take_through"
                                                             class="form-control" data-error=""
                                                             required >
-                                                            <option value="">Would you like SwiftProfile to take you through your <br />Break into Tech journey?</option>
+                                                            <option value="">Select</option>
                                                          <option value="Yes">Yes</option>
                                                          <option value="No">No</option>
                                                         </select>
@@ -273,10 +274,11 @@
                                              <div class="col-lg-12 col-md-12" id="G">
                                                 <div class="form-group">
                                                     <div class="select-box">
+                                                        <label>Which of the Break into Tech cohorts are you interested in ?</label>
                                                         <select name="brint_interest" id="brint_interest"
                                                             class="form-control" data-error=""
                                                             >
-                                                            <option value="">Which of the Break into Tech cohorts are you interested in ?</option>
+                                                            <option value="">Select</option>
                                                          <option value="IT Project Management and Business Analysis">IT Project Management and Business Analysis</option>
                                                          <option value="Data Analysis and Business Intelligence">Data Analysis and Business Intelligence</option>
                                                           <option value="IT Support and Service Management">IT Support and Service Management</option>
@@ -297,10 +299,11 @@
                                             <div class="col-lg-12 col-md-12" id="H">
                                                 <div class="form-group">
                                                     <div class="select-box">
+                                                        <label>Which of the SwiftProfile training are you interested in</label>
                                                         <select name="training_interest" id="training_interest"
                                                             class="form-control" data-error=""
                                                             >
-                                                            <option value="">Which of the SwiftProfile training are you interested in</option>
+                                                            <option value="">Select</option>
                                                          <option value="IT Project Management and Business Analysis">IT Project Management and Business Analysis</option>
                                                          <option value="Data Analysis and Business Intelligence">Data Analysis and Business Intelligence</option>
                                                           <option value="IT Support and Service Management">IT Support and Service Management</option>
@@ -320,10 +323,11 @@
                                              <div class="col-lg-12 col-md-12" id="I">
                                                 <div class="form-group">
                                                     <div class="select-box">
+                                                        <label>Have you attended any of our previous webinars</label>
                                                         <select name="attended_previous_webinar" id="attended_previous_webinar"
                                                             class="form-control" data-error=""
                                                             required >
-                                                            <option value="">Have you attended any of our previous webinars</option>
+                                                            <option value="">Select</option>
                                                          <option value="Yes">Yes</option>
                                                          <option value="No">No</option>
                                                         </select>
@@ -339,10 +343,11 @@
                                              <div class="col-lg-12 col-md-12" id="J">
                                                 <div class="form-group">
                                                     <div class="select-box">
+                                                        <label>Would you like to receive a recording of the webinar</label>
                                                         <select name="receive_webinar_recording_link" id="receive_webinar_recording_link"
                                                             class="form-control" data-error=""
                                                             required >
-                                                            <option value="">Would you like to receive a recording of the webinar</option>
+                                                            <option value="">Select</option>
                                                          <option value="Yes">Yes</option>
                                                          <option value="No">No</option>
                                                         </select>
@@ -359,10 +364,11 @@
                                             <div class="col-lg-12 col-md-12" id="K">
                                                 <div class="form-group">
                                                     <div class="select-box">
+                                                        <label>How did you hear about this webinar</label>
                                                         <select name="hear_about_us" id="hear_about_us"
                                                             class="form-control" data-error=""
                                                             required >
-                                                            <option value="">How did you hear about this webinar</option>
+                                                            <option value="">Select</option>
                                                          <option value="Social media">Social media</option>
                                                          <option value="SwiftProfile website">SwiftProfile website</option>
                                                            <option value="Referral">Referral</option>
