@@ -274,7 +274,7 @@
                                              <div class="col-lg-12 col-md-12" id="G">
                                                 <div class="form-group">
                                                     <div class="select-box">
-                                                        <label>Which of the Break into Tech cohorts are you interested in ?</label>
+                                                        <label>Which of the Break into Tech training are you interested in ?</label>
                                                         <select name="brint_interest" id="brint_interest"
                                                             class="form-control" data-error=""
                                                             >
