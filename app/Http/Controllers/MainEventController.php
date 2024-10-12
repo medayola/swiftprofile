@@ -40,7 +40,7 @@ class MainEventController extends Controller
         $create_views->save();
 
         $get_views = EventViews::where('event_id', $event->id)->count() + 79;
-        $recent_events = Events::orderBy('id', 'DESC')->where('id', '!=', $event->id)->take(6)->get();
+        $recent_events = Events::orderBy('id', 'DESC')->where('id', '!=', $event->id)->where('status','ACTIVE')->take(6)->get();
         $packages = Packages::where('p_status', 'ACTIVE')->where('p_cat_id', 1)->get();
         $get_comments = EventComments::where('event_id', $event->id)->count();
 

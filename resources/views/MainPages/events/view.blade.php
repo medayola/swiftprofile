@@ -713,6 +713,18 @@ $('document').ready(function() {
     $('#register_btn').click(function(event) {
         event.preventDefault();
 
+        // else if (take_through == '') {
+        //     swal("Error!", "Would you like SwiftProfile to take you through your Break into Tech journey field is required", "error");
+        // }
+
+        // else if (attended_previous_webinar == '') {
+        //     swal("Error!", "Have you attended any of our previous webinars field is required", "error");
+        // }
+
+        // else if (tech_experience == '') {
+        //     swal("Error!", "Do you have any tech experience is required", "error");
+        // }
+
         var register_name = $('#register_name').val();
         var register_email = $('#register_email').val();
         var register_phone_number = $('#register_phone_number').val();
@@ -744,13 +756,7 @@ $('document').ready(function() {
             swal("Error!", "Enter Phone Number", "error");
         }  else if (register_country == '') {
             swal("Error!", "Select a country", "error");
-        } else if (tech_experience == '') {
-            swal("Error!", "Do you have any tech experience is required", "error");
-        } else if (take_through == '') {
-            swal("Error!", "Would you like SwiftProfile to take you through your Break into Tech journey field is required", "error");
-        } else if (attended_previous_webinar == '') {
-            swal("Error!", "Have you attended any of our previous webinars field is required", "error");
-        } else if (receive_webinar_recording_link == '') {
+        }    else if (receive_webinar_recording_link == '') {
             swal("Error!", "Would you like to receive a recording of the webinar field is required", "error");
         } else if (hear_about_us == '') {
             swal("Error!", "How did you hear about this webinar field is required ", "error");
