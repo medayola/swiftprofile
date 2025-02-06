@@ -44,6 +44,8 @@ use App\BrintReg;
 use App\Calender;
 use App\CalenderTime;
 use App\Mail\BrintRegMail;
+use App\FreeBrint;
+use App\Mail\FreeBrintMail;
 
 class BrintPaymentController extends Controller
 {
@@ -512,6 +514,36 @@ if ($package->p_price != 0) {
 }
 
 
+$check = FreeBrint::where('user_id',$user_id)->where('calender_id',$calender_id)->count();
+
+
+
+if ($check > 0) {
+
+      Session::flash('error', 'You have already applied for this free cohort. Thanks!');
+
+      return redirect('/user/package/' . $package->p_name);
+}
+
+
+$create = new FreeBrint;
+$create->user_id = $user_id;
+$create->package_id = $package_id;
+$create->calender_id = $calender_id;
+$create->status = 'PENDING';
+
+if($create->save()){
+  //Mail
+  Mail::to(auth()->user()->email, auth()->user()->name)->send(new FreeBrintMail(auth()->user()->name, $package_id, $calender_id, $create->id, 'user'));
+
+  Mail::to('hello@swiftprofile.com', 'Admin')->send(new FreeBrintMail(auth()->user()->name, $package_id, $calender_id, $create->id, 'admin'));
+
+  Session::flash('success', 'Congratulations!. Your free registration was submitted successfully.');
+  return redirect('/user/package/' . $package->p_name);
+}else{
+   Session::flash('error', 'Error: Please try again later !');
+   return redirect('/user/package/' . $package->p_name);
+}
 
 
 

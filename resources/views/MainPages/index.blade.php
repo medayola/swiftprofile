@@ -618,9 +618,6 @@ $(document).ready(function() {
 
                         if(price != 0){
 
-                     
-
-
                          if (value.usercart == '') {
 
                             var cart =

@@ -105,6 +105,23 @@
 
                     @endif
 
+                    @if (Session::has('success'))
+                    <div class="alert alert-success text-center">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
+                        <p>{{ Session::get('success') }}</p>
+                    </div>
+                    <?php Session::forget('success'); ?>
+                    @endif
+
+
+                    @if (Session::has('error'))
+                    <div class="alert alert-danger text-center">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
+                        <p>{{ Session::get('error') }}</p>
+                    </div>
+                    <?php Session::forget('error'); ?>
+                    @endif
+
                      <br />
                     <br />
                     @if($package->p_price == 0)
@@ -146,22 +163,7 @@
                             <button class="btn btn-success btn-sm" id="registration_form">Register Now</button>
                         </div>
                     </center>
-                    @if (Session::has('success'))
-                    <div class="alert alert-success text-center">
-                        <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
-                        <p>{{ Session::get('success') }}</p>
-                    </div>
-                    <?php Session::forget('success'); ?>
-                    @endif
-
-
-                    @if (Session::has('error'))
-                    <div class="alert alert-danger text-center">
-                        <a href="#" class="close" data-dismiss="alert" aria-label="close">×</a>
-                        <p>{{ Session::get('error') }}</p>
-                    </div>
-                    <?php Session::forget('error'); ?>
-                    @endif
+                    
                     <br />
                     <p>Payments confirms your interest and registration for our {{$package->p_name}} courses.</p>
                     <p>Please see Payments options for our flexible payment methods.</p>
