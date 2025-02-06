@@ -224,7 +224,8 @@ Route::get('/user/mycoupons', ['as' => 'user.mycoupons', 'uses' => 'DashboardCon
 //Packages
 
 Route::post('/user/registerbrint', ['as' => 'user.registerbrint', 'uses' => 'BrintPaymentController@registerbrint']);
-Route::get('/user/registerbrintstatus', ['as' => 'user.registerbrintstatus', 'uses' => 'BrintPaymentController@registerbrintstatus']);
+Route::post('/user/registerbrint', ['as' => 'user.registerbrint', 'uses' => 'BrintPaymentController@registerbrint']);
+Route::post('/user/freebtntregistration', ['as' => 'user.freebtntregistration', 'uses' => 'BrintPaymentController@freeBrintRegistration']);
 
 
 Route::get('/user/packages', ['as' => 'user.packages', 'uses' => 'UserPackagesController@index']);

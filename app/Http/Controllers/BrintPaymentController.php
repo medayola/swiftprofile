@@ -480,7 +480,44 @@ class BrintPaymentController extends Controller
 
 
 
+public function freeBrintRegistration(Request $request){
 
+$calender_id = $request->calender_id;
+$package_id = $request->package_id;
+$user_id = auth()->user()->id;
+$package = Packages::find($package_id);
+$user = User::find($user_id);
+
+if ($calender_id == '') {
+
+      Session::flash('error', 'Please kindly select a cohort');
+
+      return redirect('/user/package/' . $package->p_name);
+}
+
+
+if ($package_id == '') {
+
+      Session::flash('error', 'Package is required');
+
+      return redirect('/user/package/' . $package->p_name);
+}
+
+
+if ($package->p_price != 0) {
+
+      Session::flash('error', 'This course is not free at the moment!');
+
+      return redirect('/user/package/' . $package->p_name);
+}
+
+
+
+
+
+
+  //
+}
 
 
 

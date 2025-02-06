@@ -112,7 +112,7 @@
                     <h6>FREE REGISTRATION</h6>
                     <hr style="border-top: 2px solid red;" />
                     <div class="billing-details">
-                    <form role="form" id="payment-form" method="POST" action="{!! URL::to('user/registerbrint') !!}">
+                    <form role="form" id="payment-form" method="POST" action="{!! URL::to('user/freebtntregistration') !!}">
                         {{ csrf_field() }}
                         <div class="form-group">
                             <label for="control-label" style="font-weight: 500; color: #000;">Cohort</label>
