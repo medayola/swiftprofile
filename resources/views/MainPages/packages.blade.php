@@ -230,7 +230,25 @@ $(document).ready(function() {
                     $.each(data, function(i, value) {
 
 
-                        if (value.usercart == '') {
+                      
+
+                        var price_1 = rate * value.p_price;
+                        var price = Math.ceil(price_1);
+
+                        if (value.p_old_price == '') {
+                            var older = '';
+                        } else {
+                            var old_price_1 = rate * value.p_old_price;
+                            var old_price = Math.ceil(old_price_1);
+                            var older = '<span> /<s>' + symbol + '' + addCommas(old_price) +
+                                '</s></span>';
+
+                        }
+
+
+                         if(price != 0){
+
+                         if (value.usercart == '') {
 
                             var cart =
                                 '<a href="javascript:void(0);" class="btn btn-success btn-sm" id="add_to_cart" data-id="' +
@@ -246,18 +264,24 @@ $(document).ready(function() {
                             var cart_status = 1;
                         }
 
-                        var price_1 = rate * value.p_price;
-                        var price = Math.ceil(price_1);
+                           }else{
+                            var cart = '<a href="/package/' + value.p_name +
+                                '" class="btn btn-info text-white btn-sm">Free</a>';
+                           }
 
-                        if (value.p_old_price == '') {
-                            var older = '';
+
+                        if (value.p_cat_id == 1) {
+                            var view = '<a href="/package/' + value.p_name +
+                                '" class="btn btn-primary btn-sm">View</a>';
                         } else {
-                            var old_price_1 = rate * value.p_old_price;
-                            var old_price = Math.ceil(old_price_1);
-                            var older = '<span> /<s>' + symbol + '' + addCommas(old_price) +
-                                '</s></span>';
-
+                            var view =
+                                '<a href="javascript:void(0);" class="btn btn-primary btn-sm" id="view_package" data-text="' +
+                                value.p_desc + '" data-title="' + value.p_name +
+                                '">View</a>';
                         }
+
+
+                        
 
                         if (value.p_cat_id == 1) {
                             var view = '<a href="/package/' + value.p_name +

@@ -6,13 +6,14 @@ MYSQL
 
 1. sudo mysql
 
-2. GRANT CREATE, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT, REFERENCES, RELOAD on _._ TO 'sammy'@'localhost' WITH GRANT OPTION;
+2. GRANT CREATE, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT, REFERENCES, RELOAD on _._ TO 'edgestride'@'localhost' WITH GRANT OPTION;
 
-3. CREATE USER 'sammy'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+3. CREATE USER 'edgestride'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
 
 Elysium: CREATE USER 'elysium'@'localhost' IDENTIFIED WITH mysql_native_password BY 'Elysium@1';
+Edgestride: CREATE USER 'edgestride'@'localhost' IDENTIFIED WITH mysql_native_password BY 'Edgestride@1';
 
-4. GRANT ALL PRIVILEGES ON _._ TO 'sammy'@'localhost' WITH GRANT OPTION;
+4. GRANT ALL PRIVILEGES ON _._ TO 'edgestride'@'localhost' WITH GRANT OPTION;
 
 Elysium: GRANT ALL PRIVILEGES ON _._ TO 'elysium'@'localhost' WITH GRANT OPTION;
 
@@ -22,26 +23,126 @@ exit
 
 Create Database
 
-1. Log into MySQL as root or with the username: mysql -u root -p
+1. Log into MySQL as root or with the username: mysql -u root -p or mysql -u edgestride -p
 2. CREATE DATABASE db_name;
-   Elysium: CREATE DATABASE elysium;
+   Elysium: CREATE DATABASE elysium; CREATE DATABASE edgestride;
 
 3. exit
 
-4. mysql -u username -p database_name < file.sql
+4. mysql -u edgestride -p edgestride < /var/www/   /edgestride.sql
 
 Show table
 
-1. Log into MySQL as root: mysql -u root -p
+1. Log into MySQL as root: mysql -u root -p or sudo mysql
 2. USE database_name;
 3. SHOW TABLES;
 
 exit
 
+
+CHECK FOR PHPMYADMIN MANUAL APPROCH BELOW
+
 Creating phpmyadmin for ngnix
 https://www.digitalocean.com/community/tutorials/how-to-install-and-secure-phpmyadmin-with-nginx-on-an-ubuntu-20-04-server
 
 for laravel
-sudo ln -s /usr/share/phpmyadmin /var/www/your_domain/public/phpmyadmin
+sudo ln -s /usr/share/phpmyadmin /var/www/edgestride/public/phpmyadmin
+
+
+////ends
+
+
+
+
+
+
+///////MANUAL APPROCH
+
+MYSQL issue - solution - for php 7.4
+
+1. cd /usr/share
+2. sudo su
+3. wget wget https://files.phpmyadmin.net/phpMyAdmin/4.9.11/phpMyAdmin-4.9.11-all-languages.zip
+4. unzip phpMyAdmin-4.9.11-all-languages.zip
+5. mv phpMyAdmin-4.9.11-all-languages phpmyadmin
+6. chmod -R 0755 phpmyadmin
+
+
+
+Optional only if it doesnt work
+server {
+    listen 80;
+    server_name website.com www.edgestride.com;
+    root /var/www/edgestride/public;
+ 
+    add_header X-Frame-Options "SAMEORIGIN";
+    add_header X-Content-Type-Options "nosniff";
+ 
+    index index.php;
+ 
+    charset utf-8;
+ 
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+ 
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt  { access_log off; log_not_found off; }
+ 
+    error_page 404 /index.php;
+ 
+    location ~ \.php$ {
+        fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+ 
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+
+    # phpMyAdmin configuration
+    location /phpmyadmin {
+        root /usr/share;
+        index index.php index.html index.htm;
+        try_files $uri $uri/ /phpmyadmin/index.php?$query_string;
+    }
+
+    location ~ ^/phpmyadmin/(.*\.php)$ {
+        root /usr/share;
+        fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME /usr/share/phpmyadmin/$1;
+        include fastcgi_params;
+    }
+
+    location ~ ^/phpmyadmin/(.*\.ht) {
+        deny all;
+    }
+}
+
+
+sudo systemctl restart nginx
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 

@@ -105,8 +105,40 @@
 
                     @endif
 
+                     <br />
                     <br />
-                    <br />
+                    @if($package->p_price == 0)
+
+                    <h6>FREE REGISTRATION</h6>
+                    <hr style="border-top: 2px solid red;" />
+                    <div class="billing-details">
+                    <form role="form" id="payment-form" method="POST" action="{!! URL::to('user/registerbrint') !!}">
+                        {{ csrf_field() }}
+                        <div class="form-group">
+                            <label for="control-label" style="font-weight: 500; color: #000;">Cohort</label>
+                            <select id="calender_id" name="calender_id" class="form-control" required>
+                                <option value="">Select</option>
+                                @foreach($calenders as $cals)
+                                <option value="{{$cals->calender_id}}">{{$cals->batch_name}}</option>
+                                @endforeach
+                            </select>
+                            <small style="color: #fff; font-weight: 500;"></small>
+                        </div>
+
+                       
+
+                        <input type="hidden" name="package_id" id="package_id" value="{{$package->package_id}}">
+
+                        <div>
+                            <button class="btn btn-success btn-md " type="submit">Apply for free</button>
+                        </div>
+
+                    </form>
+                </div>
+
+                    @else
+
+                   
                     <h6>REGISTRATION</h6>
                     <hr style="border-top: 2px solid red;" />
                     <center>
@@ -135,7 +167,7 @@
                     <p>Please see Payments options for our flexible payment methods.</p>
                     <p>pay 50% of the fees now and pay the rest later.</p>
 
-
+                    @endif
 
 
                 </div>

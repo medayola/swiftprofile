@@ -5,5 +5,18 @@ Step 5 — Modifying Your Local Hosts File for Testing (Optional)
 	add IP site url with www.site.com
 		IP site url without www - site.com
 
+		example: 
+127.0.0.1 localhost
+
+18.170.129.20 edgestride.com
+18.170.129.20 www.edgestride.com
+
 2. Then Test
 	http://example.com
+
+
+
+127.0.0.1 localhost
+
+18.170.129.20 edgestride.com
+18.170.129.20 www.edgestride.com

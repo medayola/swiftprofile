@@ -22,3 +22,10 @@ Enabling your Server Blocks and Restart Nginx
 
 2. sudo nginx -t	
 3. sudo systemctl restart nginx
+
+
+
+
+
+
+sudo ln -s /etc/nginx/sites-available/edgestride /etc/nginx/sites-enabled/

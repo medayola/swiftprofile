@@ -1,5 +1,6 @@
 elysium: ssh ubuntu@13.41.48.231 -i elysium-key-pair.pem
 git config --global credential.helper osxkeychain
+
 AWS Steps iginx
 
 ssh ubuntu@54.195.27.233 -i CompConnect.pem
@@ -27,18 +28,18 @@ sudo nano file_name to write into a file
 
 
 
-
+edgestride
 
 Step 1
 url. https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql
 
-1. sudo mkdir -p /var/www/folder_name/ - creating directory
-2. sudo chown -R $USER:$USER /var/www/folder_name/ - giving directory user permission
+1. sudo mkdir -p /var/www/folder_name/ - creating directory 
+2. sudo chown -R $USER:$USER /var/www/folder_name/ - giving directory user permission 
 3. sudo chmod -R 755 /var/www - granting it permission
 
 Step 2
 
-1. cd /var/www/folder_name/
+1. cd /var/www/folder_name/ -- cd /var/www/edgestride/
 
 in case there are files in it already
 
@@ -50,7 +51,7 @@ rm file name to remove file
 
 3. cp .env.example .env - copy everything from .env.example to .env
 
-4. composer install
+4. composer install / update
 
 if there is error like
 

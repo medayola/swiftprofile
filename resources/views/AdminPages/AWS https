@@ -1,6 +1,6 @@
 1. sudo apt install certbot python3-certbot-nginx
 
-2. sudo certbot
+2. sudo certbot or [ sudo certbot --nginx -d edgestride.com -d www.edgestride.com ] then for auth renew [sudo certbot renew --dry-run ]
 
 3. sudo systemctl restart nginx
 
