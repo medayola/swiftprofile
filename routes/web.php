@@ -833,6 +833,12 @@ Route::group(['prefix' => 'admin'], function () {
 
 
 
+    //FreeBrintController
+     Route::get('freebrints', ['as' => 'admin.freebrints', 'uses' => 'FreeBrintController@index']);
+     Route::get('freebrints/package/breakdown/{id}', ['as' => 'admin.freebrints.package.breakdown', 'uses' => 'FreeBrintController@packageBreakdown']);
+     Route::get('freebrints/cohort/breakdown/{id}', ['as' => 'admin.freebrints.cohort.breakdown', 'uses' => 'FreeBrintController@cohortBreakdown']);
+     Route::post('freebrints/list', ['as' => 'admin.freebrints.cohort.list', 'uses' => 'FreeBrintController@list']);
+
 
 
 

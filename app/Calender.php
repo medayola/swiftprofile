@@ -46,5 +46,43 @@ class Calender extends Model
     }
 
 
+    public function package()
+    {
+        return $this->hasOne('App\Packages', 'package_id','c_p_id');
+    }
+
+
+
+
+    public function pendingFreeRegs()
+{
+    return $this->hasMany('App\FreeBrint', 'calender_id') // Foreign key on the FreeBrint table
+                ->where('status', 'PENDING'); // Condition applied
+}
+
+
+public function approvedFreeRegs()
+{
+    return $this->hasMany('App\FreeBrint', 'calender_id') // Foreign key on the FreeBrint table
+                ->where('status', 'APPROVED'); // Condition applied
+}
+
+
+public function declinedFreeRegs()
+{
+    return $this->hasMany('App\FreeBrint', 'calender_id') // Foreign key on the FreeBrint table
+                ->where('status', 'DECLINED'); // Condition applied
+}
+
+
+public function freeRegs()
+{
+    return $this->hasMany('App\FreeBrint', 'calender_id');
+}
+
+
+
+
+
 
 }
