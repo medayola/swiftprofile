@@ -1,6 +1,6 @@
 @component('mail::message')
 @if($type == 'user')
-#Hello {{$name}},
+# Hello {{$name}},
 
 <p>Congratulations! Your registration for the {{$package->p_name}} {{$calender->batch_name}} Free Training has been successfully received.</p>
 

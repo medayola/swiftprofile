@@ -47,6 +47,17 @@
             @endif
 
 
+            @if($debt > 0)
+<div class="container">
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <strong>NOTICE!</strong> Please ensure you complete your payment on our website by clicking the payment button on your <a href="/user/record">record page</a>. This allows us to update your account instantly after payment. Thank you!
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+</div>
+@endif
+
+
+
 
             <div class="row">
 

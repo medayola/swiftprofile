@@ -659,9 +659,11 @@ class UserPackagesController extends Controller
 
     }
 
+    $debt = Orders::orderBy('order_id', 'DESC')->where('order_user_id', auth()->user()->id)->where('payment_status','!=','full')->count();
+
     $orders = Orders::orderBy('order_id', 'DESC')->where('order_user_id', auth()->user()->id)->get();
 
-    return view('pages.record')->with('title', $title)->with('orders', $orders)->with('code', $code)->with('rate', $rate)->with('symbol', $symbol);
+    return view('pages.record')->with('title', $title)->with('orders', $orders)->with('code', $code)->with('rate', $rate)->with(['symbol'=>$symbol, 'debt'=>$debt]);
   }
 
 

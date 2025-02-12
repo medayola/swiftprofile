@@ -34,6 +34,19 @@
 <section class="content">
   <div class="row">
     <div class="col-12">
+
+      @if($debt > 0)
+<div class="container">
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>NOTICE!</strong> Please ensure you complete your payment on our website by clicking the payment button. This allows us to update your account instantly after payment. Thank you!
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+</div>
+@endif
+
+
+
+
       <div class="box">
       <!--   <div class="box-header with-border bg-twitter">
           <h4 class="box-title" style="color: #fff;">Record</h4>

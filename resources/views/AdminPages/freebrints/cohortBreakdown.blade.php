@@ -118,7 +118,7 @@ $.ajax({
             },
             success: function(data) {
 
-                console.log(data);
+                //console.log(data);
                 $('#regs_list').empty();
 
                 if (data == '') {
@@ -132,17 +132,17 @@ $.ajax({
                         
                         if(value.status == 'PENDING'){
                             var status = '<span class="badge badge-warning">PENDING</span>';
-                            var button = '';
+                            var button = '<button class="btn btn-sm btn-info" id="actionBtn" data-id="'+value.id+'" data-type="Approved" >Approve</button> || <button class="btn btn-sm btn-danger" id="actionBtn" data-id="'+value.id+'" data-type="Declined" >Decline</button>';
                         }else if(value.status == 'APPROVED'){
                             var status = '<span class="badge badge-success">APPROVED</span>';
                              var button = '';
                         }else{
                             var status = '<span class="badge badge-danger">DECLINED</span>';
-                             var button = '';
+                             var button = '<button class="btn btn-sm btn-info" id="actionBtn" data-id="'+value.id+'" data-type="Approved" >Approve</button>';
                         }
 
 
-                        var regs_list = '<tr><td>'+no+'</td><td>'+value.user.name+'</td><td>'+status+'</td><td>'+value.button+'</td><td>'+value.created_at+'</td></tr>';
+                        var regs_list = '<tr><td>'+no+'</td><td>'+value.user.name+'</td><td>'+status+'</td><td>'+button+'</td><td>'+value.created_at+'</td></tr>';
                         $('#regs_list').append(regs_list);
                         no++;
                     });
@@ -161,6 +161,78 @@ $.ajax({
 
 
 }
+
+
+
+$('body').delegate('#actionBtn','click',function(event){
+    event.preventDefault();
+
+    var id = $(this).data('id');
+    var type = $(this).data('type');
+
+    swal({
+            title: "Are you sure?",
+            text: "",
+            icon: "warning",
+            buttons: [
+                'No, cancel it!',
+                'Yes, I am sure!'
+            ],
+            dangerMode: true,
+        }).then(function(isConfirm) {
+            if (isConfirm) {
+
+
+                $.ajax({
+
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('admin.freebrints.cohort.action')}}",
+                    method: "POST",
+                    data: {
+                        id: id,
+                        type:type,
+                        _tokens: _tokens
+                    },
+                    success: function(data) {
+
+                        console.log(data)
+
+
+                        if (data == 1) {
+                          
+                            fetchRegs();
+                        } else {
+                            swal({
+                                title: "Opps!",
+                                text: data,
+                                icon: "error",
+                                timer: 3000,
+                                showConfirmButton: false
+
+                            })
+                            $('.overlays').hide();
+                        }
+
+
+
+                    }
+
+                })
+
+
+
+
+            } else {
+                swal("Cancelled", "No data was sent to database", "info");
+            }
+        })
+
+
+
+
+});
 
 
 
