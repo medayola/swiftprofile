@@ -147,7 +147,11 @@
                         <input type="hidden" name="package_id" id="package_id" value="{{$package->package_id}}">
 
                         <div>
+                            @guest
+                            <a href="/user/package/login/{{$package->p_name}}" class="btn btn-sm btn-primary">Login</a>
+                            @else
                             <button class="btn btn-success btn-md " type="submit">Apply for free</button>
+                            @endif
                         </div>
 
                     </form>

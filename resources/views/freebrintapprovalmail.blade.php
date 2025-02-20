@@ -5,7 +5,7 @@
 
 # Here are the next steps:
 
-✅ Training Start Date: {{$calender->starting_date}}
+✅ Training Start Date: {{$calender->starting_date}}<br />
 ✅ Training End Date: {{$calender->ending_date}}
 
 <p>Please ensure you are available to participate fully in the training.</p>

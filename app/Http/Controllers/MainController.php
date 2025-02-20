@@ -780,8 +780,12 @@ class MainController extends Controller
       $ip = getRealIpAddr();
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
+      if($ip != '127.0.0.1'){
 
       $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=af780861ac8743fc945b8dce1ca20978&ip=$ip"));
+   }else{
+      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=af780861ac8743fc945b8dce1ca20978&ip=197.211.59.71"));
+    }
 
       $systems = PaymentSystem::where('abbr', $xml->country_code2)->get();
 

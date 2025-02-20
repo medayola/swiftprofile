@@ -415,4 +415,23 @@ class DashboardController extends Controller
 
     return view('pages.mycoupons')->with(['coupons' => $coupons, 'title' => $title]);
   }
+
+
+
+
+
+
+public function packageLogin($name){
+
+return redirect('/package/'.$name)->with(['success'=> 'You can now apply']);
+
+}
+
+
+
+
+
+
+
+  //
 }

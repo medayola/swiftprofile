@@ -214,7 +214,32 @@ $(document).ready(function() {
 
 
 
-                        if (value.usercart == '') {
+
+                        
+
+
+                        if(value.p_price == 0){
+
+                            if (value.p_cat_id == 1) {
+
+                            if (value.usercart == '') {
+
+                            var cart =
+                                '<a href="package/' + value.p_name +
+                                '" class="btn btn-sm btn-info me-2" >Free</a>';
+                            var cart_status = 0;
+                        } else {
+
+                            var cart =
+                                '<a href="package/' + value.p_name +
+                                '" class="btn btn-sm btn-info me-2" >Free</a>';
+                            var cart_status = 1;
+                        }
+
+                        }else{
+
+
+                            if (value.usercart == '') {
 
                             var cart =
                                 '<a href="javascript:void(0);" class="btn btn-sm btn-primary-light" id="add_to_cart" data-id="' +
@@ -228,6 +253,28 @@ $(document).ready(function() {
                                 value.package_id +
                                 '">Remove <i class="fa fa-shopping-cart"></i></a> ';
                             var cart_status = 1;
+                        }
+
+                        }
+
+                        }else{
+
+                            if (value.usercart == '') {
+
+                            var cart =
+                                '<a href="javascript:void(0);" class="btn btn-sm btn-primary-light" id="add_to_cart" data-id="' +
+                                value.package_id +
+                                '">Add <i class="fa fa-shopping-cart"></i></a> ';
+                            var cart_status = 0;
+                        } else {
+
+                            var cart =
+                                '<a href="javascript:void(0);" class="btn btn-sm btn-danger-light" id="remove_from_cart" data-id="' +
+                                value.package_id +
+                                '">Remove <i class="fa fa-shopping-cart"></i></a> ';
+                            var cart_status = 1;
+                        }
+
                         }
 
 
