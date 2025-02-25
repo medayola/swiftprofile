@@ -99,11 +99,22 @@
                                             <td>{{$order->order_unique_id}}</td>
 
                                             <td> @if(auth()->guard('admin')->user()->type ==
-                                                'Admin'){{$order->payment_symbol}}{{number_format($order->total_amount - $order->coupon_amount)}}
+                                                'Admin')
+                                                @if($order->total_amount == 0)
+                                                Free
+                                                @else
+                                                {{$order->payment_symbol}}{{number_format($order->total_amount - $order->coupon_amount)}}
+                                                @endif
                                                 @else - @endif</td>
 
                                             <td> @if(auth()->guard('admin')->user()->type ==
-                                                'Admin'){{$order->payment_symbol}}{{number_format($order->amount_paid)}}
+                                                'Admin')
+                                                @if($order->amount_paid == 0)
+                                                Free
+                                                @else
+                                                {{$order->payment_symbol}}{{number_format($order->amount_paid)}}
+
+                                                @endif
                                                 @else - @endif</td>
 
                                             <td> @if(auth()->guard('admin')->user()->type ==
