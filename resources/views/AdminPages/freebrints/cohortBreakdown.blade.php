@@ -50,7 +50,9 @@
                                                
                                                         
                                                        <th>Student Name</th>
-                                                    
+                                                        <th>Student Email</th>
+                                                        <th>Student Phone</th>
+                                                        <th>Student Location</th>                                                    
                                                            <th>Status</th>
                                                              <th>Actions</th>
                                                                   <th>Registered AT</th>
@@ -60,7 +62,9 @@
                                                 <tfoot style="background: #fff; color: #000;">
                                                     <th>#</th>
                                                         <th>Student Name</th>
-                                                    
+                                                        <th>Student Email</th>
+                                                        <th>Student Phone</th>
+                                                        <th>Student Location</th>                                                    
                                                            <th>Status</th>
                                                              <th>Actions</th>
                                                                   <th>Registered AT</th>
@@ -142,13 +146,13 @@ $.ajax({
                         }
 
 
-                        var regs_list = '<tr><td>'+no+'</td><td>'+value.user.name+'</td><td>'+status+'</td><td>'+button+'</td><td>'+value.created_at+'</td></tr>';
+                        var regs_list = '<tr><td>'+no+'</td><td>'+value.user.name+'</td><td>'+value.user.email+'</td><td>'+value.user.phone_no+'</td><td>'+value.user.country_name+'</td><td>'+status+'</td><td>'+button+'</td><td>'+value.created_at+'</td></tr>';
                         $('#regs_list').append(regs_list);
                         no++;
                     });
 
                 }
-
+                // <td></td>
                 $('#regs_datatable').DataTable();
 
             }
