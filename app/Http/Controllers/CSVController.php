@@ -10,6 +10,8 @@ use App\Orders;
 use App\Packages;
 use App\OrderDetails;
 use App\TrtgEvent;
+use App\FreeBrint;
+use App\Calender;
 
 class CSVController extends Controller
 {
@@ -47,6 +49,54 @@ class CSVController extends Controller
         };
 
         return response()->stream($callback, 200, $headers);
+    }
+
+
+
+    public function exportFreeBrints($calender_id){
+
+        $calender = Calender::find($calender_id);
+
+        $fileName = $calender->batch_name.'-Free.csv';
+
+         $regs = FreeBrint::where('calender_id',$calender_id)->with(['user'])->get();
+
+        $headers = array(
+            "Content-type"        => "text/csv",
+            "Content-Disposition" => "attachment; filename=$fileName",
+            "Pragma"              => "no-cache",
+            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+            "Expires"             => "0"
+        );
+
+        $columns = array('Row ID', 'Name', 'Email','Phone','Location','Status','At');
+
+        $callback = function () use ($regs, $columns) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, $columns);
+
+            $no = 1;
+            foreach ($regs as $reg) {
+                $row['Name']  = $reg->user->name;
+                $row['Row ID'] = $no;
+                $row['Email']  = $reg->user->email;
+                $row['Phone'] = $reg->user->phone_no;
+                $row['Location']  = $reg->user->country_name;
+                $row['Status'] = $reg->status;
+                $row['At']  = $reg->created_at;
+                
+
+
+
+                fputcsv($file, array($row['Row ID'], $row['Name'], $row['Email'], $row['Phone'], $row['Location'], $row['Status'], $row['At']));
+                $no++;
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+
     }
 
 
@@ -264,7 +314,7 @@ class CSVController extends Controller
 
         $columns = array('Row ID', 'UserName', 'User Phone Number', 'User Email Address', 'Location', 'Cohort', 'Total Amount', 'Payment Type', 'Payment Status', 'Balance', 'Job Status');
 
-        return $brints;
+        //return $brints;
 
         $callback = function () use ($brints, $columns) {
             $file = fopen('php://output', 'w');

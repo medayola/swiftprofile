@@ -34,7 +34,7 @@
                 <div class="col-12">
                     <div class="box">
                         <div class="box-header with-border bg-twitter">
-                          <h4 class="box-title" style="color: #fff;">Record</h4>
+                          <h4 class="box-title" style="color: #fff;">Record</h4> - <a href="/admin/csv/free/brint/{{$calender->calender_id}}" class="btn btn-info btn-sm">Export Data</a>
                         </div>
                         <div class="box-body bg-twitter">
                           

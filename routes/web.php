@@ -608,6 +608,8 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('csv/paymentLog', ['as' => 'admin.csv.paymentLog', 'uses' => 'CSVController@paymentLog']);
     Route::get('csv/trtg/event', ['as' => 'admin.csv.trtg.event', 'uses' => 'CSVController@trtgEvent']);
 
+    Route::get('csv/free/brint/{id}', ['as' => 'admin.csv.free.brint', 'uses' => 'CSVController@exportFreeBrints']);
+
     // Route::post('csv/brint/package/breakdownPost', ['as' => 'admin.csv.brint.package.breakdownPost', 'uses' => 'CSVController@brintpackagebreakdownPost']);
 
 
