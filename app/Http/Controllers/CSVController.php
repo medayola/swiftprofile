@@ -252,7 +252,7 @@ class CSVController extends Controller
             }])->get();
         }
 
-        return $brints;
+
 
         $headers = array(
             "Content-type"        => "text/csv",
@@ -264,6 +264,8 @@ class CSVController extends Controller
 
         $columns = array('Row ID', 'UserName', 'User Phone Number', 'User Email Address', 'Location', 'Cohort', 'Total Amount', 'Payment Type', 'Payment Status', 'Balance', 'Job Status');
 
+        return $brints;
+        
         $callback = function () use ($brints, $columns) {
             $file = fopen('php://output', 'w');
             fputcsv($file, $columns);
