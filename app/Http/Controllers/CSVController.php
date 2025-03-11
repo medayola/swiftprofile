@@ -252,6 +252,8 @@ class CSVController extends Controller
             }])->get();
         }
 
+        return $brints;
+
         $headers = array(
             "Content-type"        => "text/csv",
             "Content-Disposition" => "attachment; filename=$fileName",
