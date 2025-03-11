@@ -264,8 +264,8 @@ class CSVController extends Controller
 
         $columns = array('Row ID', 'UserName', 'User Phone Number', 'User Email Address', 'Location', 'Cohort', 'Total Amount', 'Payment Type', 'Payment Status', 'Balance', 'Job Status');
 
-        return $brints;
         
+
         $callback = function () use ($brints, $columns) {
             $file = fopen('php://output', 'w');
             fputcsv($file, $columns);
@@ -322,6 +322,9 @@ class CSVController extends Controller
                 } else {
                     $job_status = 'No Job';
                 }
+
+
+                return $brints;
 
 
                 fputcsv($file, array($row['Row ID'], $row['UserName'], $row['User Phone Number'], $row['User Email Address'], $row['Location'], $cohort, $row['Total Amount'], $row['Payment Type'], $row['Payment Status'], $balance, $job_status));
