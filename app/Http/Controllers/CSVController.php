@@ -264,7 +264,7 @@ class CSVController extends Controller
 
         $columns = array('Row ID', 'UserName', 'User Phone Number', 'User Email Address', 'Location', 'Cohort', 'Total Amount', 'Payment Type', 'Payment Status', 'Balance', 'Job Status');
 
-        
+        return $brints;
 
         $callback = function () use ($brints, $columns) {
             $file = fopen('php://output', 'w');
@@ -284,6 +284,7 @@ class CSVController extends Controller
                     $cohort = $row['Cohort']  = $brint->usercohort->batch_name;
                 }
 
+                
                 $row['Total Amount'] = $brint->payment_code . ' ' . number_format($brint->total_amount - $brint->coupon_amount, 2);
                 $row['Payment Status'] = $brint->payment_status;
                 $row['Payment Type'] = $brint->order_payment_type;
@@ -317,14 +318,21 @@ class CSVController extends Controller
                 }
 
 
+                
+
+
+              
+
                 if ($brint->jobber != null) {
                     $job_status = 'Gotten a Job';
                 } else {
                     $job_status = 'No Job';
                 }
 
+                
 
-                return $brints;
+
+                
 
 
                 fputcsv($file, array($row['Row ID'], $row['UserName'], $row['User Phone Number'], $row['User Email Address'], $row['Location'], $cohort, $row['Total Amount'], $row['Payment Type'], $row['Payment Status'], $balance, $job_status));
