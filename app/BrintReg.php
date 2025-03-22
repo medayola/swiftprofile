@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class BrintReg extends Model
 {
-    
+
 
     //Table Name
     protected $table = 'brint_reg';
@@ -16,8 +16,24 @@ class BrintReg extends Model
 
     //TImestamps
     public $timestamps = true;
-    
 
+    public function package()
+    {
+        return $this->hasOne('App\Packages', 'package_id', 'b_p_id');
+    }
 
+    public function calender()
+    {
+        return $this->hasOne('App\Calender', 'calender_id', 'b_calender_id');
+    }
 
+    public function order()
+    {
+        return $this->hasOne('App\Orders', 'order_unique_id', 'b_order_id');
+    }
+
+    public function interviewPrepAccess()
+    {
+        return $this->hasOne('App\InterviewPrepCohortStudentAccess', 'order_id', 'b_order_id');
+    }
 }

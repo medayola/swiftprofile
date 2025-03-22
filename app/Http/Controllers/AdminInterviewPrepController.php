@@ -8,6 +8,8 @@ use App\Packages;
 use App\InterviewPrepCourse;
 use App\Calender;
 use App\InterviewPrepCohortAccess;
+use App\BrintReg;
+use App\InterviewPrepCohortStudentAccess;
 
 class AdminInterviewPrepController extends Controller
 {
@@ -100,6 +102,59 @@ class AdminInterviewPrepController extends Controller
             } else {
 
                 $delete = InterviewPrepCohortAccess::where('calender_id', $request->calender_id)->delete();
+                if ($delete) {
+                    return response()->json(1);
+                } else {
+                    return response()->json("Error, Please Try Again");
+                }
+            }
+
+
+            //
+        }
+    }
+
+
+
+
+    public function cohortStudentAccess($id)
+    {
+
+        $title = "Interview Prep | Cohort Student Access";
+
+        $id = base64_decode($id);
+
+        $students = BrintReg::orderBy('brint_reg_id', 'DESC')->where('b_calender_id', $id)->get();
+        $calender = Calender::find($id);
+
+        return view('AdminPages.interviewprep.cohortaccess.students')->with(['title' => $title, 'students' => $students, 'calender' => $calender]);
+    }
+
+
+
+
+
+    public function cohortStudentAccessAction(Request $request)
+    {
+        if ($request->ajax()) {
+
+            if ($request->value == 'REVOKED') {
+
+                $create = new InterviewPrepCohortStudentAccess;
+                $create->package_id = $request->package_id;
+                $create->calender_id = $request->calender_id;
+                $create->interviewprep_course_id = $request->prep;
+                $create->user_id = $request->user_id;
+                $create->order_id = $request->order_id;
+                $create->created_by = auth()->guard('admin')->user()->id;
+                if ($create->save()) {
+                    return response()->json(1);
+                } else {
+                    return response()->json("Error, Please Try Again");
+                }
+            } else {
+
+                $delete = InterviewPrepCohortStudentAccess::where('calender_id', $request->calender_id)->where('order_id', $request->order_id)->where('user_id', $request->user_id)->delete();
                 if ($delete) {
                     return response()->json(1);
                 } else {

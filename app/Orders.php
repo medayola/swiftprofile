@@ -60,4 +60,9 @@ class Orders extends Model
     {
         return $this->hasOne('App\Cert', 'package_id', 'package_id');
     }
+
+    public function user()
+    {
+        return $this->hasOne('App\User', 'id', 'order_user_id');
+    }
 }
