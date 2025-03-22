@@ -840,11 +840,25 @@ Route::group(['prefix' => 'admin'], function () {
 
 
     //FreeBrintController
-     Route::get('freebrints', ['as' => 'admin.freebrints', 'uses' => 'FreeBrintController@index']);
-     Route::get('freebrints/package/breakdown/{id}', ['as' => 'admin.freebrints.package.breakdown', 'uses' => 'FreeBrintController@packageBreakdown']);
-     Route::get('freebrints/cohort/breakdown/{id}', ['as' => 'admin.freebrints.cohort.breakdown', 'uses' => 'FreeBrintController@cohortBreakdown']);
-     Route::post('freebrints/list', ['as' => 'admin.freebrints.cohort.list', 'uses' => 'FreeBrintController@list']);
-          Route::post('freebrints/action', ['as' => 'admin.freebrints.cohort.action', 'uses' => 'FreeBrintController@action']);
+    Route::get('freebrints', ['as' => 'admin.freebrints', 'uses' => 'FreeBrintController@index']);
+    Route::get('freebrints/package/breakdown/{id}', ['as' => 'admin.freebrints.package.breakdown', 'uses' => 'FreeBrintController@packageBreakdown']);
+    Route::get('freebrints/cohort/breakdown/{id}', ['as' => 'admin.freebrints.cohort.breakdown', 'uses' => 'FreeBrintController@cohortBreakdown']);
+    Route::post('freebrints/list', ['as' => 'admin.freebrints.cohort.list', 'uses' => 'FreeBrintController@list']);
+    Route::post('freebrints/action', ['as' => 'admin.freebrints.cohort.action', 'uses' => 'FreeBrintController@action']);
+
+
+
+
+
+
+
+    //Admin Interview Prep
+
+    Route::get('interviewprep', ['as' => 'admin.interviewprep', 'uses' => 'AdminInterviewPrepController@index']);
+    Route::get('interviewprep/add-a-course', ['as' => 'admin.interviewprep.add-a-course', 'uses' => 'AdminInterviewPrepController@addACourse']);
+    Route::post('interviewprep/add-a-course-post', ['as' => 'admin.interviewprep.add-a-course-post', 'uses' => 'AdminInterviewPrepController@addACoursePost']);
+    Route::get('interviewprep/cohort-access/{id}', ['as' => 'admin.interviewprep.cohort-access', 'uses' => 'AdminInterviewPrepController@cohortAccess']);
+    Route::post('interviewprep/cohort-access/action', ['as' => 'admin.interviewprep.cohort-access.action', 'uses' => 'AdminInterviewPrepController@cohortAccessAction']);
 
 
 

@@ -71,41 +71,36 @@ class Packages extends Model
 
 
 
-public function pendingFreeRegs()
-{
+  public function pendingFreeRegs()
+  {
     return $this->hasMany('App\FreeBrint', 'package_id') // Foreign key on the FreeBrint table
-                ->where('status', 'PENDING'); // Condition applied
-}
+      ->where('status', 'PENDING'); // Condition applied
+  }
 
 
-public function approvedFreeRegs()
-{
+  public function approvedFreeRegs()
+  {
     return $this->hasMany('App\FreeBrint', 'package_id') // Foreign key on the FreeBrint table
-                ->where('status', 'APPROVED'); // Condition applied
-}
+      ->where('status', 'APPROVED'); // Condition applied
+  }
 
 
-public function declinedFreeRegs()
-{
+  public function declinedFreeRegs()
+  {
     return $this->hasMany('App\FreeBrint', 'package_id') // Foreign key on the FreeBrint table
-                ->where('status', 'DECLINED'); // Condition applied
-}
+      ->where('status', 'DECLINED'); // Condition applied
+  }
 
 
-public function freeRegs()
-{
+  public function freeRegs()
+  {
     return $this->hasMany('App\FreeBrint', 'package_id');
-}
+  }
 
 
 
-
-
-
-
-
-
-
-
-
+  public function interviewprep()
+  {
+    return $this->hasOne('App\InterviewPrepCourse', 'package_id', 'package_id');
+  }
 }

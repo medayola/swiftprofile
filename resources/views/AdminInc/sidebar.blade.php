@@ -20,9 +20,14 @@
                                   data-feather="book"></i><span class="hovers">Record</span></a>
                       </li>
 
-                        <li>
-                          <a href="{{route('admin.freebrints')}}" class="hovers"><i
-                                  data-feather="book"></i><span class="hovers">Free Registrations</span></a>
+                      <li>
+                          <a href="{{route('admin.freebrints')}}" class="hovers"><i data-feather="book"></i><span
+                                  class="hovers">Free Registrations</span></a>
+                      </li>
+
+                      <li>
+                          <a href="{{route('admin.interviewprep')}}" class="hovers"><i data-feather="book"></i><span
+                                  class="hovers">Interview Prep</span></a>
                       </li>
 
                       <li>
