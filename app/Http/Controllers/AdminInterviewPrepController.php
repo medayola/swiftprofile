@@ -67,6 +67,24 @@ class AdminInterviewPrepController extends Controller
     }
 
 
+    public function action(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $update = InterviewPrepCourse::find($request->id);
+            $update->status = $request->value;
+            $update->created_by = auth()->guard('admin')->user()->id;
+            if ($update->save()) {
+                return response()->json(1);
+            } else {
+                return response()->json("Error, Please Try Again");
+            }
+
+            //
+        }
+    }
+
+
 
     public function cohortAccess($id)
     {

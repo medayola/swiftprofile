@@ -85,7 +85,14 @@
                                             <td></td>
                                             <td><a href="/admin/interviewprep/cohort-access/{{base64_encode($prep->package_id)}}" target="_blank" class="btn btn-info btn-sm">{{$prep->package->cohort->count()}}</a>
                                             </td>
-                                            <td></td>
+                                            <td>
+                                                @if($prep->status == 'ACTIVE')
+
+                                                <button class="btn btn-danger btn-sm" id="actionBtn" data-id="{{$prep->id}}" data-value="DISABLED">DISABLE</button>
+
+                                                @else <button class="btn btn-success btn-sm" id="actionBtn" data-id="{{$prep->id}}" data-value="ACTIVE">ACTIVATE
+                                                </button> @endif
+                                            </td>
                                             <td>{{$prep->created_at}}</td>
                                         </tr>
 
@@ -115,4 +122,101 @@
 
 
 <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+
+
+        $('#student_list').DataTable();
+
+        var _tokens = $('input[name=_token]').val();
+
+
+
+
+        $('body').delegate('#actionBtn', 'click', function(event) {
+            event.preventDefault();
+
+            var id = $(this).data('id');
+            var value = $(this).data('value');
+
+
+            swal({
+                title: "Are you sure?",
+                text: "",
+                icon: "warning",
+                buttons: [
+                    'No, cancel it!',
+                    'Yes, I am sure!'
+                ],
+                dangerMode: true,
+            }).then(function(isConfirm) {
+                if (isConfirm) {
+
+
+                    $.ajax({
+
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: "{{route('admin.interviewprep.action')}}",
+                        method: "POST",
+                        data: {
+                            id: id,
+                            value: value,
+                            _tokens: _tokens
+                        },
+                        success: function(data) {
+
+                            console.log(data)
+
+
+                            if (data == 1) {
+
+                                swal({
+                                    title: "SUccess!",
+                                    text: "Done Successfully!",
+                                    icon: "success",
+                                    timer: 3000,
+                                    showConfirmButton: false
+
+                                })
+
+                                window.location.reload();
+                            } else {
+                                swal({
+                                    title: "Opps!",
+                                    text: data,
+                                    icon: "error",
+                                    timer: 3000,
+                                    showConfirmButton: false
+
+                                })
+                                $('.overlays').hide();
+                            }
+
+
+
+                        }
+
+                    })
+
+
+
+
+                } else {
+                    swal("Cancelled", "No data was sent to database", "info");
+                }
+            })
+
+
+
+
+        });
+
+
+
+
+
+    });
+</script>
 @endsection
