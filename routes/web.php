@@ -863,6 +863,16 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('interviewprep/cohort-student-access/{id}', ['as' => 'admin.interviewprep.cohort-student-access', 'uses' => 'AdminInterviewPrepController@cohortStudentAccess']);
     Route::post('interviewprep/cohort-student-access/action', ['as' => 'admin.interviewprep.cohort-student-access.action', 'uses' => 'AdminInterviewPrepController@cohortStudentAccessAction']);
 
+    //Section
+
+    Route::get('interviewprep/section/{id}', ['as' => 'admin.interviewprep.section', 'uses' => 'AdminInterviewPrepController@section']);
+
+
+    //Questions
+
+    //Answers
+
+    //Tags
 
 
 

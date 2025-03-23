@@ -10,6 +10,7 @@ use App\Calender;
 use App\InterviewPrepCohortAccess;
 use App\BrintReg;
 use App\InterviewPrepCohortStudentAccess;
+use App\InterviewPrepSection;
 
 class AdminInterviewPrepController extends Controller
 {
@@ -184,6 +185,17 @@ class AdminInterviewPrepController extends Controller
             //
         }
     }
+
+
+
+
+
+
+
+
+    //Section
+
+
 
 
 
