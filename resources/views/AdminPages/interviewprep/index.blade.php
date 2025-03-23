@@ -27,7 +27,8 @@
         <div class="container row">
 
             <div class="col-md-10"></div>
-            <div class="col-md-2"><a href="/admin/interviewprep/add-a-course" target="_blank" class="btn btn-primary btn info btn-sm">+
+            <div class="col-md-2"><a href="/admin/interviewprep/add-a-course" target="_blank"
+                    class="btn btn-primary btn info btn-sm">+
                     Add</a></div>
         </div>
 
@@ -45,13 +46,14 @@
 
 
                             <div class="table-responsive">
-                                <table class="table table-centered table-nowrap table-hover table-stripped" id="categories_datatable">
+                                <table class="table table-centered table-nowrap table-hover table-stripped"
+                                    id="categories_datatable">
                                     <thead>
                                         <tr style="background: #fff; color: #000;">
                                             <th>#</th>
                                             <th>Course Title</th>
                                             <th>Status</th>
-                                            <th>Preps</th>
+                                            <th>Sections</th>
                                             <th>Cohort Access</th>
                                             <th>Actions</th>
                                             <th>Created AT</th>
@@ -64,7 +66,7 @@
                                         <th>#</th>
                                         <th>Course Title</th>
                                         <th>Status</th>
-                                        <th>Preps</th>
+                                        <th>Sections</th>
                                         <th>Cohort Access</th>
                                         <th>Actions</th>
                                         <th>Created AT</th>
@@ -80,17 +82,23 @@
 
                                             <td>{{$no}}</td>
                                             <td>{{$prep->package->p_name}}</td>
-                                            <td>@if($prep->status == 'ACTIVE') <span class="badge badge-success">Active</span> @else <span class="badge badge-danger">DISABLED</span> @endif</td>
+                                            <td>@if($prep->status == 'ACTIVE') <span
+                                                    class="badge badge-success">Active</span> @else <span
+                                                    class="badge badge-danger">DISABLED</span> @endif</td>
 
                                             <td></td>
-                                            <td><a href="/admin/interviewprep/cohort-access/{{base64_encode($prep->package_id)}}" target="_blank" class="btn btn-info btn-sm">{{$prep->package->cohort->count()}}</a>
+                                            <td><a href="/admin/interviewprep/cohort-access/{{base64_encode($prep->package_id)}}"
+                                                    target="_blank"
+                                                    class="btn btn-info btn-sm">{{$prep->package->cohort->count()}}</a>
                                             </td>
                                             <td>
                                                 @if($prep->status == 'ACTIVE')
 
-                                                <button class="btn btn-danger btn-sm" id="actionBtn" data-id="{{$prep->id}}" data-value="DISABLED">DISABLE</button>
+                                                <button class="btn btn-danger btn-sm" id="actionBtn"
+                                                    data-id="{{$prep->id}}" data-value="DISABLED">DISABLE</button>
 
-                                                @else <button class="btn btn-success btn-sm" id="actionBtn" data-id="{{$prep->id}}" data-value="ACTIVE">ACTIVATE
+                                                @else <button class="btn btn-success btn-sm" id="actionBtn"
+                                                    data-id="{{$prep->id}}" data-value="ACTIVE">ACTIVATE
                                                 </button> @endif
                                             </td>
                                             <td>{{$prep->created_at}}</td>
@@ -123,100 +131,100 @@
 
 <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
 <script type="text/javascript">
-    $(document).ready(function() {
+$(document).ready(function() {
 
 
-        $('#student_list').DataTable();
+    $('#student_list').DataTable();
 
-        var _tokens = $('input[name=_token]').val();
-
-
-
-
-        $('body').delegate('#actionBtn', 'click', function(event) {
-            event.preventDefault();
-
-            var id = $(this).data('id');
-            var value = $(this).data('value');
-
-
-            swal({
-                title: "Are you sure?",
-                text: "",
-                icon: "warning",
-                buttons: [
-                    'No, cancel it!',
-                    'Yes, I am sure!'
-                ],
-                dangerMode: true,
-            }).then(function(isConfirm) {
-                if (isConfirm) {
-
-
-                    $.ajax({
-
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        url: "{{route('admin.interviewprep.action')}}",
-                        method: "POST",
-                        data: {
-                            id: id,
-                            value: value,
-                            _tokens: _tokens
-                        },
-                        success: function(data) {
-
-                            console.log(data)
-
-
-                            if (data == 1) {
-
-                                swal({
-                                    title: "SUccess!",
-                                    text: "Done Successfully!",
-                                    icon: "success",
-                                    timer: 3000,
-                                    showConfirmButton: false
-
-                                })
-
-                                window.location.reload();
-                            } else {
-                                swal({
-                                    title: "Opps!",
-                                    text: data,
-                                    icon: "error",
-                                    timer: 3000,
-                                    showConfirmButton: false
-
-                                })
-                                $('.overlays').hide();
-                            }
+    var _tokens = $('input[name=_token]').val();
 
 
 
+
+    $('body').delegate('#actionBtn', 'click', function(event) {
+        event.preventDefault();
+
+        var id = $(this).data('id');
+        var value = $(this).data('value');
+
+
+        swal({
+            title: "Are you sure?",
+            text: "",
+            icon: "warning",
+            buttons: [
+                'No, cancel it!',
+                'Yes, I am sure!'
+            ],
+            dangerMode: true,
+        }).then(function(isConfirm) {
+            if (isConfirm) {
+
+
+                $.ajax({
+
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('admin.interviewprep.action')}}",
+                    method: "POST",
+                    data: {
+                        id: id,
+                        value: value,
+                        _tokens: _tokens
+                    },
+                    success: function(data) {
+
+                        console.log(data)
+
+
+                        if (data == 1) {
+
+                            swal({
+                                title: "SUccess!",
+                                text: "Done Successfully!",
+                                icon: "success",
+                                timer: 3000,
+                                showConfirmButton: false
+
+                            })
+
+                            window.location.reload();
+                        } else {
+                            swal({
+                                title: "Opps!",
+                                text: data,
+                                icon: "error",
+                                timer: 3000,
+                                showConfirmButton: false
+
+                            })
+                            $('.overlays').hide();
                         }
 
-                    })
+
+
+                    }
+
+                })
 
 
 
 
-                } else {
-                    swal("Cancelled", "No data was sent to database", "info");
-                }
-            })
-
-
-
-
-        });
-
+            } else {
+                swal("Cancelled", "No data was sent to database", "info");
+            }
+        })
 
 
 
 
     });
+
+
+
+
+
+});
 </script>
 @endsection
