@@ -26,7 +26,8 @@ class AdminInterviewPrepController extends Controller
     {
         $title = "Interview Prep";
         $interviewpreps = InterviewPrepCourse::all();
-        return view('AdminPages.interviewprep.index')->with(['title' => $title, 'interviewpreps' => $interviewpreps]);
+        $sections = InterviewPrepSection::count();
+        return view('AdminPages.interviewprep.index')->with(['title' => $title, 'interviewpreps' => $interviewpreps, 'sections' => $sections]);
     }
 
     public function addACourse()
@@ -195,7 +196,17 @@ class AdminInterviewPrepController extends Controller
 
     //Section
 
+    public function section($id)
+    {
 
+        $title = "Interview Prep | Sections";
+
+        $id = base64_decode($id);
+
+
+
+        return view('AdminPages.interviewprep.section.index')->with(['title' => $title]);
+    }
 
 
 
