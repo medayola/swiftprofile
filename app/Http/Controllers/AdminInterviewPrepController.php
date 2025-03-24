@@ -12,6 +12,7 @@ use App\BrintReg;
 use App\InterviewPrepCohortStudentAccess;
 use App\InterviewPrepSection;
 use App\InterviewPrepTags;
+use App\InterviewPrepQuestions;
 
 class AdminInterviewPrepController extends Controller
 {
@@ -205,7 +206,7 @@ class AdminInterviewPrepController extends Controller
         $id = base64_decode($id);
 
         $package = Packages::find($id);
-        $sections = InterviewPrepSection::orderBy('points', 'DESC')->where('package_id', $id)->get();
+        $sections = InterviewPrepSection::orderBy('points', 'ASC')->where('package_id', $id)->get();
 
         return view('AdminPages.interviewprep.section.index')->with(['title' => $title, 'package' => $package, 'sections' => $sections]);
     }
@@ -398,6 +399,125 @@ class AdminInterviewPrepController extends Controller
     }
 
 
+
+
+    //Question
+
+    public function question($id)
+    {
+
+        $title = "Interview Prep | Questions";
+
+        $id = base64_decode($id);
+
+        $section = InterviewPrepSection::find($id);
+        $questions = InterviewPrepQuestions::orderBy('points', 'ASC')->where('section_id', $id)->get();
+
+        //
+
+        return view('AdminPages.interviewprep.question.index')->with(['title' => $title, 'section' => $section, 'questions' => $questions]);
+    }
+
+
+
+
+
+    public function createQuestion($id)
+    {
+        $title = "Interview Prep | Section | Questions | Create";
+
+        $id = base64_decode($id);
+
+        $section = InterviewPrepSection::find($id);
+
+
+        return view('AdminPages.interviewprep.question.create')->with(['title' => $title, 'section' => $section]);
+    }
+
+
+
+    public function storeQuestion(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $check = InterviewPrepQuestions::where('section_id', $request->section_id)->where('question', $request->question)->count();
+
+            if ($check) {
+                return response()->json('Added Already!');
+            }
+
+            //return response()->json($request->name);
+
+            $create = new InterviewPrepQuestions;
+            $create->package_id = $request->package_id;
+            $create->prep_id = $request->prep_id;
+            $create->section_id = $request->section_id;
+            $create->question = $request->question;
+            $create->status = "ACTIVE";
+            if ($request->points != '') {
+                $create->points = $request->points;
+            }
+            if ($request->tags != '') {
+                $create->tags = $request->tags;
+            }
+            $create->created_by = auth()->guard('admin')->user()->id;
+
+            if ($create->save()) {
+                return response()->json(1);
+            } else {
+                return response()->json("Error, Please Try Again");
+            }
+
+
+
+            //
+        }
+    }
+
+
+
+    public function editQuestion($id)
+    {
+        $title = "Interview Prep | Section | Question | Edit";
+
+        $id = base64_decode($id);
+
+        $question = InterviewPrepQuestions::find($id);
+
+
+        return view('AdminPages.interviewprep.question.edit')->with(['title' => $title, 'question' => $question]);
+    }
+
+
+
+
+    public function updateQuestion(Request $request)
+    {
+        if ($request->ajax()) {
+
+
+            $update = InterviewPrepQuestions::find($request->id);
+            $update->question = $request->question;
+            $update->status = $request->question_status;
+            if ($request->points != '') {
+                $update->points = $request->points;
+            }
+            if ($request->tags != '') {
+                $update->tags = $request->tags;
+            }
+            $update->created_by = auth()->guard('admin')->user()->id;
+
+            if ($update->save()) {
+                return response()->json(1);
+            } else {
+                return response()->json("Error, Please Try Again");
+            }
+
+
+
+            //
+        }
+    }
 
 
 

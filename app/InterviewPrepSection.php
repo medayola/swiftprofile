@@ -20,4 +20,11 @@ class InterviewPrepSection extends Model
     {
         return $this->hasOne('App\Packages', 'package_id', 'package_id');
     }
+
+    public function questions()
+    {
+        return $this->hasMany('App\InterviewPrepQuestions', 'section_id', 'id');
+    }
+
+    ///
 }
