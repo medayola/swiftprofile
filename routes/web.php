@@ -866,6 +866,10 @@ Route::group(['prefix' => 'admin'], function () {
     //Section
 
     Route::get('interviewprep/section/{id}', ['as' => 'admin.interviewprep.section', 'uses' => 'AdminInterviewPrepController@section']);
+    Route::get('interviewprep/section/create/{id}', ['as' => 'admin.interviewprep.section.create', 'uses' => 'AdminInterviewPrepController@createSection']);
+    Route::post('interviewprep/section/store', ['as' => 'admin.interviewprep.section.store', 'uses' => 'AdminInterviewPrepController@storeSection']);
+    Route::get('interviewprep/section/edit/{id}', ['as' => 'admin.interviewprep.section.edit', 'uses' => 'AdminInterviewPrepController@editSection']);
+    Route::post('interviewprep/section/update', ['as' => 'admin.interviewprep.section.update', 'uses' => 'AdminInterviewPrepController@updateSection']);
 
 
     //Questions

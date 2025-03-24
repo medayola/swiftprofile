@@ -26,8 +26,8 @@ class AdminInterviewPrepController extends Controller
     {
         $title = "Interview Prep";
         $interviewpreps = InterviewPrepCourse::all();
-        $sections = InterviewPrepSection::count();
-        return view('AdminPages.interviewprep.index')->with(['title' => $title, 'interviewpreps' => $interviewpreps, 'sections' => $sections]);
+        // $sections = InterviewPrepSection::count();
+        return view('AdminPages.interviewprep.index')->with(['title' => $title, 'interviewpreps' => $interviewpreps]);
     }
 
     public function addACourse()
@@ -203,9 +203,102 @@ class AdminInterviewPrepController extends Controller
 
         $id = base64_decode($id);
 
+        $package = Packages::find($id);
+        $sections = InterviewPrepSection::orderBy('points', 'DESC')->where('package_id', $id)->get();
+
+        return view('AdminPages.interviewprep.section.index')->with(['title' => $title, 'package' => $package, 'sections' => $sections]);
+    }
 
 
-        return view('AdminPages.interviewprep.section.index')->with(['title' => $title]);
+
+    public function createSection($id)
+    {
+        $title = "Interview Prep | Section | Create";
+
+        $id = base64_decode($id);
+
+        $package = Packages::find($id);
+
+
+        return view('AdminPages.interviewprep.section.create')->with(['title' => $title, 'package' => $package]);
+    }
+
+
+
+    public function storeSection(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $check = InterviewPrepSection::where('package_id', $request->package_id)->where('section_name', $request->name)->count();
+
+            if ($check) {
+                return response()->json('Added Already!');
+            }
+
+            //return response()->json($request->name);
+
+            $create = new InterviewPrepSection;
+            $create->package_id = $request->package_id;
+            $create->prep_id = $request->prep_id;
+            $create->section_name = $request->name;
+            $create->status = "ACTIVE";
+            if ($request->points != '') {
+                $create->points = $request->points;
+            }
+            $create->created_by = auth()->guard('admin')->user()->id;
+
+            if ($create->save()) {
+                return response()->json(1);
+            } else {
+                return response()->json("Error, Please Try Again");
+            }
+
+
+
+            //
+        }
+    }
+
+
+
+    public function editSection($id)
+    {
+        $title = "Interview Prep | Section | Edit";
+
+        $id = base64_decode($id);
+
+        $section = InterviewPrepSection::find($id);
+
+
+        return view('AdminPages.interviewprep.section.edit')->with(['title' => $title, 'section' => $section]);
+    }
+
+
+
+
+    public function updateSection(Request $request)
+    {
+        if ($request->ajax()) {
+
+
+            $update = InterviewPrepSection::find($request->id);
+            $update->section_name = $request->name;
+            $update->status = $request->section_status;
+            if ($request->points != '') {
+                $update->points = $request->points;
+            }
+            $update->created_by = auth()->guard('admin')->user()->id;
+
+            if ($update->save()) {
+                return response()->json(1);
+            } else {
+                return response()->json("Error, Please Try Again");
+            }
+
+
+
+            //
+        }
     }
 
 

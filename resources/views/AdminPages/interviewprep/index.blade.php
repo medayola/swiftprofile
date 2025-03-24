@@ -28,7 +28,7 @@
 
             <div class="col-md-10"></div>
             <div class="col-md-2"><a href="/admin/interviewprep/add-a-course" target="_blank"
-                    class="btn btn-primary btn info btn-sm">+
+                    class="btn btn-primary btn info btn-md">+
                     Add</a></div>
         </div>
 
@@ -86,8 +86,9 @@
                                                     class="badge badge-success">Active</span> @else <span
                                                     class="badge badge-danger">DISABLED</span> @endif</td>
 
-                                            <td><a href="/admin/interviewprep/sections/{{base64_encode($prep->package_id)}}"
-                                                    target="_blank" class="btn btn-info btn-sm">{{$sections}}</a></td>
+                                            <td><a href="/admin/interviewprep/section/{{base64_encode($prep->package_id)}}"
+                                                    target="_blank"
+                                                    class="btn btn-info btn-sm">{{$prep->sections->count()}}</a></td>
                                             <td><a href="/admin/interviewprep/cohort-access/{{base64_encode($prep->package_id)}}"
                                                     target="_blank"
                                                     class="btn btn-info btn-sm">{{$prep->package->cohort->count()}}</a>
