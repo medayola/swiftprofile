@@ -23,10 +23,13 @@
             </div>
         </div>
 
-
+        <br />
         <div class="container row">
 
-            <div class="col-md-10"></div>
+            <div class="col-md-2"><a href="/admin/interviewprep/tags" target="_blank"
+                    class="btn btn-info btn info btn-md">
+                    Tags: {{$tags}}</a></div>
+            <div class="col-md-8"></div>
             <div class="col-md-2"><a href="/admin/interviewprep/add-a-course" target="_blank"
                     class="btn btn-primary btn info btn-md">+
                     Add</a></div>

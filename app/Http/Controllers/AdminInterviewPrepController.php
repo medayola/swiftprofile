@@ -11,6 +11,7 @@ use App\InterviewPrepCohortAccess;
 use App\BrintReg;
 use App\InterviewPrepCohortStudentAccess;
 use App\InterviewPrepSection;
+use App\InterviewPrepTags;
 
 class AdminInterviewPrepController extends Controller
 {
@@ -26,8 +27,8 @@ class AdminInterviewPrepController extends Controller
     {
         $title = "Interview Prep";
         $interviewpreps = InterviewPrepCourse::all();
-        // $sections = InterviewPrepSection::count();
-        return view('AdminPages.interviewprep.index')->with(['title' => $title, 'interviewpreps' => $interviewpreps]);
+        $tags = InterviewPrepTags::count();
+        return view('AdminPages.interviewprep.index')->with(['title' => $title, 'interviewpreps' => $interviewpreps, 'tags' => $tags]);
     }
 
     public function addACourse()
@@ -300,6 +301,104 @@ class AdminInterviewPrepController extends Controller
             //
         }
     }
+
+
+    //Tags
+
+    public function tags()
+    {
+
+        $title = "Interview Prep | Tages";
+
+        $tags = InterviewPrepTags::orderby('id', 'DESC')->get();
+
+        return view('AdminPages.interviewprep.tag.index')->with(['title' => $title, 'tags' => $tags]);
+    }
+
+
+    public function createTag()
+    {
+        $title = "Interview Prep | Tags | Create";
+
+
+
+        return view('AdminPages.interviewprep.tag.create')->with(['title' => $title]);
+    }
+
+
+
+
+    public function storeTag(Request $request)
+    {
+        if ($request->ajax()) {
+
+            $check = InterviewPrepTags::where('name', $request->name)->count();
+
+            if ($check) {
+                return response()->json('Added Already!');
+            }
+
+            //return response()->json($request->name);
+
+            $create = new InterviewPrepTags;
+            $create->name = $request->name;
+            $create->status = "ACTIVE";
+            $create->created_by = auth()->guard('admin')->user()->id;
+
+            if ($create->save()) {
+                return response()->json(1);
+            } else {
+                return response()->json("Error, Please Try Again");
+            }
+
+
+
+            //
+        }
+    }
+
+
+
+    public function editTag($id)
+    {
+        $title = "Interview Prep | Tag | Edit";
+
+        $id = base64_decode($id);
+
+        $tag = InterviewPrepTags::find($id);
+
+
+        return view('AdminPages.interviewprep.tag.edit')->with(['title' => $title, 'tag' => $tag]);
+    }
+
+
+
+
+    public function updateTag(Request $request)
+    {
+        if ($request->ajax()) {
+
+
+            $update = InterviewPrepTags::find($request->id);
+            $update->name = $request->name;
+            $update->status = $request->tag_status;
+
+            $update->created_by = auth()->guard('admin')->user()->id;
+
+            if ($update->save()) {
+                return response()->json(1);
+            } else {
+                return response()->json("Error, Please Try Again");
+            }
+
+
+
+            //
+        }
+    }
+
+
+
 
 
 
