@@ -63,7 +63,7 @@
 
                                     <div class="col-md-8">
                                         <div class="form-group">
-                                            <label for="control-label" style="font-weight: 500; color: #fff;">Points
+                                            <label for="control-label" style="font-weight: 500; color: #fff;">Tags
                                                 (Optional)</label>
                                             <input type="text" name="tags" id="tags" class="form-control" placeholder="E.g Aws, Swiftprofile" value="{{$question->tags}}">
                                             <small style="color: red; font-weight: 500;"></small>

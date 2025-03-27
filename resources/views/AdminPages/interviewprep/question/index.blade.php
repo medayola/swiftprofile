@@ -85,7 +85,7 @@
 
                                             <td>{{$no}}</td>
                                             <td>{{$question->question}}</td>
-                                            <td><a href="/admin/interviewprep/section/question/{{base64_encode($question->id)}}" target="_blank" class="btn btn-info btn-sm">sdsfd</a>
+                                            <td><a href="/admin/interviewprep/section/question/answer/{{base64_encode($question->id)}}" target="_blank" class="btn btn-info btn-sm">{{$question->answers->count()}}</a>
                                             </td>
                                             <td>@if($question->status == 'ACTIVE') <span class="badge badge-success">Active</span> @else <span class="badge badge-danger">DISABLED</span> @endif</td>
                                             <td>{{$question->tags}}</td>

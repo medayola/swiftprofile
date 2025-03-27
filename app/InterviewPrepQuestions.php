@@ -27,7 +27,10 @@ class InterviewPrepQuestions extends Model
         return $this->hasOne('App\InterviewPrepSection', 'id', 'section_id');
     }
 
-
+    public function answers()
+    {
+        return $this->hasMany('App\InterviewPrepAnswer', 'question_id', 'id');
+    }
 
 
     //

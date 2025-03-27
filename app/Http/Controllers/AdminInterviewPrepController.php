@@ -9,6 +9,7 @@ use App\InterviewPrepCourse;
 use App\Calender;
 use App\InterviewPrepCohortAccess;
 use App\BrintReg;
+use App\InterviewPrepAnswer;
 use App\InterviewPrepCohortStudentAccess;
 use App\InterviewPrepSection;
 use App\InterviewPrepTags;
@@ -519,6 +520,92 @@ class AdminInterviewPrepController extends Controller
         }
     }
 
+
+
+
+    //Answer
+
+    public function answer($id)
+    {
+
+        $title = "Interview Prep | Answers";
+
+        $id = base64_decode($id);
+
+        $question = InterviewPrepQuestions::find($id);
+        $answers = InterviewPrepAnswer::orderBy('points', 'ASC')->where('question_id', $id)->get();
+
+        //
+
+        return view('AdminPages.interviewprep.answer.index')->with(['title' => $title, 'question' => $question, 'answers' => $answers]);
+    }
+
+
+    public function createAnswer($id)
+    {
+        $title = "Interview Prep | Answer | Create";
+
+        $id = base64_decode($id);
+
+        $question = InterviewPrepQuestions::find($id);
+
+
+        return view('AdminPages.interviewprep.answer.create')->with(['title' => $title, 'question' => $question]);
+    }
+
+
+
+    public function storeAnswer(Request $request)
+    {
+        if ($request->ajax()) {
+
+            // $check = InterviewPrepAnswer::where('question_id', $request->question_id)->where('answer', $request->text)->orWhere('answer', $request->link)->count();
+
+            $check = InterviewPrepAnswer::where('question_id', $request->question_id)
+                ->where(function ($query) use ($request) {
+                    $query->where('answer', $request->text)
+                        ->orWhere('answer', $request->link);
+                })
+                ->count();
+
+            if ($check) {
+                return response()->json('Added Already!');
+            }
+
+            //return response()->json($request->name);
+
+            $create = new InterviewPrepAnswer;
+            $create->package_id = $request->package_id;
+            $create->prep_id = $request->prep_id;
+            $create->section_id = $request->section_id;
+            $create->question_id = $request->question_id;
+            $create->type = $request->type;
+            $create->format = $request->format;
+
+            if ($request->format == 'VIDEO') {
+                $create->answer = $request->link;
+            } else {
+                $create->answer = $request->text;
+            }
+
+            $create->status = "ACTIVE";
+            if ($request->points != '') {
+                $create->points = $request->points;
+            }
+
+            $create->created_by = auth()->guard('admin')->user()->id;
+
+            if ($create->save()) {
+                return response()->json(1);
+            } else {
+                return response()->json("Error, Please Try Again");
+            }
+
+
+
+            //
+        }
+    }
 
 
 

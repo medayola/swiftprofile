@@ -27,7 +27,8 @@
         <div class="container row">
 
             <div class="col-md-10"></div>
-            <div class="col-md-2"><a href="/admin/interviewprep/section/question/{{base64_encode($section->id)}}" target="_blank" class="btn btn-primary btn info btn-md">
+            <div class="col-md-2"><a href="/admin/interviewprep/section/question/{{base64_encode($section->id)}}"
+                    target="_blank" class="btn btn-primary btn info btn-md">
                     Record</a></div>
         </div>
 
@@ -54,17 +55,20 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="form-group">
-                                            <label for="control-label" style="font-weight: 500; color: #fff;">Question</label>
-                                            <input type="text" name="question" id="question" class="form-control" placeholder="Enter Question">
+                                            <label for="control-label"
+                                                style="font-weight: 500; color: #fff;">Question</label>
+                                            <input type="text" name="question" id="question" class="form-control"
+                                                placeholder="Enter Question">
                                             <small style="color: #fff; font-weight: 500;"></small>
                                         </div>
                                     </div>
 
                                     <div class="col-md-10">
                                         <div class="form-group">
-                                            <label for="control-label" style="font-weight: 500; color: #fff;">Points
+                                            <label for="control-label" style="font-weight: 500; color: #fff;">Tags
                                                 (Optional)</label>
-                                            <input type="text" name="tags" id="tags" class="form-control" placeholder="E.g Aws, Swiftprofile">
+                                            <input type="text" name="tags" id="tags" class="form-control"
+                                                placeholder="E.g Aws, Swiftprofile">
                                             <small style="color: red; font-weight: 500;"></small>
                                         </div>
                                     </div>
@@ -73,14 +77,16 @@
                                         <div class="form-group">
                                             <label for="control-label" style="font-weight: 500; color: #fff;">Points
                                                 (Optional)</label>
-                                            <input type="text" name="points" id="points" class="form-control" placeholder="Enter Points">
+                                            <input type="text" name="points" id="points" class="form-control"
+                                                placeholder="Enter Points">
                                             <small style="color: red; font-weight: 500;">For ASC or DESC</small>
                                         </div>
                                     </div>
                                 </div>
 
 
-                                <input type="hidden" id="package_id" name="package_id" value="{{$section->package_id}}" />
+                                <input type="hidden" id="package_id" name="package_id"
+                                    value="{{$section->package_id}}" />
                                 <input type="hidden" id="prep_id" name="prep_id" value="{{$section->prep_id}}" />
                                 <input type="hidden" id="section_id" name="section_id" value="{{$section->id}}" />
 
@@ -127,110 +133,110 @@
 <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
 <script src="{{ asset('vendor/unisharp/laravel-ckeditor/ckeditor.js') }}"></script>
 <script>
-    CKEDITOR.replace('comment');
+CKEDITOR.replace('comment');
 </script>
 <script type="text/javascript">
-    $(document).ready(function() {
+$(document).ready(function() {
 
-        var _tokens = $('input[name=_token]').val();
-
-
-
-        $('#createQuestion').on('submit', function(event) {
+    var _tokens = $('input[name=_token]').val();
 
 
 
-            event.preventDefault();
+    $('#createQuestion').on('submit', function(event) {
 
 
 
-            var question = $('#question').val();
+        event.preventDefault();
+
+
+
+        var question = $('#question').val();
 
 
 
 
-            if (question == '') {
+        if (question == '') {
+
+            $('#message').css('display', 'block');
+            $('#message').html('Question Field Must not be empty');
+            $('#message').addClass('alert-danger');
+
+
+        } else {
+
+
+            if (confirm("Are you sure?")) {
 
                 $('#message').css('display', 'block');
-                $('#message').html('Question Field Must not be empty');
-                $('#message').addClass('alert-danger');
+                $('#message').html('processing.........');
+                $('#message').addClass('alert-success');
+
+                $('#loader').show();
+                $.ajax({
+                    url: "{{ route('admin.interviewprep.section.question.store') }}",
+                    method: "POST",
+                    data: new FormData(this),
+                    dataType: 'JSON',
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    success: function(data) {
+
+                        console.log(data);
 
 
-            } else {
+                        if (data == 1) {
+
+                            $('#loader').hide();
+                            $('#message').hide();
+
+                            swal("Success!", "Inserted Successfully", "success");
 
 
-                if (confirm("Are you sure?")) {
-
-                    $('#message').css('display', 'block');
-                    $('#message').html('processing.........');
-                    $('#message').addClass('alert-success');
-
-                    $('#loader').show();
-                    $.ajax({
-                        url: "{{ route('admin.interviewprep.section.question.store') }}",
-                        method: "POST",
-                        data: new FormData(this),
-                        dataType: 'JSON',
-                        contentType: false,
-                        cache: false,
-                        processData: false,
-                        success: function(data) {
-
-                            console.log(data);
+                            $('#question').val('');
+                            $('#points').val('');
+                            $('#tags').val('');
 
 
-                            if (data == 1) {
+                        } else {
 
-                                $('#loader').hide();
-                                $('#message').hide();
+                            $('#loader').hide();
+                            $('#message').hide();
 
-                                swal("Success!", "Inserted Successfully", "success");
-
-
-                                $('#question').val('');
-                                $('#points').val('');
-                                $('#tags').val('');
-
-
-                            } else {
-
-                                $('#loader').hide();
-                                $('#message').hide();
-
-                                swal("Error!", data, "error");
-
-                            }
-
-
-
-
-
-
+                            swal("Error!", data, "error");
 
                         }
 
 
-                    });
-
-                }
 
 
 
+
+
+                    }
+
+
+                });
 
             }
 
 
-        });
 
 
-
-
-
-
-
+        }
 
 
     });
+
+
+
+
+
+
+
+
+
+});
 </script>
 
 
