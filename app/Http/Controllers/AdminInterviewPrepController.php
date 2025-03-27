@@ -610,5 +610,59 @@ class AdminInterviewPrepController extends Controller
 
 
 
+    public function editAnswer($id)
+    {
+        $title = "Interview Prep | Section | Question | Answer | Edit";
+
+        $id = base64_decode($id);
+
+        $answer = InterviewPrepAnswer::find($id);
+
+
+        return view('AdminPages.interviewprep.answer.edit')->with(['title' => $title, 'answer' => $answer]);
+    }
+
+
+
+
+
+    public function updateAnswer(Request $request)
+    {
+        if ($request->ajax()) {
+
+
+
+            $update = InterviewPrepAnswer::find($request->id);
+            $update->type = $request->type;
+            $update->format = $request->format;
+
+            if ($request->format == 'VIDEO') {
+                $update->answer = $request->link;
+            } else {
+                $update->answer = $request->text;
+            }
+
+            $update->status = $request->answer_status;
+            if ($request->points != '') {
+                $update->points = $request->points;
+            }
+
+            $update->created_by = auth()->guard('admin')->user()->id;
+
+            if ($update->save()) {
+                return response()->json(1);
+            } else {
+                return response()->json("Error, Please Try Again");
+            }
+
+
+
+            //
+        }
+    }
+
+
+
+
     //
 }

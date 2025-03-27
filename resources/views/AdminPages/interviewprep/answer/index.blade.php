@@ -30,7 +30,9 @@
         <div class="container row">
 
             <div class="col-md-10"></div>
-            <div class="col-md-2"><a href="/admin/interviewprep/section/question/answer/create/{{base64_encode($question->id)}}" target="_blank" class="btn btn-primary btn info btn-md">+
+            <div class="col-md-2"><a
+                    href="/admin/interviewprep/section/question/answer/create/{{base64_encode($question->id)}}"
+                    target="_blank" class="btn btn-primary btn info btn-md">+
                     Add</a></div>
         </div>
 
@@ -51,7 +53,8 @@
 
 
                             <div class="table-responsive">
-                                <table class="table table-centered table-nowrap table-hover table-stripped" id="categories_datatable">
+                                <table class="table table-centered table-nowrap table-hover table-stripped"
+                                    id="categories_datatable">
                                     <thead>
                                         <tr style="background: #fff; color: #000;">
                                             <th>#</th>
@@ -91,13 +94,19 @@
                                             <td>{{$no}}</td>
                                             <td>{{$answer->type}}</td>
                                             <td>{{$answer->format}}</td>
-                                            <td>@if($answer->status == 'ACTIVE') <span class="badge badge-success">Active</span> @else <span class="badge badge-danger">DISABLED</span> @endif</td>
+                                            <td>@if($answer->status == 'ACTIVE') <span
+                                                    class="badge badge-success">Active</span> @else <span
+                                                    class="badge badge-danger">DISABLED</span> @endif</td>
 
 
                                             <td>{{$answer->points}}</td>
                                             <td>
-                                                <button class="btn btn-sm btn-primary">View Answer</button>
-                                                <a href="/admin/interviewprep/section/question/answer/edit/{{base64_encode($answer->id)}}" target="_blank" class="btn btn-info btn-md">Edit</a>
+                                                <button class="btn btn-sm btn-primary" id="answerBtn"
+                                                    data-answer="{{$answer->answer}}" data-format="{{$answer->format}}"
+                                                    data-no="{{$no}}">View
+                                                    Answer</button>
+                                                <a href="/admin/interviewprep/section/question/answer/edit/{{base64_encode($answer->id)}}"
+                                                    target="_blank" class="btn btn-info btn-md">Edit</a>
                                             </td>
 
                                             <td>{{$answer->created_at}}</td>
@@ -130,104 +139,59 @@
 
 <script type="text/javascript" src="{{asset('js/app.js')}}"></script>
 <script type="text/javascript">
-    $(document).ready(function() {
+$(document).ready(function() {
 
 
-        $('#student_list').DataTable();
+    $('#student_list').DataTable();
 
-        var _tokens = $('input[name=_token]').val();
-
-
+    var _tokens = $('input[name=_token]').val();
 
 
-        $('body').delegate('#actionBtn', 'click', function(event) {
-            event.preventDefault();
+    $('body').delegate('#answerBtn', 'click', function() {
 
-            var id = $(this).data('id');
-            var value = $(this).data('value');
+        var answer = $(this).data('answer');
+        var format = $(this).data('format');
+        var no = $(this).data('no');
 
+        $('#answerNumber').html(no);
+        if (format == "TEXT") {
+            $('#display_answer').html(answer);
+        } else {
+            $('#display_video').html(
+                '<div class="embed-responsive embed-responsive-16by9"> <video width = "100%" height = "100%" class = "" poster = "/images/interviewprepimage1.jpg" controls controlsList = "nodownload"><source src = "' +
+                answer + '" type = "video/mp4" ><source src = "' + answer +
+                '" type = "video/ogg" > Your browser does not support the video tag. </video> </div>'
+            );
 
-            swal({
-                title: "Are you sure?",
-                text: "",
-                icon: "warning",
-                buttons: [
-                    'No, cancel it!',
-                    'Yes, I am sure!'
-                ],
-                dangerMode: true,
-            }).then(function(isConfirm) {
-                if (isConfirm) {
-
-
-                    $.ajax({
-
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        url: "{{route('admin.interviewprep.action')}}",
-                        method: "POST",
-                        data: {
-                            id: id,
-                            value: value,
-                            _tokens: _tokens
-                        },
-                        success: function(data) {
-
-                            console.log(data)
-
-
-                            if (data == 1) {
-
-                                swal({
-                                    title: "SUccess!",
-                                    text: "Done Successfully!",
-                                    icon: "success",
-                                    timer: 3000,
-                                    showConfirmButton: false
-
-                                })
-
-                                window.location.reload();
-                            } else {
-                                swal({
-                                    title: "Opps!",
-                                    text: data,
-                                    icon: "error",
-                                    timer: 3000,
-                                    showConfirmButton: false
-
-                                })
-                                $('.overlays').hide();
-                            }
-
-
-
-                        }
-
-                    })
+            // $('#display_video').html(
+            //     '<div class="ratio ratio-16x9"> <video class = "w-100 h-100" poster = "/images/interviewprepimage1.jpg" controls controlsList = "nodownload" ><source src = "" type = "video/mp4" ><source src = "" type = "video/ogg" >Your browser does not support the video tag. </video> </div>'
+            // );
 
 
 
 
-                } else {
-                    swal("Cancelled", "No data was sent to database", "info");
-                }
-            })
 
 
+        }
 
 
-        });
-
-
-
+        $('#answerModal').show();
 
 
     });
+
+    $('#close_up_answer_modal').click(function() {
+
+        $('#answerModal').hide();
+
+    });
+
+
+
+});
 </script>
 
 
 
-
+@include('AdminPages.interviewprep.inc.showAnswer')
 @endsection
