@@ -65,4 +65,13 @@ class Orders extends Model
     {
         return $this->hasOne('App\User', 'id', 'order_user_id');
     }
+
+    public function interviewprep()
+    {
+        return $this->hasOne('App\InterviewPrepCourse', 'package_id', 'package_id')->where('status', 'ACTIVE');
+    }
+
+
+
+    //
 }

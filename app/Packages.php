@@ -103,4 +103,9 @@ class Packages extends Model
   {
     return $this->hasOne('App\InterviewPrepCourse', 'package_id', 'package_id');
   }
+
+
+
+
+  //
 }

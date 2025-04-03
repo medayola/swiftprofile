@@ -36,4 +36,18 @@ class BrintReg extends Model
     {
         return $this->hasOne('App\InterviewPrepCohortStudentAccess', 'order_id', 'b_order_id');
     }
+
+    public function interviewPrepCohortAccess()
+    {
+        return $this->hasOne('App\InterviewPrepCohortAccess', 'calender_id', 'b_calender_id');
+    }
+
+
+    public function prep_saved()
+    {
+        return $this->hasOne('App\InterviewPrepSavedData', 'brint_id', 'brint_reg_id');
+    }
+
+
+    //
 }

@@ -327,6 +327,8 @@ Route::post('/user/placement/package/delete', ['as' => 'user.placement.package.d
 //Mybrintpackages
 Route::post('/user/mybrintpackages/list', ['as' => 'user.mybrintpackages.list', 'uses' => 'MyBrintPackagesController@list']);
 Route::get('/user/mybrintpackages', ['as' => 'user.mybrintpackages', 'uses' => 'MyBrintPackagesController@index']);
+Route::get('/user/interviewprep/{id}', ['as' => 'user.interviewprep', 'uses' => 'MyBrintPackagesController@interviewprep']);
+Route::post('/user/interviewprep/save', ['as' => 'user.interviewprep.save', 'uses' => 'MyBrintPackagesController@interviewprepSave']);
 
 
 
