@@ -9,9 +9,14 @@
                        <!-- <a class="btn btn-primary btn-sm" href=""
                            onclick="Calendly.initPopupWidget({url: 'https://calendly.com/resources-10'});return false;">Schedule
                            a session with us</a> -->
-                       <a class="btn btn-primary btn-sm" href=""
-                           onclick="Calendly.initPopupWidget({url: 'https://calendly.com/consultation-l-wswiftprofilecom/free-consultation-with-swiftprofile'});return false;">Schedule
+                           
+                      <a class="btn btn-primary btn-sm" href="https://outlook.office.com/book/Consultation1@swiftprofile.com/?ismsaljsauthenabled"
+                           >Schedule
                            a session with us</a>
+
+                           <!-- <iframe src='https://outlook.office.com/book/Consultation1@swiftprofile.com/?ismsaljsauthenabled' width='100%' height='100%' scrolling='yes' style='border:0'></iframe> -->
+
+
                        <!-- Calendly link widget end -->
 
                    </div>
