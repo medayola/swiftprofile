@@ -9,8 +9,8 @@
                        <!-- <a class="btn btn-primary btn-sm" href=""
                            onclick="Calendly.initPopupWidget({url: 'https://calendly.com/resources-10'});return false;">Schedule
                            a session with us</a> -->
-                           
-                      <a class="btn btn-primary btn-sm" href="https://outlook.office.com/book/Consultation1@swiftprofile.com/?ismsaljsauthenabled"
+
+                      <a class="btn btn-primary btn-sm" href="https://outlook.office.com/book/Consultation1@swiftprofile.com/?ismsaljsauthenabled" target="_blank" 
                            >Schedule
                            a session with us</a>
 
