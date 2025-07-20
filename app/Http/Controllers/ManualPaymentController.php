@@ -317,6 +317,10 @@ class ManualPaymentController extends Controller
 
       $order->amount_paid = $money;
 
+      if ($order->payment_status == 'full') {
+        return response()->json('Payment has been completed!.');
+      }
+
 
       if ($order->save()) {
 
