@@ -1042,6 +1042,42 @@
 
 
 
+                      @if(auth()->guard('admin')->user()->email == 'lasisisaheed5@gmail.com' || auth()->guard('admin')->user()->email == 'sak@swiftprofile.com')
+
+
+                      <li class="treeview">
+                          <a href="#">
+                              <i data-feather="mic"></i>
+                              <span class="">Interview Prep Videos</span>
+                              <span class="pull-right-container">
+                                  <i class="fa fa-angle-right pull-right"></i>
+                              </span>
+                          </a>
+                          <ul class="treeview-menu">
+                              <li>
+                                  <a href="{{route('admin.interviewprepvideos.create')}}" class="d-light"><i
+                                          class="icon-Commit"><span class="path1"></span><span
+                                              class="path2"></span></i><span class="">Create</span></a>
+                                  <a href="{{route('admin.interviewprepvideos.create')}}" class="d-dark"><i class="icon-Commit"><span
+                                              class="path1"></span><span class="path2"></span></i><span
+                                          class="">Create</span></a>
+                              </li>
+
+                              <li>
+                                  <a href="{{route('admin.interviewprepvideos.view')}}" class="d-light"><i class="icon-Commit"><span
+                                              class="path1"></span><span class="path2"></span></i><span
+                                          class="">View</span></a>
+                                  <a href="{{route('admin.interviewprepvideos.view')}}" class="d-dark"><i class="icon-Commit"><span
+                                              class="path1"></span><span class="path2"></span></i><span
+                                          class="">View</span></a>
+                              </li>
+
+                          </ul>
+                      </li>
+
+                      @endif
+
+
                       <li class="header">Careers</li>
 
 

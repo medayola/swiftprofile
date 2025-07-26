@@ -902,6 +902,18 @@ Route::group(['prefix' => 'admin'], function () {
 
 
 
+
+    ///Interview prep videos
+
+
+ Route::get('interviewprepvideos/create', ['as' => 'admin.interviewprepvideos.create', 'uses' => 'AdminInterviewPrepVideos@create']);
+    Route::get('interviewprepvideos/view', ['as' => 'admin.interviewprepvideos.view', 'uses' => 'AdminInterviewPrepVideos@view']);
+    Route::post('interviewprepvideos/store', ['as' => 'admin.interviewprepvideos.store', 'uses' => 'AdminInterviewPrepVideos@store']);
+    Route::get('interviewprepvideos/edit/{id}', ['as' => 'admin.interviewprepvideos.edit', 'uses' => 'AdminInterviewPrepVideos@edit']);
+    Route::post('interviewprepvideos/update', ['as' => 'admin.interviewprepvideos.update', 'uses' => 'AdminInterviewPrepVideos@update']);
+
+
+
     //////////////////////////END///////////////////////////////
 });
 
