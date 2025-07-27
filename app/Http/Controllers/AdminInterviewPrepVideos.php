@@ -146,6 +146,43 @@ return redirect('/admin/dashboard')->with(['error'=> ' You do not have the right
 
 
 
+public function update(Request $request){
+    if ($request->ajax()) {
+        
+
+    $update = InterviewPrepVideos::find($request->id);
+
+
+    if ($request->cover != '') {
+        $path = Storage::disk('s3')->put('images', $request->file('cover'));
+            $path = Storage::disk('s3')->url($path);
+
+            $update->cover = $path;
+    }
+
+
+
+    $update->title = $request->title;
+ $update->status = $request->prep_status;       
+ $update->package_id = $request->package_id;
+ $update->video_link = $request->video_link;
+ $update->sort = $request->sort;
+ $update->created_by = auth()->guard('admin')->user()->id;
+ if ($update->save()) {
+            
+
+                    return response()->json(1);
+                } else {
+                    return response()->json("Error, Please Try Again");
+                }
+
+
+
+        //////
+    }
+}
+
+
 
 
 

@@ -88,11 +88,11 @@
                                                       <td>{{$prep->title}}</td>
                                                       <td>@if($prep->status == 'ACTIVE')
 
-                                                      <span class="badge badge-success bg-green-500 text-dark text-xs font-semibold px-2 py-1 rounded">ACTIVE</span>
+                                                      <span class="badge badge-success bg-green-500 text-success text-xs font-semibold px-2 py-1 rounded">ACTIVE</span>
 
 
                                                       @else
-                                                        <span class="badge badge-danger bg-green-500 text-dark text-xs font-semibold px-2 py-1 rounded">DISABLED</span>
+                                                        <span class="badge badge-danger bg-green-500 text-danger text-xs font-semibold px-2 py-1 rounded">DISABLED</span>
                                               
                                                     @endif
                                                   	</td>
