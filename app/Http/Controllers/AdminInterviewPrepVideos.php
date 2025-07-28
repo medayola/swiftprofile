@@ -12,6 +12,7 @@ use App\Calender;
 use App\InterviewPrepVideosCohortAccess;
 use App\BrintReg;
 use App\InterviewPrepVideosStudentCohortAccess;
+use App\InterviewPrepvideosViews;
 
 
 class AdminInterviewPrepVideos extends Controller
@@ -198,7 +199,9 @@ public function cohortAccess($id){
   
     $prep = InterviewPrepVideos::find($id);
 
-    $cohorts = Calender::orderBy('calender_id','DESC')->where('c_p_id',$prep->package_id)->where('status','!=','inactive')->get();
+    $cohorts = Calender::orderBy('calender_id','DESC')->where('c_p_id',$prep->package_id)->where('status','!=','inactive')->with(['prep_access' => function ($query) use ($id){
+    $query->where('prep_video_id', $id);
+}])->get();
 
     if (auth()->guard('admin')->user()->email == 'lasisisaheed5@gmail.com' OR auth()->guard('admin')->user()->email == 'sak@swiftprofile.com') {
        
@@ -271,7 +274,9 @@ public function studentCohortAccess($id,$cohort_id){
 
     $prep = InterviewPrepVideos::find($id);
     $cohort = Calender::find($cohort_id);
-     $students = BrintReg::where('b_calender_id',$cohort_id)->get();
+     $students = BrintReg::where('b_calender_id',$cohort_id)->with(['prep_access' => function ($query) use ($id){
+    $query->where('prep_video_id', $id);
+}])->get();
 
     if (auth()->guard('admin')->user()->email == 'lasisisaheed5@gmail.com' OR auth()->guard('admin')->user()->email == 'sak@swiftprofile.com') {
        
@@ -335,6 +340,34 @@ public function studentCohortAccessAction(Request $request){
 
         //
     }
+}
+
+
+
+
+public function views($prep_id){
+
+
+    $title = "InterviewPrep Videos | Views";
+
+    $prep_id = base64_decode($prep_id);
+    $views = InterviewPrepvideosViews::orderBy('id','DESC')->where('prep_video_id',$prep_id)->get();
+
+
+    $prep = InterviewPrepVideos::find($prep_id);
+
+    if (auth()->guard('admin')->user()->email == 'lasisisaheed5@gmail.com' OR auth()->guard('admin')->user()->email == 'sak@swiftprofile.com') {
+       
+       return view('AdminPages.interviewprepvideos.views')->with(['title'=>$title,'views'=>$views,'prep'=>$prep]);
+    }
+
+
+
+return redirect('/admin/dashboard')->with(['error'=> ' You do not have the right access to visit this page!.']);
+
+
+
+
 }
 
 

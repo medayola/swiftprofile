@@ -35,4 +35,18 @@ class InterviewPrepVideosCohortAccess extends Model
 
 
 
+    public function preps()
+    {
+       return $this->belongsTo(InterviewPrepVideos::class, 'prep_video_id');
+    }
+
+
+
+    
+
+
+
+
+
+
 }

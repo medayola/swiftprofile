@@ -24,6 +24,15 @@ class InterviewPrepVideos extends Model
     }
 
 
+public function user_access()
+    {
+        return $this->hasOne('App\InterviewPrepVideosStudentCohortAccess', 'prep_video_id', 'id');
+    }
 
+
+    public function views()
+    {
+        return $this->hasMany('App\InterviewPrepvideosViews', 'prep_video_id', 'id');
+    }
     
 }

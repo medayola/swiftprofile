@@ -42,7 +42,7 @@
                  <!--  style="background-position: right bottom; background-size: auto 100%; background-image: url(http://edulearn-lms-admin-template.multipurposethemes.com/images/svg-icon/color-svg/custom-30.svg)" -->
                   <!-- <div class="col-12 col-xl-7"> -->
 
-                    <img src="/images/brint.jpeg" class="img-fluid" style="margin-bottom: 20px;" />
+                    <img src="/images/1300+ student.png" class="img-fluid" style="margin-bottom: 20px;" />
         <!--             <h1 class="mb-0 fw-600">Learn With Effectively With Us!</h1>
                     <p class="my-10 fs-16 text-white-70">Get 30% off every course on january.</p>
                     <div class="mt-45 d-md-flex align-items-center">
@@ -84,7 +84,7 @@
           <div class="box bg-transparent no-shadow">
             <div class="box-body p-xl-0 text-center">             
               <h6 class="px-30 mb-20">Learn More</h6>
-              <a href="{{route('user.packages')}}" class="waves-effect waves-light w-p100 btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;"><i class="fa fa-plus me-15"></i> Find more courses!</a>
+              <a href="{{route('user.packages')}}" class="waves-effect waves-light w-p100 btn btn-primary text-white" style="background: #0828B9; border: 1px solid #0828B9;"><i class="fa fa-plus me-15"></i> Find more courses!</a>
             </div>
           </div>
           <div class="row">
@@ -108,6 +108,15 @@
                 </div>
               </a>
             </div>
+
+            @if($preps > 0)
+              <div class="box bg-transparent no-shadow">
+            <div class="box-body p-xl-0 text-center">             
+             
+              <a href="/user/interviewprepvideos/{{base64_encode($calender_id)}}" class="waves-effect waves-light w-p100 btn btn-primary text-white"><i class="fa fa-film me-15"></i> Interview Prep Videos</a>
+            </div>
+          </div>
+          @endif
           </div>
         </div>
 
@@ -134,9 +143,9 @@
             <blockquote class="blockquote blockquote-inverse no-border no-margin">
              
                          @if($reg->access == 1)
-                      <center><a href="/user/brint/watch/{{$reg->video_name}}/{{$reg->brint_video_id}}/{{$reg->order_unique_id}}" class="btn btn-primary" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
+                      <center><a href="/user/brint/watch/{{$reg->video_name}}/{{$reg->brint_video_id}}/{{$reg->order_unique_id}}" class="btn btn-primary text-white" style="background: #0828B9; border: 1px solid #0828B9;">Watch</a></center>
                       @else
-                      <center><a href="javascript:void(0);" class="btn btn-danger" style="background: red; border: 1px solid red;" id="no_access">No Access</a> </center>
+                      <center><a href="javascript:void(0);" class="btn btn-danger text-white" style="background: red; border: 1px solid red;" id="no_access">No Access</a> </center>
                       @endif
             </blockquote>
           </div>

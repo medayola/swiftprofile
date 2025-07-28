@@ -30,6 +30,11 @@ use App\VideoView;
 use App\Ads;
 use App\BrintReg;
 use App\AwsAvatar;
+use App\InterviewPrepVideosStudentCohortAccess;
+use App\InterviewPrepVideosCohortAccess;
+use App\InterviewPrepVideos;
+use App\Calender;
+use App\InterviewPrepvideosViews;
 
 //use App\Mail\PlacementMail;
 
@@ -369,10 +374,89 @@ class DashboardController extends Controller
 
     $count_videos = BrintVideo::count();
 
+
+     $preps = InterviewPrepVideosCohortAccess::where('cohort_id', $calender_id)
+    ->whereHas('preps', function ($query) {
+        $query->where('status', 'ACTIVE');
+    })
+    ->count();
+
     $regs = Orders::where('order_user_id', auth()->user()->id)->join('brint_reg', 'b_order_id', 'order_unique_id')->join('calender', 'calender_id', 'b_calender_id')->join('brint_videos', 'b_v_calender_id', 'calender_id')->join('packages', 'package_id', '=', 'c_p_id')->join('category', 'category_id', '=', 'p_cat_id')->orderBy('brint_videos.by_text', 'ASC')->groupBy('brint_video_id')->where('package_id', $id)->where('calender_id', $calender_id)->get();
 
-    return view('pages.BrintbrintVideos')->with(['regs' => $regs, 'title' => $title, 'count_videos' => $count_videos]);
+    return view('pages.BrintbrintVideos')->with(['regs' => $regs, 'title' => $title, 'count_videos' => $count_videos,'calender_id'=>$calender_id,'preps'=>$preps]);
   }
+
+
+
+public function interviewPrepVideos($cohort_id){
+
+  $cohort_id = base64_decode($cohort_id);
+
+  $cohort = Calender::find($cohort_id);
+
+  $title = $cohort->package->p_name." | Interview Prep Videos";
+
+
+   $preps = InterviewPrepVideosCohortAccess::where('cohort_id', $cohort_id)
+    ->whereHas('preps', function ($query) {
+        $query->where('status', 'ACTIVE');
+    })
+    ->with(['preps' => function ($query) {
+        $query->where('status', 'ACTIVE')->with(['user_access' => function ($query) {
+        $query->where('user_id', auth()->user()->id);
+    }]);
+    }])
+    ->get();
+
+     $preps = $preps->sortBy(function ($item) {
+    return optional($item->preps)->sort;
+})->values();
+  
+    $count_videos = BrintVideo::count();
+return view('pages.interviewprepvideos.list')->with(['title'=>$title,'cohort'=>$cohort,'count_videos'=>$count_videos,'preps'=>$preps]);
+  
+
+}
+
+
+
+
+
+public function interviewPrepVideosWatch($prep_video_id, $cohort_id){
+
+
+  $prep_video_id = base64_decode($prep_video_id);
+  $cohort_id = base64_decode($cohort_id);
+
+
+  $create = new InterviewPrepvideosViews;
+  $create->user_id = auth()->user()->id;
+  $create->prep_video_id = $prep_video_id;
+  $create->cohort_id = $cohort_id;
+  $create->save();
+
+
+  $interviewprep = InterviewPrepVideosCohortAccess::where('cohort_id', $cohort_id)->where('prep_video_id',$prep_video_id)
+    ->whereHas('preps', function ($query) {
+        $query->where('status', 'ACTIVE');
+    })
+    ->with(['preps' => function ($query) {
+        $query->where('status', 'ACTIVE')->with(['user_access' => function ($query) {
+        $query->where('user_id', auth()->user()->id);
+    }]);
+    }])
+    ->first();
+
+
+     $title = $interviewprep->preps->package->p_name." | Interview Prep Videos";
+
+    return view('pages.interviewprepvideos.watchprep')->with(['title'=>$title,'interviewprep'=>$interviewprep]);
+}
+
+
+
+
+
 
 
   public function AltbrintVideos($id, $calender_id)

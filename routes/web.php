@@ -205,7 +205,8 @@ Route::get('/user/brint/brintvideos/{id}/{calender_id}', ['as' => 'user.brint.br
 
 Route::get('/user/package/login/{name}', ['as' => 'user.package.login', 'uses' => 'DashboardController@packageLogin']);
 
-
+Route::get('/user/interviewprepvideos/{cohort_id}', ['as' => 'user.interviewprepvideos', 'uses' => 'DashboardController@interviewPrepVideos']);
+Route::get('/user/interviewprepvideos/watch/{prep_id}/{cohort_id}', ['as' => 'user.interviewprepvideos.watch', 'uses' => 'DashboardController@interviewPrepVideosWatch']);
 
 //Verify
 
@@ -916,6 +917,9 @@ Route::group(['prefix' => 'admin'], function () {
    Route::post('interviewprepvideos/cohortAccessAction', ['as' => 'admin.interviewprepvideos.cohortAccessAction', 'uses' => 'AdminInterviewPrepVideos@cohortAccessAction']);
  Route::get('interviewprepvideos/studentCohortAccess/{id}/{cohort}', ['as' => 'admin.interviewprepvideos.studentCohortAccess', 'uses' => 'AdminInterviewPrepVideos@studentCohortAccess']);
    Route::post('interviewprepvideos/studentCohortAccessAction', ['as' => 'admin.interviewprepvideos.studentCohortAccessAction', 'uses' => 'AdminInterviewPrepVideos@studentCohortAccessAction']);
+
+
+       Route::get('interviewprepvideos/views/{id}', ['as' => 'admin.interviewprepvideos.views', 'uses' => 'AdminInterviewPrepVideos@views']);
 
 
     //////////////////////////END///////////////////////////////

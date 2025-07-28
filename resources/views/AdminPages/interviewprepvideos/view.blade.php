@@ -97,7 +97,7 @@
                                                     @endif
                                                   	</td>
                                                       <td><a href="/admin/interviewprepvideos/cohortAccess/{{base64_encode($prep->id)}}" class="btn btn-primary btn-sm" target="_blank">Cohorts</a></td>
-                                                      <td></td>
+                                                      <td><a href="/admin/interviewprepvideos/views/{{base64_encode($prep->id)}}" class="btn btn-primary btn-sm" target="_blank">Views ({{$prep->views->count()}})</a></td>
                                                       <td><a href="{{$prep->video_link}}" target="_blank"><i class="fa fa-film"></i></a></td>
                                                       <td><a href="{{$prep->cover}}" target="_blank"><img class="" src="{{$prep->cover}}" width="50px;" /></a></td>
                                                       <td>{{$prep->sort}}</td>
