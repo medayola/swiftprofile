@@ -49,5 +49,12 @@ class BrintReg extends Model
     }
 
 
+
+    public function prep_access()
+    {
+        return $this->hasOne('App\InterviewPrepVideosStudentCohortAccess', 'brint_reg_id', 'brint_reg_id');
+    }
+
+
     //
 }

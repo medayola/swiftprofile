@@ -11,6 +11,7 @@ use App\InterviewPrepVideos;
 use App\Calender;
 use App\InterviewPrepVideosCohortAccess;
 use App\BrintReg;
+use App\InterviewPrepVideosStudentCohortAccess;
 
 
 class AdminInterviewPrepVideos extends Controller
@@ -286,6 +287,55 @@ return redirect('/admin/dashboard')->with(['error'=> ' You do not have the right
 }
 
 
+
+
+
+
+public function studentCohortAccessAction(Request $request){
+    if ($request->ajax()) {
+        
+
+
+        if ($request->type == "Revoke") {
+            
+            $create = new InterviewPrepVideosStudentCohortAccess;
+            $create->user_id = $request->user_id;
+            $create->brint_reg_id = $request->brint_reg_id;
+            $create->prep_video_id = $request->prep_video_id;
+            $create->package_id = $request->package_id;
+            $create->cohort_id = $request->cohort_id;
+            $create->granted_by = $request->granted_by;
+            $create->granted_by = auth()->guard('admin')->user()->id;
+
+            if ($create->save()) {
+            
+
+                    return response()->json(['status'=>1, 'message'=>'Granted Successfully!']);
+                } else {
+                    return response()->json(['status'=> 0, 'message'=>"Error, Please Try Again"]);
+                }
+
+        }else{
+
+            $delete = InterviewPrepVideosStudentCohortAccess::where('prep_video_id',$request->prep_video_id)->where('package_id', $request->package_id)->where('cohort_id',$request->cohort_id)->where('brint_reg_id',$request->brint_reg_id)->where('user_id', $request->user_id)->delete();
+
+            if ($delete) {
+    
+                    return response()->json(['status'=>1, 'message'=>'Revoked Successfully!']);
+                } else {
+                    return response()->json(['status'=> 0, 'message'=>"Error, Please Try Again"]);
+                }
+
+        }
+
+
+
+
+
+
+        //
+    }
+}
 
 
 

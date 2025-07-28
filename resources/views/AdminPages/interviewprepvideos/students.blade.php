@@ -78,8 +78,33 @@
                                                   <tr style="font-size: 12px;">
                                                     <td>{{$no}}</td>
                                                       <td>{{$student->order->user->name}} - {{$student->order->user->email}}</td>
-                                                    	<td></td>
-                                                      	<td></td>
+                                                    		<td>
+                                                    			
+                                                    			@if($student->prep_access == null)
+
+ 																			<span class="badge badge-success">hasACCESS</span>
+
+
+                                                    	
+
+                                                      @else
+                                                       
+																						<span class="badge badge-danger">NO ACCESS</span>
+
+                                                    			@endif
+
+                                                    	</td>
+                                                
+                                                    	 	 	<td>
+                                                    	 	 		@if($student->prep_access != null)
+
+                                                    	 	 		<button class="btn btn-success btn-sm" id="actionBtn" data-prep_video_id="{{$prep->id}}" data-package_id="{{$prep->package_id}}" data-cohort_id="{{$cohort->calender_id}}" data-type="Grant" data-user_id="{{$student->order->user->id}}" data-brint_reg_id="{{$student->brint_reg_id}}" >Grant</button>
+                                                    	 	 		@else
+
+                                                            <button class="btn btn-danger btn-sm" id="actionBtn" data-prep_video_id="{{$prep->id}}" data-package_id="{{$prep->package_id}}" data-cohort_id="{{$cohort->calender_id}}" data-type="Revoke" data-user_id="{{$student->order->user->id}}" data-brint_reg_id="{{$student->brint_reg_id}}" >Revoke</button>
+
+                                                    	 	 		@endif
+                                                    	 	 	</td>
                                                   
                                                   </tr>
                                                  
@@ -138,6 +163,8 @@ $('#videos_datatable').DataTable();
         $('body').delegate('#actionBtn', 'click', function(event) {
             event.preventDefault();
 
+             var user_id = $(this).data('user_id');
+            var brint_reg_id = $(this).data('brint_reg_id');
             var prep_video_id = $(this).data('prep_video_id');
             var package_id = $(this).data('package_id');
             var cohort_id = $(this).data('cohort_id');
@@ -163,9 +190,10 @@ $('#videos_datatable').DataTable();
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        url: "{{route('admin.interviewprepvideos.cohortAccessAction')}}",
+                        url: "{{route('admin.interviewprepvideos.studentCohortAccessAction')}}",
                         method: "POST",
                         data: {
+                        	brint_reg_id:brint_reg_id,user_id:user_id,
                             type: type,prep_video_id:prep_video_id,package_id:package_id,cohort_id:cohort_id,
                             _tokens: _tokens
                         },

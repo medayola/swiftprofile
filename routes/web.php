@@ -915,7 +915,7 @@ Route::group(['prefix' => 'admin'], function () {
  Route::get('interviewprepvideos/cohortAccess/{id}', ['as' => 'admin.interviewprepvideos.cohortAccess', 'uses' => 'AdminInterviewPrepVideos@cohortAccess']);
    Route::post('interviewprepvideos/cohortAccessAction', ['as' => 'admin.interviewprepvideos.cohortAccessAction', 'uses' => 'AdminInterviewPrepVideos@cohortAccessAction']);
  Route::get('interviewprepvideos/studentCohortAccess/{id}/{cohort}', ['as' => 'admin.interviewprepvideos.studentCohortAccess', 'uses' => 'AdminInterviewPrepVideos@studentCohortAccess']);
-
+   Route::post('interviewprepvideos/studentCohortAccessAction', ['as' => 'admin.interviewprepvideos.studentCohortAccessAction', 'uses' => 'AdminInterviewPrepVideos@studentCohortAccessAction']);
 
 
     //////////////////////////END///////////////////////////////
