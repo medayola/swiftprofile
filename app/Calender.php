@@ -52,6 +52,12 @@ class Calender extends Model
     }
 
 
+     public function prep_access()
+    {
+        return $this->hasOne('App\InterviewPrepVideosCohortAccess', 'cohort_id', 'calender_id');
+    }
+
+
 
 
     public function pendingFreeRegs()

@@ -88,15 +88,15 @@
                                                       <td>{{$prep->title}}</td>
                                                       <td>@if($prep->status == 'ACTIVE')
 
-                                                      <span class="badge badge-success bg-green-500 text-success text-xs font-semibold px-2 py-1 rounded">ACTIVE</span>
+                                                      <span class="badge badge-success">ACTIVE</span>
 
 
                                                       @else
-                                                        <span class="badge badge-danger bg-green-500 text-danger text-xs font-semibold px-2 py-1 rounded">DISABLED</span>
+                                                        <span class="badge badge-danger">DISABLED</span>
                                               
                                                     @endif
                                                   	</td>
-                                                      <td></td>
+                                                      <td><a href="/admin/interviewprepvideos/cohortAccess/{{base64_encode($prep->id)}}" class="btn btn-primary btn-sm" target="_blank">Cohorts</a></td>
                                                       <td></td>
                                                       <td><a href="{{$prep->video_link}}" target="_blank"><i class="fa fa-film"></i></a></td>
                                                       <td><a href="{{$prep->cover}}" target="_blank"><img class="" src="{{$prep->cover}}" width="50px;" /></a></td>

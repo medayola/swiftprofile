@@ -13,6 +13,9 @@
 
           <title>{{ config('app.name', 'SwiftProfile') }} | {{$title}}</title>
   
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
   <!-- Vendors Style-->
   <link rel="stylesheet" href="{{asset('src/css/vendors_css.css') }}">
     

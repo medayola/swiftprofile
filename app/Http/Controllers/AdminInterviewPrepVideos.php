@@ -8,6 +8,9 @@ use App\Packages;
 use Storage;
 use File;
 use App\InterviewPrepVideos;
+use App\Calender;
+use App\InterviewPrepVideosCohortAccess;
+use App\BrintReg;
 
 
 class AdminInterviewPrepVideos extends Controller
@@ -182,6 +185,105 @@ public function update(Request $request){
     }
 }
 
+
+
+
+
+public function cohortAccess($id){
+
+    $title = "InterviewPrep Videos | cohortAccess";
+
+    $id = base64_decode($id);
+  
+    $prep = InterviewPrepVideos::find($id);
+
+    $cohorts = Calender::orderBy('calender_id','DESC')->where('c_p_id',$prep->package_id)->where('status','!=','inactive')->get();
+
+    if (auth()->guard('admin')->user()->email == 'lasisisaheed5@gmail.com' OR auth()->guard('admin')->user()->email == 'sak@swiftprofile.com') {
+       
+       return view('AdminPages.interviewprepvideos.cohorts')->with(['title'=>$title,'prep'=>$prep,'cohorts'=>$cohorts]);
+    }
+
+
+
+return redirect('/admin/dashboard')->with(['error'=> ' You do not have the right access to visit this page!.']);
+
+}
+
+
+
+public function cohortAccessAction(Request $request){
+    if ($request->ajax()) {
+        
+
+
+        if ($request->type == "Grant") {
+            
+            $create = new InterviewPrepVideosCohortAccess;
+            $create->prep_video_id = $request->prep_video_id;
+            $create->package_id = $request->package_id;
+            $create->cohort_id = $request->cohort_id;
+            $create->granted_by = $request->granted_by;
+             $create->granted_by = auth()->guard('admin')->user()->id;
+
+            if ($create->save()) {
+            
+
+                    return response()->json(['status'=>1, 'message'=>'Granted Successfully!']);
+                } else {
+                    return response()->json(['status'=> 0, 'message'=>"Error, Please Try Again"]);
+                }
+
+        }else{
+
+            $delete = InterviewPrepVideosCohortAccess::where('prep_video_id',$request->prep_video_id)->where('package_id', $package_id)->where('cohort_id',$request->cohort_id)->delete();
+
+            if ($delete) {
+    
+                    return response()->json(['status'=>1, 'message'=>'Revoked Successfully!']);
+                } else {
+                    return response()->json(['status'=> 0, 'message'=>"Error, Please Try Again"]);
+                }
+
+        }
+
+
+
+
+
+
+        //
+    }
+}
+
+
+
+
+public function studentCohortAccess($id,$cohort_id){
+
+
+    $title = "InterviewPrep Videos | studentCohortAccess";
+
+    $id = base64_decode($id);
+     $cohort_id = base64_decode($cohort_id);
+  
+
+    $prep = InterviewPrepVideos::find($id);
+    $cohort = Calender::find($cohort_id);
+     $students = BrintReg::where('b_calender_id',$cohort_id)->get();
+
+    if (auth()->guard('admin')->user()->email == 'lasisisaheed5@gmail.com' OR auth()->guard('admin')->user()->email == 'sak@swiftprofile.com') {
+       
+       return view('AdminPages.interviewprepvideos.students')->with(['title'=>$title,'prep'=>$prep,'cohort'=>$cohort,'students'=>$students]);
+    }
+
+
+
+return redirect('/admin/dashboard')->with(['error'=> ' You do not have the right access to visit this page!.']);
+
+
+
+}
 
 
 
