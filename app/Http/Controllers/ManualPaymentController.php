@@ -277,6 +277,11 @@ class ManualPaymentController extends Controller
         $id = $key->order_id;
       }
 
+      //return response()->json($key->payment_status);
+      if ($key->payment_status == 'full') {
+        return response()->json('Payment has been completed!.');
+      }
+
       $user = User::find($request->manual_user_id);
 
       $total_count = count(Transactions::all());
@@ -317,9 +322,8 @@ class ManualPaymentController extends Controller
 
       $order->amount_paid = $money;
 
-      if ($order->payment_status == 'full') {
-        return response()->json('Payment has been completed!.');
-      }
+      //return response()->json($order->payment_status);
+      
 
 
       if ($order->save()) {

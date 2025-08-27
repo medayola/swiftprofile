@@ -113,7 +113,7 @@
               <div class="box bg-transparent no-shadow">
             <div class="box-body p-xl-0 text-center">             
              
-              <a href="/user/interviewprepvideos/{{base64_encode($calender_id)}}" class="waves-effect waves-light w-p100 btn btn-primary text-white"><i class="fa fa-film me-15"></i> Interview Prep Videos</a>
+              <a href="/user/interviewprepvideos/{{base64_encode($calender_id)}}" class="waves-effect waves-light w-p100 btn btn-warning text-white"><i class="fa fa-film me-15"></i> Interview Prep Videos</a>
             </div>
           </div>
           @endif

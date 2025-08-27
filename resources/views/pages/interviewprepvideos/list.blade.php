@@ -68,6 +68,15 @@
                 </div>
               </a>
             </div>
+
+               <div class="box bg-transparent no-shadow">
+            <div class="box-body p-xl-0 text-center">             
+             
+              <a href="/user/brint/brintvideos/{{$cohort->c_p_id}}/{{$cohort->calender_id}}" class="waves-effect waves-light w-p100 btn btn-warning text-white"><i class="fa fa-film me-15"></i> Go back to Videos</a>
+            </div>
+          </div>
+
+
           </div>
         </div>
 
