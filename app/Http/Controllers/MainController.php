@@ -73,11 +73,11 @@ class MainController extends Controller
       //$xml = "US";
       $ip = getRealIpAddr();
 
-      if($ip != '127.0.0.1'){
-        $ip = $ip;
-      }else{
-        $ip = '102.89.24.56';
-      }
+      // if($ip != '127.0.0.1'){
+      //   $ip = $ip;
+      // }else{
+      //   $ip = '102.89.24.56';
+      // }
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
 
@@ -504,6 +504,11 @@ class MainController extends Controller
 
         //$xml = "US";
         $ip = getRealIpAddr();
+      //   if($ip != '127.0.0.1'){
+      //   $ip = $ip;
+      // }else{
+      //   $ip = '102.89.24.56';
+      // }
         // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
         // $strArray = explode('/', $xml->timezone);
         $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=$geoAPIKey&ip=$ip"));
@@ -594,6 +599,11 @@ class MainController extends Controller
 
       //$xml = "US";
       $ip = getRealIpAddr();
+      // if($ip != '127.0.0.1'){
+      //   $ip = $ip;
+      // }else{
+      //   $ip = '102.89.24.56';
+      // }
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
       $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=$geoAPIKey&ip=$ip"));
@@ -791,6 +801,11 @@ class MainController extends Controller
       //$xml = "US";
       // $systems = PaymentSystem::where('abbr', 'US')->get();
       $ip = getRealIpAddr();
+      // if($ip != '127.0.0.1'){
+      //   $ip = $ip;
+      // }else{
+      //   $ip = '102.89.24.56';
+      // }
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
       //if($ip != '127.0.0.1'){
@@ -1051,6 +1066,11 @@ class MainController extends Controller
       //$xml = "US";
       // $systems = PaymentSystem::where('abbr', 'US')->get();
       $ip = getRealIpAddr();
+      // if($ip != '127.0.0.1'){
+      //   $ip = $ip;
+      // }else{
+      //   $ip = '102.89.24.56';
+      // }
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
       $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=$geoAPIKey&ip=$ip"));

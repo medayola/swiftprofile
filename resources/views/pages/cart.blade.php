@@ -109,9 +109,11 @@
                     <div class="col-sm-6">
 
                       @if(count($carts) > 0)
-                      <div class="text-sm-end">
+                     <!--  <div class="text-sm-end">
                         <a href="{{route('user.checkout')}}" class="btn btn-primary"><i class="mdi mdi-cart-plus me-1"></i> Checkout </a>
-                      </div>
+                      </div> -->
+
+                      <h5>For payment, kindly email us at <a href="mailto:payment@swiftprofile.com" class="text-primary">payment@swiftprofile.com</a></h5> 
                       @else
 
                       @endif

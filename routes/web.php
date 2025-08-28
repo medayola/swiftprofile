@@ -119,7 +119,13 @@ function getRealIpAddr()
     } else {
         $ip = $_SERVER['REMOTE_ADDR'];
     }
-    return $ip;
+
+      if($ip != '127.0.0.1'){
+        return $ip;
+      }else{
+        return '102.89.24.56';
+      }
+    //return $ip;
 }
 
 

@@ -210,9 +210,10 @@
                     <h6>REGISTRATION</h6>
                     <hr style="border-top: 2px solid red;" />
                     <center>
-                        <div>
+                       <!--  <div>
                             <button class="btn btn-success btn-sm" id="registration_form">Register Now</button>
-                        </div>
+                        </div> -->
+                        <h5>For payment, kindly email us at <a href="mailto:payment@swiftprofile.com" class="text-primary">payment@swiftprofile.com</a></h5> 
                     </center>
                     
                     <br />
