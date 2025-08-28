@@ -79,28 +79,28 @@ Route::get('/test', function () {
 
 Route::get('/nepa', function () {
 
-    $nepa_amount = 108200;
-    $cleaner_amount = 10000;
-    $full_payment_people = 19;
-    $half_payment_people = 4;
-    $additional_people = 4;
+    // $nepa_amount = 108200;
+    // $cleaner_amount = 10000;
+    // $full_payment_people = 19;
+    // $half_payment_people = 4;
+    // $additional_people = 4;
 
-    $nepa_division = $nepa_amount / $full_payment_people;
-    $cleaner_division = ceil($cleaner_amount / ($full_payment_people + $half_payment_people + $additional_people));
-    $half_division = $nepa_division / 2;
-    $half_multiply = $half_division * $half_payment_people;
-    $main_full_bill = $nepa_amount - $half_multiply;
-    $new_full_divition = $main_full_bill / $full_payment_people;
-
-
-    $our_bill = round($new_full_divition + $cleaner_division);
-    $their_bill = round($half_division + $cleaner_division);
-    $thier_division = round($their_bill / $half_payment_people);
-    $their_final_payment = $their_bill + $thier_division;
+    // $nepa_division = $nepa_amount / $full_payment_people;
+    // $cleaner_division = ceil($cleaner_amount / ($full_payment_people + $half_payment_people + $additional_people));
+    // $half_division = $nepa_division / 2;
+    // $half_multiply = $half_division * $half_payment_people;
+    // $main_full_bill = $nepa_amount - $half_multiply;
+    // $new_full_divition = $main_full_bill / $full_payment_people;
 
 
-    echo 'Our Bill: <s>N</s>' . number_format($our_bill) . '<br/>';
-    echo 'Their Bill: <s>N</s>' . number_format($their_final_payment) . '<br/>';
+    // $our_bill = round($new_full_divition + $cleaner_division);
+    // $their_bill = round($half_division + $cleaner_division);
+    // $thier_division = round($their_bill / $half_payment_people);
+    // $their_final_payment = $their_bill + $thier_division;
+
+
+    // echo 'Our Bill: <s>N</s>' . number_format($our_bill) . '<br/>';
+    // echo 'Their Bill: <s>N</s>' . number_format($their_final_payment) . '<br/>';
 });
 
 

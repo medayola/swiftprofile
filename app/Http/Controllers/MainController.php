@@ -32,6 +32,8 @@ class MainController extends Controller
   public function index()
   {
 
+    $geoAPIKey = config('app.geo_key_id');
+
     $title = "Ultimate platform to build strong profile for #Tech jobs in the UK, Ireland and Germany.";
     // $users = User::take(2)->get();
     // foreach ($users as $us) {
@@ -70,10 +72,16 @@ class MainController extends Controller
       // $systems = PaymentSystem::where('abbr', $xml->geoplugin_countryCode)->get();
       //$xml = "US";
       $ip = getRealIpAddr();
+
+      if($ip != '127.0.0.1'){
+        $ip = $ip;
+      }else{
+        $ip = '102.89.24.56';
+      }
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
 
-      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=af780861ac8743fc945b8dce1ca20978&ip=$ip"));
+      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=$geoAPIKey&ip=$ip"));
 
 
 
@@ -460,6 +468,8 @@ class MainController extends Controller
 
     if ($request->ajax()) {
 
+      $geoAPIKey = config('app.geo_key_id');
+
       $code = '';
       $rate = '';
       $symbol = '';
@@ -496,7 +506,7 @@ class MainController extends Controller
         $ip = getRealIpAddr();
         // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
         // $strArray = explode('/', $xml->timezone);
-        $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=af780861ac8743fc945b8dce1ca20978&ip=$ip"));
+        $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=$geoAPIKey&ip=$ip"));
 
         $systems = PaymentSystem::where('abbr', $xml->country_code2)->get();
 
@@ -559,6 +569,8 @@ class MainController extends Controller
   public function packages()
   {
 
+    $geoAPIKey = config('app.geo_key_id');
+
     $title = "Packages";
     $page = "packages";
 
@@ -584,7 +596,7 @@ class MainController extends Controller
       $ip = getRealIpAddr();
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
-      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=af780861ac8743fc945b8dce1ca20978&ip=$ip"));
+      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=$geoAPIKey&ip=$ip"));
 
       $systems = PaymentSystem::where('abbr', $xml->country_code2)->get();
 
@@ -753,6 +765,7 @@ class MainController extends Controller
   public function package($name)
   {
 
+    $geoAPIKey = config('app.geo_key_id');
     $title = $name;
     $page = "packages";
 
@@ -782,10 +795,10 @@ class MainController extends Controller
       // $strArray = explode('/', $xml->timezone);
       //if($ip != '127.0.0.1'){
 
-      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=af780861ac8743fc945b8dce1ca20978&ip=$ip"));
+      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=$geoAPIKey&ip=$ip"));
 
    //}else{
-    //   $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=af780861ac8743fc945b8dce1ca20978&ip="));
+    //   $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=$geoAPIKey&ip="));
     // }
 
       $systems = PaymentSystem::where('abbr', $xml->country_code2)->get();
@@ -934,9 +947,11 @@ class MainController extends Controller
   {
     if ($request->ajax()) {
 
+      $geoAPIKey = config('app.geo_key_id');
+
       if (auth()->check()) {
         //$ip = getRealIpAddr();
-        // $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=af780861ac8743fc945b8dce1ca20978&ip=$ip"));
+        // $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=$geoAPIKey&ip=$ip"));
 
         // if ($xml->country_code2 != auth()->user()->country_name and $xml->country_code2 != '') {
         //   //User::where('id', auth()->user()->id)->update(['country_name' => $xml->country_code2]);
@@ -1008,7 +1023,9 @@ class MainController extends Controller
 
 
   public function search($name)
-  {
+  { 
+
+    $geoAPIKey = config('app.geo_key_id');
 
     $title = "Search";
     $page = "search";
@@ -1036,7 +1053,7 @@ class MainController extends Controller
       $ip = getRealIpAddr();
       // $xml = json_decode(file_get_contents("http://ipinfo.io/{$ip}/json"));
       // $strArray = explode('/', $xml->timezone);
-      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=af780861ac8743fc945b8dce1ca20978&ip=$ip"));
+      $xml = json_decode(file_get_contents("https://api.ipgeolocation.io/ipgeo?apiKey=$geoAPIKey&ip=$ip"));
 
       $systems = PaymentSystem::where('abbr', $xml->country_code2)->get();
 

@@ -39,6 +39,8 @@ return [
     |
     */
 
+    'geo_key_id' => env('GEO_KEY'),
+
     'debug' => env('APP_DEBUG', false),
 
     /*
