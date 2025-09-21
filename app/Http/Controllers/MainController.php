@@ -23,6 +23,7 @@ use App\Mail\TrgtEventMail;
 use App\Mail\resetPasswordMail;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use App\Mail\CoreManualPaymentMail;
 
 class MainController extends Controller
 {
@@ -1335,6 +1336,45 @@ class MainController extends Controller
       }
     }
   }
+
+
+
+
+
+
+public function coreManualPaymentEmail(Request $request){
+
+
+  if ($request->ajax()) {
+   
+
+
+    Mail::to(auth()->user()->email, auth()->user()->name)->send(new CoreManualPaymentMail(auth()->user()->name, $request->course, auth()->user()->id, 'user'));
+
+        Mail::to('payment@swiftprofile.com', 'Payment')->send(new CoreManualPaymentMail('Admin', $request->course, auth()->user()->id, 'admin'));
+    
+    return response()->json(1);
+
+
+
+
+   ///
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

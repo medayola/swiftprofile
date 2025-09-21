@@ -14,7 +14,7 @@
 
 
                 <div class="billing-details">
-                    <form role="form" id="payment-form" method="POST" action="{!! URL::to('user/registerbrint') !!}">
+               <!--      <form role="form" id="payment-form" method="POST" action="{!! URL::to('user/registerbrint') !!}">
                         {{ csrf_field() }}
                         <div class="form-group">
                             <label for="control-label" style="font-weight: 500; color: #000;">Date</label>
@@ -65,7 +65,9 @@
 
                         <div>
                             <button class="btn btn-success btn-md " type="submit">Pay Now</button>
-                        </div>
+                        </div> -->
+
+                        <h5>For payment, kindly email us directly or click on the provided email link <a href="javascript:void(0);" class="text-primary" id="paymentEmailBtn">payment@swiftprofile.com</a></h5>
 
                     </form>
                 </div>

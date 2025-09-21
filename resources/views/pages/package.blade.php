@@ -28,6 +28,7 @@
         <input type="hidden" name="rate" id="rate" value="{{$rate}}">
         <input type="hidden" name="symbol" id="symbol" value="{{$symbol}}">
 
+<input type="hidden" name="course" id="course" value="{{$package->p_name}}">
 
 
 
@@ -210,10 +211,10 @@
                     <h6>REGISTRATION</h6>
                     <hr style="border-top: 2px solid red;" />
                     <center>
-                       <!--  <div>
+                       <div>
                             <button class="btn btn-success btn-sm" id="registration_form">Register Now</button>
-                        </div> -->
-                        <h5>For payment, kindly email us at <a href="mailto:payment@swiftprofile.com" class="text-primary">payment@swiftprofile.com</a></h5> 
+                        </div> 
+                        <!-- <h5>For payment, kindly email us at <a href="mailto:payment@swiftprofile.com" class="text-primary">payment@swiftprofile.com</a></h5>  -->
                     </center>
                     
                     <br />
@@ -448,6 +449,49 @@ $(document).ready(function() {
 
 
 
+///////////////
+
+$('#paymentEmailBtn').click(function(event){
+    event.preventDefault();
+    var course = $('#course').val();
+
+   if (confirm("Are you sure ?")) {
+
+    $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            url: "{{route('main.core.manual.payment.email')}}",
+            method: "POST",
+            data: {
+                _tokens: _tokens,course:course
+            },
+            success: function(data) {
+
+                console.log(data);
+
+
+
+                if (data == 1) {
+
+                    $('#BrintRegModal').hide();
+                    swal("Success!",
+                                    "Sent, You will get a from us response shortly. Thanks.",
+                                    "success");
+                }else{
+
+                     swal("Error!", data, "error");
+                }
+
+
+
+            }
+
+        })
+
+
+   }
+});    
 
 
 

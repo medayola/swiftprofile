@@ -191,8 +191,12 @@ Route::post('/event/makeComment', 'MainEventController@makeComment')->name('main
 Route::post('/event/getComments', 'MainEventController@getComments')->name('main.event.getComments');
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//Core Manaul Payment Email
+Route::post('/core/manual/payment/email', 'MainController@coreManualPaymentEmail')->name('main.core.manual.payment.email');
 
 
+
+///////////////////////
 
 
 
