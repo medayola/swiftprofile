@@ -180,7 +180,7 @@
                     <br />
                     <br />
                     @if($package->p_price == 0)
-                    <h6>FREE REGISTRATION</h6>
+                    <h6 id="Free">FREE REGISTRATION</h6>
                     <hr style="border-top: 2px solid red;" />
                   
                     <form role="form" method="POST" action="{!! URL::to('user/freebtntregistration') !!}">
@@ -208,7 +208,7 @@
              
 
                     @else
-                    <h6>REGISTRATION</h6>
+                    <h6 id="Enroll">REGISTRATION</h6>
                     <hr style="border-top: 2px solid red;" />
                     <center>
                        <div>

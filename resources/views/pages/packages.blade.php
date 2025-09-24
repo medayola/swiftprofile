@@ -226,32 +226,52 @@ $(document).ready(function() {
 
                             var cart =
                                 '<a href="package/' + value.p_name +
-                                '" class="btn btn-sm btn-info me-2" >Free</a>';
+                                '#Free" class="btn btn-sm btn-info me-2 text-white" >Free</a>';
                             var cart_status = 0;
                         } else {
 
                             var cart =
                                 '<a href="package/' + value.p_name +
-                                '" class="btn btn-sm btn-info me-2" >Free</a>';
+                                '#Free" class="btn btn-sm btn-info me-2 text-white" >Free</a>';
                             var cart_status = 1;
                         }
+
+
 
                         }else{
 
 
                             if (value.usercart == '') {
 
-                            var cart =
-                                '<a href="javascript:void(0);" class="btn btn-sm btn-primary-light" id="add_to_cart" data-id="' +
+                                 if (value.p_cat_id == 1) {
+                                    var cart =
+                                '<a href="package/' + value.p_name +
+                                '#Enroll" class="btn btn-sm btn-info me-2 text-white" >Enroll</a>';
+                                 }else{
+
+                                    var cart =
+                                '<a href="javascript:void(0);" class="btn btn-sm btn-success text-white" id="add_to_cart" data-id="' +
                                 value.package_id +
                                 '">Add <i class="fa fa-shopping-cart"></i></a> ';
+
+                                 }
+                            
                             var cart_status = 0;
                         } else {
 
-                            var cart =
-                                '<a href="javascript:void(0);" class="btn btn-sm btn-danger-light" id="remove_from_cart" data-id="' +
+                             if (value.p_cat_id == 1) {
+                                    var cart =
+                                '<a href="package/' + value.p_name +
+                                '#Enroll" class="btn btn-sm btn-info me-2 text-white" >Enroll</a>';
+                                 }else{
+
+                                    var cart =
+                                '<a href="javascript:void(0);" class="btn btn-sm btn-danger text-white" id="remove_from_cart" data-id="' +
                                 value.package_id +
                                 '">Remove <i class="fa fa-shopping-cart"></i></a> ';
+                                 }
+
+                            
                             var cart_status = 1;
                         }
 
@@ -261,17 +281,33 @@ $(document).ready(function() {
 
                             if (value.usercart == '') {
 
-                            var cart =
-                                '<a href="javascript:void(0);" class="btn btn-sm btn-primary-light" id="add_to_cart" data-id="' +
+                                if (value.p_cat_id == 1) {
+                                    var cart =
+                                '<a href="package/' + value.p_name +
+                                '#Enroll" class="btn btn-sm btn-info me-2 text-white" >Enroll</a>';
+                                 }else{
+                                    var cart =
+                                '<a href="javascript:void(0);" class="btn btn-sm btn-success text-white" id="add_to_cart" data-id="' +
                                 value.package_id +
                                 '">Add <i class="fa fa-shopping-cart"></i></a> ';
+                                 }
+
+                            
                             var cart_status = 0;
                         } else {
 
-                            var cart =
-                                '<a href="javascript:void(0);" class="btn btn-sm btn-danger-light" id="remove_from_cart" data-id="' +
+                            if (value.p_cat_id == 1) {
+                                    var cart =
+                                '<a href="package/' + value.p_name +
+                                '#Enroll" class="btn btn-sm btn-info me-2 text-white" >Enroll</a>';
+                                 }else{
+                                    var cart =
+                                '<a href="javascript:void(0);" class="btn btn-sm btn-danger text-white" id="remove_from_cart" data-id="' +
                                 value.package_id +
-                                '">Remove <i class="fa fa-shopping-cart"></i></a> ';
+                                '">Remove <i class="fa fa-shopping-cart"></i></a>';
+                                 }
+
+                            
                             var cart_status = 1;
                         }
 
@@ -293,12 +329,12 @@ $(document).ready(function() {
 
                         if (value.p_cat_id == 1) {
                             var view = '<a href="package/' + value.p_name +
-                                '" class="btn btn-sm btn-primary me-2" >View details</a>';
+                                '" class="btn btn-sm btn-primary me-2 text-white">View details</a>';
                         } else {
                             var view =
                                 '<a href="javascript:void(0);" class="btn btn-sm btn-primary me-2" id="view_package" data-text="' +
                                 value.p_desc + '" data-title="' + value.p_name +
-                                '">View details</a>';
+                                ' text-white">View details</a>';
                         }
 
 
@@ -311,7 +347,7 @@ $(document).ready(function() {
                             '</p><div class="price-dle d-flex justify-content-center align-items-center">' +
                             older + '<p class="fs-16 mb-0 fw-600">' + symbol + '' +
                             addCommas(price) + '</p></div> <div class="pt-btn">' + cart +
-                            '' + view + '</div> </div></div></div></div>';
+                            ' ' + view + '</div> </div></div></div></div>';
                         $('#package_body').append(package_body);
 
 

@@ -236,22 +236,6 @@ $(document).ready(function() {
                     $.each(data, function(i, value) {
 
 
-                        if (value.usercart == '') {
-
-                            var cart =
-                                '<a href="javascript:void(0);" class="btn btn-success btn-sm" id="add_to_cart" data-id="' +
-                                value.package_id +
-                                '">Add </i></a> ';
-                            var cart_status = 0;
-                        } else {
-
-                            var cart =
-                                '<a href="javascript:void(0);" class="btn btn-danger btn-sm" id="remove_from_cart" data-id="' +
-                                value.package_id +
-                                '"><i class="fa fa-trash"></i> </a> ';
-                            var cart_status = 1;
-                        }
-
                         var price_1 = rate * value.p_price;
                         var price = Math.ceil(price_1);
 
@@ -265,12 +249,59 @@ $(document).ready(function() {
 
                         }
 
+
+                        if(price != 0){
+
+
+                        if (value.usercart == '') {
+
+                            if (value.p_cat_id == 1) {
+                                var cart = '<a href="/package/' + value.p_name +
+                                '#Enroll" class="btn btn-info btn-sm text-white" style=font-size:14px;">Enroll</a>';
+
+                            }else{
+                                var cart =
+                                '<a style=font-size:14px;" href="javascript:void(0);" class="btn btn-success btn-sm" id="add_to_cart" data-id="' +
+                                value.package_id +
+                                '">Add </i></a>';
+                            }
+
+                            var cart_status = 0;
+                        } else {
+
+                            if (value.p_cat_id == 1) {
+
+                                var cart = '<a href="/package/' + value.p_name +
+                                '#Enroll" class="btn btn-info btn-sm text-white" style=font-size:14px;">Enroll</a>';
+
+                            }else{
+
+                                var cart =
+                                '<a href="javascript:void(0);" class="btn btn-danger btn-sm" id="remove_from_cart" data-id="' +
+                                value.package_id +
+                                '"><i class="fa fa-trash"></i> </a> ';
+                            }
+
+                            var cart_status = 1;
+                        }
+
+                    }else{
+                        var cart = '<a style=font-size:14px;" href="/package/' + value.p_name +
+                                '#Free" class="btn btn-info text-white btn-sm">Free</a>';
+                    }
+
+
+
+
+
+                        
+
                         if (value.p_cat_id == 1) {
-                            var view = '<a href="/package/' + value.p_name +
+                            var view = '<a style=font-size:14px;" href="/package/' + value.p_name +
                                 '" class="btn btn-primary btn-sm">View</a>';
                         } else {
                             var view =
-                                '<a href="javascript:void(0);" class="btn btn-primary btn-sm" id="view_package" data-text="' +
+                                '<a style=font-size:14px;" href="javascript:void(0);" class="btn btn-primary btn-sm" id="view_package" data-text="' +
                                 value.p_desc + '" data-title="' + value.p_name +
                                 '">View</a>';
                         }
@@ -297,7 +328,7 @@ $(document).ready(function() {
                             ' </p> </div> <div class = "price text-center"> ' +
                             symbol + '' + addCommas(price) + ' ' + older +
                             ' </div> <div class="buy-btn text-center">' +
-                            cart + '' + view + '</div> </div></div > ';
+                            cart + ' ' + view + '</div> </div></div > ';
 
                         $('#packages_body').append(packages_body);
 
