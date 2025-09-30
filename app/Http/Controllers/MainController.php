@@ -1351,7 +1351,7 @@ public function coreManualPaymentEmail(Request $request){
 
     Mail::to(auth()->user()->email, auth()->user()->name)->send(new CoreManualPaymentMail(auth()->user()->name, $request->course, auth()->user()->id, 'user'));
 
-        Mail::to('payment@swiftprofile.com', 'Payment')->send(new CoreManualPaymentMail('Admin', $request->course, auth()->user()->id, 'admin'));
+        Mail::to('payments@swiftprofile.com', 'Payment')->send(new CoreManualPaymentMail('Admin', $request->course, auth()->user()->id, 'admin'));
     
     return response()->json(1);
 

@@ -67,7 +67,7 @@
                             <button class="btn btn-success btn-md " type="submit">Pay Now</button>
                         </div> -->
 
-                        <h5>For payment, kindly email us directly or click on the provided email link <a href="javascript:void(0);" class="text-primary" id="paymentEmailBtn">payment@swiftprofile.com</a></h5>
+                        <h5>For payment, kindly email us directly or click on the provided email link <a href="javascript:void(0);" class="text-primary" id="paymentEmailBtn">payments@swiftprofile.com</a></h5>
 
                     </form>
                 </div>
