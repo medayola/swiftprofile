@@ -143,7 +143,7 @@
                                                 Link
                                             </label>
                                             <input type="text" name="webinar_link" id="webinar_link"
-                                                class="form-control" placeholder="Enter Webinar Link"
+                                                class="form-control" placeholder="Enter Event Link"
                                                 value="{{$event->webinar_link}}">
                                             <small style="color: #000; font-weight: 500;"></small>
                                         </div>
