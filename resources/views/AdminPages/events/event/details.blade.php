@@ -139,7 +139,7 @@
 
                                     <div class="col-md-4">
                                         <div class="form-group">
-                                            <label for="control-label" style="font-weight: 500; color: #000;">Webinar
+                                            <label for="control-label" style="font-weight: 500; color: #000;">Event
                                                 Link
                                             </label>
                                             <input type="text" name="webinar_link" id="webinar_link"
@@ -344,7 +344,7 @@ $(document).ready(function() {
         } else if (webinar_link == '') {
 
             $('#message').css('display', 'block');
-            $('#message').html('Webinar Link Field Must not be empty');
+            $('#message').html('Event Link Field Must not be empty');
             $('#message').addClass('alert-danger');
 
 

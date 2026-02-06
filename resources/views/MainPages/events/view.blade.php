@@ -323,7 +323,7 @@
                                              <div class="col-lg-12 col-md-12" id="I">
                                                 <div class="form-group">
                                                     <div class="select-box">
-                                                        <label>Have you attended any of our previous webinars</label>
+                                                        <label>Have you attended any of our previous events</label>
                                                         <select name="attended_previous_webinar" id="attended_previous_webinar"
                                                             class="form-control" data-error=""
                                                             required >
@@ -343,7 +343,7 @@
                                              <div class="col-lg-12 col-md-12" id="J">
                                                 <div class="form-group">
                                                     <div class="select-box">
-                                                        <label>Would you like to receive a recording of the webinar</label>
+                                                        <label>Would you like to receive a recording of the event</label>
                                                         <select name="receive_webinar_recording_link" id="receive_webinar_recording_link"
                                                             class="form-control" data-error=""
                                                             required >
@@ -364,7 +364,7 @@
                                             <div class="col-lg-12 col-md-12" id="K">
                                                 <div class="form-group">
                                                     <div class="select-box">
-                                                        <label>How did you hear about this webinar</label>
+                                                        <label>How did you hear about this event</label>
                                                         <select name="hear_about_us" id="hear_about_us"
                                                             class="form-control" data-error=""
                                                             required >
@@ -757,9 +757,9 @@ $('document').ready(function() {
         }  else if (register_country == '') {
             swal("Error!", "Select a country", "error");
         }    else if (receive_webinar_recording_link == '') {
-            swal("Error!", "Would you like to receive a recording of the webinar field is required", "error");
+            swal("Error!", "Would you like to receive a recording of the eent field is required", "error");
         } else if (hear_about_us == '') {
-            swal("Error!", "How did you hear about this webinar field is required ", "error");
+            swal("Error!", "How did you hear about this event field is required ", "error");
         } else if (captcha == '') {
             swal("Error!", "reCaptcha is required", "error");
         } else {
